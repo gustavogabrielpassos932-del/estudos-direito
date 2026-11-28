@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Estudos — Direito (Materiais Interativos &amp; Questões)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 32px 20px 28px;
+    box-shadow: var(--shadow);
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.2; }
+  .subtitle { margin: 0; opacity: 0.92; font-size: 0.96rem; max-width: 720px; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .search-input {
+    flex: 1; min-width: 240px;
+    padding: 11px 16px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 0.96rem; outline: none; transition: 0.15s;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2,132,199,0.16); }
+  .clear-btn {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .filter-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  main { padding: 24px 0 60px; }
+  .stats-row {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 18px; color: var(--muted); font-size: 0.9rem; font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow); text-decoration: none; color: inherit;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .pill-disc {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--primary-light); color: var(--primary);
+  }
+  .pill-mod {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--primary); line-height: 1.3; }
+  .card p { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 0.85rem; font-weight: 700; color: var(--accent);
+  }
+  .empty {
+    text-align: center; padding: 48px 20px; background: var(--surface);
+    border: 1px dashed var(--border); border-radius: 14px; color: var(--muted);
+  }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 40px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">Acervo Pessoal · Direito · Lei Seca + Doutrina + Jurisprudência + Questões</span>
+        <h1>Portal de Estudos em Direito</h1>
+        <p class="subtitle">Todos os materiais interativos em um único endereço. Pesquise por tema, artigo de lei, súmula, tribunal ou palavra-chave e filtre por disciplina.</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
+    </div>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="container">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pesquisar por tema, artigo (ex: art. 246, art. 85), súmula (ex: 540, 33), STJ, DPVAT, IDPJ..." oninput="render()">
+      <button class="clear-btn" onclick="clearSearch()">Limpar</button>
+    </div>
+    <div class="filters" id="filterBar"></div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="stats-row">
+    <span id="resultCount">Carregando materiais...</span>
+    <span id="totalStats"></span>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<footer>
+  Portal Unificado de Estudos · Publicado no GitHub Pages · Integrado ao Vault do Obsidian
+</footer>
+
+<script>
+const MATERIALS = [
+  {
+    titulo: "Tutela Provisória de Urgência na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 01",
+    arquivo: "materiais/Tutela_Provisoria_Teses_Tribunais_Material_de_Estudo.html",
+    resumo: "Requisitos da tutela de urgência, fungibilidade, astreintes, Súmula 735/STF, Tema 743/STJ, ADI 4296/STF e recursos cabíveis.",
+    tags: ["CPC arts. 294–311", "Súmula 735/STF", "Tema 743/STJ", "ADI 4296/STF", "50 Questões"],
+    keywords: "tutela provisoria urgencia antecipada cautelar perigo dano probabilidade direito astreintes art 300 536 537 1015 sumula 735 279 7 tema 743 adi 4296 hartmann"
+  },
+  {
+    titulo: "Tutela Antecipada Antecedente e Estabilização",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 02",
+    arquivo: "materiais/Tutela_Antecipada_Antecedente_Estabilizacao_ESA_CPC.html",
+    resumo: "Petição simplificada (art. 303), aditamento em 15 dias, estabilização (art. 304), divergência 1ª vs 3ª Turma STJ, prazos sucessivos e honorários de 5%.",
+    tags: ["CPC arts. 303–304", "Estabilização", "Art. 701 (5%)", "STJ 1ª/3ª Turma", "50 Questões"],
+    keywords: "tutela antecipada antecedente estabilizacao art 303 304 218 502 701 966 acao revisional 2 anos rescisoria agravo contestacao hartmann"
+  },
+  {
+    titulo: "Tutela Provisória de Evidência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 03",
+    arquivo: "materiais/Tutela_Provisoria_de_Evidencia_Material_de_Estudo.html",
+    resumo: "Dispensa de periculum in mora, hipóteses do art. 311 (I a IV), concessão liminar nos incisos II e III, precedentes vinculantes e divórcio liminar.",
+    tags: ["CPC art. 311", "Sem Urgência", "Liminar II e III", "Enunciados CJF/ENFAM", "50 Questões"],
+    keywords: "tutela evidencia art 311 abuso direito defesa protelatorio tese repetitivos sumula vinculante contrato deposito divorcio liminar hartmann"
+  },
+  {
+    titulo: "Gratuidade de Justiça na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 04",
+    arquivo: "materiais/gratuidade_justica_esa_cpc.html",
+    resumo: "Presunção de hipossuficiência (PF vs PJ — Súmula 481/STJ), abrangência, condição suspensiva de 5 anos, impugnação, revogação e recursos.",
+    tags: ["CPC arts. 98–102", "Súmula 481/STJ", "Agravo art. 1.015, V", "50 Questões"],
+    keywords: "gratuidade justica assistencia judiciaria hipossuficiencia art 98 99 100 101 102 sumula 481 pessoa juridica condicao suspensiva 5 anos hartmann"
+  },
+  {
+    titulo: "Honorários Advocatícios Sucumbenciais",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 05",
+    arquivo: "materiais/Honorarios_Advocaticios_Sucumbenciais_ESA_CPC.html",
+    resumo: "Percentuais gerais (10–20%) e contra a Fazenda Pública, Tema 1.076/STJ (equidade), SV 47/STF, Tema 608/STJ, Tema 1.153/STJ, Tema 1.059/STJ e Lei 15.109/2025.",
+    tags: ["CPC art. 85", "Tema 1.076/STJ", "Tema 1.059/STJ", "SV 47/STF", "50 Questões"],
+    keywords: "honorarios advocaticios sucumbenciais art 85 82 fazenda publica equidade tema 1076 1059 608 1153 sv 47 sumula vinculante penhora salario rpv precatorio oab hartmann"
+  },
+  {
+    titulo: "Litisconsórcio na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 06",
+    arquivo: "materiais/Litisconsorcio_Jurisprudencia_ESA_CPC.html",
+    resumo: "Teto por autor nos Juizados Especiais (Leis 9.099, 10.259 e 12.153), prazo em dobro no processo eletrônico (art. 229), exclusão de litisconsorte (art. 338), juiz natural (Lei 12.016), recursos (art. 1.005) e confissão (art. 391).",
+    tags: ["CPC arts. 113–118", "Juizados 40/60 SM", "Lei 12.016/09", "Súmulas 631 e 641/STF", "50 Questões"],
+    keywords: "litisconsorcio art 73 113 114 115 116 117 118 203 229 338 345 374 391 1005 1015 juizados especiais teto 40 60 salarios minimos prazo dobro mandado seguranca juiz natural confissao recurso expansivo hartmann"
+  },
+  {
+    titulo: "Desconsideração da Personalidade Jurídica (IDPJ)",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 07",
+    arquivo: "materiais/Desconsideracao_Personalidade_Juridica_IDPJ_ESA_CPC.html",
+    resumo: "Teoria Maior (art. 50, CC) vs. Teoria Menor (art. 28, § 5º, CDC), modalidades inversa/expansiva/indireta, sócio minoritário, não suspensão na execução (STJ fev./2025), preclusão, Juizados (art. 1.062) e honorários (REsp 2.072.206).",
+    tags: ["CPC arts. 133–137", "CC art. 50", "CDC art. 28", "Art. 1.062", "50 Questões"],
+    keywords: "desconsideracao personalidade juridica idpj art 133 134 135 136 137 1015 1062 cc art 50 cdc art 28 teoria maior menor inversa expansiva indireta grupo economico socio minoritario preclusao honorarios resp 2072206 hartmann"
+  },
+  {
+    titulo: "Competência Territorial na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 08",
+    arquivo: "materiais/Competencia_Territorial_ESA_CPC.html",
+    resumo: "Agravo de instrumento (Tema 988/STJ), ações contra Estados (STF ADI 5.737/DF), inventário (art. 48 e Súmula 33/STJ), alimentos, divórcio, DPVAT (Súmula 540/STJ), consumo (CDC) e reforma do foro de eleição (Lei 14.879/2024).",
+    tags: ["CPC arts. 46–65", "Lei 14.879/2024", "ADI 5.737/DF", "Súmulas 33 e 540/STJ", "50 Questões"],
+    keywords: "competencia territorial art 46 47 48 51 52 53 63 64 65 75 927 tema 988 taxatividade mitigada adi 5737 5492 inventario sumula 33 540 alimentos divorcio acidente veiculo dpvat consumidor cdc 101 51 foro eleicao juizo aleatorio 14879 hartmann"
+  },
+  {
+    titulo: "Citação Eletrônica na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 09",
+    arquivo: "materiais/Citacao_Eletronica_ESA_CPC.html",
+    resumo: "Citação eletrônica preferencial (Lei 14.195/2021 — art. 246, CPC), Lei nº 11.419/2006, Domicílio Judicial Eletrônico (DJE) e DJEN (Resoluções CNJ 455/2022 e 569/2024), citação por WhatsApp/e-mail e negócio processual (art. 190).",
+    tags: ["CPC art. 246", "Lei 11.419/2006", "CNJ 455 e 569", "WhatsApp / Art. 277", "50 Questões"],
+    keywords: "citacao eletronica art 190 231 238 239 240 246 247 248 252 256 277 lei 11419 14195 resolucao cnj 455 569 dje djen domicilio judicial eletronico whatsapp email comparecimento espontaneo instrumentalidade multa 5% hartmann"
+  },
+  {
+    titulo: "Negócios Jurídicos Processuais na Jurisprudência",
+    disciplina: "Processo Civil — ESA Nacional",
+    modulo: "Aula 10",
+    arquivo: "materiais/Negocios_Processuais_ESA_CPC.html",
+    resumo: "Negócio material vs. processual, típicos (foro, ônus da prova, suspensão, perícia, calendário), atípicos (art. 190 + FPPC), limites de ordem pública (STJ REsp 1.810.444/SP), dispensa de homologação (art. 200) e controle de validade.",
+    tags: ["CPC arts. 190–191", "Art. 200", "FPPC 18/19/21/254", "REsp 1.810.444/SP", "50 Questões"],
+    keywords: "negocios juridicos processuais convencoes art 63 82 178 190 191 200 222 313 373 471 calendario processual onus prova pericia consensual suspensao efeito suspensivo apelacao fppc 18 19 21 254 490 742 resp 1810444 homologacao abusividade hartmann"
+  },
+  {
+    titulo: "Tutelas Provisórias — Revisão Completa (CPC)",
+    disciplina: "Teoria Geral do Processo",
+    modulo: "Revisão Geral",
+    arquivo: "materiais/Tutelas_Provisorias_Completo_Material_de_Estudo.html",
+    resumo: "Estudo integrado dos arts. 294 a 311 do CPC: classificação completa das tutelas de urgência (antecipada e cautelar, antecedente e incidental) e de evidência.",
+    tags: ["CPC arts. 294–311", "Urgência & Evidência", "TGP 4º Período", "50 Questões"],
+    keywords: "tutelas provisorias completo arts 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311 urgencia cautelar antecipada evidencia tgp faculdade"
+  },
+  {
+    titulo: "Litisconsórcio no Processo Civil — Base TGP & Concurso",
+    disciplina: "Teoria Geral do Processo",
+    modulo: "Revisão Geral",
+    arquivo: "materiais/Litisconsorcio_Material_de_Estudo.html",
+    resumo: "Conceito, hipóteses do art. 113, litisconsórcio multitudinário, classificações (necessário, facultativo, simples, unitário, sucessivo, alternativo, eventual) e efeitos da falta de citação (art. 115).",
+    tags: ["CPC arts. 113–118", "Classificações", "TGP & Concurso", "50 Questões"],
+    keywords: "litisconsorcio tgp concurso arts 113 114 115 116 117 118 multitudinario necessario unitario simples facultativo sucessivo alternativo eventual composse usucapiao"
+  }
+];
+
+let activeFilter = "Todos";
+
+function normalize(str) {
+  return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("portal_theme");
+  if (saved === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("themeBtn").textContent = "Modo Claro";
+  }
+}
+
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  localStorage.setItem("portal_theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Modo Escuro" : "Modo Claro";
+}
+
+function renderFilters() {
+  const discs = ["Todos", ...Array.from(new Set(MATERIALS.map(m => m.disciplina)))];
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = discs.map(d =>
+    `<button class="filter-btn ${d === activeFilter ? "active" : ""}" onclick="setFilter('${d.replace(/'/g, "\\'")}')">${d}</button>`
+  ).join("");
+}
+
+function setFilter(disc) {
+  activeFilter = disc;
+  renderFilters();
+  render();
+}
+
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  activeFilter = "Todos";
+  renderFilters();
+  render();
+}
+
+function render() {
+  const q = normalize(document.getElementById("searchInput").value.trim());
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  const filtered = MATERIALS.filter(item => {
+    if (activeFilter !== "Todos" && item.disciplina !== activeFilter) return false;
+    if (terms.length === 0) return true;
+    const haystack = normalize([item.titulo, item.disciplina, item.modulo, item.resumo, item.tags.join(" "), item.keywords].join(" "));
+    return terms.every(t => haystack.includes(t));
+  });
+
+  document.getElementById("resultCount").textContent =
+    `Exibindo ${filtered.length} de ${MATERIALS.length} materiais`;
+  document.getElementById("totalStats").textContent =
+    `${MATERIALS.length} aulas · ${MATERIALS.length * 50} questões interativas`;
+
+  const grid = document.getElementById("grid");
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty" style="grid-column: 1 / -1;"><strong>Nenhum material encontrado</strong><br>Tente buscar por outro termo, artigo de lei ou limpe os filtros.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <a class="card" href="${item.arquivo}">
+      <div>
+        <div class="card-meta">
+          <span class="pill-disc">${item.disciplina}</span>
+          <span class="pill-mod">${item.modulo}</span>
+        </div>
+        <h2>${item.titulo}</h2>
+        <p>${item.resumo}</p>
+        <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      </div>
+      <div class="card-footer">
+        <span>Abrir material completo</span>
+        <span>→</span>
+      </div>
+    </a>
+  `).join("");
+}
+
+initTheme();
+renderFilters();
+render();
+</script>
+</body>
+</html>
