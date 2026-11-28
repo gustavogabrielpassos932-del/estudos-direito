@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material de Estudo — Tutela Provisória na Jurisprudência dos Tribunais (STJ/STF)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-subtle: #eff6ff;
+      --secondary: #0f172a;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge-container {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    nav.toc h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav.toc ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.45rem;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      display: block;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav.toc a:hover {
+      background: var(--primary-subtle);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    section.topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    section.topic-card h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-subtle);
+    }
+
+    section.topic-card h3 {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--secondary);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    blockquote.lei-seca {
+      border-left: 4px solid var(--primary);
+      background-color: #f8fafc;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.15rem 0;
+      font-size: 0.93rem;
+      color: #1e293b;
+    }
+
+    blockquote.lei-seca .lei-header {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary-light);
+      background-color: var(--primary-subtle);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout-warning {
+      border-left-color: var(--accent);
+      background-color: #fffbeb;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .code-term {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #e2e8f0;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    /* Barra de Escala de Probabilidade */
+    .scale-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .scale-bar {
+      display: flex;
+      height: 34px;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 0.5rem;
+    }
+
+    /* Questões Interativas */
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #f1f5f9;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .score-board {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      background: #ffffff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.94rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--primary-subtle);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .question-text {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .options {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .options li {
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .options li:hover {
+      background: #f1f5f9;
+    }
+
+    .options li.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-subtle);
+      font-weight: 600;
+    }
+
+    .options li.correct-opt {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .options li.wrong-opt {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.9rem 1.05rem;
+      background-color: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .answer-box strong {
+      color: var(--success);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.55rem;
+      }
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      nav.toc ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+
+  <header>
+    <h1>O Processo Civil com Base nas Teses dos Tribunais: Tutela Provisória</h1>
+    <p>Material de Estudo Completo, Sintético e Interativo — Curso ESA Nacional (Prof. Guilherme Hartmann) integrado ao CPC/2015 (Arts. 294 a 311, 536, 537, 932, 995 e 1.015, I), CF/88 e Súmulas do STF e STJ</p>
+    <div class="badge-container">
+      <span class="badge">ESA Nacional — OAB</span>
+      <span class="badge">Prof. Guilherme Hartmann</span>
+      <span class="badge">Teoria Geral do Processo (4º Período)</span>
+      <span class="badge">Lei Seca Literal Integrada</span>
+      <span class="badge">50 Questões Comentadas (27 ESA + 23 CPC/STJ)</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <nav class="toc">
+      <h2>Índice Rápido de Revisão</h2>
+      <ul>
+        <li><a href="#t1">1. Conceito e Disposições Gerais (Arts. 294 a 299)</a></li>
+        <li><a href="#t2">2. Tutela Provisória vs. Tutela Definitiva</a></li>
+        <li><a href="#t3">3. Tutela de Urgência: Requisitos e Escala (Art. 300)</a></li>
+        <li><a href="#t4">4. Tutela Cautelar vs. Tutela Antecipada (Art. 301)</a></li>
+        <li><a href="#t5">5. Superveniência da Sentença e Perda do Objeto</a></li>
+        <li><a href="#t6">6. Fungibilidade entre Tutelas de Urgência (Art. 305)</a></li>
+        <li><a href="#t7">7. Reversibilidade e Irreversibilidade Recíproca</a></li>
+        <li><a href="#t8">8. Recorribilidade, Agravo e Súmula 735/STF</a></li>
+        <li><a href="#t9">9. Execução de Multa (Astreintes) — Tema 743/STJ</a></li>
+        <li><a href="#t10">10. Mandado de Segurança e ADI 4296/STF</a></li>
+        <li><a href="#t11">11. Rito Antecedente, Estabilização e Evidência</a></li>
+        <li><a href="#questoes">12. Bateria de Fixação (50 Questões Interativas)</a></li>
+      </ul>
+    </nav>
+
+    <!-- Tópico 1 -->
+    <section id="t1" class="topic-card">
+      <h2>1. Conceito, Características e Disposições Gerais (Arts. 294 a 299 do CPC)</h2>
+      <p>A <strong>tutela provisória</strong> consiste na proteção jurisdicional de <em>caráter temporário</em>, disciplinada nos <span class="code-term">Arts. 294 a 311 do CPC</span>, destinada a assegurar a efetividade da jurisdição e neutralizar os males do tempo no processo. Como destaca o Prof. Guilherme Hartmann, trata-se de um dos temas mais recorrentes na rotina forense cível, cuja aplicação correta depende do domínio das teses firmadas pelo STJ e pelo STF.</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Arts. 294 a 299)</span>
+        <strong>Art. 294.</strong> A tutela provisória pode fundamentar-se em urgência ou evidência.<br>
+        Parágrafo único. A tutela provisória de urgência, cautelar ou antecipada, pode ser concedida em caráter antecedente ou incidental.<br><br>
+        <strong>Art. 295.</strong> A tutela provisória requerida em caráter incidental independe do pagamento de custas.<br><br>
+        <strong>Art. 296.</strong> A tutela provisória conserva sua eficácia na pendência do processo, mas pode, a qualquer tempo, ser revogada ou modificada.<br>
+        Parágrafo único. Salvo decisão judicial em contrário, a tutela provisória conservará a eficácia durante o período de suspensão do processo.<br><br>
+        <strong>Art. 297.</strong> O juiz poderá determinar as medidas que considerar adequadas para efetivação da tutela provisória.<br>
+        Parágrafo único. A efetivação da tutela provisória observará as normas referentes ao cumprimento provisório da sentença, no que couber.<br><br>
+        <strong>Art. 298.</strong> Na decisão que conceder, negar, modificar ou revogar a tutela provisória, o juiz motivará seu convencimento de modo claro e preciso.<br><br>
+        <strong>Art. 299.</strong> A tutela provisória será requerida ao juízo da causa e, quando antecedente, ao juízo competente para conhecer do pedido principal.<br>
+        Parágrafo único. Ressalvada disposição especial, na ação de competência originária de tribunal e nos recursos a tutela provisória será requerida ao órgão jurisdicional competente para apreciar o mérito.
+      </blockquote>
+    </section>
+
+    <!-- Tópico 2 -->
+    <section id="t2" class="topic-card">
+      <h2>2. Diferença entre Tutela Provisória e Tutela Definitiva</h2>
+      <p>Não se deve confundir a tutela provisória com a tutela definitiva (obtida por meio de sentença ou acórdão de mérito). A tutela provisória apoia-se em dois pilares estruturais:</p>
+      <ol>
+        <li><strong>Cognição Sumária:</strong> análise superficial pelo julgador, calcada em um <em>juízo de probabilidade</em> e verossimilhança das alegações;</li>
+        <li><strong>Não-Definitividade (Precariedade e Mutabilidade):</strong> a decisão não é imutável; pode ser <em>revogada ou modificada a qualquer tempo</em> (<span class="code-term">Art. 296 do CPC</span>) à medida que novas provas e fatos surgem no processo, ou ser ao final substituída pela tutela definitiva.</li>
+      </ol>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério Comparativo</th>
+              <th>Tutela Provisória (Arts. 294 a 311 do CPC)</th>
+              <th>Tutela Definitiva (Sentença/Acórdão de Mérito)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profundidade da Cognição</strong></td>
+              <td><strong>Cognição sumária</strong> (superficial), fundada em um <strong>juízo de probabilidade</strong>.</td>
+              <td><strong>Cognição exauriente</strong> e profunda, resultando em um <strong>juízo de certeza</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Estabilidade</strong></td>
+              <td><strong>Não-definitiva (precária):</strong> pode ser revogada ou modificada a qualquer tempo (<span class="code-term">Art. 296</span>).</td>
+              <td><strong>Definitiva e imutável:</strong> preclusos os recursos, forma <strong>coisa julgada material</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Impacto da Evolução Probatória</strong></td>
+              <td>A revogação retira a proteção anterior conforme a evolução das provas no curso do processo.</td>
+              <td>Encerra a fase cognitiva, substituindo qualquer medida provisória anterior.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tópico 3 -->
+    <section id="t3" class="topic-card">
+      <h2>3. Tutela Provisória de Urgência: Requisitos e Escala de Probabilidade (Art. 300)</h2>
+      <p>O gênero tutela provisória subdivide-se em <strong>tutela de evidência</strong> (<span class="code-term">Art. 311</span> — situações em que o direito é evidente e <em>não há perigo na demora</em>) e <strong>tutela de urgência</strong> (<span class="code-term">Art. 300</span>). Para a concessão da tutela provisória de urgência (seja cautelar, seja antecipada), exigem-se <strong>dois requisitos cumulativos</strong>:</p>
+      <ul>
+        <li><strong>1. <em>Fumus boni iuris</em> (Probabilidade do direito):</strong> plausibilidade do direito material afirmado pelo autor;</li>
+        <li><strong>2. <em>Periculum in mora</em> (Perigo na demora):</strong> perigo de dano ou risco ao resultado útil do processo (risco de que a demora impeça que o resultado útil seja alcançado a tempo).</li>
+      </ul>
+
+      <div class="scale-box">
+        <strong>Escala Didática do <em>Fumus Boni Iuris</em> (Prof. Guilherme Hartmann):</strong>
+        <p style="margin-top:0.35rem; margin-bottom:0.4rem; font-size:0.92rem;">Em uma régua de convencimento judicial na qual <strong>100%</strong> é a certeza (cognição exauriente) e <strong>50%</strong> é a dúvida, basta atingir <strong>51% de probabilidade</strong> (probabilidade preponderante de o direito ser reconhecido) para autorizar o deferimento da tutela provisória:</p>
+        <div class="scale-bar">
+          <div style="width: 50%; background: #94a3b8; display:flex; align-items:center; justify-content:center;">0% a 50% — Improbabilidade / Dúvida</div>
+          <div style="width: 15%; background: #d97706; display:flex; align-items:center; justify-content:center;">51% (Fumus!)</div>
+          <div style="width: 35%; background: #1e3a8a; display:flex; align-items:center; justify-content:center;">Até 100% — Certeza (Definitiva)</div>
+        </div>
+      </div>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Art. 300)</span>
+        <strong>Art. 300.</strong> A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo.<br>
+        <strong>§ 1º</strong> Para a concessão da tutela de urgência, o juiz pode, conforme o caso, exigir caução real ou fidejussória idônea para ressarcir os danos que a outra parte possa vir a sofrer, podendo a caução ser dispensada se a parte economicamente hipossuficiente não puder oferecê-la.<br>
+        <strong>§ 2º</strong> A tutela de urgência pode ser concedida liminarmente ou após justificação prévia.<br>
+        <strong>§ 3º</strong> A tutela de urgência de natureza antecipada não será concedida quando houver perigo de irreversibilidade dos efeitos da decisão.
+      </blockquote>
+    </section>
+
+    <!-- Tópico 4 -->
+    <section id="t4" class="topic-card">
+      <h2>4. Tutela Cautelar vs. Tutela Antecipada (Art. 301 do CPC)</h2>
+      <p>Ambas são espécies de tutela provisória de urgência e compartilham os mesmos requisitos básicos (<span class="code-term">Art. 300, caput</span>), mas distinguem-se profundamente quanto à sua <strong>finalidade prática</strong>:</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Art. 301)</span>
+        <strong>Art. 301.</strong> A tutela de urgência de natureza cautelar pode ser efetivada mediante arresto, sequestro, arrolamento de bens, registro de protesto contra alienação de bem e qualquer outra medida idônea para asseguração do direito.
+      </blockquote>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Tutela Cautelar</th>
+              <th>Tutela Antecipada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Caráter / Finalidade</strong></td>
+              <td><strong>Preventiva / Assecuratória:</strong> visa assegurar bens ou direitos para evitar danos futuros e garantir a eficácia final do processo.</td>
+              <td><strong>Satisfativa:</strong> proporciona solução imediata ao autor, entregando desde logo o bem da vida que só obteria ao final do processo.</td>
+            </tr>
+            <tr>
+              <td><strong>Reversibilidade dos Efeitos (Art. 300, § 3º)</strong></td>
+              <td>Não se submete à exigência específica do <span class="code-term">Art. 300, § 3º</span>.</td>
+              <td>Exige a reversibilidade dos efeitos práticos da medida (<span class="code-term">Art. 300, § 3º</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Exemplos Práticos (Citados na Aula)</strong></td>
+              <td><strong>Arresto cautelar (<span class="code-term">Art. 301</span>):</strong> bloqueio/gravame sobre bens do devedor que está dilapidando seu patrimônio para garantir futura satisfação do crédito.</td>
+              <td>Religamento de serviços essenciais (<strong>luz e água</strong>), fornecimento de <strong>medicamentos</strong>, fixação de <strong>alimentos provisórios</strong> e exclusão do nome do devedor do <strong>Serasa</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tópico 5 -->
+    <section id="t5" class="topic-card">
+      <h2>5. Perda do Objeto da Tutela Provisória pela Superveniência da Tutela Definitiva</h2>
+      <p>Quando o juiz de 1º grau defere ou indefere uma tutela provisória por decisão interlocutória, a parte prejudicada pode interpor <strong>Agravo de Instrumento</strong> (<span class="code-term">Art. 1.015, I, do CPC</span>) perante o Tribunal. Contudo, nos termos do <span class="code-term">Art. 995 do CPC</span>, o agravo de instrumento <strong>não possui efeito suspensivo automático</strong>, de modo que o processo segue tramitando normalmente na 1ª instância.</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Art. 995)</span>
+        <strong>Art. 995.</strong> Os recursos não impedem a eficácia da decisão, salvo disposição legal ou decisão judicial em sentido diverso.<br>
+        Parágrafo único. A eficácia da decisão recorrida poderá ser suspensa por decisão do relator, se da imediata produção de seus efeitos houver risco de dano grave, de difícil ou impossível reparação, e ficar demonstrada a probabilidade de provimento do recurso.
+      </blockquote>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Tese Consolidada do STJ (Julgado de 2024) — Perda do Objeto do Agravo e Autonomia da Sentença</div>
+        <ul>
+          <li><strong>Perda do Objeto do Agravo de Instrumento:</strong> Se, enquanto o agravo de instrumento aguarda julgamento no Tribunal, o juiz de 1ª instância proferir <strong>sentença de mérito (tutela definitiva)</strong>, o agravo de instrumento <strong>perde o seu objeto (fica prejudicado)</strong>, pois a cognição sumária/provisória é substituída pela cognição exauriente/definitiva da sentença.</li>
+          <li><strong>O Juiz de 1º Grau pode sentenciar em sentido diverso do Agravo? SIM!</strong> Ainda que o Tribunal tenha revisto a liminar em agravo de instrumento (cognição sumária), o juiz de 1ª instância, após a instrução probatória e com acesso a mais elementos de prova (cognição exauriente), pode proferir sentença de mérito em sentido contrário ao que fora decidido no agravo. Contra essa sentença caberá <strong>Apelação</strong> para o mesmo Tribunal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tópico 6 -->
+    <section id="t6" class="topic-card">
+      <h2>6. Fungibilidade entre as Tutelas Provisórias de Urgência</h2>
+      <p>Se a parte se equivocar ao qualificar ou nomear a medida de urgência requerida (pleiteando tutela cautelar quando a medida tem natureza satisfativa/antecipada, ou vice-versa), aplica-se o <strong>princípio da fungibilidade das tutelas de urgência</strong>: o juiz converte a medida incorretamente solicitada e concede a tutela adequada, desde que preenchidos os seus pressupostos legais, prestigiando a <em>efetividade processual</em>.</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Art. 305)</span>
+        <strong>Art. 305.</strong> A petição inicial da ação que visa à prestação de tutela cautelar em caráter antecedente indicará a lide e seu fundamento, a exposição sumária do direito que se objetiva assegurar e o perigo de dano ou o risco ao resultado útil do processo.<br>
+        <strong>Parágrafo único.</strong> Caso entenda que o pedido a que se refere o caput tem natureza antecipada, o juiz observará o disposto no art. 303.
+      </blockquote>
+
+      <div class="callout">
+        <div class="callout-title">Enunciado 45 da I Jornada de Direito Processual Civil do CJF</div>
+        <p>Reforça a aplicação da <strong>fungibilidade recíproca</strong> e a noção de conversão processual entre as tutelas provisórias de urgência (tanto da cautelar para a antecipada, nos termos do <span class="code-term">Art. 305, parágrafo único</span>, quanto da antecipada para a cautelar).</p>
+      </div>
+    </section>
+
+    <!-- Tópico 7 -->
+    <section id="t7" class="topic-card">
+      <h2>7. Reversibilidade dos Efeitos e Ponderação na Irreversibilidade Recíproca (Art. 300, § 3º)</h2>
+      <p>O <span class="code-term">Art. 300, § 3º, do CPC</span> impõe um requisito específico à <strong>tutela antecipada</strong> (inaplicável à tutela cautelar): a <strong>reversibilidade dos efeitos da decisão</strong>.</p>
+      <ul>
+        <li><strong>Reversibilidade dos Efeitos (e não do provimento):</strong> Todo provimento provisório pode ser revogado (<span class="code-term">Art. 296</span>). A exigência do <span class="code-term">Art. 300, § 3º</span> refere-se aos <em>efeitos fáticos</em> gerados pela medida satisfativa: caso a tutela antecipada seja concedida e posteriormente revogada, deve ser possível retornar ao <strong><em>status quo ante</em></strong> (estado anterior das coisas).</li>
+        <li><strong>Estratégia na Petição Inicial:</strong> Ao requerer tutela antecipada, o advogado deve sempre destacar expressamente o <span class="code-term">Art. 300, § 3º</span>, demonstrando que, se revogada, é plenamente possível restaurar o <em>status quo ante</em>.</li>
+      </ul>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Irreversibilidade Recíproca ("Cobertor Curto") e Juízo de Ponderação</div>
+        <p>Há situações em que tanto o deferimento quanto o indeferimento geram consequências irreversíveis (se deferir, não há como voltar ao <em>status quo</em>; se indeferir, o direito perece definitivamente). Conforme enunciados do <strong>CJF</strong> e do <strong>FPPC</strong>, a vedação do <span class="code-term">Art. 300, § 3º</span> <strong>não é absoluta</strong>: aplica-se o <strong>juízo de ponderação (proporcionalidade)</strong>.</p>
+        <p style="margin-bottom:0;"><strong>Exemplo Prático da Aula:</strong> Paciente <em>Testemunha de Jeová</em> sofre acidente, entra em <strong>coma</strong> (sem poder manifestar sua vontade) e corre risco de morte imediata caso não receba transfusão de sangue, sem alternativa terapêutica. Diante da irreversibilidade recíproca e da impossibilidade de manifestação de vontade pelo paciente em coma, pondera-se em favor do <strong>direito à vida</strong> sobre a liberdade religiosa.</p>
+      </div>
+    </section>
+
+    <!-- Tópico 8 -->
+    <section id="t8" class="topic-card">
+      <h2>8. Recorribilidade, Agravo de Instrumento e Súmula 735 do STF</h2>
+      <p>Contra decisões interlocutórias que versarem sobre tutelas provisórias em 1º grau, o recurso cabível é o <strong>Agravo de Instrumento</strong> (<span class="code-term">Art. 1.015, I, do CPC</span>).</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca e Súmulas — Art. 1.015, I, do CPC · Súmulas 735 e 279 do STF · Súmula 7 do STJ</span>
+        <strong>Art. 1.015 do CPC.</strong> Cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre:<br>
+        <strong>I – tutelas provisórias;</strong><br><br>
+        <strong>Súmula 735 do STF:</strong> "Não cabe recurso extraordinário contra acórdão que defere medida liminar."<br><br>
+        <strong>Súmula 279 do STF:</strong> "Para simples reexame de prova não cabe recurso extraordinário."<br><br>
+        <strong>Súmula 7 do STJ:</strong> "A pretensão de simples reexame de prova não enseja recurso especial."
+      </blockquote>
+
+      <h3>Três Regras Jurisprudenciais Essenciais sobre Recorribilidade:</h3>
+      <ol>
+        <li><strong>Postergação da Liminar <em>Inaudita Altera Parte</em> ("Aguardo a citação/contestação"):</strong> Quando o autor pede tutela liminar <em>inaudita altera parte</em> (sem ouvir o réu) e o juiz posterga sua análise para após a citação e contestação, o <strong>STJ e o CJF</strong> entendem que há <strong>decisão interlocutória agravável</strong> (<span class="code-term">Art. 1.015, I</span>), pois o juiz considerou inexistir urgência imediata.</li>
+        <li><strong>Agravo contra Prazo de Cumprimento ou Multa (<em>Astreintes</em>):</strong> O agravo de instrumento do <span class="code-term">Art. 1.015, I</span> não se limita ao deferimento ou indeferimento da tutela: <strong>também cabe agravo de instrumento</strong> para impugnar o <em>prazo específico</em> fixado pelo juiz ou o <em>valor da multa cominatória</em> atrelada à tutela provisória.</li>
+        <li><strong>Descabimento de REsp (STJ) e RE (STF) contra Acórdão de Tutela Provisória:</strong> Do acórdão de 2ª instância que julga o agravo sobre tutela provisória, <strong>não cabe Recurso Especial ao STJ nem Recurso Extraordinário ao STF</strong>, tanto pela natureza precária da decisão (<span class="code-term">Súmula 735/STF</span>, aplicada também pelo STJ) quanto pela vedação ao reexame fático-probatório (<span class="code-term">Súmula 7/STJ</span> e <span class="code-term">Súmula 279/STF</span>).</li>
+      </ol>
+    </section>
+
+    <!-- Tópico 9 -->
+    <section id="t9" class="topic-card">
+      <h2>9. Execução de Multa Cominatória (Astreintes) em Tutela Provisória — Tema 743 do STJ</h2>
+      <p>O juiz pode impor multa coercitiva (<em>astreintes</em>) como medida de apoio ao cumprimento de tutela provisória (<span class="code-term">Arts. 297 e 537 do CPC</span>). Todavia, a jurisprudência do STJ diferencia rigorosamente o momento em que essa multa pode ser executada:</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Art. 537)</span>
+        <strong>Art. 537.</strong> A multa independe de requerimento da parte e poderá ser aplicada na fase de conhecimento, em tutela provisória ou na sentença, ou na fase de execução, desde que seja suficiente e compatível com a obrigação e que se determine prazo razoável para cumprimento do preceito.<br>
+        <strong>§ 3º</strong> A decisão que fixa a multa é passível de cumprimento provisório, devendo ser depositada em juízo, permitido o levantamento do valor após o trânsito em julgado da sentença favorável à parte.<br>
+        <strong>§ 4º</strong> A multa será devida desde o dia em que se configurar o descumprimento da decisão e incidirá enquanto não for cumprida a decisão que a tiver cominado.
+      </blockquote>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Fase / Natureza do Processo</th>
+              <th>Incidência da Multa</th>
+              <th>Quando Pode Ser Executada? (Jurisprudência do STJ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tutela Provisória em Ação de Conhecimento</strong> (ex.: ação indenizatória ou rescisão contratual)</td>
+              <td>Começa a valer e acumular <strong>desde o descumprimento</strong> da liminar (<span class="code-term">Art. 537, § 4º</span>).</td>
+              <td><strong>NÃO pode ser executada imediatamente!</strong> Deve aguardar a <strong>sentença que confirme a tutela provisória</strong> (<strong>Tema Repetitivo 743/STJ</strong>, de 2014, <em>reafirmado pela Corte Especial em 2023 sob o CPC/2015</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Execução Definitiva</strong> (Cumprimento de Sentença ou Execução de Título Extrajudicial)</td>
+              <td>Incide desde o descumprimento da ordem judicial.</td>
+              <td><strong>Pode ser executada IMEDIATAMENTE</strong> na própria fase executiva.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tópico 10 -->
+    <section id="t10" class="topic-card">
+      <h2>10. Tutela Provisória em Mandado de Segurança e Controle de Constitucionalidade (ADI 4296/STF)</h2>
+      <p>O Mandado de Segurança (<span class="code-term">Art. 5º, LXIX, da CF/88</span> e <strong>Lei nº 12.016/2009</strong>) destina-se ao controle de atos estatais ilegais ou abusivos. O <strong>art. 7º, § 2º, da Lei nº 12.016/2009</strong> continha regra que vedava a concessão de medida liminar em determinadas matérias (compensação de créditos tributários, entrega de mercadorias vindas do exterior, reclassificação/equiparação de servidores e concessão de aumento ou pagamento de vantagens), cuja essência original era <strong>proteger o interesse público</strong>.</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Constituição Federal de 1988 (Art. 5º, XXXV e LXIX)</span>
+        <strong>Art. 5º, XXXV –</strong> a lei não excluirá da apreciação do Poder Judiciário lesão ou ameaça a direito;<br>
+        <strong>Art. 5º, LXIX –</strong> conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público;
+      </blockquote>
+
+      <div class="callout">
+        <div class="callout-title">Entendimento do STF (ADI 4296) — Inconstitucionalidade da Vedação Abstrata</div>
+        <ul>
+          <li><strong>Inconstitucionalidade do art. 7º, § 2º, da Lei 12.016/2009:</strong> O STF declarou inconstitucional o dispositivo porque o legislador <strong>não pode vedar de forma geral e abstrata</strong> a concessão de tutela provisória em mandado de segurança, sob pena de ferir o <strong>acesso à justiça</strong> (<span class="code-term">Art. 5º, XXXV, da CF/88</span>), a <strong>efetividade da tutela jurisdicional</strong> e o <strong>poder geral de cautela do juiz</strong>.</li>
+          <li><strong>Análise Caso a Caso e Exigência de Garantias:</strong> O juiz analisará o cabimento da liminar caso a caso e poderá exigir <strong>caução ou garantia</strong> do impetrante (<span class="code-term">Art. 300, § 1º, do CPC</span>) para evitar prejuízo ao ente público caso a medida seja revogada ao final.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tópico 11 -->
+    <section id="t11" class="topic-card">
+      <h2>11. Responsabilidade Objetiva, Tutela Antecedente, Estabilização e Evidência (Arts. 302 a 311)</h2>
+      <p>Completando o regime legal do Livro V do CPC, confira a literalidade dos dispositivos sobre responsabilidade objetiva (<span class="code-term">Art. 302</span>), tutela antecipada antecedente e sua estabilização (<span class="code-term">Arts. 303 e 304</span>), tutela cautelar antecedente (<span class="code-term">Arts. 306 a 310</span>) e tutela da evidência (<span class="code-term">Art. 311</span>):</p>
+
+      <blockquote class="lei-seca">
+        <span class="lei-header">Lei Seca — Código de Processo Civil (Arts. 302, 303, 304, 308, 309, 310 e 311)</span>
+        <strong>Art. 302.</strong> Independentemente da reparação por dano processual, a parte responde pelo prejuízo que a efetivação da tutela de urgência causar à parte adversa, se: I – a sentença lhe for desfavorável; II – obtida liminarmente a tutela em caráter antecedente, não fornecer os meios necessários para a citação do requerido no prazo de 5 (cinco) dias; III – ocorrer a cessação da eficácia da medida em qualquer hipótese legal; IV – o juiz acolher a alegação de decadência ou prescrição da pretensão do autor.<br><br>
+        <strong>Art. 303.</strong> Nos casos em que a urgência for contemporânea à propositura da ação, a petição inicial pode limitar-se ao requerimento da tutela antecipada e à indicação do pedido de tutela final, com a exposição da lide, do direito que se busca realizar e do perigo de dano ou do risco ao resultado útil do processo.<br>
+        § 1º Concedida a tutela antecipada a que se refere o caput deste artigo: I – o autor deverá aditar a petição inicial, com a complementação de sua argumentação, a juntada de novos documentos e a confirmação do pedido de tutela final, em 15 (quinze) dias ou em outro prazo maior que o juiz fixar...<br>
+        § 6º Caso entenda que não há elementos para a concessão de tutela antecipada, o órgão jurisdicional determinará a emenda da petição inicial em até 5 (cinco) dias, sob pena de ser indeferida e de o processo ser extinto sem resolução de mérito.<br><br>
+        <strong>Art. 304.</strong> A tutela antecipada, concedida nos termos do art. 303, torna-se estável se da decisão que a conceder não for interposto o respectivo recurso.<br>
+        § 1º No caso previsto no caput, o processo será extinto.<br>
+        § 5º O direito de rever, reformar ou invalidar a tutela antecipada, previsto no § 2º deste artigo, extingue-se após 2 (dois) anos, contados da ciência da decisão que extinguiu o processo, nos termos do § 1º.<br>
+        § 6º A decisão que concede a tutela não fará coisa julgada, mas a estabilidade dos respectivos efeitos só será afastada por decisão que a revir, reformar ou invalidar, proferida em ação ajuizada por uma das partes, nos termos do § 2º deste artigo.<br><br>
+        <strong>Art. 308.</strong> Efetivada a tutela cautelar, o pedido principal terá de ser formulado pelo autor no prazo de 30 (trinta) dias, caso em que será apresentado nos mesmos autos em que deduzido o pedido de tutela cautelar, não dependendo do adiantamento de novas custas processuais.<br><br>
+        <strong>Art. 309.</strong> Cessa a eficácia da tutela concedida em caráter antecedente, se: I – o autor não deduzir o pedido principal no prazo legal; II – não for efetivada dentro de 30 (trinta) dias; III – o juiz julgar improcedente o pedido principal formulado pelo autor ou extinguir o processo sem resolução de mérito.<br>
+        Parágrafo único. Se por qualquer motivo cessar a eficácia da tutela cautelar, é vedado à parte renovar o pedido, salvo sob novo fundamento.<br><br>
+        <strong>Art. 310.</strong> O indeferimento da tutela cautelar não obsta a que a parte formule o pedido principal, nem influi no julgamento desse, salvo se o motivo do indeferimento for o reconhecimento de decadência ou de prescrição.<br><br>
+        <strong>Art. 311.</strong> A tutela da evidência será concedida, independentemente da demonstração de perigo de dano ou de risco ao resultado útil do processo, quando: I – ficar caracterizado o abuso do direito de defesa ou o manifesto propósito protelatório da parte; II – as alegações de fato puderem ser comprovadas apenas documentalmente e houver tese firmada em julgamento de casos repetitivos ou em súmula vinculante; III – se tratar de pedido reipersecutório fundado em prova documental adequada do contrato de depósito, caso em que será decretada a ordem de entrega do objeto custodiado, sob cominação de multa; IV – a petição inicial for instruída com prova documental suficiente dos fatos constitutivos do direito do autor, a que o réu não oponha prova capaz de gerar dúvida razoável.<br>
+        Parágrafo único. Nas hipóteses dos incisos II e III, o juiz poderá decidir liminarmente.
+      </blockquote>
+    </section>
+
+    <!-- Bateria de 50 Questões -->
+    <section id="questoes" class="topic-card">
+      <h2>12. Bateria de Fixação: 50 Questões Objetivas Comentadas</h2>
+      <p>As questões <strong>01 a 27</strong> correspondem integralmente ao <em>Questionário Oficial do Curso da ESA Nacional</em> (para você gabaritar 100% na plataforma), e as questões <strong>28 a 50</strong> aprofundam os artigos do CPC, súmulas e teses do STJ/STF sobre Tutela Provisória.</p>
+
+      <div class="quiz-controls">
+        <div class="score-board" id="score-display">Acertos: 0 / 0 respondidas</div>
+        <div class="btn-group">
+          <button class="btn" onclick="toggleAllAnswers()">Mostrar Todos os Gabaritos</button>
+          <button class="btn btn-secondary" onclick="hideAllAnswers()">Ocultar Todos</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Reiniciar Simulado</button>
+        </div>
+      </div>
+
+      <div id="quiz-list"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Material de Estudo Autossuficiente — Direito Processual Civil / TGP (4º Período) · Curso ESA Nacional (Prof. Guilherme Hartmann)</p>
+  </footer>
+
+  <script>
+    const questionsData = [
+      {
+        q: "1. [ESA Nacional — Q.01] Qual é a essência da vedação de concessão de tutela provisória em mandado de segurança, conforme o contexto do sistema jurídico?",
+        tag: "ESA Nacional • 00:18:31",
+        options: [
+          "A) É uma regra que se aplica apenas a ações civis.",
+          "B) Não considera o acesso à justiça.",
+          "C) Promove a ineficácia do sistema judiciário.",
+          "D) Visa proteger o interesse público.",
+          "E) É uma imposição absoluta para todos os casos."
+        ],
+        correct: 3,
+        comment: "O propósito legislativo original do art. 7º, § 2º, da Lei nº 12.016/2009 ao restringir liminares em determinadas matérias era proteger o interesse público e o erário estatal (embora posteriormente declarado inconstitucional pelo STF na ADI 4296)."
+      },
+      {
+        q: "2. [ESA Nacional — Q.02] Qual a importância da jurisprudência na compreensão de temas como a tutela de urgência?",
+        tag: "ESA Nacional • 00:20:04",
+        options: [
+          "A) A jurisprudência é irrelevante para a tutela de urgência.",
+          "B) A jurisprudência considera apenas o contexto histórico da lei.",
+          "C) A jurisprudência fornece precedentes que moldam a interpretação e aplicação das leis.",
+          "D) A jurisprudência se aplica apenas a casos criminais.",
+          "E) A jurisprudência é apenas uma opinião pessoal dos juízes."
+        ],
+        correct: 2,
+        comment: "A jurisprudência dos Tribunais Superiores (STJ e STF) fornece os precedentes que moldam a interpretação e a aplicação prática dos artigos do CPC."
+      },
+      {
+        q: "3. [ESA Nacional — Q.03] Qual a principal diferença entre tutela cautelar e tutela antecipada no contexto das ações judiciais?",
+        tag: "ESA Nacional • 00:03:07",
+        options: [
+          "A) A tutela cautelar visa assegurar direitos, enquanto a tutela antecipada tem caráter satisfativo e busca uma solução imediata.",
+          "B) Ambas visam garantir direitos, mas não têm diferenças fundamentais.",
+          "C) A tutela antecipada é apenas um tipo de cautelar.",
+          "D) A tutela cautelar é aplicável apenas em casos de danos morais.",
+          "E) A tutela cautelar é sempre mais rápida do que a antecipada."
+        ],
+        correct: 0,
+        comment: "A tutela cautelar possui cunho preventivo/assecuratório (ex.: arresto do art. 301 do CPC), enquanto a tutela antecipada tem caráter satisfativo imediato (entrega desde logo o bem da vida pleiteado)."
+      },
+      {
+        q: "4. [ESA Nacional — Q.04] Como é definido o conceito de Fumus Boni Iuris na tutela provisória de urgência?",
+        tag: "ESA Nacional • 00:02:24",
+        options: [
+          "A) Testemunhos de terceiros sobre o caso.",
+          "B) Necessidade de apresentar provas documentais.",
+          "C) Opinião de juristas renomados.",
+          "D) Certeza absoluta do direito.",
+          "E) Probabilidade do direito afirmado pelo autor."
+        ],
+        correct: 4,
+        comment: "Nos termos do art. 300, caput, do CPC, o fumus boni iuris traduz-se na probabilidade do direito afirmado pelo autor em cognição sumária."
+      },
+      {
+        q: "5. [ESA Nacional — Q.05] Como o artigo 995 do CPC se relaciona com a tramitação do agravo de instrumento em relação à tutela provisória?",
+        tag: "ESA Nacional • 00:05:03",
+        options: [
+          "A) O agravo de instrumento não tem efeito suspensivo, permitindo a continuidade do processo em primeira instância.",
+          "B) O agravo de instrumento deve ser julgado antes da decisão de primeira instância.",
+          "C) O agravo de instrumento suspende a eficácia da tutela provisória.",
+          "D) O agravo de instrumento transfere o caso para um novo juiz.",
+          "E) O agravo de instrumento não pode ser interposto contra tutelas provisórias."
+        ],
+        correct: 0,
+        comment: "Conforme o art. 995 do CPC, os recursos não impedem a eficácia da decisão (ausência de efeito suspensivo automático). Assim, enquanto o agravo tramita no Tribunal, o processo continua tramitando na 1ª instância."
+      },
+      {
+        q: "6. [ESA Nacional — Q.06] Qual é a diferença fundamental entre a execução de uma multa em ação de conhecimento e em uma execução definitiva?",
+        tag: "ESA Nacional • 00:17:54",
+        options: [
+          "A) O juiz não tem poder para arbitrar multas em execuções definitivas.",
+          "B) Na execução de conhecimento, a multa não se aplica.",
+          "C) As multas em ações de conhecimento e execuções definitivas são processadas da mesma forma.",
+          "D) A execução definitiva é sempre mais lenta do que a ação de conhecimento.",
+          "E) Na execução definitiva, a multa acumulada pode ser executada imediatamente."
+        ],
+        correct: 4,
+        comment: "Na ação de conhecimento, a multa fixada em tutela provisória só pode ser executada após a sentença que a confirma (Tema 743/STJ). Já na execução definitiva (cumprimento de sentença ou título extrajudicial), a multa pode ser executada imediatamente."
+      },
+      {
+        q: "7. [ESA Nacional — Q.07] Qual é o conceito de reversibilidade dos efeitos no contexto da tutela antecipada e como ele difere na tutela cautelar?",
+        tag: "ESA Nacional • 00:09:23",
+        options: [
+          "A) Reversibilidade dos efeitos é quando a tutela cautelar é aplicada.",
+          "B) A reversibilidade dos efeitos é a certeza de que a decisão não pode ser alterada.",
+          "C) A reversibilidade dos efeitos se aplica apenas a decisões definitivas.",
+          "D) Não há possibilidade de reversibilidade na tutela antecipada.",
+          "E) A reversibilidade dos efeitos refere-se à possibilidade de retornar ao status quo ante após a revogação da tutela antecipada."
+        ],
+        correct: 4,
+        comment: "Prevista no art. 300, § 3º, do CPC exclusivamente para a tutela antecipada, a reversibilidade dos efeitos significa a possibilidade fática de retornar ao status quo ante caso a medida seja revogada."
+      },
+      {
+        q: "8. [ESA Nacional — Q.08] Por que o agravo de instrumento cabe contra a decisão que indeferiu (ou postergou) a tutela provisória inaudita altera parte?",
+        tag: "ESA Nacional • 00:13:38",
+        options: [
+          "A) Porque o juiz entende que não há perigo iminente.",
+          "B) Porque a decisão é definitiva e não pode ser revista.",
+          "C) Porque a tutela provisória é sempre deferida automaticamente.",
+          "D) Porque não é possível recorrer de decisões interlocutórias.",
+          "E) Porque a tutela é considerada irrecorrível."
+        ],
+        correct: 0,
+        comment: "Ao postergar a análise da liminar para após a citação e contestação, o juiz indica que não há perigo iminente para concessão imediata (inaudita altera parte), configurando decisão interlocutória agravável (art. 1.015, I, do CPC)."
+      },
+      {
+        q: "9. [ESA Nacional — Q.09] Qual é a relação entre a tutela provisória de urgência e a prática forense?",
+        tag: "ESA Nacional • 00:00:12",
+        options: [
+          "A) Não possui impacto nos resultados.",
+          "B) É um conceito teórico sem aplicação prática.",
+          "C) É irrelevante para a prática.",
+          "D) Ela é um tema muito comum na prática.",
+          "E) Só é aplicada em processos penais."
+        ],
+        correct: 3,
+        comment: "A tutela provisória de urgência é um dos institutos mais recorrentes no dia a dia da prática forense cível."
+      },
+      {
+        q: "10. [ESA Nacional — Q.10] Qual é a implicação da fungibilidade das tutelas provisórias no sistema jurídico, especialmente em casos de erro na qualificação da medida?",
+        tag: "ESA Nacional • 00:08:11",
+        options: [
+          "A) O juiz deve sempre conceder a medida exatamente como pleiteada.",
+          "B) A fungibilidade não se aplica em tutelas cautelares.",
+          "C) Erros na qualificação da medida não podem ser corrigidos pelo juiz.",
+          "D) A fungibilidade permite que o juiz conceda uma medida correta mesmo que tenha sido pleiteada de forma inadequada.",
+          "E) A fungibilidade só se aplica em casos de urgência extrema."
+        ],
+        correct: 3,
+        comment: "Pela fungibilidade (art. 305, parágrafo único, do CPC e Enunciado 45 do CJF), mesmo que a parte erre ao nomear a espécie de tutela de urgência, o juiz pode converter e conceder a medida adequada."
+      },
+      {
+        q: "11. [ESA Nacional — Q.11] Quais são as principais características que distinguem a tutela provisória da tutela definitiva no contexto jurídico brasileiro?",
+        tag: "ESA Nacional • 00:00:55",
+        options: [
+          "A) A tutela provisória não pode ser alterada após sua concessão.",
+          "B) A tutela provisória é sempre mais rápida que a definitiva.",
+          "C) Ambas as tutelas têm o mesmo nível de profundidade na análise.",
+          "D) A tutela definitiva pode ser revogada a qualquer momento.",
+          "E) A tutela provisória possui cognição sumária e é não definitiva, enquanto a tutela definitiva tem cognição exauriente e é definitiva."
+        ],
+        correct: 4,
+        comment: "A tutela provisória baseia-se em cognição sumária (probabilidade) e não-definitividade (art. 296), ao passo que a tutela definitiva decorre de cognição exauriente (certeza) e torna-se imutável com o trânsito em julgado."
+      },
+      {
+        q: "12. [ESA Nacional — Q.12] Por que a legislação não pode vedar a concessão de tutela provisória em mandado de segurança?",
+        tag: "ESA Nacional • 00:19:37",
+        options: [
+          "A) Porque a lei deve ser imutável e absoluta.",
+          "B) Porque todos os mandados de segurança devem ser decididos sem exceções.",
+          "C) Porque não existem situações que justifiquem a tutela provisória.",
+          "D) Porque não afeta o interesse público de forma direta.",
+          "E) Porque o juiz possui o poder geral de cautela."
+        ],
+        correct: 4,
+        comment: "O juiz detém o poder geral de cautela inerente à função jurisdicional, não podendo o legislador vedar em abstrato a concessão de liminares (ADI 4296/STF)."
+      },
+      {
+        q: "13. [ESA Nacional — Q.13] Qual é a implicação jurídica da imposição de uma multa em uma tutela provisória na ação de conhecimento?",
+        tag: "ESA Nacional • 00:17:24",
+        options: [
+          "A) A multa começa a valer desde o descumprimento, mas não pode ser executada imediatamente.",
+          "B) A multa é executável imediatamente após a imposição pelo juiz.",
+          "C) A multa é válida apenas após uma sentença transitada em julgado.",
+          "D) O juiz não pode impor multa em uma tutela provisória.",
+          "E) A multa não se acumula enquanto aguarda a decisão final."
+        ],
+        correct: 0,
+        comment: "Conforme o art. 537, § 4º, do CPC e o Tema 743/STJ, a multa incide desde o descumprimento da liminar, mas na ação de conhecimento só pode ser executada após a sentença que confirma a tutela provisória."
+      },
+      {
+        q: "14. [ESA Nacional — Q.14] Quais considerações se deve ter em mente ao solicitar uma tutela antecipada com base no artigo 300, parágrafo terceiro?",
+        tag: "ESA Nacional • 00:10:11",
+        options: [
+          "A) A tutela antecipada só pode ser requerida em situações extremas.",
+          "B) Não é necessário justificar a urgência do pedido.",
+          "C) É importante destacar que, caso a tutela antecipada seja revogada, é possível retornar ao status quo.",
+          "D) A tutela antecipada sempre será definitiva e irreversível.",
+          "E) Não é relevante o artigo mencionado."
+        ],
+        correct: 2,
+        comment: "Ao requerer tutela antecipada, é fundamental demonstrar o preenchimento do art. 300, § 3º, do CPC, evidenciando que seus efeitos são reversíveis ao status quo ante caso seja revogada."
+      },
+      {
+        q: "15. [ESA Nacional — Q.15] Qual é o impacto da revogação de uma tutela provisória sobre o processo judicial em andamento?",
+        tag: "ESA Nacional • 00:01:19",
+        options: [
+          "A) A revogação causa automaticamente a suspensão do processo.",
+          "B) A revogação da tutela provisória pode alterar o andamento do processo, sendo que a proteção anterior pode ser retirada conforme a evolução das provas.",
+          "C) A revogação resulta na imposição de multas ao requerente.",
+          "D) Não há impacto, pois a tutela provisória é irrelevante no processo.",
+          "E) O juiz deve manter a tutela provisória mesmo que novas provas sejam apresentadas."
+        ],
+        correct: 1,
+        comment: "Pela característica da não-definitividade (art. 296 do CPC), a tutela provisória pode ser revogada ou modificada à medida que novas provas e fatos são apresentados."
+      },
+      {
+        q: "16. [ESA Nacional — Q.16] Qual é a importância de se conhecer a jurisprudência em processos civis?",
+        tag: "ESA Nacional • 00:00:08",
+        options: [
+          "A) Ela orienta decisões e estratégias judiciais.",
+          "B) Não tem impacto nas decisões.",
+          "C) É menos relevante do que o direito penal.",
+          "D) Ela é apenas uma formalidade acadêmica.",
+          "E) Serve apenas para consultas históricas."
+        ],
+        correct: 0,
+        comment: "Conhecer a jurisprudência dos Tribunais Superiores é essencial porque orienta tanto as decisões judiciais quanto as estratégias processuais dos advogados."
+      },
+      {
+        q: "17. [ESA Nacional — Q.17] Qual a consequência de um juiz arbitrar um prazo específico para o cumprimento da tutela provisória?",
+        tag: "ESA Nacional • 00:14:24",
+        options: [
+          "A) Não cabe recurso, pois o prazo é irrecorrível.",
+          "B) O prazo fica automaticamente suspenso até nova decisão.",
+          "C) Cabe agravo de instrumento para contestar esse prazo.",
+          "D) Cabe recurso extraordinário ao STF.",
+          "E) É necessário apenas uma petição de esclarecimento."
+        ],
+        correct: 2,
+        comment: "Com base no art. 1.015, I, do CPC, cabe agravo de instrumento não apenas contra o deferimento/indeferimento da tutela provisória, mas também para questionar o prazo específico ou a multa fixados para seu cumprimento."
+      },
+      {
+        q: "18. [ESA Nacional — Q.18] De acordo com a análise apresentada, como se deve proceder em casos de irreversibilidade recíproca em tutelas provisórias?",
+        tag: "ESA Nacional • 00:10:32",
+        options: [
+          "A) Deve-se trabalhar um juízo de ponderação considerando as circunstâncias do caso.",
+          "B) A questão deve ser ignorada em casos urgentes.",
+          "C) A decisão deve ser sempre favorável à tutela antecipada.",
+          "D) Deve-se optar pela tutela cautelar, independentemente da situação.",
+          "E) Não é permitido deferir tutelas provisórias em casos de irreversibilidade recíproca."
+        ],
+        correct: 0,
+        comment: "Em casos de irreversibilidade recíproca ('cobertor curto'), a vedação do art. 300, § 3º, do CPC não é absoluta, devendo o juiz aplicar um juízo de ponderação (enunciados do CJF e FPPC)."
+      },
+      {
+        q: "19. [ESA Nacional — Q.19] Qual é a porcentagem mínima de probabilidade do direito que pode justificar o deferimento da tutela provisória?",
+        tag: "ESA Nacional • 00:02:31",
+        options: [
+          "A) 30%",
+          "B) 70%",
+          "C) 100%",
+          "D) 50%",
+          "E) 51%"
+        ],
+        correct: 4,
+        comment: "Na escala didática exposta na aula, 100% representa certeza, 50% representa dúvida e 51% já indica probabilidade preponderante suficiente para o deferimento da tutela provisória."
+      },
+      {
+        q: "20. [ESA Nacional — Q.20] Qual foi a interpretação do Supremo sobre a inconstitucionalidade do dispositivo que veda tutela provisória em mandado de segurança?",
+        tag: "ESA Nacional • 00:19:10",
+        options: [
+          "A) Reforça o controle estatal sobre ações individuais.",
+          "B) Fere o acesso à justiça e a efetividade da tutela institucional.",
+          "C) Mantém o status quo das decisões judiciais sem revisões.",
+          "D) Impede qualquer forma de cautela judicial.",
+          "E) Garante que todas as tutelas sejam negadas automaticamente."
+        ],
+        correct: 1,
+        comment: "Na ADI 4296, o STF entendeu que a vedação abstrata do art. 7º, § 2º, da Lei 12.016/2009 fere o acesso à justiça (art. 5º, XXXV, da CF/88) e a efetividade da tutela jurisdicional."
+      },
+      {
+        q: "21. [ESA Nacional — Q.21] O que caracteriza a concessão inaudita altera parte no contexto jurídico?",
+        tag: "ESA Nacional • 00:12:47",
+        options: [
+          "A) É a concessão sem ouvir o réu.",
+          "B) É a concessão de tutela exclusivamente em casos urgentes.",
+          "C) É a concessão após ouvir o réu.",
+          "D) É uma concessão que requer a presença do réu.",
+          "E) É uma concessão final de mérito."
+        ],
+        correct: 0,
+        comment: "Concessão inaudita altera parte (liminar, art. 300, § 2º, do CPC) caracteriza-se pela apreciação e deferimento da tutela provisória sem a oitiva prévia do réu."
+      },
+      {
+        q: "22. [ESA Nacional — Q.22] Qual é a consequência da prolação de uma sentença de mérito sobre uma decisão de tutela provisória já deferida?",
+        tag: "ESA Nacional • 00:05:17",
+        options: [
+          "A) Mantém a tutela provisória em vigor.",
+          "B) Provoca a perda do objeto da tutela provisória.",
+          "C) Aumenta a eficácia da tutela provisória.",
+          "D) Suspende a tramitação do agravo de instrumento.",
+          "E) Revoga o agravo de instrumento automaticamente."
+        ],
+        correct: 1,
+        comment: "A superveniência da sentença de mérito (tutela definitiva) substitui a cognição sumária pela exauriente, provocando a perda do objeto da tutela provisória discutida no agravo de instrumento (julgado do STJ de 2024)."
+      },
+      {
+        q: "23. [ESA Nacional — Q.23] Na perspectiva da tutela antecipada, qual é a característica que a distingue das tutelas cautelares?",
+        tag: "ESA Nacional • 00:09:03",
+        options: [
+          "A) A tutela antecipada possui cunho satisfativo, permitindo a obtenção imediata de um direito.",
+          "B) Ambas as tutelas possuem a mesma função e características.",
+          "C) A tutela cautelar resulta em decisões definitivas.",
+          "D) A tutela antecipada é apenas um tipo de tutela cautelar.",
+          "E) A tutela cautelar garante direitos de maneira imediata."
+        ],
+        correct: 0,
+        comment: "A tutela antecipada tem cunho satisfativo (entrega imediatamente os efeitos práticos do pedido final), ao passo que a cautelar tem cunho preventivo/assecuratório."
+      },
+      {
+        q: "24. [ESA Nacional — Q.24] Como a jurisprudência interpreta a aplicação da multa em ações de conhecimento?",
+        tag: "ESA Nacional • 00:17:39",
+        options: [
+          "A) A multa pode ser executada sem a necessidade de sentença.",
+          "B) A multa é considerada inconstitucional em todas as ações de conhecimento.",
+          "C) A multa é automaticamente confirmada pelas ações de conhecimento.",
+          "D) A jurisprudência não se aplica em casos de tutela provisória.",
+          "E) A multa deve aguardar a confirmação da tutela provisória em sentença."
+        ],
+        correct: 4,
+        comment: "Segundo o Tema Repetitivo 743 do STJ (reafirmado pela Corte Especial em 2023), a multa cominatória em tutela provisória na ação de conhecimento só pode ser executada após sua confirmação por sentença."
+      },
+      {
+        q: "25. [ESA Nacional — Q.25] Quais são os principais requisitos para a concessão da tutela provisória de urgência segundo a jurisprudência?",
+        tag: "ESA Nacional • 00:02:20",
+        options: [
+          "A) Fumus Boni Iuris e perigo na demora.",
+          "B) Prazo de 48 horas para julgamento.",
+          "C) Consentimento da parte contrária.",
+          "D) Necessidade de testemunhas.",
+          "E) Prova da evidência e urgência."
+        ],
+        correct: 0,
+        comment: "Nos termos do art. 300, caput, do CPC, os dois requisitos cumulativos da tutela provisória de urgência são o fumus boni iuris (probabilidade do direito) e o periculum in mora (perigo de dano ou risco ao resultado útil do processo)."
+      },
+      {
+        q: "26. [ESA Nacional — Q.26] De que forma a divulgação de obras influenciou sua carreira profissional até 2025?",
+        tag: "ESA Nacional • 00:20:11",
+        options: [
+          "A) A divulgação de obras contribui para o reconhecimento e credibilidade no campo profissional.",
+          "B) Obras não têm relação com a carreira, são apenas publicidade.",
+          "C) A influência é negativa, pois gera expectativas irreais.",
+          "D) A divulgação é irrelevante, pois apenas o conhecimento técnico conta.",
+          "E) Não tem influência, pois obras nunca foram importantes na carreira."
+        ],
+        correct: 0,
+        comment: "Conforme exposto nas considerações finais e indicações bibliográficas da aula (00:20:11), a produção e divulgação de obras jurídicas contribui para o reconhecimento e credibilidade profissional."
+      },
+      {
+        q: "27. [ESA Nacional — Q.27] Em que situações a tutela provisória de urgência é utilizada, segundo os exemplos dados?",
+        tag: "ESA Nacional • 00:03:44",
+        options: [
+          "A) É usada apenas para questões contratuais.",
+          "B) É utilizada em situações em que se busca uma solução imediata para problemas como fornecimento de serviços essenciais ou proteção de direitos alimentares.",
+          "C) É exclusiva para litígios trabalhistas.",
+          "D) Só é utilizada em ações de divórcio.",
+          "E) É aplicada somente em casos de danos materiais."
+        ],
+        correct: 1,
+        comment: "Exemplos práticos destacados pelo professor: religamento de água e luz (serviços essenciais), fornecimento de medicamentos, alimentos provisórios e exclusão do nome do Serasa."
+      },
+      {
+        q: "28. De acordo com o art. 294 e parágrafo único do CPC, assinale a alternativa que apresenta corretamente a classificação estrutural das tutelas provisórias:",
+        tag: "CPC • Art. 294",
+        options: [
+          "A) A tutela provisória de evidência divide-se em cautelar e antecipada, podendo ser antecedente ou incidental.",
+          "B) A tutela provisória fundamenta-se em urgência ou evidência; e a tutela provisória de urgência (cautelar ou antecipada) pode ser concedida em caráter antecedente ou incidental.",
+          "C) Apenas a tutela cautelar pode ser requerida em caráter antecedente.",
+          "D) A tutela da evidência exige demonstração de perigo de dano e sempre é requerida em caráter antecedente.",
+          "E) A tutela antecipada só existe na modalidade incidental."
+        ],
+        correct: 1,
+        comment: "Art. 294 do CPC: 'A tutela provisória pode fundamentar-se em urgência ou evidência. Parágrafo único. A tutela provisória de urgência, cautelar ou antecipada, pode ser concedida em caráter antecedente ou incidental.' (A tutela de evidência é sempre incidental)."
+      },
+      {
+        q: "29. Sobre o recolhimento de custas processuais na tutela provisória, dispõe expressamente o art. 295 do CPC que:",
+        tag: "CPC • Art. 295",
+        options: [
+          "A) Toda tutela provisória exige o recolhimento de custas em dobro.",
+          "B) A tutela provisória requerida em caráter incidental independe do pagamento de custas.",
+          "C) O aditamento da tutela antecipada antecedente exige o pagamento de novas custas complementares.",
+          "D) A formulação do pedido principal na cautelar antecedente depende de novo preparo integral.",
+          "E) Somente a tutela de evidência paga custas autônomas."
+        ],
+        correct: 1,
+        comment: "Art. 295 do CPC: 'A tutela provisória requerida em caráter incidental independe do pagamento de custas.' Além disso, o aditamento do art. 303, § 3º e o pedido principal do art. 308 também ocorrem nos mesmos autos sem novas custas."
+      },
+      {
+        q: "30. Caso o processo seja suspenso (por exemplo, por convenção das partes ou prejudicialidade externa), o que ocorre com a tutela provisória anteriormente deferida, segundo o art. 296, parágrafo único, do CPC?",
+        tag: "CPC • Art. 296, p.ú.",
+        options: [
+          "A) Perde automaticamente a sua eficácia no dia em que se inicia a suspensão.",
+          "B) Converte-se automaticamente em tutela definitiva com trânsito em julgado.",
+          "C) Salvo decisão judicial em contrário, a tutela provisória conservará a eficácia durante o período de suspensão do processo.",
+          "D) Fica suspensa pelo prazo máximo improrrogável de 15 dias.",
+          "E) Depende de ratificação pelo Tribunal em 48 horas para continuar produzindo efeitos."
+        ],
+        correct: 2,
+        comment: "Art. 296, parágrafo único, do CPC: 'Salvo decisão judicial em contrário, a tutela provisória conservará a eficácia durante o período de suspensão do processo.'"
+      },
+      {
+        q: "31. Nos termos do art. 299 do CPC, a qual órgão jurisdicional deve ser requerida a tutela provisória?",
+        tag: "CPC • Art. 299",
+        options: [
+          "A) Sempre diretamente ao Presidente do Tribunal de Justiça.",
+          "B) Ao juízo da causa (quando incidental) e, quando antecedente, ao juízo competente para conhecer do pedido principal.",
+          "C) A qualquer juízo cível do território nacional, pois a urgência afasta as regras de competência.",
+          "D) Exclusivamente ao juízo do domicílio do autor, ainda que a ação principal seja de competência absoluta diversa.",
+          "E) Ao Ministério Público, que detém competência originária para deferir cautelares."
+        ],
+        correct: 1,
+        comment: "Art. 299 do CPC: 'A tutela provisória será requerida ao juízo da causa e, quando antecedente, ao juízo competente para conhecer do pedido principal. Parágrafo único. Ressalvada disposição especial, na ação de competência originária de tribunal e nos recursos a tutela provisória será requerida ao órgão jurisdicional competente para apreciar o mérito.'"
+      },
+      {
+        q: "32. Acerca da exigência de caução (contracautela) para a concessão da tutela de urgência (art. 300, § 1º, do CPC), assinale a afirmativa correta:",
+        tag: "CPC • Art. 300, § 1º",
+        options: [
+          "A) A caução é obrigatória em todos os casos, sem qualquer exceção legal.",
+          "B) O CPC/2015 proibiu a exigência de caução real ou fidejussória em tutelas de urgência.",
+          "C) O juiz pode, conforme o caso, exigir caução real ou fidejussória idônea para ressarcir danos à outra parte, podendo dispensá-la se a parte economicamente hipossuficiente não puder oferecê-la.",
+          "D) A caução só pode ser prestada em dinheiro vivo depositado no Banco Central.",
+          "E) O hipossuficiente jamais pode obter tutela de urgência se não prestar caução real."
+        ],
+        correct: 2,
+        comment: "Art. 300, § 1º, do CPC: 'Para a concessão da tutela de urgência, o juiz pode, conforme o caso, exigir caução real ou fidejussória idônea para ressarcir os danos que a outra parte possa vir a sofrer, podendo a caução ser dispensada se a parte economicamente hipossuficiente não puder oferecê-la.'"
+      },
+      {
+        q: "33. Em um processo cível, o juiz de 1º grau indeferiu a tutela provisória. O autor interpôs agravo de instrumento e a Câmara Cível do Tribunal deu provimento ao recurso para conceder a liminar. Encerrada a instrução probatória em 1º grau com novas provas documentais e periciais, pode o juiz de 1º grau julgar improcedente o pedido na sentença, contrariando o acórdão do agravo?",
+        tag: "Jurisprudência STJ • Aula 04:23",
+        options: [
+          "A) Não, pois o acórdão do Tribunal no agravo de instrumento faz coisa julgada material e vincula a sentença.",
+          "B) Sim, pois o agravo examinou apenas a tutela provisória (cognição sumária), enquanto na sentença o juiz de 1º grau exerce cognição exauriente com base em novos elementos de prova.",
+          "C) Não, sob pena de crime de desobediência e reclamação automática ao STF.",
+          "D) Somente se o juiz de 1º grau pedir autorização prévia por ofício ao Desembargador Relator.",
+          "E) A sentença só pode ser proferida pelo próprio Tribunal após o julgamento de agravo de instrumento."
+        ],
+        correct: 1,
+        comment: "Como enfatizado pelo Prof. Guilherme Hartmann (04:23), a decisão do Tribunal no agravo limita-se à tutela provisória (cognição sumária). O processo segue em 1ª instância e o juiz, com acesso às provas da instrução (cognição exauriente), pode proferir sentença de mérito em sentido diverso, cabendo apelação para o Tribunal."
+      },
+      {
+        q: "34. O autor de uma ação requer tutela de urgência inaudita altera parte. O Tribunal de Justiça, em sede de agravo de instrumento, mantém o deferimento da liminar. O réu interpõe Recurso Extraordinário ao STF e Recurso Especial ao STJ contra esse acórdão. Qual é o entendimento sumulado aplicável?",
+        tag: "Súmula 735/STF • Súmula 7/STJ",
+        options: [
+          "A) Ambos os recursos têm repercussão geral automática e efeito suspensivo pleno.",
+          "B) Não cabe RE nem REsp contra acórdão que defere ou analisa medida liminar/tutela provisória, dada sua natureza precária (Súmula 735/STF) e a vedação ao reexame de provas (Súmulas 7/STJ e 279/STF).",
+          "C) Cabe exclusivamente Recurso Ordinário Constitucional para o STF.",
+          "D) O STJ é obrigado a julgar novamente os fatos e ouvir testemunhas em Brasília.",
+          "E) A Súmula 735 do STF foi revogada pelo CPC/2015."
+        ],
+        correct: 1,
+        comment: "Súmula 735 do STF: 'Não cabe recurso extraordinário contra acórdão que defere medida liminar.' O STJ aplica a mesma ratio (além da Súmula 7/STJ e Súmula 279/STF), pois decisões sobre tutela provisória são precárias e demandam análise fático-probatória."
+      },
+      {
+        q: "35. Sobre a execução da multa cominatória (astreintes) fixada em decisão de tutela provisória em ação de conhecimento, a Corte Especial do STJ reafirmou em 2023 (sob a vigência do CPC/2015) a tese do Tema Repetitivo 743. Segundo essa tese:",
+        tag: "STJ • Tema Repetitivo 743 (2023)",
+        options: [
+          "A) A multa pode ser executada e levantada pelo autor no dia seguinte ao descumprimento, antes mesmo da contestação.",
+          "B) A multa começa a incidir desde o descumprimento, mas só pode ser objeto de execução provisória após a prolação de sentença que confirme a tutela provisória (e o levantamento exige o trânsito em julgado).",
+          "C) A multa só começa a contar a partir do trânsito em julgado no STF.",
+          "D) O valor da multa reverte integralmente para o Fundo Penitenciário Nacional.",
+          "E) O juiz não pode fixar multa em tutela provisória de ação de conhecimento."
+        ],
+        correct: 1,
+        comment: "Conforme o Tema 743 do STJ (reafirmado pela Corte Especial em 2023) e o art. 537, §§ 3º e 4º, do CPC, a multa incide desde o descumprimento, mas em ação de conhecimento não pode ser executada antes da sentença confirmando a tutela provisória."
+      },
+      {
+        q: "36. Nos termos do art. 302 do CPC, a responsabilidade da parte que efetiva tutela de urgência pelos prejuízos causados à parte adversa (caso a sentença final lhe seja desfavorável) possui natureza:",
+        tag: "CPC • Art. 302",
+        options: [
+          "A) Subjetiva, exigindo prova cabal de dolo específico e fraude processual.",
+          "B) Objetiva (independe de culpa), sendo a indenização liquidada nos mesmos autos em que a medida tiver sido concedida, sempre que possível.",
+          "C) Subsidiária do Estado, respondendo apenas a União Federal.",
+          "D) Inexistente, pois o exercício regular de tutela deferida pelo juiz exclui qualquer dever de indenizar.",
+          "E) Exclusiva para ações propostas perante os Juizados Especiais Criminais."
+        ],
+        correct: 1,
+        comment: "Art. 302 do CPC: 'Independentemente da reparação por dano processual, a parte responde pelo prejuízo que a efetivação da tutela de urgência causar à parte adversa, se: I – a sentença lhe for desfavorável... Parágrafo único. A indenização será liquidada nos autos em que a medida tiver sido concedida, sempre que possível.' Trata-se de responsabilidade processual objetiva."
+      },
+      {
+        q: "37. Na tutela antecipada requerida em caráter antecedente (art. 303 do CPC), uma vez concedida a medida liminar, qual é o prazo legal para o autor aditar a petição inicial com a complementação de sua argumentação, juntada de novos documentos e confirmação do pedido de tutela final?",
+        tag: "CPC • Art. 303, § 1º, I",
+        options: [
+          "A) 5 (cinco) dias improrrogáveis.",
+          "B) 15 (quinze) dias ou em outro prazo maior que o juiz fixar.",
+          "C) 30 (trinta) dias contados da juntada do mandado de citação.",
+          "D) 2 (dois) anos contados da concessão.",
+          "E) 48 (quarenta e oito) horas."
+        ],
+        correct: 1,
+        comment: "Art. 303, § 1º, I, do CPC: 'o autor deverá aditar a petição inicial, com a complementação de sua argumentação, a juntada de novos documentos e a confirmação do pedido de tutela final, em 15 (quinze) dias ou em outro prazo maior que o juiz fixar'."
+      },
+      {
+        q: "38. Ainda na tutela antecipada antecedente (art. 303, § 6º, do CPC), caso o juiz entenda que NÃO há elementos para a concessão da tutela antecipada liminar, qual providência deverá adotar?",
+        tag: "CPC • Art. 303, § 6º",
+        options: [
+          "A) Determinará a emenda da petição inicial em até 5 (cinco) dias, sob pena de ser indeferida e de o processo ser extinto sem resolução de mérito.",
+          "B) Julgará imediatamente improcedente o mérito com coisa julgada material.",
+          "C) Concederá prazo de 60 dias para o autor produzir prova testemunhal.",
+          "D) Remeterá os autos ao Tribunal de Justiça de ofício.",
+          "E) Converterá o processo em execução fiscal."
+        ],
+        correct: 0,
+        comment: "Art. 303, § 6º, do CPC: 'Caso entenda que não há elementos para a concessão de tutela antecipada, o órgão jurisdicional determinará a emenda da petição inicial em até 5 (cinco) dias, sob pena de ser indeferida e de o processo ser extinto sem resolução de mérito.'"
+      },
+      {
+        q: "39. Sobre a estabilização da tutela antecipada antecedente (art. 304 do CPC), assinale a alternativa correta:",
+        tag: "CPC • Art. 304",
+        options: [
+          "A) Aplica-se tanto à tutela cautelar quanto à tutela da evidência.",
+          "B) A decisão que concede a tutela estabilizada faz coisa julgada material imediata, só cabendo ação rescisória.",
+          "C) A tutela antecipada concedida nos termos do art. 303 torna-se estável se da decisão que a conceder não for interposto o respectivo recurso, extinguindo-se o processo; ela não faz coisa julgada, mas qualquer das partes pode ajuizar ação para revê-la, reformá-la ou invalidá-la no prazo decadencial de 2 (dois) anos.",
+          "D) O prazo para a ação de revisão da tutela estabilizada é de 5 (cinco) anos.",
+          "E) A estabilização ocorre mesmo que o réu interponha agravo de instrumento tempestivo."
+        ],
+        correct: 2,
+        comment: "Nos termos do art. 304, caput e §§ 1º, 2º, 5º e 6º, do CPC, a estabilização é exclusiva da tutela antecipada antecedente (art. 303), não faz coisa julgada (§ 6º) e o direito de revê-la, reformá-la ou invalidá-la extingue-se após 2 (dois) anos contados da ciência da decisão que extinguiu o processo (§ 5º)."
+      },
+      {
+        q: "40. No procedimento da tutela cautelar requerida em caráter antecedente (arts. 306 e 308 do CPC), quais são, respectivamente, o prazo para o réu contestar o pedido cautelar e o prazo para o autor formular o pedido principal após a efetivação da medida cautelar?",
+        tag: "CPC • Arts. 306 e 308",
+        options: [
+          "A) 15 dias para contestar e 15 dias para o pedido principal.",
+          "B) 5 (cinco) dias para o réu contestar o pedido cautelar e 30 (trinta) dias (após a efetivação da cautelar) para o autor formular o pedido principal.",
+          "C) 30 dias para contestar e 5 dias para o pedido principal.",
+          "D) 10 dias para contestar e 60 dias para o pedido principal.",
+          "E) Não há contestação na tutela cautelar antecedente."
+        ],
+        correct: 1,
+        comment: "Art. 306 do CPC: 'O réu será citado para, no prazo de 5 (cinco) dias, contestar o pedido e indicar as provas que pretende produzir.' Art. 308 do CPC: 'Efetivada a tutela cautelar, o pedido principal terá de ser formulado pelo autor no prazo de 30 (trinta) dias...'"
+      },
+      {
+        q: "41. De acordo com o art. 309 do CPC, cessa a eficácia da tutela cautelar concedida em caráter antecedente em todas as hipóteses abaixo, EXCETO:",
+        tag: "CPC • Art. 309",
+        options: [
+          "A) Se o autor não deduzir o pedido principal no prazo legal de 30 dias após a efetivação.",
+          "B) Se a medida cautelar não for efetivada dentro de 30 (trinta) dias.",
+          "C) Se o juiz julgar improcedente o pedido principal formulado pelo autor ou extinguir o processo sem resolução de mérito.",
+          "D) Se o processo for suspenso por convenção das partes sem decisão judicial em contrário.",
+          "E) Se cessar sua eficácia, sendo vedado à parte renovar o pedido salvo sob novo fundamento."
+        ],
+        correct: 3,
+        comment: "Nos termos do art. 296, parágrafo único, do CPC, salvo decisão judicial em contrário, a tutela provisória CONSERVA sua eficácia durante o período de suspensão do processo. As demais alternativas reproduzem as causas de cessação da eficácia do art. 309, I, II, III e parágrafo único."
+      },
+      {
+        q: "42. O indeferimento da tutela cautelar antecedente impede que a parte formule o pedido principal ou influi no julgamento desse? Assinale a regra do art. 310 do CPC:",
+        tag: "CPC • Art. 310",
+        options: [
+          "A) Sim, o indeferimento da cautelar gera coisa julgada material e proíbe a propositura do pedido principal em qualquer caso.",
+          "B) Não obsta a que a parte formule o pedido principal, nem influi no julgamento desse, SALVO se o motivo do indeferimento for o reconhecimento de decadência ou de prescrição.",
+          "C) Impede a propositura do pedido principal pelo prazo de 2 anos.",
+          "D) Obriga o autor a pagar multa de 20% antes de formular o pedido principal.",
+          "E) Exige que o pedido principal seja ajuizado perante outro Estado da Federação."
+        ],
+        correct: 1,
+        comment: "Art. 310 do CPC: 'O indeferimento da tutela cautelar não obsta a que a parte formule o pedido principal, nem influi no julgamento desse, salvo se o motivo do indeferimento for o reconhecimento de decadência ou de prescrição.'"
+      },
+      {
+        q: "43. A respeito da tutela da evidência (art. 311 do CPC), assinale a alternativa correta:",
+        tag: "CPC • Art. 311",
+        options: [
+          "A) Exige sempre a demonstração cumulativa de perigo de dano iminente e caução real.",
+          "B) Será concedida independentemente da demonstração de perigo de dano ou de risco ao resultado útil do processo, nas hipóteses dos incisos I a IV do art. 311.",
+          "C) Não existe previsão de concessão liminar (inaudita altera parte) em nenhuma hipótese de tutela da evidência.",
+          "D) Só pode ser concedida pelo Supremo Tribunal Federal em ações originárias.",
+          "E) Estabiliza-se nos termos do art. 304 caso o réu não recorra."
+        ],
+        correct: 1,
+        comment: "Art. 311, caput, do CPC: 'A tutela da evidência será concedida, independentemente da demonstração de perigo de dano ou de risco ao resultado útil do processo, quando...'"
+      },
+      {
+        q: "44. Em quais hipóteses do art. 311 do CPC o juiz poderá decidir LIMINARMENTE (inaudita altera parte) a tutela da evidência, nos termos do seu parágrafo único?",
+        tag: "CPC • Art. 311, p.ú.",
+        options: [
+          "A) Apenas no inciso I (abuso do direito de defesa ou manifesto propósito protelatório).",
+          "B) Nas hipóteses dos incisos II (prova documental + tese firmada em repetitivos ou súmula vinculante) e III (pedido reipersecutório fundado em prova documental adequada do contrato de depósito).",
+          "C) Apenas no inciso IV (prova documental suficiente a que o réu não oponha prova capaz de gerar dúvida razoável).",
+          "D) Em todas as quatro hipóteses (incisos I, II, III e IV).",
+          "E) Em nenhuma hipótese, pois toda tutela de evidência exige contraditório prévio."
+        ],
+        correct: 1,
+        comment: "Art. 311, parágrafo único, do CPC: 'Nas hipóteses dos incisos II e III, o juiz poderá decidir liminarmente.' (Os incisos I e IV dependem logicamente da manifestação/defesa prévia do réu)."
+      },
+      {
+        q: "45. Sobre a multa periódica (astreintes) prevista no art. 537 do CPC, é correto afirmar que:",
+        tag: "CPC • Art. 537",
+        options: [
+          "A) Só pode ser fixada se houver requerimento expresso do Ministério Público.",
+          "B) O valor da multa é revertido metade para o juiz e metade para o Estado.",
+          "C) Independe de requerimento da parte (pode ser fixada de ofício), o seu valor é devido ao exequente (§ 2º), e o juiz pode modificar o valor ou a periodicidade da multa vincenda ou excluí-la caso verifique que se tornou insuficiente ou excessiva ou que houve cumprimento parcial superveniente ou justa causa (§ 1º).",
+          "D) Uma vez fixada, jamais pode ter seu valor revisto pelo magistrado.",
+          "E) Aplica-se às obrigações de pagar quantia certa em dinheiro."
+        ],
+        correct: 2,
+        comment: "Art. 537, caput, § 1º e § 2º, do CPC: a multa independe de requerimento da parte, seu valor é devido ao exequente (§ 2º) e o juiz pode modificar o valor/periodicidade da multa vincenda ou excluí-la nas hipóteses do § 1º."
+      },
+      {
+        q: "46. Quando um recurso (como uma apelação) já está tramitando no Tribunal, a quem compete apreciar pedido de tutela provisória formulado em grau recursal, segundo os arts. 299, parágrafo único, e 932, II, do CPC?",
+        tag: "CPC • Arts. 299, p.ú. e 932, II",
+        options: [
+          "A) Ao juiz de 1º grau que proferiu a sentença recorrida.",
+          "B) Ao Relator do recurso no Tribunal (órgão jurisdicional competente para apreciar o mérito recursal).",
+          "C) Ao distribuidor do fórum de 1ª instância.",
+          "D) Ao Conselho Nacional de Justiça (CNJ).",
+          "E) Não cabe tutela provisória na fase recursal."
+        ],
+        correct: 1,
+        comment: "Art. 932, II, do CPC: 'Incumbe ao relator: II – apreciar o pedido de tutela provisória nos recursos e nos processos de competência originária do tribunal' (em consonância com o art. 299, parágrafo único)."
+      },
+      {
+        q: "47. A respeito do dever de fundamentação das decisões sobre tutela provisória (art. 298 do CPC), assinale a alternativa correta:",
+        tag: "CPC • Art. 298",
+        options: [
+          "A) O juiz só precisa fundamentar quando concede a tutela provisória, sendo dispensada a motivação quando a nega ou revoga.",
+          "B) Na decisão que conceder, negar, modificar ou revogar a tutela provisória, o juiz motivará seu convencimento de modo claro e preciso.",
+          "C) Por ser decisão de cognição sumária, admite-se decisão implícita sem fundamentação.",
+          "D) A motivação só é exigida nas sentenças definitivas.",
+          "E) O juiz pode limitar-se a escrever 'defiro' ou 'indefiro' sem indicar os pressupostos fáticos."
+        ],
+        correct: 1,
+        comment: "Art. 298 do CPC: 'Na decisão que conceder, negar, modificar ou revogar a tutela provisória, o juiz motivará seu convencimento de modo claro e preciso.'"
+      },
+      {
+        q: "48. No julgamento da ADI 4296 pelo STF acerca da concessão de liminares em Mandado de Segurança (Lei nº 12.016/2009), ficou assentado que:",
+        tag: "STF • ADI 4296 • Aula 18:31",
+        options: [
+          "A) O juiz está obrigado a conceder liminar em 100% dos mandados de segurança impetrados contra a Fazenda Pública.",
+          "B) É inconstitucional a vedação legal abstrata à concessão de liminar (art. 7º, § 2º, da Lei 12.016/2009), devendo o juiz examinar o pedido caso a caso no exercício do poder geral de cautela, podendo exigir caução/garantia do impetrante.",
+          "C) O mandado de segurança não admite tutela provisória em nenhuma matéria constitucional.",
+          "D) Todas as liminares em mandado de segurança dependem de autorização prévia do Poder Legislativo.",
+          "E) A Lei nº 12.016/2009 foi integralmente revogada pelo STF."
+        ],
+        correct: 1,
+        comment: "Como explica o Prof. Guilherme Hartmann (18:31), a declaração de inconstitucionalidade do art. 7º, § 2º, da Lei 12.016/2009 pelo STF afasta a proibição geral e abstrata, permitindo ao juiz analisar caso a caso a presença dos requisitos e, se necessário, exigir garantias (contracautela) para proteger o ente público."
+      },
+      {
+        q: "49. De acordo com o art. 297, parágrafo único, do CPC, a efetivação da tutela provisória observará, no que couber, as normas referentes:",
+        tag: "CPC • Art. 297, p.ú.",
+        options: [
+          "A) Ao processo penal militar.",
+          "B) Ao cumprimento provisório da sentença.",
+          "C) À ação rescisória.",
+          "D) Ao procedimento de jurisdição voluntária.",
+          "E) Ao inquérito civil público."
+        ],
+        correct: 1,
+        comment: "Art. 297, parágrafo único, do CPC: 'A efetivação da tutela provisória observará as normas referentes ao cumprimento provisório da sentença, no que couber.'"
+      },
+      {
+        q: "50. Assinale a alternativa que sintetiza com precisão técnica as teses jurisprudenciais estudadas na aula do Prof. Guilherme Hartmann sobre Tutela Provisória:",
+        tag: "Síntese Geral • Teses STJ/STF",
+        options: [
+          "A) A superveniência da sentença de mérito provoca a perda do objeto do agravo de instrumento contra a liminar; a postergação da análise liminar para após a contestação é agravável (art. 1.015, I); não cabe REsp/RE contra acórdão sobre liminar (Súmula 735/STF); e a multa em ação de conhecimento só pode ser executada após sentença que confirme a tutela (Tema 743/STJ).",
+          "B) O agravo de instrumento possui efeito suspensivo automático (art. 995) e impede o juiz de proferir sentença em 1º grau.",
+          "C) A reversibilidade dos efeitos (art. 300, § 3º) é requisito exclusivo da tutela cautelar e jamais admite ponderação.",
+          "D) A multa cominatória em tutela provisória de ação de conhecimento pode ser executada e levantada antes da sentença.",
+          "E) Não existe fungibilidade entre tutela cautelar e tutela antecipada no CPC/2015."
+        ],
+        correct: 0,
+        comment: "A alternativa 'A' reúne com exatidão todas as principais teses jurisprudenciais do STJ e do STF trabalhadas ao longo da aula sobre tutela provisória de urgência."
+      }
+    ];
+
+    let answeredMap = {};
+
+    function updateScoreBoard() {
+      const keys = Object.keys(answeredMap);
+      const totalAnswered = keys.length;
+      const totalCorrect = keys.filter(k => answeredMap[k]).length;
+      const pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      document.getElementById("score-display").textContent =
+        `Acertos: ${totalCorrect} / ${totalAnswered} respondidas (${pct}%) — Total: 50 questões`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("quiz-list");
+      container.innerHTML = "";
+
+      questionsData.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-${index}`;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `<span>Questão ${index + 1} de 50</span><span class="q-tag">${item.tag}</span>`;
+
+        const qText = document.createElement("div");
+        qText.className = "question-text";
+        qText.textContent = item.q;
+
+        const ul = document.createElement("ul");
+        ul.className = "options";
+
+        const ansBox = document.createElement("div");
+        ansBox.className = "answer-box";
+        ansBox.id = `ans-${index}`;
+        ansBox.innerHTML = `<strong>Gabarito Oficial:</strong> ${item.options[item.correct]}<br><br><strong>Fundamentação:</strong> ${item.comment}`;
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.className = "btn";
+        toggleBtn.style.padding = "0.35rem 0.8rem";
+        toggleBtn.style.fontSize = "0.825rem";
+        toggleBtn.textContent = "Ver Gabarito Comentado";
+
+        item.options.forEach((opt, optIdx) => {
+          const li = document.createElement("li");
+          li.textContent = opt;
+          li.onclick = () => {
+            const allOptions = ul.querySelectorAll("li");
+            allOptions.forEach(o => {
+              o.classList.remove("selected", "correct-opt", "wrong-opt");
+            });
+            if (optIdx === item.correct) {
+              li.classList.add("correct-opt");
+              answeredMap[index] = true;
+            } else {
+              li.classList.add("wrong-opt");
+              allOptions[item.correct].classList.add("correct-opt");
+              answeredMap[index] = false;
+            }
+            ansBox.classList.add("visible");
+            toggleBtn.textContent = "Ocultar Gabarito";
+            updateScoreBoard();
+          };
+          ul.appendChild(li);
+        });
+
+        toggleBtn.onclick = () => {
+          ansBox.classList.toggle("visible");
+          toggleBtn.textContent = ansBox.classList.contains("visible") ? "Ocultar Gabarito" : "Ver Gabarito Comentado";
+        };
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(ul);
+        card.appendChild(toggleBtn);
+        card.appendChild(ansBox);
+
+        container.appendChild(card);
+      });
+      updateScoreBoard();
+    }
+
+    function toggleAllAnswers() {
+      document.querySelectorAll(".answer-box").forEach(el => el.classList.add("visible"));
+      document.querySelectorAll(".question-card .btn").forEach(b => {
+        if (b.textContent.includes("Gabarito")) b.textContent = "Ocultar Gabarito";
+      });
+    }
+
+    function hideAllAnswers() {
+      document.querySelectorAll(".answer-box").forEach(el => el.classList.remove("visible"));
+      document.querySelectorAll(".question-card .btn").forEach(b => {
+        if (b.textContent.includes("Gabarito")) b.textContent = "Ver Gabarito Comentado";
+      });
+    }
+
+    function resetQuiz() {
+      answeredMap = {};
+      renderQuestions();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderQuestions);
+  </script>
+</body>
+</html>
