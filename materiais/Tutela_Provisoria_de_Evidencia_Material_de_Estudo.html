@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutela Provisória de Evidência — Material de Estudo &amp; 50 Questões</title>
+<style>
+  :root {
+    --bg-void: #07070a;
+    --bg-base: #0b0c10;
+    --bg-surface: #111319;
+    --bg-elevated: #171a23;
+    --bg-glass: rgba(17, 19, 25, 0.86);
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text-primary: #f1f5f9;
+    --text-secondary: #a1acc2;
+    --text-muted: #64748b;
+    --accent-gold: #e5b869;
+    --accent-gold-dim: rgba(229, 184, 105, 0.12);
+    --accent-blue: #60a5fa;
+    --accent-blue-dim: rgba(96, 165, 250, 0.12);
+    --accent-emerald: #34d399;
+    --accent-emerald-dim: rgba(52, 211, 153, 0.12);
+    --accent-rose: #fb7185;
+    --accent-rose-dim: rgba(251, 113, 133, 0.12);
+    --accent-violet: #a78bfa;
+    --accent-violet-dim: rgba(167, 139, 250, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at 18% 0%, rgba(96,165,250,0.06), transparent 40%),
+                radial-gradient(circle at 85% 12%, rgba(229,184,105,0.05), transparent 38%),
+                var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barra de progresso no topo */
+  #read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+  }
+
+  /* Layout principal com sidebar no desktop */
+  .app-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 24px 80px;
+  }
+
+  /* Sidebar fixa elegante */
+  .sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .sidebar-brand {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .sidebar-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.35;
+  }
+  .nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.87rem;
+    transition: all 0.18s ease;
+    border: 1px solid transparent;
+  }
+  .nav-list a:hover, .nav-list a.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+  }
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .nav-list a.active .nav-dot { background: var(--accent-gold); }
+
+  /* Mini placar na sidebar */
+  .sidebar-score {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+  }
+  .score-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .score-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .score-box .num {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .score-box .lbl { font-size: 0.68rem; color: var(--text-muted); }
+  .num.ok { color: var(--accent-emerald); }
+  .num.err { color: var(--accent-rose); }
+  .num.pct { color: var(--accent-gold); }
+
+  /* Conteúdo principal */
+  .main-content { display: flex; flex-direction: column; gap: 26px; }
+
+  /* Hero Card */
+  .hero {
+    background: linear-gradient(145deg, rgba(23,26,35,0.95), rgba(13,15,20,0.98));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 34px 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(229,184,105,0.14), transparent 70%);
+    pointer-events: none;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
+  }
+  .badge-gold { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.28); }
+  .badge-blue { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(96,165,250,0.28); }
+  .badge-violet { background: var(--accent-violet-dim); color: var(--accent-violet); border-color: rgba(167,139,250,0.28); }
+  .badge-emerald { background: var(--accent-emerald-dim); color: var(--accent-emerald); border-color: rgba(52,211,153,0.28); }
+  .badge-rose { background: var(--accent-rose-dim); color: var(--accent-rose); border-color: rgba(251,113,133,0.28); }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 72ch;
+  }
+
+  /* Seções em cards */
+  .section-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-card);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: var(--accent-gold-dim);
+    border: 1px solid rgba(229,184,105,0.25);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+  }
+  .section-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.08rem;
+    color: #e2e8f0;
+    margin: 22px 0 10px;
+    font-weight: 650;
+  }
+  p { color: var(--text-secondary); margin-bottom: 12px; }
+  strong { color: var(--text-primary); }
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 16px;
+  }
+  ul.clean li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--text-secondary);
+  }
+  ul.clean li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  /* Bloco de Lei Seca */
+  .lei-seca {
+    background: linear-gradient(135deg, rgba(229,184,105,0.07), rgba(17,19,25,0.95));
+    border: 1px solid rgba(229,184,105,0.26);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .lei-seca-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .lei-seca blockquote {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    color: #e2e8f0;
+    line-height: 1.68;
+  }
+  .lei-seca blockquote p { color: #e2e8f0; margin-bottom: 6px; }
+  .lei-seca blockquote p:last-child { margin-bottom: 0; }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+  }
+  .callout-blue { border-left: 4px solid var(--accent-blue); background: rgba(96,165,250,0.06); }
+  .callout-emerald { border-left: 4px solid var(--accent-emerald); background: rgba(52,211,153,0.06); }
+  .callout-rose { border-left: 4px solid var(--accent-rose); background: rgba(251,113,133,0.06); }
+  .callout-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .callout-blue .callout-title { color: var(--accent-blue); }
+  .callout-emerald .callout-title { color: var(--accent-emerald); }
+  .callout-rose .callout-title { color: var(--accent-rose); }
+
+  /* Escala visual de convicção */
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .scale-step {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    position: relative;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .scale-step:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .scale-pct {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .scale-step.s50 .scale-pct { color: var(--text-muted); }
+  .scale-step.s51 .scale-pct { color: var(--accent-blue); }
+  .scale-step.s90 .scale-pct { color: var(--accent-gold); }
+  .scale-step.s100 .scale-pct { color: var(--accent-emerald); }
+  .scale-step h4 { font-size: 0.92rem; color: var(--text-primary); margin-bottom: 4px; }
+  .scale-step p { font-size: 0.82rem; margin: 0; color: var(--text-secondary); line-height: 1.45; }
+
+  /* Tabelas */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th {
+    background: var(--bg-elevated);
+    color: var(--accent-gold);
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Grid dos 4 incisos */
+  .incisos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .inciso-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .inciso-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .inciso-num {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+  }
+
+  /* Quiz Section */
+  .quiz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn-filter, .btn-action {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .btn-filter:hover, .btn-action:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+  .btn-filter.active {
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    border-color: rgba(229,184,105,0.4);
+  }
+  .btn-action { border-radius: var(--radius-sm); }
+
+  .q-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s ease;
+  }
+  .q-card.answered-ok { border-color: rgba(52,211,153,0.45); }
+  .q-card.answered-err { border-color: rgba(251,113,133,0.45); }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+  }
+  .q-tag {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+  }
+  .q-stem {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+  }
+  .q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .q-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    line-height: 1.5;
+  }
+  .q-opt:hover:not(:disabled) {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  .q-opt:disabled { cursor: default; }
+  .q-opt .opt-letter {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 20px;
+  }
+  .q-opt.correct {
+    background: var(--accent-emerald-dim);
+    border-color: rgba(52,211,153,0.5);
+    color: #ecfdf5;
+  }
+  .q-opt.correct .opt-letter { color: var(--accent-emerald); }
+  .q-opt.wrong {
+    background: var(--accent-rose-dim);
+    border-color: rgba(251,113,133,0.5);
+    color: #fff1f2;
+  }
+  .q-opt.wrong .opt-letter { color: var(--accent-rose); }
+
+  .q-feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(11, 12, 16, 0.7);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    display: none;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback strong { color: var(--accent-gold); }
+
+  @media (max-width: 980px) {
+    .app-shell { grid-template-columns: 1fr; padding: 16px 14px 60px; }
+    .sidebar { position: static; }
+    .scale-grid { grid-template-columns: repeat(2, 1fr); }
+    .incisos-grid { grid-template-columns: 1fr; }
+    .section-card, .hero { padding: 22px 18px; }
+  }
+  @media (max-width: 540px) {
+    .scale-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .sidebar, .quiz-controls, #read-progress { display: none !important; }
+    .app-shell { display: block; padding: 0; }
+    .section-card, .hero, .q-card { box-shadow: none; border: 1px solid #ccc; background: #fff; color: #111; }
+    p, td, li, .q-opt { color: #222; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+<div id="read-progress"></div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">ESA Nacional · Processo Civil</div>
+    <div class="sidebar-title">Tutela Provisória de Evidência (Art. 311 CPC)</div>
+    <ul class="nav-list" id="toc">
+      <li><a href="#sec-conceito"><span class="nav-dot"></span>1. Conceito &amp; Escala</a></li>
+      <li><a href="#sec-comparacao"><span class="nav-dot"></span>2. Urgência vs. Evidência</a></li>
+      <li><a href="#sec-incisos"><span class="nav-dot"></span>3. Hipóteses do Art. 311</a></li>
+      <li><a href="#sec-pratica"><span class="nav-dot"></span>4. Casos Práticos &amp; Rol</a></li>
+      <li><a href="#sec-divorcio"><span class="nav-dot"></span>5. Divórcio Liminar</a></li>
+      <li><a href="#sec-quiz"><span class="nav-dot"></span>6. Simulado (50 Questões)</a></li>
+    </ul>
+
+    <div class="sidebar-score">
+      <div class="score-label"><span>Desempenho</span><span id="score-answered">0/50</span></div>
+      <div class="score-grid">
+        <div class="score-box"><span class="num ok" id="score-ok">0</span><span class="lbl">Acertos</span></div>
+        <div class="score-box"><span class="num err" id="score-err">0</span><span class="lbl">Erros</span></div>
+        <div class="score-box"><span class="num pct" id="score-pct">0%</span><span class="lbl">Taxa</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge badge-gold">Art. 311 do CPC</span>
+        <span class="badge badge-blue">Prof. Guilherme Hartmann (ESA Nacional)</span>
+        <span class="badge badge-violet">Doutrina: Elpídio Donizetti (2026)</span>
+        <span class="badge badge-emerald">50 Questões Comentadas</span>
+      </div>
+      <h1>Tutela Provisória de Evidência na Jurisprudência e na Doutrina</h1>
+      <p>Guia completo e autossuficiente sobre a tutela do direito evidente no Código de Processo Civil: dispensa de <em>periculum in mora</em>, escala de convicção judicial, hipóteses liminares e dependentes de contraditório, enunciados do CJF/ENFAM, aplicações práticas e o debate sobre o divórcio liminar.</p>
+    </header>
+
+    <!-- 1. CONCEITO E ESCALA -->
+    <section class="section-card" id="sec-conceito">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Conceito, Fundamento e Escala de Convicção Judicial</h2>
+      </div>
+      <p>No sistema do Código de Processo Civil (<strong>arts. 294 a 311</strong>), a tutela provisória divide-se em <strong>tutela de urgência</strong> (art. 300) e <strong>tutela de evidência</strong> (art. 311). Enquanto a tutela de urgência combate o risco gerado pela demora do processo (<em>periculum in mora</em>), a <strong>tutela da evidência</strong> ataca a injustiça de fazer o titular de um direito cristalino suportar sozinho o tempo do processo quando a defesa do réu é inconsistente ou quando os autos já reúnem prova documental robusta aliada a precedente obrigatório.</p>
+
+      <div class="lei-seca">
+        <div class="lei-seca-title">📜 Lei Seca — Art. 294 e Art. 300, caput, do CPC</div>
+        <blockquote>
+          <p><strong>Art. 294.</strong> A tutela provisória pode fundamentar-se em urgência ou evidência.</p>
+          <p>Parágrafo único. A tutela provisória de urgência, cautelar ou antecipada, pode ser concedida em caráter antecedente ou incidental.</p>
+          <p><strong>Art. 300.</strong> A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo.</p>
+        </blockquote>
+      </div>
+
+      <h3>Escala Didática de Convicção Judicial</h3>
+      <p>Conforme a didática do Prof. Guilherme Hartmann em sintonia com Elpídio Donizetti, a distinção entre os graus de cognição sumária e exauriente pode ser visualizada em uma escala percentual:</p>
+
+      <div class="scale-grid">
+        <div class="scale-step s50">
+          <span class="scale-pct">50%</span>
+          <h4>Estado de Dúvida</h4>
+          <p>Equilíbrio de versões. Não autoriza a concessão de tutela provisória.</p>
+        </div>
+        <div class="scale-step s51">
+          <span class="scale-pct">51% – 65%</span>
+          <h4>Probabilidade (Urgência)</h4>
+          <p><em>Fumus boni iuris</em> simples. Exige <em>periculum in mora</em> (art. 300).</p>
+        </div>
+        <div class="scale-step s90">
+          <span class="scale-pct">85% – 90%</span>
+          <h4>Direito Evidente</h4>
+          <p>Probabilidade qualificada e transparente. <strong>Dispensa</strong> urgência (art. 311).</p>
+        </div>
+        <div class="scale-step s100">
+          <span class="scale-pct">100%</span>
+          <h4>Certeza (Sentença)</h4>
+          <p>Cognição exauriente após instrução e contraditório amplo. Coisa julgada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPARAÇÃO -->
+    <section class="section-card" id="sec-comparacao">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Tutela de Urgência vs. Tutela de Evidência</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério Comparativo</th>
+              <th>Tutela de Urgência (Art. 300)</th>
+              <th>Tutela de Evidência (Art. 311)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Exige <em>periculum in mora</em>?</strong></td>
+              <td><strong>Sim</strong> (perigo de dano ou risco ao resultado útil do processo).</td>
+              <td><strong>Não</strong> (independe de perigo de dano ou risco).</td>
+            </tr>
+            <tr>
+              <td><strong>Grau de convicção</strong></td>
+              <td>Probabilidade do direito (<em>fumus boni iuris</em>).</td>
+              <td>Evidência do direito (probabilidade elevada/qualificada).</td>
+            </tr>
+            <tr>
+              <td><strong>Forma de requerimento</strong></td>
+              <td><strong>Antecedente</strong> ou <strong>Incidental</strong> (art. 294, parágrafo único).</td>
+              <td><strong>Sempre Incidental</strong> (não há tutela de evidência antecedente).</td>
+            </tr>
+            <tr>
+              <td><strong>Natureza jurídica</strong></td>
+              <td>Satisfativa (antecipada) ou Assecuratória (cautelar).</td>
+              <td><strong>Sempre Satisfativa</strong> (antecipa os efeitos da tutela final).</td>
+            </tr>
+            <tr>
+              <td><strong>Liminar <em>inaudita altera parte</em></strong></td>
+              <td>Cabível sempre que a oitiva prévia puder frustrar a medida.</td>
+              <td>Permitida <strong>apenas nos incisos II e III</strong> (art. 311, parágrafo único).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-blue">
+        <div class="callout-title">Cumulação e Fungibilidade (Doutrina — Elpídio Donizetti)</div>
+        <p style="margin:0;">O advogado pode formular, na mesma petição inicial, pedido de tutela provisória fundamentado simultaneamente na <strong>urgência</strong> (art. 300) e na <strong>evidência</strong> (art. 311). Ademais, aplica-se a fungibilidade entre ambas: requerida tutela de urgência, se o juiz entender ausente o perigo de dano, mas verificar presente hipótese de evidência, pode deferi-la por este fundamento.</p>
+      </div>
+    </section>
+
+    <!-- 3. HIPÓTESES DO ART. 311 -->
+    <section class="section-card" id="sec-incisos">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>As 4 Hipóteses do Art. 311 do CPC, Liminaridade e Enunciados</h2>
+      </div>
+
+      <div class="lei-seca">
+        <div class="lei-seca-title">📜 Lei Seca — Art. 311 e Art. 9º do CPC</div>
+        <blockquote>
+          <p><strong>Art. 311.</strong> A tutela da evidência será concedida, independentemente da demonstração de perigo de dano ou de risco ao resultado útil do processo, quando:</p>
+          <p>I – ficar caracterizado o abuso do direito de defesa ou o manifesto propósito protelatório da parte;</p>
+          <p>II – as alegações de fato puderem ser comprovadas apenas documentalmente e houver tese firmada em julgamento de casos repetitivos ou em súmula vinculante;</p>
+          <p>III – se tratar de pedido reipersecutório fundado em prova documental adequada do contrato de depósito, caso em que será decretada a ordem de entrega do objeto custodiado, sob cominação de multa;</p>
+          <p>IV – a petição inicial for instruída com prova documental suficiente dos fatos constitutivos do direito do autor, a que o réu não oponha prova capaz de gerar dúvida razoável.</p>
+          <p>Parágrafo único. Nas hipóteses dos incisos II e III, o juiz poderá decidir liminarmente.</p>
+          <p><strong>Art. 9º.</strong> Não se proferirá decisão contra uma das partes sem que ela seja previamente ouvida. Parágrafo único. O disposto no caput não se aplica: (...) II – às hipóteses de tutela da evidência previstas no art. 311, incisos II e III; III – à decisão prevista no art. 701.</p>
+        </blockquote>
+      </div>
+
+      <div class="incisos-grid">
+        <div class="inciso-card">
+          <div class="inciso-top">
+            <span class="inciso-num">Inciso I — Abuso / Protelação</span>
+            <span class="badge badge-rose">Exige Contraditório</span>
+          </div>
+          <p style="font-size:0.9rem;">Exige <strong>cumulativamente</strong> (STJ, AgInt na TutPrv no AREsp 2.034.826/MT; Enunciado 47/CJF): (a) abuso do direito de defesa ou manifesto propósito protelatório (ex.: arrolar testemunha na Austrália sem nexo com a lide) e (b) <strong>verossimilhança do direito do autor</strong>.</p>
+          <p style="font-size:0.85rem; margin:0; color:var(--text-muted);">Não se confunde com multa punitiva (arts. 77, § 2º e 774). Na prática, diante de defesa protelatória sem necessidade de mais provas, os juízes costumam aplicar logo o <strong>julgamento antecipado do mérito</strong> (art. 355).</p>
+        </div>
+
+        <div class="inciso-card">
+          <div class="inciso-top">
+            <span class="inciso-num">Inciso II — Prova Documental + Tese</span>
+            <span class="badge badge-emerald">Cabe Liminar</span>
+          </div>
+          <p style="font-size:0.9rem;">Fatos provados <strong>exclusivamente por documentos</strong> + tese em <strong>casos repetitivos</strong> (art. 928: IRDR, REsp/RE repetitivos) ou <strong>Súmula Vinculante</strong>.</p>
+          <p style="font-size:0.85rem; margin:0; color:var(--text-muted);"><strong>Ampliações:</strong> Enunciado 48/CJF (abrange Repercussão Geral, IAC e súmulas do STJ/STF); Enunciado 30/ENFAM (controle concentrado: ADI, ADC, ADPF); Enunciado 31/ENFAM (independe do trânsito em julgado do paradigma).</p>
+        </div>
+
+        <div class="inciso-card">
+          <div class="inciso-top">
+            <span class="inciso-num">Inciso III — Contrato de Depósito</span>
+            <span class="badge badge-emerald">Cabe Liminar</span>
+          </div>
+          <p style="font-size:0.9rem;">Pedido <strong>reipersecutório</strong> (busca da coisa) baseado em prova documental adequada do contrato de depósito (arts. 627, 629 e 647 do CC). Ordem de entrega do bem custodiado sob <strong>cominação de multa</strong>.</p>
+          <p style="font-size:0.85rem; margin:0; color:var(--text-muted);">Abrange depósitos voluntários e necessários/legais, permitindo expedição liminar do mandado de entrega.</p>
+        </div>
+
+        <div class="inciso-card">
+          <div class="inciso-top">
+            <span class="inciso-num">Inciso IV — Sem Dúvida Razoável</span>
+            <span class="badge badge-rose">Exige Contraditório</span>
+          </div>
+          <p style="font-size:0.9rem;">Petição inicial instruída com prova documental suficiente dos fatos constitutivos, sem que o réu oponha contraprova hábil a gerar <strong>dúvida razoável</strong>.</p>
+          <p style="font-size:0.85rem; margin:0; color:var(--text-muted);">Se a relação jurídica não estiver integralmente comprovada na inicial (ex.: ausência de documento essencial — TJRJ), não cabe o deferimento.</p>
+        </div>
+      </div>
+
+      <div class="lei-seca">
+        <div class="lei-seca-title">📜 Lei Seca — Art. 355 e Art. 928 do CPC · Arts. 627 e 629 do CC</div>
+        <blockquote>
+          <p><strong>Art. 355 do CPC.</strong> O juiz julgará antecipadamente o pedido, proferindo sentença com resolução de mérito, quando: I – não houver necessidade de produção de outras provas; II – o réu for revel, ocorrer o efeito previsto no art. 344 e não houver requerimento de prova, na forma do art. 349.</p>
+          <p><strong>Art. 928 do CPC.</strong> Para os fins deste Código, considera-se julgamento de casos repetitivos a decisão proferida em: I – incidente de resolução de demandas repetitivas; II – recursos especial e extraordinário repetitivos.</p>
+          <p><strong>Art. 627 do CC.</strong> Pelo contrato de depósito recebe o depositário um objeto móvel, para guardar, até que o depositante o reclame. <strong>Art. 629 do CC.</strong> O depositário é obrigado a ter na guarda e conservação da coisa depositada o cuidado e diligência que costuma com o que lhe pertence, bem como a restituí-la, com todos os frutos e acrescidos, quando o exija o depositante.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 4. CASOS PRÁTICOS E ROL NÃO EXAUSTIVO -->
+    <section class="section-card" id="sec-pratica">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Rol Não Exaustivo e Exemplos Práticos</h2>
+      </div>
+      <p>O rol do art. 311 do CPC <strong>não é taxativo</strong>. Existem outras previsões específicas de tutela da evidência no ordenamento e aplicações jurisprudenciais recorrentes:</p>
+      <ul class="clean">
+        <li><strong>Ação Monitória (Art. 701 do CPC):</strong> Sendo evidente o direito do autor com base em prova escrita sem eficácia de título executivo, o juiz defere liminarmente o mandado monitório (pagamento, entrega de coisa ou fazer/não fazer) no prazo de 15 dias.</li>
+        <li><strong>Levantamento de valor incontroverso (TJMG):</strong> Quando o devedor deposita em juízo parcela incontroversa do débito, admite-se a tutela de evidência para levantamento imediato pelo credor.</li>
+        <li><strong>Inventário — fruição antecipada de bens:</strong> Havendo ausência de controvérsia ou oposição entre os herdeiros, o juiz pode antecipar o uso/fruição de bem hereditário com base na evidência, reservando a transmissão definitiva para a partilha.</li>
+      </ul>
+
+      <div class="lei-seca">
+        <div class="lei-seca-title">📜 Lei Seca — Art. 701, caput, do CPC</div>
+        <blockquote>
+          <p><strong>Art. 701.</strong> Sendo evidente o direito do autor, o juiz deferirá a expedição de mandado de pagamento, de entrega de coisa ou para execução de obrigação de fazer ou de não fazer, concedendo ao réu prazo de 15 (quinze) dias para o cumprimento e o pagamento de honorários advocatícios de cinco por cento do valor atribuído à causa.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 5. DIVÓRCIO LIMINAR -->
+    <section class="section-card" id="sec-divorcio">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Debate Atual: Divórcio Liminar e Tutela de Evidência</h2>
+      </div>
+      <p>O divórcio é um <strong>direito potestativo incondicionado</strong> (não depende de culpa, tempo de separação ou concordância do outro cônjuge, gerando estado de sujeição). Discute-se na jurisprudência (ex.: TJRJ em 2024 e TJMG) se é possível sua decretação <strong>liminarmente</strong>, antes da citação do réu:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Corrente</th>
+              <th>Argumento Central</th>
+              <th>Conclusão</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Favorável (Excepcional)</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">Enunciado 46 do IBDFAM</span></td>
+              <td>Direito potestativo evidente; proteção aos direitos da personalidade e dignidade da pessoa humana (evitar bloqueio do estado civil quando há dificuldade de citação).</td>
+              <td><span class="badge badge-emerald">Admite excepcionalmente</span></td>
+            </tr>
+            <tr>
+              <td><strong>Contrária (Restritiva)</strong></td>
+              <td>Exigência de contraditório prévio (art. 9º do CPC) e taxatividade do art. 311, parágrafo único (que só admite liminar nos incisos II e III).</td>
+              <td><span class="badge badge-rose">Exige citação prévia</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SIMULADO 50 QUESTÕES -->
+    <section class="section-card" id="sec-quiz">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Bateria de Fixação — 50 Questões Comentadas</h2>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="filter-group" id="filter-group">
+          <button class="btn-filter active" data-filter="all">Todas (50)</button>
+          <button class="btn-filter" data-filter="conceito">Conceito &amp; Escala</button>
+          <button class="btn-filter" data-filter="incisos">Incisos I–IV</button>
+          <button class="btn-filter" data-filter="juris">Jurisprudência &amp; Enunciados</button>
+          <button class="btn-filter" data-filter="pratica">Prática &amp; Divórcio</button>
+          <button class="btn-filter" data-filter="wrong">Somente Erradas</button>
+        </div>
+        <button class="btn-action" id="btn-reset">↺ Reiniciar Simulado</button>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [
+  // BLOCO 1: CONCEITO, ESCALA & COMPARAÇÃO (1 a 13)
+  { id: 1, cat: "conceito", tag: "Conceito", q: "Qual é a principal característica que distingue a tutela provisória de evidência da tutela provisória de urgência?", opts: ["A tutela de evidência exige perigo de dano iminente.", "A tutela de evidência independe da demonstração de perigo de dano ou de risco ao resultado útil do processo.", "A tutela de evidência só pode ser requerida em caráter antecedente.", "A tutela de evidência exige cognição exauriente definitiva.", "A tutela de evidência depende sempre de caução prévia."], ans: 1, exp: "Art. 311, caput, do CPC: 'A tutela da evidência será concedida, independentemente da demonstração de perigo de dano ou de risco ao resultado útil do processo...'." },
+  { id: 2, cat: "conceito", tag: "Artigos do CPC", q: "No Código de Processo Civil, o Livro V da Parte Geral disciplina a tutela provisória entre quais artigos?", opts: ["Arts. 270 a 289.", "Arts. 294 a 311.", "Arts. 312 a 317.", "Arts. 319 a 334.", "Arts. 485 a 508."], ans: 1, exp: "O Livro V da Parte Geral do CPC abrange os arts. 294 a 311 (disposições gerais, tutela de urgência e tutela de evidência)." },
+  { id: 3, cat: "conceito", tag: "Escala de Convicção", q: "Na escala didática apresentada pelo Prof. Guilherme Hartmann, qual percentual representa o grau de convicção suficiente para a tutela de urgência?", opts: ["10% a 20%.", "Exatamente 50%.", "A partir de 51% (probabilidade do direito / fumus boni iuris).", "Exatamente 100%.", "Apenas acima de 95%."], ans: 2, exp: "Na escala didática: 50% é dúvida; a partir de 51% já há probabilidade do direito (fumus boni iuris) suficiente para a tutela de urgência, desde que somada ao periculum in mora." },
+  { id: 4, cat: "conceito", tag: "Escala de Convicção", q: "Ainda na escala didática da aula, o que caracteriza a tutela de evidência em comparação com a certeza da sentença?", opts: ["Corresponde a 50%, pois há dúvida razoável.", "Corresponde a 100%, pois já há cognição exauriente.", "Situa-se em torno de 85% a 90% (direito evidente), sendo superior à simples probabilidade, porém ainda anterior à certeza definitiva (100%).", "Independe de qualquer prova ou probabilidade do direito.", "Exige 100% de certeza com trânsito em julgado."], ans: 2, exp: "A tutela de evidência exige direito evidente (visualizado como 85%–90%), grau superior à probabilidade simples (51%), mas ainda proferida em cognição sumária antes da sentença (100%)." },
+  { id: 5, cat: "conceito", tag: "Momento", q: "Quanto à forma de requerimento (art. 294, parágrafo único, do CPC), a tutela provisória de evidência pode ser requerida:", opts: ["Em caráter antecedente ou incidental.", "Exclusivamente em caráter antecedente.", "Exclusivamente em caráter incidental.", "Apenas em grau recursal.", "Somente após o trânsito em julgado."], ans: 2, exp: "O art. 294, parágrafo único, prevê o caráter antecedente ou incidental apenas para a tutela de urgência (cautelar ou antecipada). A tutela de evidência é sempre incidental." },
+  { id: 6, cat: "conceito", tag: "Natureza", q: "Sobre a natureza jurídica da tutela provisória de evidência, é correto afirmar que ela é:", opts: ["Sempre cautelar (assecuratória).", "Sempre satisfativa, antecipando os efeitos da tutela de mérito.", "Sempre executiva extrajudicial.", "Alternativamente cautelar ou antecedente.", "Incompatível com obrigações de entregar coisa."], ans: 1, exp: "Segundo a doutrina (Elpídio Donizetti), toda tutela de evidência possui natureza satisfativa, pois antecipa a fruição prática do direito material evidente." },
+  { id: 7, cat: "conceito", tag: "Urgência", q: "O que significa a expressão 'periculum in mora' na tutela provisória de urgência?", opts: ["A fumaça do bom direito.", "O abuso do direito de defesa pelo réu.", "O perigo de dano ou o risco ao resultado útil do processo decorrente da demora judicial.", "A certeza absoluta obtida na sentença.", "A coisa julgada material."], ans: 2, exp: "Art. 300 do CPC: periculum in mora é o perigo de dano ou o risco ao resultado útil do processo causado pelo decurso do tempo." },
+  { id: 8, cat: "conceito", tag: "Cumulação", q: "Na mesma petição inicial, é juridicamente possível que o autor requeira tutela provisória com base simultaneamente na urgência (art. 300) e na evidência (art. 311)?", opts: ["Não, os pedidos são incompatíveis e geram inépcia.", "Sim, não há qualquer impedimento à cumulação dos fundamentos.", "Apenas se houver prévia concordância do réu.", "Somente nos Juizados Especiais.", "Apenas após a audiência de instrução."], ans: 1, exp: "Conforme destacado na aula e na doutrina (Elpídio Donizetti), o advogado pode pleitear a medida com base tanto na urgência quanto na evidência, havendo inclusive fungibilidade entre elas." },
+  { id: 9, cat: "conceito", tag: "Fundamento", q: "Qual é a razão político-processual subjacente à tutela da evidência segundo a doutrina de Elpídio Donizetti?", opts: ["Punir criminalmente o réu revel.", "Evitar que o ônus do tempo do processo recaia exclusivamente sobre quem tem direito claro e evidente diante de defesa inconsistente.", "Substituir o recurso de apelação.", "Dispensar a citação do réu em qualquer ação cível.", "Eliminar a necessidade de sentença."], ans: 1, exp: "A tutela da evidência redistribui o ônus do tempo processual, impedindo que a demora beneficie quem resiste sem fundamento plausível." },
+  { id: 10, cat: "conceito", tag: "Exemplos Urgência", q: "Segundo a aula, são exemplos clássicos de tutela provisória de URGÊNCIA (e não de evidência):", opts: ["Fornecimento de medicamentos, serviços essenciais (água/luz) e exclusão do nome do Serasa.", "Pedido reipersecutório em contrato de depósito sem risco de perecimento.", "Levantamento de valor incontroverso sem risco imediato.", "Ação monitória fundada em cheque prescrito sem risco de insolvência.", "Fruição de bem em inventário consensual."], ans: 0, exp: "Medicamentos, serviços essenciais e exclusão de cadastro de inadimplentes exigem resposta rápida pelo perigo de dano (art. 300 do CPC)." },
+  { id: 11, cat: "conceito", tag: "Cognição", q: "A tutela provisória de evidência é concedida mediante qual tipo de cognição?", opts: ["Cognição exauriente definitiva.", "Cognição sumária, com probabilidade qualificada do direito.", "Cognição superficial sem qualquer análise documental.", "Cognição exclusiva dos tribunais superiores.", "Cognição arbitral."], ans: 1, exp: "Toda tutela provisória (de urgência ou de evidência) funda-se em cognição sumária e é passível de modificação ou revogação na sentença (cognição exauriente)." },
+  { id: 12, cat: "conceito", tag: "Fungibilidade", q: "Se o autor requerer apenas tutela de urgência, mas o juiz constatar que não há perigo de dano, porém estão presentes os requisitos do art. 311, II, do CPC, o magistrado:", opts: ["Deve indeferir o pedido por adstrição estrita.", "Pode conceder a tutela com fundamento na evidência, aplicando a fungibilidade entre as tutelas provisórias.", "Deve extinguir o processo sem mérito.", "Deve remeter os autos ao tribunal.", "Só pode conceder se o autor aditar em 5 dias."], ans: 1, exp: "A doutrina (Donizetti) reconhece a fungibilidade de mão dupla entre as tutelas provisórias, estendendo-a inclusive entre urgência e evidência." },
+  { id: 13, cat: "conceito", tag: "Estabilização", q: "O instituto da estabilização da tutela antecipada antecedente (art. 304 do CPC) aplica-se à tutela provisória de evidência?", opts: ["Sim, em todos os incisos do art. 311.", "Não, porque a estabilização do art. 304 pressupõe tutela antecipada de urgência requerida em caráter antecedente (art. 303), e a tutela de evidência é sempre incidental.", "Sim, apenas no inciso I.", "Sim, mediante acordo das partes após a sentença.", "Apenas nas ações de família."], ans: 1, exp: "Não existe tutela de evidência antecedente; logo, não se aplica diretamente o rito de estabilização dos arts. 303 e 304 do CPC." },
+
+  // BLOCO 2: INCISOS I A IV E LIMINARIDADE (14 a 27)
+  { id: 14, cat: "incisos", tag: "Liminaridade", q: "Nos termos do art. 311, parágrafo único, e do art. 9º, parágrafo único, II, do CPC, em quais hipóteses o juiz pode conceder a tutela da evidência liminarmente (inaudita altera parte)?", opts: ["Em todos os quatro incisos.", "Apenas nos incisos I e IV.", "Apenas nos incisos II e III.", "Apenas nos incisos I e II.", "Em nenhum inciso do art. 311."], ans: 2, exp: "Art. 311, parágrafo único: 'Nas hipóteses dos incisos II e III, o juiz poderá decidir liminarmente.' Os incisos I e IV exigem prévia oitiva do réu." },
+  { id: 15, cat: "incisos", tag: "Inciso I", q: "Por que a tutela de evidência do art. 311, I (abuso do direito de defesa ou manifesto propósito protelatório) NÃO pode ser concedida liminarmente antes da citação?", opts: ["Porque exige caução real do autor.", "Porque pressupõe que o réu já tenha sido citado e praticado ato defensivo abusivo ou protelatório nos autos.", "Porque depende de perícia contábil prévia.", "Porque só cabe em execução fiscal.", "Porque exige trânsito em julgado."], ans: 1, exp: "Não há como configurar abuso do direito de defesa ou propósito protelatório antes de o réu se manifestar no processo." },
+  { id: 16, cat: "incisos", tag: "Inciso I", q: "Qual exemplo clássico foi citado na aula para ilustrar o manifesto propósito protelatório do réu (art. 311, I)?", opts: ["Apresentar contestação tempestiva com documentos.", "Requerer a oitiva de uma testemunha que está na Austrália, sem nenhuma conexão com o processo, apenas para atrasar o andamento.", "Pagar o valor incontroverso.", "Interpor agravo de instrumento no prazo legal.", "Pedir gratuidade de justiça."], ans: 1, exp: "A doutrina cita pedidos de diligências absurdas ou manifestamente impertinentes (como oitiva de testemunha no exterior sem vínculo com os fatos) para procrastinar o feito." },
+  { id: 17, cat: "incisos", tag: "Inciso I", q: "Por que o inciso I do art. 311 é considerado o mais difícil de aplicar na prática forense?", opts: ["Porque foi revogado pela Lei 14.195/2021.", "Porque a jurisprudência protege o direito de defesa do réu (art. 5º, LV, CF) e, quando a defesa é inconsistente sem necessidade de outras provas, o juiz prefere logo julgar antecipadamente o mérito (art. 355).", "Porque exige unanimidade de turma recursal.", "Porque só se aplica a contratos de depósito.", "Porque depende de autorização do Ministério Público."], ans: 1, exp: "Entre cercear a defesa (art. 5º, LV, CF) e protelar com tutela provisória, o magistrado costuma proferir sentença de julgamento antecipado do mérito (art. 355 do CPC)." },
+  { id: 18, cat: "incisos", tag: "Inciso I", q: "Segundo a doutrina de Elpídio Donizetti, a tutela da evidência do art. 311, I, possui natureza de sanção punitiva?", opts: ["Sim, substitui as multas dos arts. 77 e 774.", "Não; o abuso se pune com multa (arts. 77, § 2º e 774), enquanto a tutela do art. 311, I decorre da elevação da probabilidade do direito do autor diante da defesa inconsistente.", "Sim, equivale à prisão civil.", "Sim, gera revelia automática.", "Não, porque só se aplica ao autor."], ans: 1, exp: "Donizetti diferencia a sanção pecuniária por ato atentatório/má-fé da tutela da evidência, que redistribui o tempo processual pela fragilidade da resistência." },
+  { id: 19, cat: "incisos", tag: "Inciso II", q: "Quais são os dois requisitos exigidos pela literalidade do art. 311, II, do CPC?", opts: ["Urgência contemporânea e caução.", "Alegações de fato comprovadas apenas documentalmente E tese firmada em julgamento de casos repetitivos ou súmula vinculante.", "Contrato de depósito e perícia.", "Revelia do réu e audiência de justificação.", "Apenas tese em acórdão isolado de Tribunal de Justiça."], ans: 1, exp: "Art. 311, II: prova exclusivamente documental dos fatos + tese firmada em julgamento de casos repetitivos (art. 928) ou em súmula vinculante." },
+  { id: 20, cat: "incisos", tag: "Inciso II", q: "Nos termos do art. 928 do CPC, o que se considera 'julgamento de casos repetitivos' para fins do art. 311, II?", opts: ["Apenas sentença de primeiro grau.", "Decisão proferida em IRDR e em recursos especial e extraordinário repetitivos.", "Apenas súmula não vinculante de Tribunal Regional.", "Decisão monocrática de juiz de direito.", "Acórdão de Turma Recursal isolada."], ans: 1, exp: "Art. 928 do CPC: considera-se julgamento de casos repetitivos o IRDR (inciso I) e os recursos especial e extraordinário repetitivos (inciso II)." },
+  { id: 21, cat: "incisos", tag: "Inciso III", q: "O que significa 'pedido reipersecutório' no art. 311, III, do CPC?", opts: ["Pedido de revisão contratual de juros.", "Pedido de reivindicação/entrega da própria coisa custodiada.", "Pedido de indenização exclusivamente moral.", "Pedido de falência do depositário.", "Pedido de prisão civil por dívida."], ans: 1, exp: "Reipersecutório (res persequi) significa buscar/reaver a própria coisa entregue ao depositário (arts. 627 e 629 do CC)." },
+  { id: 22, cat: "incisos", tag: "Inciso III", q: "Ao deferir liminarmente a tutela de evidência com base no art. 311, III (contrato de depósito), qual providência o juiz determina?", opts: ["A decretação da prisão do depositário infiel.", "A expedição de ordem de entrega do objeto custodiado, sob cominação de multa.", "A conversão automática em perdas e danos sem oportunidade de entrega.", "A suspensão do processo por 1 ano.", "A realização obrigatória de audiência prévia de justificação."], ans: 1, exp: "Art. 311, III: '...será decretada a ordem de entrega do objeto custodiado, sob cominação de multa.' (Obs.: prisão do depositário infiel é vedada pela Súmula Vinculante 25)." },
+  { id: 23, cat: "incisos", tag: "Inciso III", q: "Segundo a doutrina (Elpídio Donizetti), o contrato de depósito previsto no art. 311, III, do CPC abrange:", opts: ["Apenas o depósito judicial.", "Tanto o depósito voluntário (arts. 627 e 629 do CC) quanto o depósito necessário/legal (art. 647 do CC).", "Apenas bens imóveis.", "Apenas contratos bancários de mútuo.", "Apenas depósitos verbais sem documento."], ans: 1, exp: "A doutrina abrange depósitos voluntários e necessários/legais de coisa móvel, desde que haja prova documental adequada." },
+  { id: 24, cat: "incisos", tag: "Inciso IV", q: "No art. 311, IV, do CPC, o juiz concede a tutela de evidência quando:", opts: ["O réu concorda expressamente com o pedido em acordo.", "A petição inicial vem instruída com prova documental suficiente dos fatos constitutivos do direito do autor, e o réu não opõe prova capaz de gerar dúvida razoável.", "O autor não possui documentos, mas arrola 3 testemunhas.", "Há súmula vinculante, mesmo antes da citação do réu.", "Há perigo de perecimento do bem."], ans: 1, exp: "Art. 311, IV: prova documental suficiente dos fatos constitutivos do autor + ausência de contraprova do réu capaz de gerar dúvida razoável (exige contraditório)." },
+  { id: 25, cat: "incisos", tag: "Inciso IV", q: "É cabível a concessão liminar (inaudita altera parte) da tutela de evidência com fundamento no inciso IV do art. 311?", opts: ["Sim, sempre que o documento for público.", "Não, pois o inciso IV exige que se dê oportunidade ao réu para opor (ou não) prova capaz de gerar dúvida razoável.", "Sim, se o valor da causa for inferior a 40 salários mínimos.", "Sim, por analogia ao inciso II.", "Apenas em ações possessórias."], ans: 1, exp: "O parágrafo único do art. 311 restringe a decisão liminar aos incisos II e III. No inciso IV é indispensável aguardar a manifestação do réu." },
+  { id: 26, cat: "incisos", tag: "Art. 9º CPC", q: "O art. 9º do CPC consagra a proibição de decisão surpresa sem prévia oitiva da parte. Qual dispositivo excepciona expressamente essa regra para a tutela de evidência?", opts: ["Art. 9º, parágrafo único, I.", "Art. 9º, parágrafo único, II (que remete ao art. 311, incisos II e III).", "Art. 10, caput.", "Art. 303, § 1º.", "Art. 489, § 1º."], ans: 1, exp: "Art. 9º, parágrafo único, II: excepciona o contraditório prévio nas hipóteses de tutela da evidência previstas no art. 311, incisos II e III." },
+  { id: 27, cat: "incisos", tag: "Inciso II vs IV", q: "Qual a diferença prática fundamental entre os incisos II e IV do art. 311 do CPC?", opts: ["O inciso II não exige prova documental.", "O inciso II exige prova documental + precedente obrigatório (e admite liminar); o inciso IV não exige precedente obrigatório, mas exige prova documental suficiente sem contraprova do réu após o contraditório (não admite liminar).", "O inciso IV admite liminar e o inciso II não.", "Ambos exigem periculum in mora.", "Ambos são exclusivos de ações de família."], ans: 1, exp: "No inciso II, o precedente qualificado autoriza a liminar; no inciso IV, como não há precedente obrigatório listado, aguarda-se a defesa do réu." },
+
+  // BLOCO 3: JURISPRUDÊNCIA & ENUNCIADOS (28 a 38)
+  { id: 28, cat: "juris", tag: "STJ / CJF", q: "Conforme julgado do STJ (2022 — AgInt na TutPrv no AREsp 2.034.826/MT) e o Enunciado 47 do CJF, para concessão da tutela de evidência do art. 311, I, exige-se:", opts: ["Apenas a demonstração de propósito protelatório do réu.", "Cumulativamente o abuso/propósito protelatório do réu E a verossimilhança/probabilidade do direito alegado pelo autor.", "Apenas a revelia do réu.", "Apenas caução em dinheiro.", "Apenas declaração do advogado do autor."], ans: 1, exp: "O STJ firmou que não basta o abuso/protelação do réu; é imprescindível também a verossimilhança do direito alegado pelo autor." },
+  { id: 29, cat: "juris", tag: "Enunciado 48 CJF", q: "Segundo o Enunciado 48 da I Jornada de Direito Processual Civil do CJF, a tutela de evidência do art. 311, II, também é admissível quando a tese jurídica estiver firmada em:", opts: ["Sentença de primeiro grau da mesma comarca.", "Repercussão Geral do STF, Incidente de Assunção de Competência (IAC) ou súmulas dos Tribunais Superiores (STJ/STF).", "Parecer do Ministério Público estadual.", "Doutrina minoritária.", "Acórdão ainda não publicado de turma recursal."], ans: 1, exp: "O Enunciado 48/CJF amplia a leitura do art. 311, II para abranger teses em Repercussão Geral, IAC e súmulas do STJ e do STF." },
+  { id: 30, cat: "juris", tag: "Enunciado 30 ENFAM", q: "De acordo com o Enunciado 30 da ENFAM, é possível conceder tutela de evidência liminar (art. 311, II) com base em tese firmada pelo STF em:", opts: ["Apenas habeas corpus individual.", "Controle concentrado de constitucionalidade (ADI, ADC, ADPF).", "Apenas decisões monocráticas sem repercussão.", "Conflito de atribuições administrativas.", "Decisão de juiz eleitoral."], ans: 1, exp: "Enunciado 30 da ENFAM: aplica-se o art. 311, II às orientações firmadas pelo STF em sede de controle concentrado de constitucionalidade." },
+  { id: 31, cat: "juris", tag: "Enunciado 31 ENFAM", q: "Segundo o Enunciado 31 da ENFAM, a concessão da tutela da evidência do art. 311, II, do CPC:", opts: ["Depende obrigatoriamente do trânsito em julgado do acórdão paradigma.", "Independe do trânsito em julgado do acórdão paradigma.", "Só vale após 2 anos da publicação da súmula.", "Exige homologação pelo Senado Federal.", "Só se aplica a processos posteriores a 2020."], ans: 1, exp: "Enunciado 31 da ENFAM: a concessão da tutela da evidência prevista no art. 311, II, independe do trânsito em julgado do acórdão paradigma." },
+  { id: 32, cat: "juris", tag: "TJRJ / Inciso IV", q: "Conforme julgado do TJRJ citado na aula sobre o art. 311, IV, se a petição inicial não integralizar documentalmente a relação jurídica alegada:", opts: ["O juiz deve conceder a tutela liminarmente mesmo assim.", "A tutela de evidência não pode ser concedida, ainda que o réu não apresente contraprova robusta.", "O réu é condenado por litigância de má-fé.", "O processo é convertido em ação monitória de ofício.", "Aplica-se o art. 304 imediatamente."], ans: 1, exp: "No inciso IV, a inicial precisa trazer prova documental suficiente dos fatos constitutivos do direito do autor; se a própria relação jurídica não foi demonstrada documentalmente, não cabe a tutela." },
+  { id: 33, cat: "juris", tag: "TJMG / Levantamento", q: "Em precedente do TJMG citado na aula, admitiu-se a tutela de evidência para:", opts: ["Decretar falência sem título.", "Levantar valores bloqueados/depositados em juízo referentes à parcela incontroversa do débito.", "Dispensar o preparo de apelação.", "Substituir ação rescisória após 2 anos.", "Anular contrato verbal sem testemunhas."], ans: 1, exp: "Quando o devedor deposita o valor incontroverso, o direito do credor àquela quantia é evidente, justificando o levantamento via tutela de evidência." },
+  { id: 34, cat: "juris", tag: "Recurso Cabível", q: "Qual é o recurso cabível contra decisão interlocutória proferida em 1º grau que concede ou indefere a tutela provisória de evidência?", opts: ["Apelação imediata.", "Agravo de Instrumento (art. 1.015, I, do CPC).", "Recurso Ordinário Constitucional.", "Embargos de Divergência.", "Não cabe recurso, pois é irrecorrível."], ans: 1, exp: "Art. 1.015, I, do CPC: cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre tutelas provisórias (o que abrange urgência e evidência)." },
+  { id: 35, cat: "juris", tag: "Fazenda Pública", q: "A concessão de tutela de evidência liminar contra a Fazenda Pública encontra limitações legais (ex.: vedação a pagamento de vantagens funcionais antes do trânsito em julgado — Lei 9.494/97 e ADC 4/STF)?", opts: ["Não, o art. 311 revogou todas as restrições contra o Poder Público.", "Sim, aplicam-se à tutela provisória contra a Fazenda Pública as restrições legais específicas reconhecidas pela jurisprudência do STF (ressalvada a inconstitucionalidade do art. 7º, § 2º, da Lei 12.016/2009 na ADI 4296).", "Sim, porque a Fazenda Pública nunca pode sofrer tutela provisória de espécie alguma.", "Apenas nos municípios com menos de 50 mil habitantes.", "Apenas em ações possessórias."], ans: 1, exp: "A doutrina (Donizetti) aponta a incidência das restrições legais às liminares contra a Fazenda Pública (Leis 8.437/92 e 9.494/97, ADC 4/STF), observando-se a ADI 4296 quanto ao MS." },
+  { id: 36, cat: "juris", tag: "STJ / Súmula 735", q: "Em regra, cabe Recurso Especial ao STJ contra acórdão que mantém ou revoga tutela provisória?", opts: ["Sim, livremente sobre o mérito da liminar.", "Não, em regra aplica-se por analogia a Súmula 735 do STF ('Não cabe recurso extraordinário contra acórdão que defere medida liminar'), salvo violação direta à norma processual ou requisito legal.", "Sim, se o valor da causa superar 60 salários mínimos.", "Apenas se houver agravo retido.", "Sempre, com efeito suspensivo automático."], ans: 1, exp: "Por se tratar de juízo precário (cognição sumária), aplica-se por analogia a Súmula 735/STF, salvo ofensa direta à legislação federal disciplinadora da tutela." },
+  { id: 37, cat: "juris", tag: "IAC / Art. 947", q: "Por que o Enunciado 48 do CJF inclui o Incidente de Assunção de Competência (IAC — art. 947) ao lado dos casos repetitivos no art. 311, II?", opts: ["Porque o IAC não tem força vinculante.", "Porque o acórdão em IAC também possui eficácia vinculante obrigatória (art. 927, III, do CPC) sobre relevante questão de direito.", "Porque o IAC só julga fatos controvertidos.", "Porque o IAC substitui a contestação.", "Porque o IAC só existe no Juizado Especial."], ans: 1, exp: "Embora o art. 928 mencione apenas IRDR e repetitivos como 'casos repetitivos', o IAC também gera precedente vinculante pelo art. 927, III." },
+  { id: 38, cat: "juris", tag: "Responsabilidade", q: "Se uma tutela de evidência satisfativa concedida ao autor for posteriormente revogada na sentença de improcedência, aplica-se a responsabilidade por danos processuais (art. 302)?", opts: ["Não, o art. 302 só vale para cautelares.", "Sim, segundo a doutrina e a sistemática do CPC (art. 302 por extensão às tutelas provisórias / risco-proveito), quem executa provisoriamente assume o risco da reversão.", "Apenas se o advogado atuar com dolo penal.", "Nunca, porque havia evidência inicial.", "Apenas se o réu for a União."], ans: 1, exp: "A execução de provimento provisório sujeita o beneficiário à reparação de prejuízos caso a decisão não seja confirmada ao final." },
+
+  // BLOCO 4: PRÁTICA, ROL NÃO EXAUSTIVO & DIVÓRCIO LIMINAR (39 a 50)
+  { id: 39, cat: "pratica", tag: "Rol do Art. 311", q: "O rol das hipóteses de tutela de evidência previstas no art. 311 do CPC é:", opts: ["Taxativo (numerus clausus), não admitindo outras hipóteses no CPC.", "Exemplificativo / não exaustivo, existindo outras hipóteses no próprio CPC, como o mandado monitório do art. 701.", "Válido apenas para o rito sumário.", "Aplicável apenas ao processo de execução.", "Restrito a direitos reais imobiliários."], ans: 1, exp: "O próprio art. 701 do CPC (ação monitória) prevê expressamente hipótese de tutela da evidência fora do art. 311." },
+  { id: 40, cat: "pratica", tag: "Ação Monitória", q: "Na ação monitória (art. 701 do CPC), sendo evidente o direito do autor, o juiz expede mandado de pagamento/entrega/fazer com prazo de cumprimento de:", opts: ["5 dias, com honorários de 10%.", "15 dias, com pagamento de honorários advocatícios de 5% do valor atribuído à causa (e isenção de custas se cumprido no prazo).", "30 dias, sem honorários.", "10 dias, com multa de 20%.", "48 horas."], ans: 1, exp: "Art. 701, caput e § 1º, do CPC: prazo de 15 dias, honorários de 5% do valor da causa e isenção de custas se o réu cumprir no prazo." },
+  { id: 41, cat: "pratica", tag: "Inventário", q: "Em processo de inventário, conforme julgado analisado na aula, em qual situação o juiz pode antecipar a fruição/uso de bem da herança com base na tutela de evidência?", opts: ["Quando um herdeiro provar urgência médica, ainda que todos os demais se oponham.", "Quando não houver controvérsia ou oposição dos demais herdeiros, reservando-se a propriedade definitiva para a partilha.", "Somente após o pagamento integral do ITCMD e registro formal.", "Apenas para bens móveis sem valor econômico.", "Nunca, pois inventário não admite tutela provisória."], ans: 1, exp: "Ausente controvérsia ou oposição entre os herdeiros, a fruição antecipada do bem encontra respaldo na evidência, aguardando a partilha final." },
+  { id: 42, cat: "pratica", tag: "Divórcio", q: "Na dogmática civil-constitucional atual, o divórcio é classificado como:", opts: ["Direito condicionado à prova de culpa do outro cônjuge.", "Direito potestativo incondicionado, gerando estado de sujeição à parte contrária.", "Ato bilateral que depende sempre da concordância do cônjuge réu.", "Medida cabível apenas após 2 anos de separação judicial.", "Procedimento exclusivo de jurisdição voluntária sem citação."], ans: 1, exp: "Desde a EC 66/2010, o divórcio é direito potestativo incondicionado: basta a vontade de um dos cônjuges, sem discussão de culpa ou prazos." },
+  { id: 43, cat: "pratica", tag: "Divórcio Liminar", q: "Qual enunciado do Instituto Brasileiro de Direito de Família (IBDFAM) admite, excepcionalmente, a concessão do divórcio liminar?", opts: ["Enunciado 10 do IBDFAM.", "Enunciado 46 do IBDFAM.", "Enunciado 100 do IBDFAM.", "Enunciado 1 do IBDFAM.", "Não existe enunciado do IBDFAM sobre o tema."], ans: 1, exp: "Conforme citado na aula, o Enunciado 46 do IBDFAM admite excepcionalmente o divórcio liminar, especialmente quando há dificuldade para citar o outro cônjuge." },
+  { id: 44, cat: "pratica", tag: "Divórcio Liminar", q: "Qual é o principal argumento da corrente FAVORÁVEL ao divórcio liminar (decidido sem ouvir previamente o outro cônjuge)?", opts: ["Reduzir as custas cartorárias.", "Proteger os direitos da personalidade, a dignidade da pessoa humana e a liberdade de alterar o estado civil diante de direito potestativo evidente (sobretudo havendo dificuldade de citação).", "Impedir a partilha de bens.", "Afastar a fixação de alimentos aos filhos.", "Evitar o pagamento de honorários advocatícios."], ans: 1, exp: "A corrente favorável (Enunciado 46/IBDFAM; decisões do TJRJ/2024 e TJMG) valoriza a dignidade humana e a natureza potestativa do divórcio." },
+  { id: 45, cat: "pratica", tag: "Divórcio Liminar", q: "Qual é o principal obstáculo apontado pela corrente CONTRÁRIA ao divórcio liminar inaudita altera parte?", opts: ["A exigência constitucional de 1 ano de casamento.", "A violação ao contraditório prévio (art. 9º do CPC) e o fato de o art. 311, parágrafo único, só autorizar liminar nos incisos II e III.", "A necessidade de culpa grave comprovada.", "A incompetência da Vara de Família.", "A vedação de divórcio litigioso no Brasil."], ans: 1, exp: "A corrente restritiva sustenta que alterar o estado civil de quem sequer foi citado viola o art. 9º do CPC e extrapola as hipóteses taxativas de liminar do art. 311, parágrafo único." },
+  { id: 46, cat: "pratica", tag: "Divórcio Liminar", q: "Na ação de divórcio em que se requer o divórcio liminar, como costuma ser tratado o restante dos pedidos (partilha de bens, guarda, alimentos)?", opts: ["São todos julgados liminarmente sem provas.", "São extintos sem resolução do mérito.", "Prosseguem normalmente no processo com contraditório e instrução, após o julgamento antecipado/liminar apenas do vínculo matrimonial.", "São remetidos para a Justiça Federal.", "Dependem de arbitragem obrigatória."], ans: 2, exp: "Mesmo quando deferido o divórcio antecipadamente/liminarmente, as demais questões (alimentos, guarda, partilha) seguem o trâmite regular sob contraditório." },
+  { id: 47, cat: "pratica", tag: "Julgamento Parcial", q: "Após a contestação, se parte dos pedidos tornar-se incontroversa ou dispensar novas provas, qual técnica processual definitiva (em vez de mera tutela provisória) pode o juiz adotar?", opts: ["Tutela cautelar antecedente.", "Julgamento antecipado parcial do mérito (art. 356 do CPC), apto à coisa julgada material.", "Extinção do processo pelo art. 485.", "Suspensão convencional por 6 meses.", "Embargos à execução."], ans: 1, exp: "Art. 356 do CPC: quando um dos pedidos ou parcela dele mostrar-se incontroverso ou pronto para julgamento, o juiz decide parcialmente o mérito em caráter definitivo (recorrível por agravo)." },
+  { id: 48, cat: "pratica", tag: "Depósito / Multa", q: "Em ação reipersecutória de bem móvel dado em depósito (art. 311, III), além da ordem de entrega, o juiz fixa:", opts: ["Prisão civil do depositário por até 3 meses.", "Multa coercitiva (astreintes) para compelir ao cumprimento da entrega.", "Perda automática dos direitos políticos do réu.", "Honorários de 20% na liminar.", "Conversão em execução fiscal."], ans: 1, exp: "Art. 311, III, parte final: '...caso em que será decretada a ordem de entrega do objeto custodiado, sob cominação de multa.'" },
+  { id: 49, cat: "pratica", tag: "Prova Documental", q: "Se o autor requerer tutela de evidência do art. 311, II, mas os fatos dependerem de prova testemunhal ou pericial para serem demonstrados:", opts: ["O juiz deve deferir a liminar e ouvir a testemunha depois.", "Não cabe a tutela de evidência do inciso II, pois este exige expressamente que as alegações de fato possam ser comprovadas apenas documentalmente.", "Converte-se automaticamente em inciso III.", "Deferir-se-á com base no art. 355.", "Dispensa-se a prova documental se houver tese em IRDR."], ans: 1, exp: "Art. 311, II exige cumulativamente que as alegações de fato possam ser comprovadas apenas documentalmente e que haja tese em repetitivos ou súmula vinculante." },
+  { id: 50, cat: "pratica", tag: "Síntese", q: "Assinale a alternativa inteiramente CORRETA sobre o regime da tutela provisória de evidência no CPC/2015:", opts: ["Exige urgência contemporânea e pode ser requerida de forma antecedente, estabilizando-se em 2 anos.", "Independe de periculum in mora, é sempre incidental e satisfativa, e só admite decisão liminar inaudita altera parte nos incisos II e III do art. 311.", "Admite liminar em todos os incisos do art. 311, bastando 51% de probabilidade do direito.", "Tem natureza exclusivamente cautelar e não comporta agravo de instrumento.", "Só pode ser concedida após o trânsito em julgado da sentença."], ans: 1, exp: "Síntese perfeita do art. 311 e do art. 9º, parágrafo único, II, do CPC: dispensa urgência, é sempre incidental e satisfativa, e só admite liminar sem oitiva do réu nos incisos II e III." }
+];
+
+const letters = ["A", "B", "C", "D", "E"];
+const state = {}; // id -> chosen index
+let activeFilter = "all";
+
+const quizContainer = document.getElementById("quiz-container");
+const scoreOkEl = document.getElementById("score-ok");
+const scoreErrEl = document.getElementById("score-err");
+const scorePctEl = document.getElementById("score-pct");
+const scoreAnsEl = document.getElementById("score-answered");
+
+function updateScore() {
+  const totalAns = Object.keys(state).length;
+  let ok = 0, err = 0;
+  for (const [id, choice] of Object.entries(state)) {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (choice === q.ans) ok++; else err++;
+  }
+  scoreOkEl.textContent = ok;
+  scoreErrEl.textContent = err;
+  scoreAnsEl.textContent = `${totalAns}/50`;
+  scorePctEl.textContent = totalAns ? `${Math.round((ok / totalAns) * 100)}%` : "0%";
+}
+
+function renderQuiz() {
+  quizContainer.innerHTML = "";
+  const filtered = QUESTIONS.filter(q => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "wrong") return state[q.id] !== undefined && state[q.id] !== q.ans;
+    return q.cat === activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    quizContainer.innerHTML = `<div class="callout callout-blue"><div class="callout-title">Nenhuma questão neste filtro</div><p style="margin:0;">Nenhuma questão corresponde ao filtro selecionado no momento.</p></div>`;
+    return;
+  }
+
+  filtered.forEach(q => {
+    const chosen = state[q.id];
+    const isAnswered = chosen !== undefined;
+    const card = document.createElement("div");
+    card.className = "q-card" + (isAnswered ? (chosen === q.ans ? " answered-ok" : " answered-err") : "");
+
+    const optsHtml = q.opts.map((opt, idx) => {
+      let cls = "q-opt";
+      if (isAnswered) {
+        if (idx === q.ans) cls += " correct";
+        else if (idx === chosen) cls += " wrong";
+      }
+      return `<button class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? "disabled" : ""}>
+        <span class="opt-letter">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">QUESTÃO ${String(q.id).padStart(2, "0")}</span>
+        <span class="q-tag">${q.tag}</span>
+      </div>
+      <div class="q-stem">${q.q}</div>
+      <div class="q-opts">${optsHtml}</div>
+      <div class="q-feedback ${isAnswered ? "show" : ""}">
+        <strong>Gabarito: ${letters[q.ans]}</strong> — ${q.exp}
+      </div>
+    `;
+    quizContainer.appendChild(card);
+  });
+
+  quizContainer.querySelectorAll(".q-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.qid);
+      const idx = Number(btn.dataset.idx);
+      state[qid] = idx;
+      updateScore();
+      renderQuiz();
+    });
+  });
+}
+
+document.querySelectorAll(".btn-filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn-filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderQuiz();
+  });
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  for (const k of Object.keys(state)) delete state[k];
+  updateScore();
+  renderQuiz();
+});
+
+// Barra de progresso e active link no TOC
+window.addEventListener("scroll", () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  document.getElementById("read-progress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+  const sections = document.querySelectorAll("section.section-card");
+  let currentId = "";
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 160) currentId = sec.id;
+  });
+  document.querySelectorAll("#toc a").forEach(a => {
+    a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+  });
+});
+
+renderQuiz();
+updateScore();
+</script>
+</body>
+</html>
