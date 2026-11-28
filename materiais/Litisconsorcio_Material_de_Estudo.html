@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material de Estudo — Litisconsórcio no Processo Civil</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-subtle: #eff6ff;
+      --secondary: #0f172a;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge-container {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    nav.toc h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav.toc ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.5rem;
+    }
+
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      display: block;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav.toc a:hover {
+      background: var(--primary-subtle);
+      color: var(--primary);
+    }
+
+    section.topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    section.topic-card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-subtle);
+    }
+
+    section.topic-card h3 {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--secondary);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary-light);
+      background-color: var(--primary-subtle);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout-warning {
+      border-left-color: var(--accent);
+      background-color: #fffbeb;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .code-term {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #e2e8f0;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* Questões */
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      background: #ffffff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .question-text {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    .options {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .options li {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .options li:hover {
+      background: #f1f5f9;
+    }
+
+    .options li.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-subtle);
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .answer-box strong {
+      color: var(--success);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      nav.toc ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+
+  <header>
+    <h1>Teoria Geral do Processo: Litisconsórcio</h1>
+    <p>Guia Completo, Sintético e Conectado — Código de Processo Civil (Arts. 113 a 118, 55, 229, 345 e 1.005) e Doutrina Integrada</p>
+    <div class="badge-container">
+      <span class="badge">4º Período — Direito</span>
+      <span class="badge">Aula de 06/11/2026</span>
+      <span class="badge">CPC/2015</span>
+      <span class="badge">50 Questões Inéditas & Comentadas</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <nav class="toc">
+      <h2>Índice Rápido do Conteúdo</h2>
+      <ul>
+        <li><a href="#t1">1. Conceito e Cumulação Subjetiva</a></li>
+        <li><a href="#t2">2. Hipóteses Legais de Formação (Art. 113)</a></li>
+        <li><a href="#t3">3. Litisconsórcio Multitudinário</a></li>
+        <li><a href="#t4">4. Matriz das Classificações Essenciais</a></li>
+        <li><a href="#t5">5. Ausência de Citação e Eficácia (Art. 115)</a></li>
+        <li><a href="#t6">6. Autonomia e Atuação (Arts. 117 e 118)</a></li>
+        <li><a href="#t7">7. Regras Processuais Especiais e Súmulas</a></li>
+        <li><a href="#t8">8. Conexões com Outros Institutos</a></li>
+        <li><a href="#questoes">9. Bateria de Fixação (50 Questões)</a></li>
+      </ul>
+    </nav>
+
+    <!-- Tópico 1 -->
+    <section id="t1" class="topic-card">
+      <h2>1. Conceito e Cumulação Subjetiva</h2>
+      <p>O <strong>litisconsórcio</strong> caracteriza-se pela pluralidade de sujeitos integrando um mesmo polo da relação processual (ou ambos os polos). Trata-se de uma modalidade de <em>cumulação subjetiva</em> de lides ou de demandas.</p>
+      
+      <div class="callout">
+        <div class="callout-title">Distinção Fundamental: Parte vs. Terceiro</div>
+        <p>O <strong>litisconsorte é parte</strong> originária ou integrada no processo. O <strong>terceiro</strong> é quem não compõe a relação jurídica processual. A <em>intervenção de terceiro</em> constitui o procedimento pelo qual um sujeito alheio à lide inicial passa a participar do feito (podendo converter-se em litisconsorte, assistente ou interveniente autônomo).</p>
+      </div>
+    </section>
+
+    <!-- Tópico 2 -->
+    <section id="t2" class="topic-card">
+      <h2>2. Hipóteses Legais de Formação do Litisconsórcio Facultativo (Art. 113)</h2>
+      <p>Nos termos do <span class="code-term">Art. 113 do CPC</span>, duas ou mais pessoas podem litigar no mesmo processo, em conjunto, ativa ou passivamente, quando ocorrer pelo menos uma das seguintes situações:</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Inciso</th>
+              <th>Vínculo Legal</th>
+              <th>Identificação Prática</th>
+              <th>Exemplo Didático</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I</strong></td>
+              <td><strong>Comunhão de direitos ou de obrigações</strong></td>
+              <td>Há compartilhamento direto da relação jurídica material litigiosa.</td>
+              <td>Condôminos defendendo conjuntamente o condomínio; credor cobrando codevedores solidários.</td>
+            </tr>
+            <tr>
+              <td><strong>II</strong></td>
+              <td><strong>Conexão pelo pedido ou pela causa de pedir</strong></td>
+              <td>Identidade entre os pedidos formulados ou entre os fatos e fundamentos jurídicos.</td>
+              <td>Vários passageiros acionando a transportadora requerendo indenização pelo mesmo acidente rodoviário.</td>
+            </tr>
+            <tr>
+              <td><strong>III</strong></td>
+              <td><strong>Afinidade de questões por um ponto comum de fato ou de direito</strong></td>
+              <td>Não há identidade exata de pedidos ou causa de pedir, mas há um ponto fático ou jurídico comum relevante.</td>
+              <td>Proprietários vizinhos pleiteando danos decorrentes de uma invasão simultânea de resíduos fabris.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Atenção Técnica: Conexão vs. Afinidade</div>
+        <p>Conexão (<span class="code-term">Art. 113, II</span> e <span class="code-term">Art. 55</span>) exige comunhão no pedido ou na causa de pedir. Afinidade (<span class="code-term">Art. 113, III</span>) exige apenas entrelaçamento por ponto comum de fato ou de direito (vínculo mais tênue, próprio do litisconsórcio impróprio).</p>
+      </div>
+    </section>
+
+    <!-- Tópico 3 -->
+    <section id="t3" class="topic-card">
+      <h2>3. Litisconsórcio Facultativo Multitudinário (§§ 1º e 2º do Art. 113)</h2>
+      <p>Quando o número excessivo de litigantes puder inviabilizar o andamento regular da marcha processual, o juiz possui autorização legal para intervir:</p>
+      <ul>
+        <li><strong>Hipóteses de Limitação Judicial (<span class="code-term">Art. 113, § 1º</span>):</strong>
+          <ol>
+            <li>Comprometer a rápida solução do litígio;</li>
+            <li>Dificultar a defesa do réu; ou</li>
+            <li>Dificultar o cumprimento da sentença.</li>
+          </ol>
+        </li>
+        <li><strong>Fases de Aplicação:</strong> Pode ser determinado na fase de conhecimento, na liquidação de sentença ou na execução.</li>
+        <li><strong>Efeito Processual do Requerimento (<span class="code-term">Art. 113, § 2º</span>):</strong> O requerimento de limitação feito pelas partes <strong>interrompe</strong> (zera a contagem) o prazo para manifestação ou resposta. O prazo recomeça integralmente a partir da intimação da decisão judicial que apreciar o pedido.</li>
+      </ul>
+    </section>
+
+    <!-- Tópico 4 -->
+    <section id="t4" class="topic-card">
+      <h2>4. Matriz das Classificações Essenciais</h2>
+      <p>As classificações do litisconsórcio decorrem de critérios distintos e combinam-se na análise do caso concreto:</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>Classificação</th>
+              <th>Definição Operacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="3"><strong>1. Quanto ao Polo Processual</strong></td>
+              <td><strong>Ativo</strong></td>
+              <td>Pluralidade de autores promovendo a ação.</td>
+            </tr>
+            <tr>
+              <td><strong>Passivo</strong></td>
+              <td>Pluralidade de réus demandados na ação.</td>
+            </tr>
+            <tr>
+              <td><strong>Misto</strong></td>
+              <td>Múltiplos autores litigando contra múltiplos réus.</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>2. Quanto ao Momento de Formação</strong></td>
+              <td><strong>Originário / Inicial</strong></td>
+              <td>Constituído desde a petição inicial.</td>
+            </tr>
+            <tr>
+              <td><strong>Ulterior / Incidental</strong></td>
+              <td>Formado no curso do processo (sucessão processual, conexão, intervenção).</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>3. Quanto à Obrigatoriedade</strong></td>
+              <td><strong>Facultativo</strong></td>
+              <td>A reunião é admitida por conveniência e economia, mas não imposta.</td>
+            </tr>
+            <tr>
+              <td><strong>Necessário (<span class="code-term">Art. 114</span>)</strong></td>
+              <td>A presença de todos é obrigatória por expressa disposição da lei ou pela incindibilidade da relação jurídica material.</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>4. Quanto à Uniformidade da Decisão</strong></td>
+              <td><strong>Simples / Comum</strong></td>
+              <td>A sentença pode ser diferente para cada um dos litisconsortes (procedência para um, improcedência para outro).</td>
+            </tr>
+            <tr>
+              <td><strong>Unitário (<span class="code-term">Art. 116</span>)</strong></td>
+              <td>A decisão de mérito tem que ser obrigatoriamente idêntica para todos os litisconsortes devido à natureza indivisível da relação.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">A Regra de Ouro da Doutrina: Necessário ≠ Unitário</div>
+        <p><em>Necessário</em> refere-se à <strong>obrigatoriedade de formação</strong> da relação processual (quem deve estar no processo). <em>Unitário</em> refere-se ao <strong>resultado do julgamento</strong> (se o provimento final deve ser uniforme ou cindível). Existem 4 combinações possíveis:</p>
+        <ul>
+          <li><strong>Necessário e Unitário:</strong> Anulação de casamento proposta pelo MP contra os cônjuges; ação de dissolução de sociedade entre todos os sócios.</li>
+          <li><strong>Necessário e Simples:</strong> Ação de usucapião (citação obrigatória de todos os confinantes e proprietário registral, mas o resultado pode reconhecer posse sobre frações distintas).</li>
+          <li><strong>Facultativo e Unitário:</strong> Condôminos que demandam a anulação de deliberação de assembleia condominial (o condômino não é obrigado a litigar com os outros, mas se a assembleia for anulada, o resultado é uniforme para todos).</li>
+          <li><strong>Facultativo e Simples:</strong> Vítimas de acidente de trânsito cobrando indenização pessoal da mesma transportadora (podem litigar juntas por conexão, e cada uma receberá valor condizente com seus danos específicos).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tópico 5 -->
+    <section id="t5" class="topic-card">
+      <h2>5. Ausência de Citação e Eficácia da Decisão (Art. 115)</h2>
+      <p>A falta de citação de quem deveria obrigatoriamente figurar como litisconsorte gera consequências graves e diferenciadas:</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Natureza do Litisconsórcio Omitido</th>
+              <th>Efeito Processual sobre a Sentença (<span class="code-term">Art. 115</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Necessário e Unitário</strong></td>
+              <td>A sentença será <strong>NULA</strong> para todos (inclusive para quem participou do processo).</td>
+            </tr>
+            <tr>
+              <td><strong>Necessário e Simples</strong></td>
+              <td>A sentença será <strong>INEFICAZ apenas em relação aos que não foram citados</strong> (produz efeitos válidos para os participantes).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Providência Judicial Obrigatória (<span class="code-term">Art. 115, Parágrafo Único</span>)</div>
+        <p>No litisconsórcio passivo necessário, constatada a omissão, o juiz não extingue o feito de plano: ele <strong>determina ao autor que requeira a citação</strong> de todos os litisconsortes necessários no prazo assinalado, sob pena de extinção do processo sem resolução do mérito (<span class="code-term">Art. 485, IV</span>).</p>
+      </div>
+    </section>
+
+    <!-- Tópico 6 -->
+    <section id="t6" class="topic-card">
+      <h2>6. Regime de Autonomia e Atuação (Arts. 117 e 118)</h2>
+      <p>O CPC estabelece regras claras sobre o impacto da conduta de um litisconsorte sobre os demais:</p>
+      <ul>
+        <li><strong>Regra Geral da Autonomia (<span class="code-term">Art. 117, 1ª parte</span>):</strong> Os litisconsortes serão considerados, em suas relações com a parte contrária, como litigantes distintos. Os atos e as omissões de um não prejudicam nem beneficiam os outros.</li>
+        <li><strong>Exceção no Litisconsórcio Unitário (<span class="code-term">Art. 117, 2ª parte</span>):</strong> Os atos benéficos de um litisconsorte aproveitam aos demais, mas os atos desfavoráveis ou omissões <strong>nunca prejudicam</strong> os outros litisconsortes.</li>
+        <li><strong>Direito de Andamento e Intimação Plena (<span class="code-term">Art. 118</span>):</strong> Cada um dos litisconsortes tem o direito irrenunciável de impulsionar o andamento do processo, e <strong>todos</strong> devem ser formalmente intimados dos atos processuais praticados.</li>
+      </ul>
+    </section>
+
+    <!-- Tópico 7 -->
+    <section id="t7" class="topic-card">
+      <h2>7. Regras Processuais Especiais e Jurisprudência Relevante</h2>
+      
+      <h3>Prazo em Dobro (<span class="code-term">Art. 229 do CPC</span>)</h3>
+      <p>Os litisconsortes que tiverem <em>diferentes procuradores</em>, de <em>escritórios de advocacia distintos</em>, têm prazos contados em dobro para todas as suas manifestações, em qualquer juízo ou tribunal.</p>
+      <ul>
+        <li><strong>Exceção Essencial (<span class="code-term">Art. 229, § 2º</span>):</strong> Não se aplica o benefício do prazo em dobro aos <strong>processos em autos eletrônicos</strong>.</li>
+        <li><strong>Cessação da Prerrogativa (<span class="code-term">Art. 229, § 1º</span>):</strong> Havendo apenas dois réus, se apenas um deles oferecer contestação, cessa a contagem em dobro a partir de então.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Súmulas Pertinentes ao Tema</div>
+        <p><strong>Súmula 641 do STF:</strong> <em>"Não se conta em dobro o prazo para recorrer, quando só um dos litisconsortes haja sucumbido."</em></p>
+        <p><strong>Súmula 631 do STF:</strong> <em>"Extingue-se o processo de mandado de segurança se o impetrante não promove, no prazo assinado, a citação do litisconsorte passivo necessário."</em></p>
+      </div>
+
+      <h3>Extensão de Efeitos Específicos</h3>
+      <ul>
+        <li><strong>Defesa e Revelia (<span class="code-term">Art. 345, I, CPC</span>):</strong> A revelia não induz a presunção de veracidade das alegações fáticas se, havendo pluralidade de réus, algum deles contestar a ação.</li>
+        <li><strong>Efeito Expansivo dos Recursos (<span class="code-term">Art. 1.005, CPC</span>):</strong> O recurso interposto por um dos litisconsortes a todos aproveita, salvo se distintos ou opostos os seus interesses. No litisconsórcio unitário, o recurso sempre aproveita aos demais.</li>
+      </ul>
+    </section>
+
+    <!-- Tópico 8 -->
+    <section id="t8" class="topic-card">
+      <h2>8. Conexões com Outros Institutos do Vault</h2>
+      <p>Para um domínio completo da disciplina de Teoria Geral do Processo, visualize as conexões com as matérias vizinhas:</p>
+      <ul>
+        <li><strong>Conexão de Ações (<span class="code-term">Art. 55 do CPC</span>):</strong> Enquanto a conexão reúne processos que tramitavam em separado para julgamento conjunto (evitando decisões conflitantes), o litisconsórcio une pessoas em uma mesma demanda. Processos conexos não formam automaticamente litisconsórcio.</li>
+        <li><strong>Solidariedade Passiva (Direito Civil Material):</strong> A solidariedade material não torna o litisconsórcio obrigatório. Em regra, o credor tem a faculdade de cobrar a dívida integral de um só, de alguns ou de todos os devedores solidários (<span class="code-term">Art. 275 do Código Civil</span>).</li>
+      </ul>
+    </section>
+
+    <!-- Bateria de Questões -->
+    <section id="questoes" class="topic-card">
+      <h2>9. Bateria de Fixação Ativa: 50 Questões Objetivas</h2>
+      <p>Resolva as 50 questões abaixo desenvolvidas com base estrita no CPC e nas anotações do Vault. Clique nas alternativas para marcar sua resposta e no botão de gabarito para verificar a correção detalhada.</p>
+
+      <div class="quiz-controls">
+        <button class="btn" onclick="toggleAllAnswers()">Revelar Todos os Gabaritos</button>
+        <button class="btn btn-secondary" onclick="hideAllAnswers()">Ocultar Todos os Gabaritos</button>
+        <span style="font-size:0.9rem; color: var(--text-muted);">Total de questões: <strong>50</strong></span>
+      </div>
+
+      <!-- Container das 50 Questões geradas via script e embutidas estruturadas -->
+      <div id="quiz-list"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Material de Estudo — Teoria Geral do Processo (4º Período de Direito) · Criado sob as diretrizes do Projeto de Estudo</p>
+  </footer>
+
+  <script>
+    const questionsData = [
+      {
+        q: "1. O litisconsórcio caracteriza-se fundamentalmente no processo civil como uma:",
+        options: [
+          "A) Cumulação objetiva de ações contra réus distintos.",
+          "B) Cumulação subjetiva decorrente da pluralidade de partes em um dos polos ou em ambos.",
+          "C) Modalidade exclusiva de intervenção forçada de terceiros.",
+          "D) Exceção ao princípio do contraditório e da ampla defesa."
+        ],
+        correct: 1,
+        comment: "O litisconsórcio é a cumulação subjetiva no processo, consistindo na presença de dois ou mais litigantes no polo ativo, passivo ou em ambos."
+      },
+      {
+        q: "2. Segundo o art. 113, I, do CPC, o litisconsórcio facultativo pode se formar quando:",
+        options: [
+          "A) Houver comunhão de direitos ou de obrigações relativamente à lide.",
+          "B) As partes pertencerem à mesma comarca ou domicílio forense.",
+          "C) O valor da causa ultrapassar sessenta salários mínimos.",
+          "D) Houver expressa convenção de arbitragem entre os litigantes."
+        ],
+        correct: 0,
+        comment: "Art. 113, I, do CPC: 'duas ou mais pessoas podem litigar no mesmo processo quando entre elas houver comunhão de direitos ou de obrigações relativamente à lide'."
+      },
+      {
+        q: "3. Para a formação de litisconsórcio com base no art. 113, II, do CPC, exige-se:",
+        options: [
+          "A) Mera afinidade circunstancial de fatos.",
+          "B) Conexão pelo pedido ou pela causa de pedir.",
+          "C) Indivisibilidade absoluta da relação de direito material.",
+          "D) Incompetência absoluta do juízo para causas isoladas."
+        ],
+        correct: 1,
+        comment: "O inciso II do art. 113 prevê litisconsórcio quando 'os direitos ou as obrigações derivarem do mesmo fundamento de fato ou de direito (conexão pelo pedido ou pela causa de pedir)'."
+      },
+      {
+        q: "4. A afinidade de questões por ponto comum de fato ou de direito está prevista no:",
+        options: [
+          "A) Art. 113, inciso III, do CPC.",
+          "B) Art. 114, parágrafo único, do CPC.",
+          "C) Art. 116 do CPC.",
+          "D) Art. 55 do CPC."
+        ],
+        correct: 0,
+        comment: "O inciso III do art. 113 contempla a hipótese de litisconsórcio por afinidade de questões com base em ponto comum de fato ou de direito."
+      },
+      {
+        q: "5. Sobre a diferença entre conexão e afinidade de questões para fins de litisconsórcio:",
+        options: [
+          "A) São termos estritamente sinônimos no direito processual moderno.",
+          "B) A conexão exige identidade de pedido ou causa de pedir, enquanto a afinidade demanda apenas um ponto comum fático ou jurídico.",
+          "C) A afinidade obriga o litisconsórcio unitário; a conexão, o simples.",
+          "D) A afinidade só pode ocorrer no polo passivo da relação processual."
+        ],
+        correct: 1,
+        comment: "Conexão pressupõe identidade do pedido ou da causa de pedir (art. 55 e 113, II). A afinidade é vínculo mais tênue fundamentado em ponto comum de fato ou de direito (art. 113, III)."
+      },
+      {
+        q: "6. O litisconsórcio facultativo multitudinário ocorre quando:",
+        options: [
+          "A) O número excessivo de litigantes puder comprometer a rápida solução ou dificultar a defesa/cumprimento.",
+          "B) As partes residem em países diferentes.",
+          "C) Há reunião de mais de cinco advogados na mesma causa.",
+          "D) Todos os membros de uma associação ingressam no polo passivo compulsoriamente."
+        ],
+        correct: 0,
+        comment: "Art. 113, § 1º: O juiz poderá limitar o litisconsórcio facultativo quando o número de litigantes comprometer a rápida solução do litígio ou dificultar a defesa ou o cumprimento da sentença."
+      },
+      {
+        q: "7. O juiz pode determinar a limitação do litisconsórcio multitudinário:",
+        options: [
+          "A) Apenas no momento do recebimento da petição inicial.",
+          "B) Na fase de conhecimento, na liquidação de sentença ou na execução.",
+          "C) Exclusivamente se houver prévia concordância unânime das partes.",
+          "D) Somente após a prolação da sentença definitiva de mérito."
+        ],
+        correct: 1,
+        comment: "Nos termos do art. 113, § 1º, a limitação pode ocorrer quanto ao número de litigantes na fase de conhecimento, na liquidação de sentença ou na execução."
+      },
+      {
+        q: "8. Conforme o art. 113, § 2º, do CPC, o requerimento de limitação do litisconsórcio multitudinário:",
+        options: [
+          "A) Suspende o processo por 6 meses ininterruptos.",
+          "B) Interrompe o prazo para manifestação ou resposta, que recomeça da intimação da decisão.",
+          "C) Impõe preclusão consumativa imediata ao réu requerente.",
+          "D) Suspende a prescrição intercorrente sem alterar os prazos recursais."
+        ],
+        correct: 1,
+        comment: "Art. 113, § 2º: 'O requerimento de limitação interrompe o prazo para manifestação ou resposta, que recomeçará da intimação da decisão que o solucionar'."
+      },
+      {
+        q: "9. O litisconsórcio formado por vários autores no polo ativo e um único réu no polo passivo classifica-se como:",
+        options: [
+          "A) Ativo.",
+          "B) Passivo.",
+          "C) Misto.",
+          "D) Recíproco."
+        ],
+        correct: 0,
+        comment: "A pluralidade de partes no polo ativo qualifica o litisconsórcio como ativo."
+      },
+      {
+        q: "10. Quando figuram múltiplos autores litigando contra múltiplos réus, tem-se litisconsórcio:",
+        options: [
+          "A) Ativo.",
+          "B) Passivo.",
+          "C) Misto.",
+          "D) Facultativo necessário."
+        ],
+        correct: 2,
+        comment: "Pluralidade concomitante em ambos os polos (ativo e passivo) constitui litisconsórcio misto."
+      },
+      {
+        q: "11. Quanto ao momento de sua constituição, o litisconsórcio que surge no curso da lide denomina-se:",
+        options: [
+          "A) Originário.",
+          "B) Ulterior ou incidental.",
+          "C) Ordinário.",
+          "D) Subsequente fictício."
+        ],
+        correct: 1,
+        comment: "O litisconsórcio originário surge com a petição inicial; o ulterior (ou incidental) forma-se supervenientemente no curso da relação processual."
+      },
+      {
+        q: "12. O litisconsórcio será necessário (art. 114 do CPC) quando:",
+        options: [
+          "A) O valor da causa for superior a 100 salários mínimos.",
+          "B) Por disposição de lei ou pela natureza da relação jurídica controvertida, a eficácia da sentença depender da citação de todos.",
+          "C) Os litigantes tiverem os mesmos procuradores.",
+          "D) Tratar-se de demanda possessória sobre bem móvel."
+        ],
+        correct: 1,
+        comment: "Art. 114: 'O litisconsórcio será necessário por disposição de lei ou quando, pela natureza da relação jurídica controvertida, a eficácia da sentença depender da citação de todos que devam ser litisconsortes'."
+      },
+      {
+        q: "13. O litisconsórcio será unitário (art. 116 do CPC) quando:",
+        options: [
+          "A) A presença de todos for obrigatória por lei.",
+          "B) Pela natureza da relação jurídica, o juiz tiver de decidir o mérito de modo uniforme para todos os litisconsortes.",
+          "C) Houver apenas um autor e dois réus.",
+          "D) Apenas um advogado representar todos os polos da ação."
+        ],
+        correct: 1,
+        comment: "Art. 116: 'O litisconsórcio será unitário quando, pela natureza da relação jurídica, o juiz tiver de decidir o mérito de modo uniforme para todos os litisconsortes'."
+      },
+      {
+        q: "14. A classificação do litisconsórcio em unitário ou simples diz respeito:",
+        options: [
+          "A) À obrigatoriedade de formação da relação processual.",
+          "B) Ao momento de ingresso dos sujeitos no processo.",
+          "C) Ao teor do resultado final do mérito (se idêntico para todos ou cindível).",
+          "D) À quantidade absoluta de litigantes envolvidos."
+        ],
+        correct: 2,
+        comment: "Unitário x Simples vincula-se ao julgamento do mérito: se deve ser uniforme para todos (unitário) ou se admite soluções distintas entre os litisconsortes (simples)."
+      },
+      {
+        q: "15. A classificação em litisconsórcio necessário ou facultativo responde à seguinte indagação:",
+        options: [
+          "A) O mérito pode ser cindido?",
+          "B) A presença de todos é indispensável para a formação válida e eficaz da relação processual?",
+          "C) O prazo recursal será computado em dobro?",
+          "D) A competência é relativa ou absoluta?"
+        ],
+        correct: 1,
+        comment: "Necessário x Facultativo refere-se à obrigatoriedade (imposta por lei ou pela relação de direito material) de que todos figurem no feito."
+      },
+      {
+        q: "16. A existência de solidariedade passiva entre os devedores em obrigação de direito civil:",
+        options: [
+          "A) Impõe obrigatoriamente a formação de litisconsórcio necessário passivo.",
+          "B) Permite a formação de litisconsórcio facultativo, podendo o credor demandar um, alguns ou todos.",
+          "C) Transforma o litisconsórcio em unitário automático.",
+          "D) Veda qualquer cumulação subjetiva no polo passivo."
+        ],
+        correct: 1,
+        comment: "A solidariedade civil (art. 275, CC) confere ao credor a prerrogativa de exigir a dívida de um, alguns ou de todos os devedores; o litisconsórcio é facultativo."
+      },
+      {
+        q: "17. A ação anulatória de deliberação societária promovida por apenas um dos acionistas em relação aos demais acionistas e à sociedade exemplifica um litisconsórcio:",
+        options: [
+          "A) Necessário e simples.",
+          "B) Facultativo no polo ativo e unitário no resultado da anulação.",
+          "C) Proibido pelo ordenamento jurídico.",
+          "D) Multitudinário ordinário obrigatório."
+        ],
+        correct: 1,
+        comment: "O acionista tem a faculdade de demandar sozinho (facultativo no polo ativo), mas o provimento final (anular ou não a assembleia) produz efeitos uniformes e indivisíveis para todos (unitário)."
+      },
+      {
+        q: "18. Na ação de usucapião, a citação dos confinantes e do proprietário do registro imobiliário constitui hipótese clássica de litisconsórcio:",
+        options: [
+          "A) Necessário e simples.",
+          "B) Facultativo e unitário.",
+          "C) Ativo unitário.",
+          "D) Incidental ulterior voluntário."
+        ],
+        correct: 0,
+        comment: "É necessário por expressa exigência legal/subjetiva da ação de usucapião, mas simples, pois em relação a cada confrontante a procedência ou delimitação da divisa pode ter solução própria."
+      },
+      {
+        q: "19. Se for omitido litisconsorte em hipótese de litisconsórcio necessário-unitário, a sentença proferida será:",
+        options: [
+          "A) Ineficaz apenas perante o litisconsorte omitido.",
+          "B) Nula perante todos os envolvidos na relação processual.",
+          "C) Válida e eficaz com prazo prescricional triplicado.",
+          "D) Convertida em título executivo extrajudicial provisório."
+        ],
+        correct: 1,
+        comment: "Art. 115, I, do CPC: a sentença será nula se a decisão deveria ser uniforme em relação a todos que deveriam ter integrado o processo."
+      },
+      {
+        q: "20. Se for omitido litisconsorte em hipótese de litisconsórcio necessário-simples, a sentença de mérito será:",
+        options: [
+          "A) Absolutamente nula erga omnes.",
+          "B) Ineficaz apenas para os que não foram citados.",
+          "C) Anulável mediante reclamação administrativa.",
+          "D) Rescindível apenas por iniciativa do Ministério Público."
+        ],
+        correct: 1,
+        comment: "Art. 115, II, do CPC: nos demais casos (litisconsórcio necessário não unitário), a sentença é ineficaz apenas em relação àqueles que não foram citados."
+      },
+      {
+        q: "21. Verificando o juiz a falta de citação de litisconsorte passivo necessário, deverá:",
+        options: [
+          "A) Extinguir imediatamente o processo sem resolução do mérito.",
+          "B) Ordenar ao autor que requeira a citação no prazo assinalado, sob pena de extinção.",
+          "C) Suprir de ofício a citação mediante edital compulsório em 24 horas.",
+          "D) Julgar o feito procedente sob reserva de direitos a terceiros."
+        ],
+        correct: 1,
+        comment: "Art. 115, parágrafo único: 'Nos casos de litisconsórcio passivo necessário, o juiz determinará ao autor que requeira a citação de todos que devam ser litisconsortes, dentro do prazo que assinar, sob pena de extinção do processo'."
+      },
+      {
+        q: "22. A Súmula 631 do STF prevê expressamente que se extingue o processo de mandado de segurança se:",
+        options: [
+          "A) O valor da causa não for atribuído na inicial.",
+          "B) O impetrante não promover, no prazo assinado, a citação do litisconsorte passivo necessário.",
+          "C) Houver mais de três autoridades coatoras indicadas.",
+          "D) A autoridade impetrada deixar de prestar informações tempestivas."
+        ],
+        correct: 1,
+        comment: "Súmula 631/STF: 'Extingue-se o processo de mandado de segurança se o impetrante não promove, no prazo assinado, a citação do litisconsorte passivo necessário'."
+      },
+      {
+        q: "23. De acordo com o art. 117 do CPC, a regra geral de conduta dos litisconsortes estabelece que:",
+        options: [
+          "A) Os atos praticados por um litisconsorte sempre vinculam todos os demais de forma absoluta.",
+          "B) Os litisconsortes são considerados litigantes distintos da parte adversa, e os atos e omissões de um não prejudicam nem beneficiam os outros.",
+          "C) A confissão de um réu opera a confissão ficta compulsória de todos os litisconsortes.",
+          "D) Nenhum litisconsorte pode produzir prova sem anuência dos demais."
+        ],
+        correct: 1,
+        comment: "Art. 117, primeira parte: 'Os litisconsortes serão considerados, em suas relações com a parte adversa, como litigantes distintos, exceto no litisconsórcio unitário, caso em que os atos e as omissões de um não prejudicarão os outros, mas os poderão beneficiar'."
+      },
+      {
+        q: "24. No litisconsórcio unitário, quanto aos atos praticados pelos litisconsortes:",
+        options: [
+          "A) Os atos desfavoráveis e as omissões prejudicam a todos.",
+          "B) Os atos benéficos aproveitam aos demais, mas atos desfavoráveis ou omissões não os prejudicam.",
+          "C) É proibido a qualquer deles recorrer individualmente.",
+          "D) Somente o réu mais antigo tem legitimidade para praticar atos válidos."
+        ],
+        correct: 1,
+        comment: "No litisconsórcio unitário, atos favoráveis estendem-se aos litisconsortes, mas comportamentos omissivos ou prejudiciais de um não prejudicam os demais (art. 117)."
+      },
+      {
+        q: "25. Conforme o art. 118 do CPC, quanto ao andamento dos atos processuais:",
+        options: [
+          "A) Cada litisconsorte tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos.",
+          "B) O processo só anda mediante requerimento unânime firmado por todos os advogados.",
+          "C) Apenas o polo ativo pode impulsionar o feito se houver mais de três litisconsortes.",
+          "D) A intimação de um litisconsorte dispensa a intimação dos demais em qualquer hipótese."
+        ],
+        correct: 0,
+        comment: "Art. 118: 'Cada um dos litisconsortes tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos'."
+      },
+      {
+        q: "26. O benefício do prazo em dobro previsto no art. 229 do CPC aplica-se aos litisconsortes que:",
+        options: [
+          "A) Litigarem sob o pálio da gratuidade de justiça.",
+          "B) Tiverem diferentes procuradores, de escritórios de advocacia distintos.",
+          "C) Formarem litisconsórcio multitudinário no polo ativo.",
+          "D) Demandarem em comarcas que não disponham de defensoria pública."
+        ],
+        correct: 1,
+        comment: "Art. 229, caput: 'Os litisconsortes que tiverem diferentes procuradores, de escritórios de advocacia distintos, terão prazos contados em dobro para todas as suas manifestações'."
+      },
+      {
+        q: "27. O benefício do prazo em dobro (art. 229 do CPC) NÃO se aplica:",
+        options: [
+          "A) Quando os litisconsortes forem réus.",
+          "B) Aos processos que tramitam em autos eletrônicos.",
+          "C) Às ações de conhecimento ordinárias.",
+          "D) Aos processos de execução de quantia certa."
+        ],
+        correct: 1,
+        comment: "Art. 229, § 2º: 'Não se aplica o disposto no caput aos processos em autos eletrônicos'."
+      },
+      {
+        q: "28. Em processo físico com dois réus defendidos por advogados de escritórios distintos, se apenas um deles contestar a ação:",
+        options: [
+          "A) O prazo em dobro permanece aplicável indefinidamente.",
+          "B) Cessa a contagem do prazo em dobro a partir de então para os atos subsequentes.",
+          "C) O processo é extinto por carência superveniente.",
+          "D) O autor terá o prazo quadruplicado para impugnar a contestação."
+        ],
+        correct: 1,
+        comment: "Art. 229, § 1º: 'Cessa a contagem do prazo em dobro se, havendo apenas 2 (dois) réus, é oferecida defesa por apenas um deles'."
+      },
+      {
+        q: "29. De acordo com a Súmula 641 do STF:",
+        options: [
+          "A) Não se conta em dobro o prazo para recorrer quando só um dos litisconsortes haja sucumbido.",
+          "B) O prazo recursal é sempre computado em dobro em litisconsórcio unitário passivo.",
+          "C) A falta de citação de cônjuge é nulidade sanável em qualquer fase.",
+          "D) Em execução fiscal, não incide honorários de sucumbência contra litisconsortes."
+        ],
+        correct: 0,
+        comment: "Súmula 641/STF: 'Não se conta em dobro o prazo para recorrer, quando só um dos litisconsortes haja sucumbido'."
+      },
+      {
+        q: "30. Nos termos do art. 345, I, do CPC, a revelia de um dos litisconsortes:",
+        options: [
+          "A) Produz confissão ficta e presunção absoluta de veracidade contra todos.",
+          "B) Não produz o efeito da presunção de veracidade das alegações de fato se outro litisconsorte contestar a ação.",
+          "C) Anula os atos postulatórios praticados pelo litisconsorte diligente.",
+          "D) Obriga a citação de curador especial para todos os litisconsortes."
+        ],
+        correct: 1,
+        comment: "Art. 345, I: a presunção de veracidade da revelia não ocorre se, havendo pluralidade de réus, algum deles contestar a ação relativamente aos fatos comuns."
+      },
+      {
+        q: "31. Pelo princípio do efeito expansivo recursal no litisconsórcio (art. 1.005 do CPC):",
+        options: [
+          "A) O recurso interposto por um dos litisconsortes aproveita aos outros, salvo se distintos ou opostos os seus interesses.",
+          "B) Nenhum recurso aproveita ao litisconsorte que não tenha recolhido o preparo.",
+          "C) Apenas a apelação produz efeitos ultra partes.",
+          "D) Recursos só aproveitam aos demais no litisconsórcio facultativo simples."
+        ],
+        correct: 0,
+        comment: "Art. 1.005: 'O recurso interposto por um dos litisconsortes a todos aproveita, salvo se distintos ou opostos os seus interesses'."
+      },
+      {
+        q: "32. No litisconsórcio unitário, a interposição de recurso por um dos litisconsortes:",
+        options: [
+          "A) Aproveita obrigatoriamente aos demais litisconsortes.",
+          "B) Exige ratificação expressa de todos sob pena de deserção.",
+          "C) Prejudica os demais caso seja improvido com fixação de multa.",
+          "D) É inadmissível sem a formação de litisconsórcio recursal."
+        ],
+        correct: 0,
+        comment: "Art. 1.005, parágrafo único: 'Havendo litisconsórcio unitário, a interposição de recurso por um a todos aproveita'."
+      },
+      {
+        q: "33. Em relação à prova produzida nos autos com litisconsortes:",
+        options: [
+          "A) A prova pertence exclusivamente àquele que a custeou.",
+          "B) Pelo princípio da aquisição processual (comunhão da prova), uma vez produzida, a prova pode ser aproveitada pelo juiz para todos.",
+          "C) É vedado ao juiz valorar a prova pericial contra litisconsorte revel.",
+          "D) Cada litisconsorte deve produzir isoladamente sua própria prova documental."
+        ],
+        correct: 1,
+        comment: "Pelo princípio da aquisição processual ou comunhão da prova, os elementos probatórios ingressam no processo e podem ser considerados em face de todos."
+      },
+      {
+        q: "34. A distinção primordial entre reunião de processos por conexão (art. 55) e litisconsórcio (art. 113) reside em que:",
+        options: [
+          "A) A conexão reúne ações autônomas em tramitação separada; o litisconsórcio envolve pluralidade de sujeitos na mesma demanda.",
+          "B) A conexão é permitida somente em execuções de títulos judiciais.",
+          "C) O litisconsórcio afasta a regra da competência territorial relativa.",
+          "D) Na conexão há sentença única; no litisconsórcio há necessariamente múltiplas sentenças."
+        ],
+        correct: 0,
+        comment: "Na conexão, duas ou mais ações autônomas distintas são reunidas para julgamento conjunto. No litisconsórcio, há uma única ação com múltiplos sujeitos em polo comum."
+      },
+      {
+        q: "35. A decisão que resolve o requerimento de limitação do litisconsórcio multitudinário na fase de conhecimento:",
+        options: [
+          "A) É irrecorrível de imediato.",
+          "B) É passível de recurso de agravo de instrumento ou impugnação posterior conforme a sistemática recursal do CPC.",
+          "C) Exige mandado de segurança por tratar-se de despacho de mero expediente.",
+          "D) Impõe remessa necessária ao tribunal."
+        ],
+        correct: 1,
+        comment: "A interlocutória que limita o litisconsórcio na fase cognitiva desafia recurso próprio (discute-se cabimento imediato ou preliminar de apelação, ou agravo conforme urgência/interpretação judicial)."
+      },
+      {
+        q: "36. Quando dois vizinhos acionam o mesmo construtor alegando rachaduras geradas por uma mesma obra, há litisconsórcio:",
+        options: [
+          "A) Facultativo no polo ativo por afinidade ou conexão de causas de pedir.",
+          "B) Necessário por exigência de tutela dos direitos reais.",
+          "C) Unitário com impossibilidade de perícias distintas.",
+          "D) Inicial obrigatório sob pena de preclusão de direitos."
+        ],
+        correct: 0,
+        comment: "Os proprietários podem demandar em conjunto (facultativo) em decorrência da mesma causa fática geradora (art. 113, II ou III), mantendo-se simples a decisão."
+      },
+      {
+        q: "37. Não havendo citação do litisconsorte necessário unitário, o vício que atinge a sentença é denominado na doutrina e jurisprudência como:",
+        options: [
+          "A) Erro material escusável.",
+          "B) Nulidade absoluta insanável (sentença inquinada de invalidade plena).",
+          "C) Mera irregularidade sanável a qualquer tempo sem refazimento de atos.",
+          "D) Eficácia preclusiva parcial retroativa."
+        ],
+        correct: 1,
+        comment: "Art. 115, I: a sentença é nula (vício gravíssimo ou querela nullitatis) se proferida sem a presença de litisconsorte necessário-unitário."
+      },
+      {
+        q: "38. Um credor move execução fundada em título executivo extrajudicial contra o devedor principal e o seu fiador. Esse litisconsórcio é:",
+        options: [
+          "A) Passivo, facultativo e simples.",
+          "B) Passivo, necessário e unitário.",
+          "C) Ativo, facultativo e multitudinário.",
+          "D) Misto e obrigatório."
+        ],
+        correct: 0,
+        comment: "É passivo (dois executados), facultativo (o credor pode demandar qualquer um ou ambos) e simples (defesas pessoais distintas como benefício de ordem ou vícios de consentimento)."
+      },
+      {
+        q: "39. O litisconsórcio ativo necessário no processo civil brasileiro:",
+        options: [
+          "A) É amplamente consagrado como regra geral no CPC/2015.",
+          "B) É excepcional e amplamente refutado por violar a liberdade constitucional de demandar (ninguém é obrigado a ser autor).",
+          "C) Aplica-se compulsoriamente a todos os devedores solidários em litígio.",
+          "D) É obrigatório em qualquer ação que envolva condomínio edilício."
+        ],
+        correct: 1,
+        comment: "A doutrina e jurisprudência majoritárias rechaçam o litisconsórcio ativo necessário irrestrito, pois ninguém pode ser obrigado a ir a juízo como autor (direito de ação)."
+      },
+      {
+        q: "40. Se um litisconsorte confessar um fato em litisconsórcio simples, essa confissão:",
+        options: [
+          "A) Vincula integralmente todos os demais litisconsortes da causa.",
+          "B) Prejudica apenas o confitente, não prejudicando os demais corréus (art. 117).",
+          "C) Obriga a extinção da ação com julgamento do mérito para todos.",
+          "D) É anulada de pleno direito pelo magistrado condutor."
+        ],
+        correct: 1,
+        comment: "No litisconsórcio simples, cada litigante atua com autonomia; o ato prejudicial (confissão) restringe-se à esfera jurídica do próprio praticante (art. 117, CPC)."
+      },
+      {
+        q: "41. No que tange à contagem de prazos no litisconsórcio, se os litisconsortes tiverem o mesmo advogado constituído:",
+        options: [
+          "A) O prazo será quadruplicado.",
+          "B) O prazo será simples (não há contagem em dobro).",
+          "C) O prazo dependerá do consentimento da parte adversa.",
+          "D) O prazo será suspenso no recesso forense em dobro."
+        ],
+        correct: 1,
+        comment: "O prazo em dobro do art. 229 exige expressamente procuradores diferentes de escritórios de advocacia distintos. Com o mesmo patrono, o prazo é simples."
+      },
+      {
+        q: "42. Em relação ao direito de promover o andamento do processo (art. 118 do CPC):",
+        options: [
+          "A) Somente o primeiro autor ou primeiro réu cadastrado na autuação pode peticionar impulsionando o feito.",
+          "B) Todos os litisconsortes têm o direito individual de promover o andamento do processo.",
+          "C) O andamento depende sempre da ratificação do Ministério Público.",
+          "D) Apenas quem prestou caução pode requerer a prática de atos instrutórios."
+        ],
+        correct: 1,
+        comment: "Art. 118: 'Cada um dos litisconsortes tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos'."
+      },
+      {
+        q: "43. Na petição inicial em que se pleiteia a anulação de partilha em inventário judicial, devem figurar no polo passivo todos os demais herdeiros. Esse litisconsórcio é:",
+        options: [
+          "A) Passivo, necessário e unitário.",
+          "B) Facultativo simples de mera afinidade.",
+          "C) Ativo incidental voluntário.",
+          "D) Anômalo facultativo multitudinário."
+        ],
+        correct: 0,
+        comment: "A partilha é ato jurídico indivisível; anulada, desfaz-se em relação a todos os herdeiros, tornando a presença de todos cogente (necessário) e o julgamento uniforme (unitário)."
+      },
+      {
+        q: "44. Qual das alternativas traz um exemplo legítimo de litisconsórcio facultativo e simples?",
+        options: [
+          "A) Ação de demarcação de terras em face de confinantes.",
+          "B) Várias vítimas de um mesmo protesto indevido cobrando indenização por danos morais em conjunto.",
+          "C) Ação de nulidade de casamento ajuizada pelo Ministério Público.",
+          "D) Ação de dissolução de condomínio promovida contra todos os condôminos."
+        ],
+        correct: 1,
+        comment: "Vítimas de um mesmo fato lesivo podem litigar juntas (faculdade) e cada uma poderá receber valores distintos de acordo com sua situação pessoal (simples)."
+      },
+      {
+        q: "45. Em relação à intimação dos atos processuais no processo com litisconsórcio:",
+        options: [
+          "A) Basta intimar o litisconsorte economicamente mais expressivo.",
+          "B) Todos os litisconsortes devem ser formalmente intimados dos atos processuais.",
+          "C) A intimação do primeiro litisconsorte supre a de todos os réus no polo passivo.",
+          "D) O CPC dispensa a intimação nos casos de litisconsórcio ulterior."
+        ],
+        correct: 1,
+        comment: "Art. 118: '... e todos devem ser intimados dos respectivos atos'. A intimação individualizada é garantia do contraditório e da ampla defesa."
+      },
+      {
+        q: "46. O CPC/1973 tratava de modo confuso os conceitos de litisconsórcio necessário e unitário. No CPC/2015, a separação clara e precisa dessas figuras está consagrada nos:",
+        options: [
+          "A) Arts. 114 (necessário) e 116 (unitário).",
+          "B) Arts. 485 e 487.",
+          "C) Arts. 300 e 311.",
+          "D) Arts. 994 e 1.005."
+        ],
+        correct: 0,
+        comment: "O CPC/2015 dedicou o art. 114 especificamente ao litisconsórcio necessário e o art. 116 ao litisconsórcio unitário, superando a confusão terminológica anterior."
+      },
+      {
+        q: "47. Se no curso do processo ocorrer a morte de uma parte e ingressarem seus 4 herdeiros em substituição processual, ocorrerá litisconsórcio:",
+        options: [
+          "A) Originário ativo primário.",
+          "B) Ulterior ou superveniente.",
+          "C) Ilegal por proibição de sucessão no polo.",
+          "D) Necessário com contagem de prazos em quádruplo."
+        ],
+        correct: 1,
+        comment: "O litisconsórcio formado após o ajuizamento da demanda (por sucessão processual mortis causa, intervenção ou conexão) é denominado ulterior ou incidental."
+      },
+      {
+        q: "48. Se um réu em litisconsórcio simples interpõe recurso contra a sentença alegando matéria de defesa exclusivamente pessoal (ex.: compensação de crédito próprio):",
+        options: [
+          "A) O recurso beneficiará automaticamente todos os demais litisconsortes nos termos do art. 1.005.",
+          "B) O recurso não aproveitará aos outros litisconsortes, visto que os interesses são distintos ou restritos à sua esfera pessoal.",
+          "C) O tribunal converterá a apelação em ação rescisória coletiva.",
+          "D) A sentença transitará em julgado para o recorrente e permanecerá suspensa para os demais."
+        ],
+        correct: 1,
+        comment: "Art. 1.005: o recurso aproveita aos outros litisconsortes 'salvo se distintos ou opostos os seus interesses'. Matéria personalíssima não beneficia litisconsorte simples."
+      },
+      {
+        q: "49. O requerimento formulado pela parte ré para limitar o número de autores em litisconsórcio multitudinário interrompe o prazo para contestar:",
+        options: [
+          "A) Apenas se o juiz deferir a limitação.",
+          "B) Desde o protocolo do pedido, recomeçando a contagem integral com a intimação da decisão.",
+          "C) Apenas para o réu que protocolar o pedido, mantendo precluso o dos demais.",
+          "D) Suspende apenas os prazos recursais, mas não o prazo de contestação."
+        ],
+        correct: 1,
+        comment: "Art. 113, § 2º: 'O requerimento de limitação interrompe o prazo para manifestação ou resposta, que recomeçará da intimação da decisão que o solucionar'."
+      },
+      {
+        q: "50. Assinale a alternativa que sintetiza a distinção exata entre o resultado processual no litisconsórcio unitário e no litisconsórcio simples:",
+        options: [
+          "A) No litisconsórcio unitário o julgamento de mérito deve ser rigorosamente uniforme para todos; no litisconsórcio simples a decisão pode variar conforme a situação de cada litisconsorte.",
+          "B) No unitário os litisconsortes são autônomos; no simples são dependentes.",
+          "C) No unitário a sentença é sempre terminativa; no simples é sempre definitiva.",
+          "D) O litisconsórcio unitário só admite prova documental; o simples admite qualquer meio lícito."
+        ],
+        correct: 0,
+        comment: "Essa é a matriz conceitual exata: Unitário = decisão uniforme e incindível para todos (art. 116). Simples = decisões passíveis de cisão e resultados distintos (art. 117)."
+      }
+    ];
+
+    function renderQuestions() {
+      const container = document.getElementById("quiz-list");
+      container.innerHTML = "";
+
+      questionsData.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-${index}`;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `<span>Questão ${index + 1} de 50</span><span style="font-size: 0.85rem; color: var(--text-muted);">Teoria Geral do Processo</span>`;
+
+        const qText = document.createElement("div");
+        qText.className = "question-text";
+        qText.textContent = item.q;
+
+        const ul = document.createElement("ul");
+        ul.className = "options";
+
+        item.options.forEach((opt, optIdx) => {
+          const li = document.createElement("li");
+          li.textContent = opt;
+          li.onclick = () => {
+            const allOptions = ul.querySelectorAll("li");
+            allOptions.forEach(o => o.classList.remove("selected"));
+            li.classList.add("selected");
+          };
+          ul.appendChild(li);
+        });
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.className = "btn";
+        toggleBtn.style.padding = "0.3rem 0.75rem";
+        toggleBtn.style.fontSize = "0.825rem";
+        toggleBtn.textContent = "Ver Gabarito Comentado";
+        
+        const ansBox = document.createElement("div");
+        ansBox.className = "answer-box";
+        ansBox.id = `ans-${index}`;
+        ansBox.innerHTML = `<strong>Resposta Correta:</strong> ${item.options[item.correct]}<br><br><strong>Fundamentação:</strong> ${item.comment}`;
+
+        toggleBtn.onclick = () => {
+          ansBox.classList.toggle("visible");
+          toggleBtn.textContent = ansBox.classList.contains("visible") ? "Ocultar Gabarito" : "Ver Gabarito Comentado";
+        };
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(ul);
+        card.appendChild(toggleBtn);
+        card.appendChild(ansBox);
+
+        container.appendChild(card);
+      });
+    }
+
+    function toggleAllAnswers() {
+      document.querySelectorAll(".answer-box").forEach(el => el.classList.add("visible"));
+      document.querySelectorAll(".question-card .btn").forEach(b => {
+        if(b.textContent.includes("Gabarito")) b.textContent = "Ocultar Gabarito";
+      });
+    }
+
+    function hideAllAnswers() {
+      document.querySelectorAll(".answer-box").forEach(el => el.classList.remove("visible"));
+      document.querySelectorAll(".question-card .btn").forEach(b => {
+        if(b.textContent.includes("Gabarito")) b.textContent = "Ver Gabarito Comentado";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", renderQuestions);
+  </script>
+</body>
+</html>
