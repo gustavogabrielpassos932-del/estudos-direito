@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gratuidade de Justiça — Material Completo (ESA OAB + CPC + Doutrina)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --law-bg: #fefce8;
+    --law-border: #ca8a04;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ok-bg: #f0fdf4;
+    --ok-border: #16a34a;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --law-bg: #1c1917;
+    --law-border: #eab308;
+    --warn-bg: #2a1215;
+    --warn-border: #f87171;
+    --ok-bg: #052e16;
+    --ok-border: #4ade80;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.25;
+  }
+  .subtitle {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 0.95rem;
+  }
+  .theme-btn {
+    background: rgba(255,255,255,0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tabs-inner {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 {
+    color: var(--accent);
+    font-size: 1.08rem;
+    margin: 18px 0 8px;
+  }
+  .law-box {
+    background: var(--law-bg);
+    border-left: 4px solid var(--law-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  .law-title {
+    font-weight: 700;
+    color: var(--law-border);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .callout-warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin: 12px 0;
+  }
+  .callout-ok {
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok-border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin: 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .vault-ref {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  /* Quiz Styles */
+  .quiz-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .score-pill {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-head {
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-right: 8px;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.93rem;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+  .q-exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    font-size: 0.9rem;
+  }
+  .q-exp.show { display: block; }
+  .btn-reset {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">ESA OAB · CPC/2015 · DOUTRINA &amp; TESES DO STJ</span>
+        <h1>Gratuidade de Justiça na Jurisprudência e no CPC</h1>
+        <p class="subtitle">Aula 4 (Prof. Guilherme Hartmann) integrada à Doutrina de Elpídio Donizetti (2026) e Lei Seca Literal do Vault</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">Alternar Tema</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="container tabs-inner">
+    <button class="tab-btn active" onclick="openTab('resumo', this)">1. Síntese &amp; Doutrina</button>
+    <button class="tab-btn" onclick="openTab('leiseca', this)">2. Lei Seca &amp; Súmulas</button>
+    <button class="tab-btn" onclick="openTab('mapa', this)">3. Mapa Mental &amp; Quadros</button>
+    <button class="tab-btn" onclick="openTab('quiz', this)">4. Bateria de 50 Questões</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- ABA 1: RESUMO & DOUTRINA -->
+  <section id="resumo" class="panel active">
+    <div class="card">
+      <h2>1. Fundamento Constitucional, Conceito e Abrangência</h2>
+      <p>A <strong>gratuidade da justiça</strong> efetiva a garantia constitucional de acesso à ordem jurídica justa (<strong>Art. 5º, LXXIV, da CF/88</strong>). O <strong>CPC/2015</strong> internalizou a disciplina nos <strong>arts. 98 a 102</strong>, revogando parcialmente a antiga Lei nº 1.060/1950.</p>
+      <ul>
+        <li><strong>Despesas abrangidas (Art. 98, § 1º, CPC):</strong> taxas e custas judiciais, selos postais, publicações na imprensa oficial, indenização a testemunha empregada, exames de DNA e essenciais, honorários de advogado/perito/intérprete/tradutor, memória de cálculo na execução, depósitos recursais/iniciais e <strong>emolumentos notariais e registrais</strong> necessários à efetivação de decisão judicial (inciso IX).</li>
+        <li><strong>Gratuidade parcial e parcelamento (Art. 98, §§ 5º e 6º):</strong> É direito da parte obter redução percentual, concessão para atos específicos (ex.: perícia onerosa) ou parcelamento, <em>dispensada lei estadual autorizadora</em> (<strong>STJ, REsp 2.208.615/SP</strong> — Donizetti, Cap. 4).</li>
+        <li><strong>Ação rescisória e preparo recursal:</strong> Beneficiários ficam dispensados do depósito prévio de 5% na ação rescisória (<strong>Art. 968, II, CPC</strong>) e do preparo recursal (<strong>Art. 1.007, § 1º, CPC</strong>).</li>
+        <li><strong>Caução na tutela provisória:</strong> Segundo a 4ª Turma do STJ (<strong>REsp 1.837.156</strong>, j. 10/06/2025 — Donizetti, Cap. 8), a gratuidade <strong>não afasta automaticamente</strong> a exigência de caução do art. 300, § 1º, cabendo ao juiz avaliar as peculiaridades do caso concreto.</li>
+      </ul>
+      <span class="vault-ref">Vault: 04 - Partes, Procuradores e Litisconsórcio · 08 - Tutela Provisória · 04 - Gratuidade de Justiça na Jurisprudência</span>
+    </div>
+
+    <div class="card">
+      <h2>2. Suspensão da Exigibilidade e Sucumbência (Art. 98, §§ 2º a 4º)</h2>
+      <div class="callout-warn">
+        <strong>Atenção máxima:</strong> A gratuidade <strong>não isenta</strong> o beneficiário da condenação às custas e honorários advocatícios de sucumbência (§ 2º), nem o dispensa de pagar ao final as <strong>multas processuais</strong> que lhe sejam impostas (§ 4º).
+      </div>
+      <ul>
+        <li><strong>Condição suspensiva de exigibilidade (Art. 98, § 3º):</strong> Vencido o beneficiário, as obrigações sucumbenciais ficam suspensas por <strong>5 (cinco) anos</strong> contados do trânsito em julgado.</li>
+        <li><strong>Cobrança e extinção:</strong> Se dentro do quinquênio o credor provar que cessou a insuficiência de recursos, poderá executar os valores; escoado o prazo de 5 anos, <strong>extinguem-se</strong> as obrigações.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Beneficiários, Comprovação e Tema 1.178/STJ</h2>
+      <h3>3.1. Pessoa Natural vs. Pessoa Jurídica</h3>
+      <ul>
+        <li><strong>Pessoa Natural (Art. 99, §§ 2º e 3º, CPC):</strong> Goza de <strong>presunção relativa</strong> de veracidade da declaração de hipossuficiência. Havendo indícios de capacidade econômica, o juiz <em>não pode indeferir de plano</em>: deve intimar a parte para comprovar o preenchimento dos pressupostos.</li>
+        <li><strong>Pessoa Jurídica (Art. 98, caput, CPC e Súmula 481/STJ):</strong> Faz jus à gratuidade (com ou sem fins lucrativos), mas <strong>não há presunção</strong>: depende de <strong>prova cabal</strong> da impossibilidade de arcar com os encargos processuais (balancetes deficitários, insolvência, falência).</li>
+        <li><strong>Advogado particular e procuração (Art. 99, § 4º e Art. 105, CPC):</strong> A contratação de advogado particular não impede a gratuidade. Porém, para que o advogado assine a declaração de hipossuficiência pelo cliente, a procuração exige <strong>cláusula com poderes específicos</strong> (Art. 105).</li>
+      </ul>
+      <div class="callout-ok">
+        <strong>Tema 1.178/STJ (Critérios Objetivos vs. Caso Concreto):</strong> Conforme destacado por Guilherme Hartmann e Elpídio Donizetti (Inf. 864/STJ), é ilegal indeferir liminarmente a gratuidade por critérios objetivos rígidos (como faixa de isenção do IRPF ou teto do INSS). Deve-se analisar o <strong>caso concreto</strong> (despesas com saúde, filhos, aluguel e custo de vida).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Impugnação, Revogação e Sistema Recursal</h2>
+      <ul>
+        <li><strong>Impugnação (Art. 100, CPC):</strong> Deferida a gratuidade, a parte contrária pode impugnar na contestação, réplica, contrarrazões ou, se superveniente/terceiro, por petição simples em <strong>15 dias</strong> (sem suspender o processo).</li>
+        <li><strong>Má-fé na revogação (Art. 100, parágrafo único):</strong> Revogado o benefício por má-fé, a parte paga as despesas e multa de <strong>até o décuplo (10x)</strong> do valor, revertida à Fazenda Pública.</li>
+        <li><strong>Recurso cabível (Art. 101 e Art. 1.015, V, CPC):</strong> Contra decisão interlocutória que <em>indefere</em> ou <em>acolhe revogação</em> cabe <strong>Agravo de Instrumento</strong>; se resolvida na sentença, cabe <strong>Apelação</strong>. Se a gratuidade for <em>deferida</em>, não cabe agravo imediato.</li>
+        <li><strong>Dispensa provisória de preparo (Art. 101, §§ 1º e 2º):</strong> O recorrente não recolhe preparo até decisão do relator. Confirmada a negativa/revogação, tem <strong>5 dias</strong> para recolher, sob pena de não conhecimento.</li>
+        <li><strong>Óbice da Súmula 7/STJ:</strong> A avaliação da hipossuficiência envolve matéria fático-probatória, sendo <strong>incabível Recurso Especial</strong> (Súmula 7/STJ) ou Recurso Extraordinário para rediscutir prova de renda.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Situações Especiais e Efeitos Temporais</h2>
+      <ul>
+        <li><strong>Menores de idade (Art. 71, CPC e STJ REsp 2.055.363/MG):</strong> A gratuidade tem caráter <strong>personalíssimo</strong>. Deve-se aferir a situação financeira do <em>próprio menor</em>, sendo descabido indeferir automaticamente pela renda dos pais/representantes (especialmente em ações de alimentos).</li>
+        <li><strong>Espólio:</strong> Pode requerer gratuidade quando os bens do inventário estiverem imobilizados/indisponíveis para custeio imediato do processo.</li>
+        <li><strong>Litisconsortes, Sucessores e Advogado (Art. 99, §§ 5º e 6º):</strong> O benefício é pessoal e não se estende automaticamente a litisconsorte ou sucessor. Da mesma forma, recurso exclusivo sobre honorários sucumbenciais exige preparo, salvo se o <strong>próprio advogado</strong> comprovar sua própria insuficiência (STJ, 2024).</li>
+        <li><strong>Efeitos temporais <em>ex nunc</em> (Art. 99, § 7º):</strong> Pode ser requerida a qualquer tempo (inclusive no recurso), mas opera efeitos prospectivos (<strong>ex nunc</strong>), <strong>não autorizando devolução</strong> de custas já pagas anteriormente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 2: LEI SECA LITERAL & SUMULAS -->
+  <section id="leiseca" class="panel">
+    <div class="card">
+      <h2>Lei Seca Literal e Súmulas (Textos Extraídos do Vault)</h2>
+
+      <div class="law-box">
+        <span class="law-title">Constituição Federal — Art. 5º, inciso LXXIV (Constituição Federal.md)</span>
+        LXXIV – o Estado prestará assistência jurídica integral e gratuita aos que comprovarem insuficiência de recursos;
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Art. 98 (Código de Processo Civil.md)</span>
+        <strong>Art. 98.</strong> A pessoa natural ou jurídica, brasileira ou estrangeira, com insuficiência de recursos para pagar as custas, as despesas processuais e os honorários advocatícios tem direito à gratuidade da justiça, na forma da lei.<br>
+        <strong>§ 1º</strong> A gratuidade da justiça compreende:<br>
+        I – as taxas ou as custas judiciais;<br>
+        II – os selos postais;<br>
+        III – as despesas com publicação na imprensa oficial, dispensando-se a publicação em outros meios;<br>
+        IV – a indenização devida à testemunha que, quando empregada, receberá do empregador salário integral, como se em serviço estivesse;<br>
+        V – as despesas com a realização de exame de código genético – DNA e de outros exames considerados essenciais;<br>
+        VI – os honorários do advogado e do perito e a remuneração do intérprete ou do tradutor nomeado para apresentação de versão em português de documento redigido em língua estrangeira;<br>
+        VII – o custo com a elaboração de memória de cálculo, quando exigida para instauração da execução;<br>
+        VIII – os depósitos previstos em lei para interposição de recurso, para propositura de ação e para a prática de outros atos processuais inerentes ao exercício da ampla defesa e do contraditório;<br>
+        IX – os emolumentos devidos a notários ou registradores em decorrência da prática de registro, averbação ou qualquer outro ato notarial necessário à efetivação de decisão judicial ou à continuidade de processo judicial no qual o benefício tenha sido concedido.<br>
+        <strong>§ 2º</strong> A concessão de gratuidade não afasta a responsabilidade do beneficiário pelas despesas processuais e pelos honorários advocatícios decorrentes de sua sucumbência.<br>
+        <strong>§ 3º</strong> Vencido o beneficiário, as obrigações decorrentes de sua sucumbência ficarão sob condição suspensiva de exigibilidade e somente poderão ser executadas se, nos 5 (cinco) anos subsequentes ao trânsito em julgado da decisão que as certificou, o credor demonstrar que deixou de existir a situação de insuficiência de recursos que justificou a concessão de gratuidade, extinguindo-se, passado esse prazo, tais obrigações do beneficiário.<br>
+        <strong>§ 4º</strong> A concessão de gratuidade não afasta o dever de o beneficiário pagar, ao final, as multas processuais que lhe sejam impostas.<br>
+        <strong>§ 5º</strong> A gratuidade poderá ser concedida em relação a algum ou a todos os atos processuais, ou consistir na redução percentual de despesas processuais que o beneficiário tiver de adiantar no curso do procedimento.<br>
+        <strong>§ 6º</strong> Conforme o caso, o juiz poderá conceder direito ao parcelamento de despesas processuais que o beneficiário tiver de adiantar no curso do procedimento.<br>
+        <strong>§ 7º</strong> Aplica-se o disposto no art. 95, §§ 3º a 5º, ao custeio dos emolumentos previstos no § 1º, inciso IX, do presente artigo, observada a tabela e as condições da lei estadual ou distrital respectiva.<br>
+        <strong>§ 8º</strong> Na hipótese do § 1º, inciso IX, havendo dúvida fundada quanto ao preenchimento atual dos pressupostos para a concessão de gratuidade, o notário ou registrador, após praticar o ato, pode requerer, ao juízo competente para decidir questões notariais ou registrais, a revogação total ou parcial do benefício ou a sua substituição pelo parcelamento de que trata o § 6º deste artigo, caso em que o beneficiário será citado para, em 15 (quinze) dias, manifestar-se sobre esse requerimento.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Art. 99 (Código de Processo Civil.md)</span>
+        <strong>Art. 99.</strong> O pedido de gratuidade da justiça pode ser formulado na petição inicial, na contestação, na petição para ingresso de terceiro no processo ou em recurso.<br>
+        <strong>§ 1º</strong> Se superveniente à primeira manifestação da parte na instância, o pedido poderá ser formulado por petição simples, nos autos do próprio processo, e não suspenderá seu curso.<br>
+        <strong>§ 2º</strong> O juiz somente poderá indeferir o pedido se houver nos autos elementos que evidenciem a falta dos pressupostos legais para a concessão de gratuidade, devendo, antes de indeferir o pedido, determinar à parte a comprovação do preenchimento dos referidos pressupostos.<br>
+        <strong>§ 3º</strong> Presume-se verdadeira a alegação de insuficiência deduzida exclusivamente por pessoa natural.<br>
+        <strong>§ 4º</strong> A assistência do requerente por advogado particular não impede a concessão de gratuidade da justiça.<br>
+        <strong>§ 5º</strong> Na hipótese do § 4º, o recurso que verse exclusivamente sobre valor de honorários de sucumbência fixados em favor do advogado de beneficiário estará sujeito a preparo, salvo se o próprio advogado demonstrar que tem direito à gratuidade.<br>
+        <strong>§ 6º</strong> O direito à gratuidade da justiça é pessoal, não se estendendo a litisconsorte ou a sucessor do beneficiário, salvo requerimento e deferimento expressos.<br>
+        <strong>§ 7º</strong> Requerida a concessão de gratuidade da justiça em recurso, o recorrente estará dispensado de comprovar o recolhimento do preparo, incumbindo ao relator, neste caso, apreciar o requerimento e, se indeferi-lo, fixar prazo para realização do recolhimento.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Arts. 100, 101 e 102 (Código de Processo Civil.md)</span>
+        <strong>Art. 100.</strong> Deferido o pedido, a parte contrária poderá oferecer impugnação na contestação, na réplica, nas contrarrazões de recurso ou, nos casos de pedido superveniente ou formulado por terceiro, por meio de petição simples, a ser apresentada no prazo de 15 (quinze) dias, nos autos do próprio processo, sem suspensão de seu curso.<br>
+        <strong>Parágrafo único.</strong> Revogado o benefício, a parte arcará com as despesas processuais que tiver deixado de adiantar e pagará, em caso de má-fé, até o décuplo de seu valor a título de multa, que será revertida em benefício da Fazenda Pública estadual ou federal e poderá ser inscrita em dívida ativa.<br><br>
+        <strong>Art. 101.</strong> Contra a decisão que indeferir a gratuidade ou a que acolher pedido de sua revogação caberá agravo de instrumento, exceto quando a questão for resolvida na sentença, contra a qual caberá apelação.<br>
+        <strong>§ 1º</strong> O recorrente estará dispensado do recolhimento de custas até decisão do relator sobre a questão, preliminarmente ao julgamento do recurso.<br>
+        <strong>§ 2º</strong> Confirmada a denegação ou a revogação da gratuidade, o relator ou o órgão colegiado determinará ao recorrente o recolhimento das custas processuais, no prazo de 5 (cinco) dias, sob pena de não conhecimento do recurso.<br><br>
+        <strong>Art. 102.</strong> Sobrevindo o trânsito em julgado de decisão que revoga a gratuidade, a parte deverá efetuar o recolhimento de todas as despesas de cujo adiantamento foi dispensada, inclusive as relativas ao recurso interposto, se houver, no prazo fixado pelo juiz, sem prejuízo de aplicação das sanções previstas em lei.<br>
+        <strong>Parágrafo único.</strong> Não efetuado o recolhimento, o processo será extinto sem resolução de mérito, tratando-se do autor, e, nos demais casos, não poderá ser deferida a realização de nenhum ato ou diligência requerida pela parte enquanto não efetuado o depósito.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Arts. 71, 105 e 1.015, V (Código de Processo Civil.md)</span>
+        <strong>Art. 71.</strong> O incapaz será representado ou assistido por seus pais, por tutor ou por curador, na forma da lei.<br><br>
+        <strong>Art. 105.</strong> A procuração geral para o foro, outorgada por instrumento público ou particular assinado pela parte, habilita o advogado a praticar todos os atos do processo, exceto receber citação, confessar, reconhecer a procedência do pedido, transigir, desistir, renunciar ao direito sobre o qual se funda a ação, receber, dar quitação, firmar compromisso e <strong>assinar declaração de hipossuficiência econômica</strong>, que devem constar de cláusula específica.<br><br>
+        <strong>Art. 1.015.</strong> Cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre: (...)<br>
+        <strong>V –</strong> rejeição do pedido de gratuidade da justiça ou acolhimento do pedido de sua revogação;
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Súmulas do STJ (Súmulas STJ.md)</span>
+        <strong>Súmula 481 do STJ:</strong> Faz jus ao benefício da justiça gratuita a pessoa jurídica com ou sem fins lucrativos que demonstrar sua impossibilidade de arcar com os encargos processuais.<br><br>
+        <strong>Súmula 7 do STJ:</strong> A pretensão de simples reexame de prova não enseja recurso especial.
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3: MAPA MENTAL & QUADROS -->
+  <section id="mapa" class="panel">
+    <div class="card">
+      <h2>Mapa Mental da Aula (Linha do Tempo — Prof. Guilherme Hartmann)</h2>
+      <table>
+        <thead>
+          <tr><th>Minuto</th><th>Eixo Temático</th><th>Pontos Centrais</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>00:00</strong></td><td>Conceito e fundamentos</td><td>Conceito constitucional e processual da gratuidade; análise jurisprudencial.</td></tr>
+          <tr><td><strong>00:23</strong></td><td>Legislação e abrangência</td><td>Arts. 98–102 do CPC (revogação parcial da Lei 1.060/50); dispensa de custas, DNA, perícia e preparo.</td></tr>
+          <tr><td><strong>01:31</strong></td><td>Suspensão e sucumbência</td><td>Art. 98, § 3º, CPC: exigibilidade suspensa por 5 anos; possibilidade de cobrança se mudar a fortuna.</td></tr>
+          <tr><td><strong>03:00</strong></td><td>Beneficiários (PF e PJ)</td><td>Pessoa natural e jurídica; Súmula 481/STJ (com e sem fins lucrativos); balancetes para empresas.</td></tr>
+          <tr><td><strong>04:05</strong></td><td>Comprovação e critérios</td><td>Declaração de hipossuficiência; poderes específicos (Art. 105 CPC); Tema 1.178/STJ; caso concreto.</td></tr>
+          <tr><td><strong>07:48</strong></td><td>Recursos e limites</td><td>Agravo de instrumento (Art. 1.015, V); apelação; Súmula 7/STJ impede rediscussão fática em REsp/RE.</td></tr>
+          <tr><td><strong>09:41</strong></td><td>Situações especiais</td><td>Menores (Art. 71 CPC — condição pessoal); espólio no inventário; litisconsortes e advogado (STJ/2024).</td></tr>
+          <tr><td><strong>14:34</strong></td><td>Efeitos temporais</td><td>Pedido em qualquer fase (Art. 99, § 7º); efeito <em>ex nunc</em>; vedação à devolução de custas já pagas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Quadro Comparativo Rápido</h2>
+      <table>
+        <thead>
+          <tr><th>Critério</th><th>Pessoa Natural</th><th>Pessoa Jurídica</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Presunção da declaração</strong></td><td>Relativa (Art. 99, § 3º, CPC)</td><td>Inexistente (Súmula 481/STJ)</td></tr>
+          <tr><td><strong>Ônus inicial da prova</strong></td><td>Basta a declaração (salvo dúvida fundada do juiz — Art. 99, § 2º)</td><td>Prova cabal imediata da impossibilidade financeira</td></tr>
+          <tr><td><strong>Indeferimento liminar por faixa de renda</strong></td><td>Vedado (Tema 1.178/STJ — exige análise do caso concreto e intimação prévia)</td><td>Análise dos documentos contábeis/balancetes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ABA 4: BATERIA DE 50 QUESTOES -->
+  <section id="quiz" class="panel">
+    <div class="quiz-bar">
+      <div class="score-pill" id="scoreBox">Respondidas: 0 / 50 · Acertos: 0</div>
+      <button class="btn-reset" onclick="resetQuiz()">Reiniciar Bateria (50 Questões)</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+</main>
+
+<script>
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+function openTab(id, btn) {
+  document.querySelectorAll("section.panel").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("button.tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+const QUESTIONS = [
+  // 1-18: Questões da aula (ESA OAB)
+  { tag: "Aula ESA", q: "Como a gratuidade de justiça se relaciona com a suspensão dos ônus sucumbenciais?", opts: ["Os ônus sucumbenciais são sempre pagos, independentemente da gratuidade.", "Suspende apenas os custos para a parte rica.", "É uma forma de punir a parte perdedora do processo.", "Não há relação entre os dois conceitos.", "Ela contempla a suspensão dos ônus sucumbenciais para facilitar o acesso à justiça."], ans: 4, exp: "Art. 98, § 3º, CPC: vencido o beneficiário, as obrigações sucumbenciais ficam sob condição suspensiva de exigibilidade por 5 anos." },
+  { tag: "Aula ESA", q: "Qual é o risco de um requerente não comprovar sua situação de necessidade ao solicitar gratuidade de justiça, quando intimado?", opts: ["Não há risco, todos os pedidos são aceitos automaticamente.", "A multa é opcional e nunca aplicada.", "O requerente deve apresentar novo pedido imediatamente após indeferimento.", "O requerente é automaticamente preso por falsidade.", "Pode ter o indeferimento do pedido e até ser imputada multa pelo requerimento indevido."], ans: 4, exp: "Arts. 99, § 2º e 100, parágrafo único, CPC: além do indeferimento/revogação, havendo má-fé cabe multa de até o décuplo das despesas." },
+  { tag: "Aula ESA", q: "Qual é a implicação da concessão da gratuidade quanto à responsabilidade pelas despesas processuais segundo o art. 98, § 3º, do CPC?", opts: ["O beneficiário está isento de todas as despesas em definitivo.", "A exigência é permanentemente cancelada desde a sentença.", "O beneficiário não pode ser condenado a pagar honorários em nenhuma circunstância.", "A responsabilidade é transferida para o advogado.", "A exigibilidade das despesas fica suspensa, mas a responsabilidade permanece."], ans: 4, exp: "Art. 98, §§ 2º e 3º, CPC: a concessão não afasta a responsabilidade pela sucumbência, apenas suspende sua exigibilidade por 5 anos." },
+  { tag: "Aula ESA", q: "Qual dispositivo do CPC/2015 prevê expressamente a gratuidade de justiça para pessoa jurídica?", opts: ["Artigo 63", "Artigo 76", "Artigo 45", "Artigo 112", "Artigo 98, caput"], ans: 4, exp: "Art. 98, caput, CPC: 'A pessoa natural ou jurídica, brasileira ou estrangeira, com insuficiência de recursos... tem direito à gratuidade da justiça'." },
+  { tag: "Aula ESA", q: "Qual o critério estabelecido pelo STJ para análise da hipossuficiência em casos envolvendo menores de idade?", opts: ["Ignora-se a condição do menor se o representante trabalhar.", "Considera-se apenas a renda do pai ou da mãe.", "A análise deve considerar a condição pessoal do menor, não a do representante.", "Só se concede se o representante for indigente.", "A renda do representante sempre impede o benefício."], ans: 2, exp: "STJ (REsp 2.055.363/MG): a gratuidade é personalíssima e deve ser aferida em relação ao próprio menor (ex.: em ação de alimentos)." },
+  { tag: "Aula ESA", q: "Qual é a condição essencial para que uma pessoa jurídica obtenha a gratuidade de justiça?", opts: ["Ter um contador registrado.", "Apresentar documento de identidade dos sócios.", "Comprovar obrigatoriamente ausência de fins lucrativos.", "Demonstrar a impossibilidade de arcar com os encargos processuais.", "Ser microempresa optante do Simples."], ans: 3, exp: "Súmula 481/STJ: faz jus à justiça gratuita a PJ com ou sem fins lucrativos que demonstrar impossibilidade de arcar com os encargos processuais." },
+  { tag: "Aula ESA", q: "Que fatores são considerados para avaliar a necessidade de um requerente além da declaração de hipossuficiência?", opts: ["Somente o salário bruto.", "Apenas o bairro da residência.", "O valor venal de bens antigos.", "Despesas com saúde, filhos e o custo de vida do requerente.", "O grau de escolaridade."], ans: 3, exp: "Tema 1.178/STJ: veda critérios objetivos rígidos; exige exame do caso concreto (saúde, dependentes, aluguel, custo de vida)." },
+  { tag: "Aula ESA", q: "Qual a relevância do tema 'gratuidade de justiça' na prática forense, conforme exposto na aula?", opts: ["Tem pouca aplicação prática.", "É restrita aos Juizados Especiais.", "É um tema muito relevante e recorrente na prática jurídica.", "Trata-se de mera formalidade sem efeitos.", "Aplica-se apenas a ações penais."], ans: 2, exp: "Abertura da aula: o tema impacta diretamente o acesso à justiça, custas, perícias e admissibilidade recursal." },
+  { tag: "Aula ESA", q: "Qual é o principal objetivo da gratuidade de justiça no Código de Processo Civil?", opts: ["Garantir o direito de litigar àqueles com carência financeira.", "Impedir a propositura de ações.", "Revogar toda a legislação anterior sem exceção.", "Aumentar os custos processuais.", "Restringir o acesso aos hipossuficientes."], ans: 0, exp: "Art. 5º, LXXIV, CF/88 e Art. 98, CPC: assegurar acesso à justiça sem prejuízo do sustento próprio ou familiar." },
+  { tag: "Aula ESA", q: "Quando o pedido de gratuidade é indeferido por decisão interlocutória na 1ª instância, qual a providência cabível?", opts: ["Não há recurso possível.", "O tribunal revê de ofício.", "Reiterar o pedido somente na 2ª instância.", "Aguardar a sentença para apelar.", "Interpor agravo de instrumento imediatamente."], ans: 4, exp: "Art. 101 e Art. 1.015, V, CPC: cabe agravo de instrumento contra decisão interlocutória que rejeita a gratuidade ou acolhe sua revogação." },
+  { tag: "Aula ESA", q: "Quais custos estão cobertos pela gratuidade de justiça segundo o CPC?", opts: ["Apenas taxas judiciais iniciais.", "Dispensa dos custos do processo, incluindo honorários periciais e exames essenciais.", "Somente despesas postais.", "Despesas pessoais das partes com deslocamento.", "Honorários contratuais particulares em qualquer caso."], ans: 1, exp: "Art. 98, § 1º, CPC: abrange taxas/custas, perícias, exame de DNA, depósitos recursais, emolumentos notariais etc." },
+  { tag: "Aula ESA", q: "Como o deferimento da gratuidade de justiça é caracterizado quanto aos seus efeitos no tempo?", opts: ["Opcional, conforme o juiz.", "Retroage a todos os pagamentos anteriores.", "Gera efeitos ex nunc, ou seja, não retroage.", "Retroage apenas para custas não pagas de outro processo.", "Retroage sempre à data da citação."], ans: 2, exp: "Jurisprudência do STJ e Art. 99, § 7º: a concessão produz efeitos prospectivos (ex nunc), a partir do requerimento." },
+  { tag: "Aula ESA", q: "Qual a principal distinção na comprovação de necessidade entre pessoas naturais e jurídicas?", opts: ["Para a pessoa natural há presunção relativa da declaração, enquanto a pessoa jurídica precisa comprovar cabalmente.", "Ambas dependem de prova pericial.", "A lei dispensa comprovação para empresas.", "Pessoa natural nunca pode ser intimada a comprovar.", "Ambas têm presunção absoluta."], ans: 0, exp: "Art. 99, § 3º, CPC (presunção relativa para pessoa natural) vs. Súmula 481/STJ (prova cabal para PJ)." },
+  { tag: "Aula ESA", q: "Qual o entendimento jurídico sobre a devolução de valores já pagos antes do deferimento da gratuidade?", opts: ["Não é possível pedir a devolução do que já foi pago.", "Devolve-se parcialmente (50%).", "Permite-se devolução se a sentença for procedente.", "Devolve-se mediante precatório imediato.", "É possível pedir devolução a qualquer momento."], ans: 0, exp: "Por ter efeito ex nunc, o benefício não alcança custas e preparos recolhidos anteriormente ao pedido." },
+  { tag: "Aula ESA", q: "Qual é a função da Súmula 7 do STJ em relação à revisão da gratuidade de justiça?", opts: ["Isenta a parte de apresentar provas na 1ª instância.", "Permite reexaminar livremente fatos no STJ.", "Facilita o conhecimento do Recurso Especial.", "Impede o cabimento de Recurso Especial quando a questão exigir simples reexame de prova.", "Obriga o STJ a recalcular a renda do recorrente."], ans: 3, exp: "Súmula 7/STJ: 'A pretensão de simples reexame de prova não enseja recurso especial.' A prova financeira esgota-se nas instâncias ordinárias." },
+  { tag: "Aula ESA", q: "O que ocorre se o beneficiário vencido mudar sua situação financeira nos 5 anos após o trânsito em julgado?", opts: ["Os valores continuam inexigíveis para sempre.", "Não há alteração na cobrança.", "A cobrança depende de autorização do beneficiário.", "O credor perde o direito em 2 anos.", "O credor pode demonstrar o fim da insuficiência e exigir os valores da sucumbência."], ans: 4, exp: "Art. 98, § 3º, CPC: dentro de 5 anos do trânsito em julgado, provando o credor que cessou a insuficiência, é cabível a execução." },
+  { tag: "Aula ESA", q: "O que o STJ admite quanto à concessão de gratuidade de justiça para espólios?", opts: ["É sempre negada.", "É possível conceder ao espólio quando os bens do inventário estiverem indisponíveis para custeio.", "É vedada após o falecimento do autor.", "Espólio nunca pode ser parte beneficiária.", "Exige liquidação prévia de todo o acervo."], ans: 1, exp: "Jurisprudência do STJ: o espólio pode obter gratuidade se demonstrar indisponibilidade financeira/liquidez dos bens inventariados." },
+  { tag: "Aula ESA", q: "Em recurso exclusivo sobre honorários de sucumbência do advogado de parte beneficiária (STJ/2024 e Art. 99, § 5º), qual a regra?", opts: ["O advogado deve comprovar sua própria condição de necessitado para ter isenção de preparo.", "O advogado aproveita automaticamente a gratuidade do cliente.", "Apenas advogados com menos de 5 anos de OAB têm isenção.", "O recurso é sempre isento de preparo.", "O juiz fixa preparo em dobro."], ans: 0, exp: "Art. 99, § 5º, CPC: recurso exclusivo sobre honorários do advogado está sujeito a preparo, salvo se o próprio advogado comprovar direito à gratuidade." },
+
+  // 19-50: Questões de aprofundamento (CPC + Donizetti + STJ)
+  { tag: "CPC Art. 98", q: "Sobre a gratuidade parcial e o parcelamento de despesas processuais (Art. 98, §§ 5º e 6º, CPC e REsp 2.208.615/SP):", opts: ["Dependem sempre de lei estadual específica.", "São faculdades discricionárias irrecorríveis.", "Constituem direito da parte, dispensada lei estadual autorizadora.", "Só se aplicam a pessoas jurídicas.", "Excluem honorários periciais."], ans: 2, exp: "Donizetti (Cap. 4) e STJ REsp 2.208.615/SP: é direito da parte obter parcelamento ou gratuidade pontual, dispensada lei estadual." },
+  { tag: "CPC Art. 98", q: "Nos termos do Art. 98, § 4º, do CPC, a concessão da gratuidade de justiça:", opts: ["Isenta o beneficiário de multas por litigância de má-fé.", "Não afasta o dever de pagar, ao final, as multas processuais impostas.", "Suspende a exigibilidade das multas por 5 anos.", "Converte multas em advertência.", "Transfere a multa ao advogado."], ans: 1, exp: "Art. 98, § 4º, CPC: a gratuidade não afasta o dever de o beneficiário pagar, ao final, as multas processuais que lhe sejam impostas." },
+  { tag: "CPC Art. 98", q: "Em relação aos emolumentos devidos a notários e registradores (Art. 98, § 1º, IX e § 8º, CPC):", opts: ["Não são abrangidos pela gratuidade.", "São abrangidos quando necessários à efetivação de decisão judicial; havendo dúvida fundada, o tabelião pode requerer revogação após praticar o ato.", "O tabelião pode recusar o ato antes de consultar o juiz.", "O prazo de manifestação do beneficiário é de 5 dias.", "Aplicam-se apenas a inventários."], ans: 1, exp: "Art. 98, § 8º, CPC: após praticar o ato, o notário/registrador pode requerer revogação/parcelamento, citando-se o beneficiário para manifestação em 15 dias." },
+  { tag: "CPC Art. 99", q: "Onde pode ser formulado o pedido de gratuidade de justiça segundo o Art. 99, caput e § 1º, do CPC?", opts: ["Exclusivamente na petição inicial.", "Na inicial, contestação, ingresso de terceiro, recurso ou, se superveniente, por petição simples sem suspender o processo.", "Apenas por ação autônoma em apenso.", "Somente antes da audiência de conciliação.", "Apenas em 1º grau."], ans: 1, exp: "Art. 99, caput e § 1º, CPC: admite-se em qualquer manifestação ou por petição simples superveniente, sem suspensão do curso processual." },
+  { tag: "CPC Art. 99", q: "Havendo dúvida sobre a hipossuficiência alegada por pessoa natural, como deve proceder o juiz (Art. 99, § 2º, CPC)?", opts: ["Indeferir imediatamente de plano.", "Aplicar multa automática.", "Determinar à parte a comprovação dos pressupostos antes de indeferir.", "Extinguir o processo sem mérito.", "Intimar o Ministério Público para opinar."], ans: 2, exp: "Art. 99, § 2º, CPC: o juiz deve, antes de indeferir o pedido, determinar à parte a comprovação dos pressupostos." },
+  { tag: "CPC Art. 99", q: "A assistência do requerente por advogado particular (Art. 99, § 4º, CPC):", opts: ["Impede a concessão da gratuidade.", "Gera presunção absoluta de riqueza.", "Não impede a concessão da gratuidade de justiça.", "Limita a gratuidade a 50% das custas.", "Só é admitida na Justiça do Trabalho."], ans: 2, exp: "Art. 99, § 4º, CPC: a assistência por advogado particular não obsta a concessão da gratuidade." },
+  { tag: "CPC Art. 99", q: "Sobre a extensão subjetiva da gratuidade de justiça (Art. 99, § 6º, CPC):", opts: ["Estende-se automaticamente a todos os litisconsortes.", "Estende-se automaticamente aos sucessores.", "É direito pessoal, não se estendendo a litisconsorte ou sucessor sem requerimento e deferimento expressos.", "Estende-se ao assistente simples.", "Estende-se ao fiador."], ans: 2, exp: "Art. 99, § 6º, CPC: o direito é pessoal e exige requerimento e deferimento expressos para litisconsorte ou sucessor." },
+  { tag: "CPC Art. 99", q: "Requerida a gratuidade de justiça pela primeira vez no recurso (Art. 99, § 7º, CPC):", opts: ["O recorrente deve recolher o preparo e pedir restituição depois.", "O recurso é inadmitido de plano.", "O recorrente fica dispensado de comprovar o preparo, cabendo ao relator apreciar o pedido e, se indeferir, fixar prazo para recolhimento.", "Suspende-se o processo por 30 dias.", "Competirá ao juiz de 1º grau decidir."], ans: 2, exp: "Art. 99, § 7º, CPC: dispensa o preparo prévio; se o relator indeferir, fixa prazo para recolhimento." },
+  { tag: "CPC Art. 100", q: "Qual o prazo para impugnação do pedido superveniente ou formulado por terceiro, após deferida a gratuidade (Art. 100, CPC)?", opts: ["5 dias", "10 dias", "15 dias", "30 dias", "48 horas"], ans: 2, exp: "Art. 100, CPC: petição simples apresentada no prazo de 15 dias, nos autos do próprio processo, sem suspensão." },
+  { tag: "CPC Art. 100", q: "Em caso de revogação da gratuidade com comprovação de má-fé (Art. 100, parágrafo único, CPC), a multa pode chegar a:", opts: ["Dobro do valor das despesas.", "Triplo do valor.", "Quíntuplo do valor.", "Até o décuplo (10x) do valor das despesas, revertida à Fazenda Pública.", "20% do valor da causa."], ans: 3, exp: "Art. 100, parágrafo único, CPC: até o décuplo do valor, revertida à Fazenda Pública estadual ou federal, podendo ser inscrita em dívida ativa." },
+  { tag: "CPC Art. 101", q: "Confirmada a denegação ou revogação da gratuidade em sede recursal (Art. 101, § 2º, CPC), qual o prazo para o recorrente recolher as custas?", opts: ["48 horas", "5 dias, sob pena de não conhecimento do recurso.", "10 dias, em dobro.", "15 dias.", "Até a sessão de julgamento."], ans: 1, exp: "Art. 101, § 2º, CPC: prazo de 5 dias para recolhimento das custas, sob pena de não conhecimento." },
+  { tag: "CPC Art. 102", q: "Transitada em julgado a decisão que revoga a gratuidade, se o autor não efetuar o depósito das despesas no prazo fixado (Art. 102, parágrafo único):", opts: ["O processo segue normalmente para sentença de mérito.", "O processo será extinto sem resolução de mérito.", "Concede-se novo prazo de 30 dias de ofício.", "Converte-se em execução fiscal imediata.", "Aplica-se revelia ao réu."], ans: 1, exp: "Art. 102, parágrafo único, CPC: não efetuado o recolhimento pelo autor, o processo é extinto sem resolução de mérito." },
+  { tag: "CPC Art. 105", q: "Para o advogado assinar declaração de hipossuficiência econômica em nome do cliente (Art. 105, CPC):", opts: ["Basta a cláusula geral ad judicia.", "É proibido ao advogado assinar em qualquer hipótese.", "Deve constar cláusula específica na procuração.", "Depende de escritura pública obrigatória.", "Basta assinatura do estagiário."], ans: 2, exp: "Art. 105, CPC: assinar declaração de hipossuficiência econômica exige cláusula específica na procuração." },
+  { tag: "CPC Art. 98", q: "Sobre a pessoa estrangeira no Brasil quanto à gratuidade de justiça (Art. 98, caput, CPC):", opts: ["Não tem direito se não tiver visto permanente.", "Tem direito à gratuidade em igualdade com a brasileira, comprovada insuficiência de recursos.", "Depende de reciprocidade diplomática expressa.", "Só tem direito em ações trabalhistas.", "Exige caução prévia."], ans: 1, exp: "Art. 98, caput, CPC: 'A pessoa natural ou jurídica, brasileira ou estrangeira, com insuficiência de recursos...'" },
+  { tag: "STJ Tema 1178", q: "Segundo o Tema 1.178 do STJ (Donizetti, Cap. 4), o indeferimento da gratuidade baseado exclusivamente na faixa de isenção do IRPF ou teto do INSS é:", opts: ["Obrigatório.", "Válido se houver despacho fundamentado.", "Ilegal, pois veda-se a adoção de critérios exclusivamente objetivos e rígidos sem análise do caso concreto.", "Válido apenas para servidores públicos.", "Aplicável apenas em 2º grau."], ans: 2, exp: "Tema 1.178/STJ: é ilegal o indeferimento imediato com base em critérios objetivos abstratos; exige intimação prévia e análise concreta." },
+  { tag: "STJ Caução", q: "Segundo a 4ª Turma do STJ (REsp 1.837.156 — Donizetti, Cap. 8), o deferimento da gratuidade de justiça quanto à caução na tutela provisória:", opts: ["Afasta sempre e automaticamente qualquer caução.", "Não afasta automaticamente a obrigatoriedade de prestar caução, cabendo avaliar o caso concreto.", "Proíbe o juiz de exigir caução.", "Converte a caução em multa.", "Só vale para tutela de evidência."], ans: 1, exp: "STJ, REsp 1.837.156 (2025): a gratuidade não afasta automaticamente a caução do art. 300, § 1º, do CPC." },
+  { tag: "CPC Rescisória", q: "Na ação rescisória (Art. 968, II, CPC — Donizetti, Cap. 17), o beneficiário da gratuidade de justiça:", opts: ["Deve depositar 5% do valor da causa.", "Deve depositar 2,5%.", "É expressamente dispensado do depósito prévio de 5%.", "Só é dispensado se for pessoa jurídica.", "Deposita ao final em qualquer resultado."], ans: 2, exp: "Art. 968, II e § 1º, CPC: não se aplica a exigência do depósito de 5% aos beneficiários da gratuidade de justiça." },
+  { tag: "CPC Preparo", q: "Segundo o Art. 1.007, § 1º, do CPC (Donizetti, Cap. 18), além da Fazenda Pública, MP e Defensoria, são dispensados de preparo:", opts: ["Apenas empresas em recuperação judicial.", "Os beneficiários da gratuidade de justiça (e embargos de declaração / agravo em REsp/RE).", "Qualquer pessoa física acima de 60 anos.", "Apenas advogados em causa própria.", "Somente no recurso adesivo."], ans: 1, exp: "Art. 1.007, § 1º, CPC: beneficiários da gratuidade são dispensados de preparo." },
+  { tag: "CPC Provas", q: "Segundo o Art. 455, § 4º, do CPC (Donizetti, Cap. 9), na gratuidade de justiça a intimação da testemunha:", opts: ["Cabe sempre exclusivamente ao advogado por AR.", "É feita pela via judicial (exceção à regra de intimação pelo advogado).", "É dispensada.", "Ocorre por edital.", "Depende de depósito prévio de diligência."], ans: 1, exp: "Art. 455, § 4º, IV, CPC: figura como exceção legal em que a intimação da testemunha será feita pela via judicial." },
+  { tag: "CPC Art. 98", q: "Qual destes itens NÃO integra o rol do Art. 98, § 1º, do CPC?", opts: ["Selos postais.", "Despesas com exame de DNA.", "Honorários do perito.", "Multas processuais aplicadas por litigância de má-fé.", "Custo com elaboração de memória de cálculo na execução."], ans: 3, exp: "Multas processuais não estão cobertas pela gratuidade (Art. 98, § 4º, CPC)." },
+  { tag: "CPC Art. 98", q: "A indenização devida à testemunha empregada em favor de beneficiário da gratuidade (Art. 98, § 1º, IV, CPC):", opts: ["É descontada do salário da testemunha.", "Permite que a testemunha receba do empregador salário integral, como se em serviço estivesse.", "É paga pelo advogado da parte.", "Não existe previsão legal.", "É descontada do réu antes da sentença."], ans: 1, exp: "Art. 98, § 1º, IV, CPC: a testemunha empregada recebe do empregador salário integral, como se em serviço estivesse." },
+  { tag: "CPC Art. 101", q: "Se o pedido de gratuidade for rejeitado na própria sentença (Art. 101, caput, CPC), o recurso cabível é:", opts: ["Agravo de Instrumento.", "Agravo Interno.", "Apelação.", "Embargos Infringentes.", "Mandado de Segurança."], ans: 2, exp: "Art. 101, caput, parte final, CPC: 'exceto quando a questão for resolvida na sentença, contra a qual caberá apelação'." },
+  { tag: "CPC Art. 1015", q: "Contra a decisão interlocutória que DEFERE o pedido de gratuidade de justiça:", opts: ["Cabe agravo de instrumento imediato pelo Art. 1.015, V.", "Não cabe agravo de instrumento; deve a parte contrária impugnar (Art. 100) e, se mantida, suscitar em apelação.", "Cabe recurso ordinário.", "Cabe reclamação ao STF.", "Preclui imediatamente sem possibilidade de impugnação."], ans: 1, exp: "Art. 1.015, V, CPC prevê agravo apenas contra a REJEIÇÃO do pedido ou ACOLHIMENTO da revogação — nunca contra o deferimento." },
+  { tag: "CPC Art. 98", q: "O prazo de 5 anos de suspensão da exigibilidade das verbas sucumbenciais (Art. 98, § 3º, CPC) conta-se a partir:", opts: ["Da distribuição da ação.", "Da concessão liminar da gratuidade.", "Do trânsito em julgado da decisão que certificou as obrigações.", "Da citação do réu.", "Da intimação do advogado."], ans: 2, exp: "Art. 98, § 3º, CPC: 'nos 5 (cinco) anos subsequentes ao trânsito em julgado da decisão que as certificou'." },
+  { tag: "CPC Art. 102", q: "Transitada em julgado a revogação da gratuidade, se o inadimplente das custas for o RÉU (não o autor):", opts: ["O processo é extinto sem mérito.", "Não poderá ser deferida a realização de nenhum ato ou diligência requerida por ele enquanto não efetuado o depósito.", "Decreta-se prisão civil.", "Anula-se a contestação.", "A Fazenda Pública assume o débito."], ans: 1, exp: "Art. 102, parágrafo único, CPC: para o autor extingue-se sem mérito; nos demais casos, não se defere nenhum ato ou diligência requerida pela parte." },
+  { tag: "CF/88", q: "Nos termos do Art. 5º, LXXIV, da Constituição Federal, o Estado prestará assistência jurídica integral e gratuita:", opts: ["A qualquer cidadão independentemente de renda.", "Aos que comprovarem insuficiência de recursos.", "Apenas a réus em processos criminais.", "Apenas a pessoas físicas natas.", "Somente mediante Defensoria Pública em 1º grau."], ans: 1, exp: "Art. 5º, LXXIV, CF/88: 'aos que comprovarem insuficiência de recursos'." },
+  { tag: "STJ Súmula 481", q: "Sobre entidades sem fins lucrativos (associações, fundações, sindicatos) e a Súmula 481 do STJ:", opts: ["Estão excluídas da Súmula 481.", "Têm presunção absoluta de hipossuficiência.", "Podem receber gratuidade desde que demonstrem impossibilidade de arcar com os encargos processuais.", "Só recebem gratuidade em ações coletivas.", "Precisam de certidão da Receita Federal isentando custas."], ans: 2, exp: "Súmula 481/STJ abrange pessoa jurídica 'com ou sem fins lucrativos que demonstrar sua impossibilidade de arcar com os encargos processuais'." },
+  { tag: "CPC Art. 98", q: "As despesas com publicação na imprensa oficial em favor de beneficiário da gratuidade (Art. 98, § 1º, III, CPC):", opts: ["Exigem publicação complementar em jornal local.", "São abrangidas pela gratuidade, dispensando-se a publicação em outros meios.", "Devem ser adiantadas pelo autor.", "Não existem no processo eletrônico.", "São limitadas a 2 editais."], ans: 1, exp: "Art. 98, § 1º, III, CPC: 'as despesas com publicação na imprensa oficial, dispensando-se a publicação em outros meios'." },
+  { tag: "CPC Art. 71", q: "No caso de ação de alimentos movida por menor representado pela genitora (Art. 71 CPC e STJ REsp 2.055.363/MG):", opts: ["O salário elevado da genitora impede automaticamente a gratuidade do menor.", "O valor elevado dos alimentos pleiteados impede a gratuidade.", "Analisa-se a condição pessoal do menor, não sendo cabível negar o benefício pela renda dos pais.", "Exige-se declaração de imposto de renda dos avós.", "A gratuidade é sempre parcial."], ans: 2, exp: "STJ (REsp 2.055.363/MG e julgado de 2023): a gratuidade é personalíssima e aferida em relação ao próprio menor." },
+  { tag: "CPC Art. 98", q: "A concessão de gratuidade para a elaboração de memória de cálculo exigida para instauração da execução está prevista no:", opts: ["Art. 98, § 1º, VII, do CPC.", "Art. 99, § 7º, do CPC.", "Art. 105 do CPC.", "Art. 1.015, V, do CPC.", "Art. 71 do CPC."], ans: 0, exp: "Art. 98, § 1º, VII, CPC: 'o custo com a elaboração de memória de cálculo, quando exigida para instauração da execução'." },
+  { tag: "CPC Art. 100", q: "Quando a parte contrária impugna a gratuidade na contestação (Art. 100, CPC):", opts: ["O processo fica suspenso até decisão do incidente.", "Instaura-se incidente em autos apartados com efeito suspensivo.", "Tramita nos próprios autos sem suspensão do curso do processo.", "O réu deve recolher custas de impugnação.", "O juiz remete os autos ao tribunal."], ans: 2, exp: "Art. 100, CPC: a impugnação ocorre 'nos autos do próprio processo, sem suspensão de seu curso'." },
+  { tag: "CPC Art. 99", q: "Se o pedido superveniente de gratuidade for formulado após a contestação por petição simples (Art. 99, § 1º, CPC):", opts: ["Suspende o processo até decisão.", "Não suspenderá o curso do processo.", "Depende de concordância do réu.", "Só vale para a fase de cumprimento de sentença.", "É intempestivo."], ans: 1, exp: "Art. 99, § 1º, CPC: 'poderá ser formulado por petição simples, nos autos do próprio processo, e não suspenderá seu curso'." }
+];
+
+const state = {};
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const letters = ["A", "B", "C", "D", "E"];
+    let optsHtml = item.opts.map((opt, oi) =>
+      `<button class="opt-btn" id="q${idx}_o${oi}" onclick="answer(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`
+    ).join("");
+    card.innerHTML = `
+      <div class="q-head"><span class="q-tag">${item.tag}</span>${idx + 1}. ${item.q}</div>
+      ${optsHtml}
+      <div class="q-exp" id="q${idx}_exp"><strong>Gabarito (${letters[item.ans]}):</strong> ${item.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+  updateScore();
+}
+
+function answer(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi;
+  const item = QUESTIONS[qi];
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qi}_o${i}`);
+    btn.disabled = true;
+    if (i === item.ans) btn.classList.add("correct");
+    else if (i === oi) btn.classList.add("wrong");
+  }
+  document.getElementById(`q${qi}_exp`).classList.add("show");
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(state).length;
+  const correct = Object.entries(state).filter(([qi, oi]) => QUESTIONS[qi].ans === oi).length;
+  document.getElementById("scoreBox").textContent = `Respondidas: ${answered} / ${QUESTIONS.length} · Acertos: ${correct}`;
+}
+
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
