@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litisconsórcio na Jurisprudência — Material Completo (ESA OAB + CPC + Leis Especiais + Vault)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --law-bg: #fefce8;
+    --law-border: #ca8a04;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ok-bg: #f0fdf4;
+    --ok-border: #16a34a;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --law-bg: #1c1917;
+    --law-border: #eab308;
+    --warn-bg: #2a1215;
+    --warn-border: #f87171;
+    --ok-bg: #052e16;
+    --ok-border: #4ade80;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; }
+  .subtitle { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tabs-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { color: var(--accent); font-size: 1.08rem; margin: 18px 0 8px; }
+  .law-box {
+    background: var(--law-bg); border-left: 4px solid var(--law-border);
+    border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 0.94rem;
+  }
+  .law-title { font-weight: 700; color: var(--law-border); margin-bottom: 6px; display: block; }
+  .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .callout-ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .vault-ref {
+    font-size: 0.85rem; color: var(--muted); background: var(--surface-2);
+    padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 4px;
+  }
+  .quiz-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); padding: 14px 18px;
+    border-radius: 12px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .score-pill { font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+  .reset-btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .q-head { font-weight: 700; margin-bottom: 12px; font-size: 0.98rem; }
+  .q-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-right: 8px;
+  }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    cursor: pointer; font-size: 0.93rem; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+  .opt-btn.wrong { background: var(--warn-bg); border-color: var(--warn-border); }
+  .q-exp {
+    display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px;
+    background: var(--surface-2); border-left: 4px solid var(--accent); font-size: 0.9rem;
+  }
+  .q-exp.show { display: block; }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 40px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">ESA Nacional · Processo Civil · Teses dos Tribunais + Vault Obsidian</span>
+        <h1>Litisconsórcio na Jurisprudência e no CPC</h1>
+        <p class="subtitle">Aula Prof. Guilherme Hartmann integrada com Doutrina (Elpídio Donizetti), TGP, Concurso, CPC, Leis 9.099/95, 10.259/01, 12.153/09, 12.016/09 e Súmulas STF · 50 Questões Comentadas</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="container tabs-inner">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1. Conceito &amp; Classificações</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">2. Juizados &amp; Prazo em Dobro</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">3. Exclusão &amp; Juiz Natural</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4. Autonomia, Recursos &amp; Confissão</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. Quadros &amp; Pegadinhas</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6. Bateria (50 Questões)</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ABA 1 -->
+  <section id="tab1" class="panel active">
+    <div class="card">
+      <h2>1. Conceito, Finalidades e Hipóteses Legais</h2>
+      <p><strong>Litisconsórcio</strong> é a pluralidade de partes em um ou ambos os polos da relação processual (cumulação subjetiva): dois ou mais autores (polo ativo), dois ou mais réus (polo passivo) ou vários sujeitos em ambos os polos (misto).</p>
+      <p><strong>Distinção essencial (Vault — TGP):</strong> litisconsorte é <em>parte</em> do processo; terceiro, em sentido processual, é quem ainda não integra a relação processual.</p>
+      <ul>
+        <li><strong>Economia processual:</strong> evita demandas separadas e produção repetida de provas (ex.: João e Maria, prejudicados pelo mesmo atraso de voo, ajuízam ação conjunta contra a companhia aérea).</li>
+        <li><strong>Exercício do contraditório:</strong> em certas hipóteses, a lei ou a natureza da relação jurídica exige a participação conjunta para que todos os atingidos pela sentença possam se manifestar e se defender.</li>
+      </ul>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Art. 113 (Hipóteses de Litisconsórcio Facultativo e Multitudinário)</span>
+        <p><strong>Art. 113.</strong> Duas ou mais pessoas podem litigar, no mesmo processo, em conjunto, ativa ou passivamente, quando:<br>
+        I – entre elas houver comunhão de direitos ou de obrigações relativamente à lide;<br>
+        II – entre as causas houver conexão pelo pedido ou pela causa de pedir;<br>
+        III – ocorrer afinidade de questões por ponto comum de fato ou de direito.<br>
+        <strong>§ 1º</strong> O juiz poderá limitar o litisconsórcio facultativo quanto ao número de litigantes na fase de conhecimento, na liquidação de sentença ou na execução, quando este comprometer a rápida solução do litígio ou dificultar a defesa ou o cumprimento da sentença.<br>
+        <strong>§ 2º</strong> O requerimento de limitação interrompe o prazo para manifestação ou resposta, que recomeçará da intimação da decisão que o solucionar.</p>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Atenção (CPC, art. 113, § 2º e art. 1.015, VIII):</strong> O pedido de limitação do litisconsórcio facultativo multitudinário <strong>interrompe</strong> (não apenas suspende) o prazo para manifestação ou resposta. Da decisão interlocutória que <em>rejeita</em> o pedido de limitação cabe <strong>agravo de instrumento</strong> (art. 1.015, VIII).
+      </div>
+      <span class="vault-ref">Fontes: Aula ESA (Prof. Hartmann) · TGP (Litisconsórcio) · Concurso (Gran Cursos) · CPC arts. 113 e 1.015</span>
+    </div>
+
+    <div class="card">
+      <h2>2. Classificações do Litisconsórcio</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Critério</th><th>Modalidades</th><th>Pergunta-chave</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Posição nos polos</strong></td><td>Ativo · Passivo · Misto</td><td>Em qual polo há pluralidade de partes?</td></tr>
+            <tr><td><strong>Momento de formação</strong></td><td>Inicial · Ulterior (incidental)</td><td>Formou-se na petição inicial ou no curso do processo?</td></tr>
+            <tr><td><strong>Obrigatoriedade</strong></td><td>Facultativo · Necessário (art. 114)</td><td>Todos precisam obrigatoriamente integrar o processo?</td></tr>
+            <tr><td><strong>Uniformidade do mérito</strong></td><td>Simples · Unitário (art. 116)</td><td>A decisão pode variar ou deve ser uniforme para todos?</td></tr>
+            <tr><td><strong>Relação entre pedidos (doutrina)</strong></td><td>Sucessivo · Alternativo · Eventual/Subsidiário</td><td>Como se articulam os pedidos dirigidos a pessoas distintas?</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 114 e 116 (Necessário vs. Unitário)</span>
+        <p><strong>Art. 114.</strong> O litisconsórcio será necessário por disposição de lei ou quando, pela natureza da relação jurídica controvertida, a eficácia da sentença depender da citação de todos que devam ser litisconsortes.</p>
+        <p><strong>Art. 116.</strong> O litisconsórcio será unitário quando, pela natureza da relação jurídica, o juiz tiver de decidir o mérito de modo uniforme para todos os litisconsortes.</p>
+      </div>
+
+      <h3>Obrigatoriedade Legal: Direitos Reais Imobiliários e União Estável</h3>
+      <p>A lei impõe a formação de litisconsórcio passivo necessário envolvendo cônjuges (salvo separação absoluta de bens) e companheiros em união estável comprovada nos autos nas ações sobre direitos reais imobiliários e hipóteses correlatas.</p>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Art. 73 (Cônjuges e União Estável)</span>
+        <p><strong>Art. 73.</strong> O cônjuge necessitará do consentimento do outro para propor ação que verse sobre direito real imobiliário, salvo quando casados sob o regime de separação absoluta de bens.<br>
+        <strong>§ 1º</strong> Ambos os cônjuges serão necessariamente citados para a ação:<br>
+        I – que verse sobre direito real imobiliário, salvo quando casados sob o regime de separação absoluta de bens;<br>
+        II – resultante de fato que diga respeito a ambos os cônjuges ou de ato praticado por eles;<br>
+        III – fundada em dívida contraída por um dos cônjuges a bem da família;<br>
+        IV – que tenha por objeto o reconhecimento, a constituição ou a extinção de ônus sobre imóvel de um ou de ambos os cônjuges.<br>
+        <strong>§ 2º</strong> Nas ações possessórias, a participação do cônjuge do autor ou do réu somente é indispensável nas hipóteses de composse ou de ato por ambos praticado.<br>
+        <strong>§ 3º</strong> Aplica-se o disposto neste artigo à união estável comprovada nos autos.</p>
+      </div>
+
+      <h3>Controle Judicial e Falta de Citação de Litisconsorte Necessário</h3>
+      <p>O juiz controla a formação do litisconsórcio necessário, determinando ao autor que promova a citação de todos no prazo fixado, sob pena de extinção do processo.</p>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Art. 115 e Súmula 631 do STF</span>
+        <p><strong>Art. 115.</strong> A sentença de mérito, quando proferida sem a integração do contraditório, será:<br>
+        I – <strong>nula</strong>, se a decisão deveria ser uniforme em relação a todos que deveriam ter integrado o processo;<br>
+        II – <strong>ineficaz</strong>, nos outros casos, apenas para os que não foram citados.<br>
+        <strong>Parágrafo único.</strong> Nos casos de litisconsórcio passivo necessário, o juiz determinará ao autor que requeira a citação de todos que devam ser litisconsortes, dentro do prazo que assinar, sob pena de extinção do processo.</p>
+        <p><strong>Súmula 631/STF:</strong> "Extingue-se o processo de mandado de segurança se o impetrante não promove, no prazo assinado, a citação do litisconsorte passivo necessário."</p>
+      </div>
+
+      <div class="callout-ok">
+        <strong>Controvérsia do Vault — Litisconsórcio Ativo Necessário:</strong> A doutrina (Elpídio Donizetti) rejeita, como regra, o litisconsórcio ativo necessário para não condicionar o direito de ação à vontade de terceiros. Em julgados de 2026 (AgInt no AREsp 3.000.964/PA e registro 2024/0176552-5), o STJ afastou a inclusão obrigatória de coerdeiros como autores quando um herdeiro alega posse exclusiva para usucapir, destacando o caráter excepcional do litisconsórcio ativo necessário.
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2 -->
+  <section id="tab2" class="panel">
+    <div class="card">
+      <h2>3. Jurisprudência: Teto de Valor nos Juizados Especiais e Litisconsórcio</h2>
+      <p>O microssistema dos Juizados Especiais admite expressamente o litisconsórcio (embora vede intervenção de terceiros e assistência, ressalvado o IDPJ pelo art. 1.062 do CPC). A questão prática central enfrentada pelo STJ é saber se o teto de alçada incide <strong>por ação (global)</strong> ou <strong>por litisconsorte (por autor)</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Juizado Especial</th><th>Diploma Legal</th><th>Teto de Valor</th><th>Natureza da Competência</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>JEC Estadual</strong></td><td>Lei nº 9.099/1995 (art. 3º, I)</td><td><strong>40 salários mínimos</strong></td><td>Relativa (opção do autor)</td></tr>
+            <tr><td><strong>JEF (Federal)</strong></td><td>Lei nº 10.259/2001 (art. 3º, caput)</td><td><strong>60 salários mínimos</strong></td><td>Absoluta onde instalado (§ 3º)</td></tr>
+            <tr><td><strong>JEFP (Fazenda Pública)</strong></td><td>Lei nº 12.153/2009 (art. 2º, caput)</td><td><strong>60 salários mínimos</strong></td><td>Absoluta onde instalado (§ 4º)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-ok">
+        <strong>Tese do STJ (Aula Prof. Hartmann):</strong> O teto de valor nos Juizados Especiais é aferido <strong>por autor (por litisconsorte)</strong>, e não globalmente pela soma dos pedidos na ação. Assim, João e Maria podem formular, na mesma ação no JEC Estadual, pedidos individuais de até 40 salários mínimos cada um (totalizando 80 SM na demanda), prestigiando a <strong>economia processual</strong> e evitando o ajuizamento de ações fragmentadas.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Lei nº 9.099/1995 — Arts. 3º (trecho) e 10</span>
+        <p><strong>Art. 3º</strong> O Juizado Especial Cível tem competência para conciliação, processo e julgamento das causas cíveis de menor complexidade, assim consideradas:<br>
+        I – as causas cujo valor não exceda a quarenta vezes o salário mínimo; (...)<br>
+        <strong>§ 3º</strong> A opção pelo procedimento previsto nesta Lei importará em renúncia ao crédito excedente ao limite estabelecido neste artigo, excetuada a hipótese de conciliação.</p>
+        <p><strong>Art. 10.</strong> Não se admitirá, no processo, qualquer forma de intervenção de terceiro nem de assistência. Admitir-se-á o litisconsórcio.</p>
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Lei nº 10.259/2001 (JEF) — Art. 3º, caput, §§ 2º e 3º</span>
+        <p><strong>Art. 3º</strong> Compete ao Juizado Especial Federal Cível processar, conciliar e julgar causas de competência da Justiça Federal até o valor de sessenta salários mínimos, bem como executar as suas sentenças.<br>
+        <strong>§ 2º</strong> Quando a pretensão versar sobre obrigações vincendas, para fins de competência do Juizado Especial, a soma de doze parcelas não poderá exceder o valor referido no art. 3º, caput.<br>
+        <strong>§ 3º</strong> No foro onde estiver instalada Vara do Juizado Especial, a sua competência é absoluta.</p>
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Lei nº 12.153/2009 (JEFP) — Art. 2º, caput, §§ 2º e 4º</span>
+        <p><strong>Art. 2º</strong> É de competência dos Juizados Especiais da Fazenda Pública processar, conciliar e julgar causas cíveis de interesse dos Estados, do Distrito Federal, dos Territórios e dos Municípios, até o valor de 60 (sessenta) salários mínimos.<br>
+        <strong>§ 2º</strong> Quando a pretensão versar sobre obrigações vincendas, para fins de competência do Juizado Especial, a soma de 12 (doze) parcelas vincendas e de eventuais parcelas vencidas não poderá exceder o valor referido no caput deste artigo.<br>
+        <strong>§ 4º</strong> No foro onde estiver instalado Juizado Especial da Fazenda Pública, a sua competência é absoluta.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Prazo em Dobro para Litisconsortes e Processo Eletrônico</h2>
+      <p>O <strong>art. 229 do CPC</strong> assegura prazo em dobro para manifestações de litisconsortes, exigindo requisitos cumulativos:</p>
+      <ol>
+        <li>Existência de litisconsórcio com <strong>diferentes procuradores</strong>;</li>
+        <li>Procuradores pertencentes a <strong>escritórios de advocacia distintos</strong> (exigência incluída pelo CPC/2015 para coibir manobras de advogados do mesmo escritório);</li>
+        <li>Autos <strong>físicos</strong> (em papel).</li>
+      </ol>
+      <p><strong>Origem histórica e desuso prático:</strong> No processo em papel, com prazo comum, os advogados não podiam fazer carga simultânea dos autos físicos no cartório. Com a virtualização — cerca de <strong>90% dos processos brasileiros já são eletrônicos</strong> (Relatório Justiça em Números do CNJ, 2024) — todos acessam os autos simultaneamente pela internet, tornando a regra de dobra inaplicável aos processos eletrônicos (art. 229, § 2º, reafirmado pelo <strong>STJ em 2019</strong>).</p>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Art. 229 e Súmula 641 do STF</span>
+        <p><strong>Art. 229.</strong> Os litisconsortes que tiverem diferentes procuradores, de escritórios de advocacia distintos, terão prazos contados em dobro para todas as suas manifestações, em qualquer juízo ou tribunal, independentemente de requerimento.<br>
+        <strong>§ 1º</strong> Cessa a contagem do prazo em dobro se, havendo apenas 2 (dois) réus, é oferecida defesa por apenas um deles.<br>
+        <strong>§ 2º</strong> Não se aplica o disposto no caput aos processos em autos eletrônicos.</p>
+        <p><strong>Súmula 641/STF:</strong> "Não se conta em dobro o prazo para recorrer, quando só um dos litisconsortes haja sucumbido."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3 -->
+  <section id="tab3" class="panel">
+    <div class="card">
+      <h2>5. Exclusão de Litisconsorte e Consequências Processuais</h2>
+      <p>Quando o autor demanda dois réus (ex.: João e Maria) e o juiz acolhe a preliminar de ilegitimidade passiva de Maria após a réplica, excluindo-a do feito, o processo <strong>prossegue contra João</strong>. Trata-se de <strong>extinção parcial</strong>, não de sentença.</p>
+
+      <ul>
+        <li><strong>Natureza do pronunciamento:</strong> <strong>Decisão interlocutória</strong> (CPC, art. 203, § 2º), pois a sentença extingue integralmente a fase cognitiva ou a execução (art. 203, § 1º).</li>
+        <li><strong>Recurso cabível (STJ, 2023):</strong> <strong>Agravo de instrumento</strong>, com fundamento expresso no <strong>art. 1.015, VII, do CPC</strong> — e <em>não</em> apelação.</li>
+        <li><strong>Fixação de honorários advocatícios (STJ, 2024):</strong> Ao excluir o réu ilegítimo logo no início do processo (após a contestação), o STJ admite a aplicação do <strong>art. 338, parágrafo único, do CPC</strong>, permitindo fixar honorários <strong>abaixo do mínimo geral de 10%</strong> (entre 3% e 5% do valor da causa), em razão do menor trabalho exigido do advogado do réu excluído.</li>
+      </ul>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 203 (§§ 1º e 2º), 1.015 (VII e VIII) e 338 (caput e parágrafo único)</span>
+        <p><strong>Art. 203.</strong> Os pronunciamentos do juiz consistirão em sentenças, decisões interlocutórias e despachos.<br>
+        <strong>§ 1º</strong> Ressalvadas as disposições expressas dos procedimentos especiais, sentença é o pronunciamento por meio do qual o juiz, com fundamento nos arts. 485 e 487, põe fim à fase cognitiva do procedimento comum, bem como extingue a execução.<br>
+        <strong>§ 2º</strong> Decisão interlocutória é todo pronunciamento judicial de natureza decisória que não se enquadre no § 1º.</p>
+        <p><strong>Art. 1.015.</strong> Cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre: (...)<br>
+        <strong>VII</strong> – exclusão de litisconsorte;<br>
+        <strong>VIII</strong> – rejeição do pedido de limitação do litisconsórcio;</p>
+        <p><strong>Art. 338.</strong> Alegando o réu, na contestação, ser parte ilegítima ou não ser o responsável pelo prejuízo invocado, o juiz facultará ao autor, em 15 (quinze) dias, a alteração da petição inicial para substituição do réu.<br>
+        <strong>Parágrafo único.</strong> Realizada a substituição, o autor reembolsará as despesas e pagará os honorários ao procurador do réu excluído, que serão fixados entre três e cinco por cento do valor da causa ou, sendo este irrisório, nos termos do art. 85, § 8º.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Litisconsórcio Ativo Facultativo Ulterior e Princípio do Juiz Natural</h2>
+      <p>O <strong>princípio do juiz natural</strong> garante a impessoalidade na distribuição de competência e impede que a parte "escolha" o juízo favorável.</p>
+      <p><strong>Situação prática típica:</strong> Em mandado de segurança sobre concurso público, um candidato obtém liminar favorável em determinada vara; outro candidato tenta habilitar-se como litisconsorte ativo após a distribuição/despacho inicial para aproveitar a decisão daquele juiz.</p>
+
+      <div class="callout-warn">
+        <strong>Vedação Absoluta (Jurisprudência 2011/2017 + Lei nº 12.016/2009):</strong> É <strong>vedado</strong> o ingresso de litisconsorte ativo facultativo após a distribuição/despacho da petição inicial, por caracterizar burla à livre distribuição e violação ao <strong>princípio do juiz natural</strong>. A solução legal é o ajuizamento de <strong>ação em separado</strong>, sujeita a livre distribuição (podendo a decisão anterior ser usada apenas como precedente persuasivo).
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Lei nº 12.016/2009 (Lei do Mandado de Segurança) — Arts. 10 e 24</span>
+        <p><strong>Art. 10.</strong> A inicial será desde logo indeferida, por decisão motivada, quando não for o caso de mandado de segurança ou lhe faltar algum dos requisitos legais ou quando decorrido o prazo legal para a impetração.<br>
+        <strong>§ 1º</strong> Do indeferimento da inicial pelo juiz de primeiro grau caberá apelação e, quando a competência para o julgamento do mandado de segurança couber originariamente a um dos tribunais, do ato do relator caberá agravo para o órgão competente do tribunal que integre.<br>
+        <strong>§ 2º</strong> O ingresso de litisconsorte ativo não será admitido após o despacho da petição inicial.</p>
+        <p><strong>Art. 24.</strong> Aplicam-se ao mandado de segurança os arts. 46 a 49 da Lei nº 5.869, de 11 de janeiro de 1973 - Código de Processo Civil <em>(correspondentes aos arts. 113 a 118 do CPC/2015)</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 4 -->
+  <section id="tab4" class="panel">
+    <div class="card">
+      <h2>7. Autonomia dos Litisconsortes e Efeitos dos Recursos</h2>
+      <p>Em regra, os litisconsortes são considerados <strong>litigantes distintos</strong> perante a parte adversa (princípio da autonomia). No entanto, no <strong>litisconsórcio unitário</strong>, os atos e omissões de um não prejudicam os outros, mas podem beneficiá-los.</p>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 117, 118, 345 (inciso I) e 1.005</span>
+        <p><strong>Art. 117.</strong> Os litisconsortes serão considerados, em suas relações com a parte adversa, como litigantes distintos, exceto no litisconsórcio unitário, caso em que os atos e as omissões de um não prejudicarão os outros, mas os poderão beneficiar.</p>
+        <p><strong>Art. 118.</strong> Cada litisconsorte tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos.</p>
+        <p><strong>Art. 345.</strong> A revelia não produz o efeito mencionado no art. 344 se:<br>
+        I – havendo pluralidade de réus, algum deles contestar a ação;</p>
+        <p><strong>Art. 1.005.</strong> O recurso interposto por um dos litisconsortes a todos aproveita, salvo se distintos ou opostos os seus interesses.<br>
+        <strong>Parágrafo único.</strong> Havendo solidariedade passiva, o recurso interposto por um devedor aproveitará aos outros quando as defesas opostas ao credor lhes forem comuns.</p>
+      </div>
+
+      <h3>Litisconsórcio Simples vs. Unitário nos Recursos</h3>
+      <ul>
+        <li><strong>Litisconsórcio simples (relações divisíveis):</strong> Em regra, o recurso de um <strong>não</strong> beneficia quem não recorreu. Ex.: João e Maria sofrem acidente de ônibus; se apenas Maria recorre para majorar a indenização e João se conforma, a decisão transita em julgado para João.</li>
+        <li><strong>Litisconsórcio unitário (relação indivisível):</strong> A decisão deve ser uniforme ("todos estão no mesmo barco"). Ex.: anulação de contrato envolvendo múltiplos contratantes — se apenas Maria recorre e obtém êxito restaurando a validade do contrato, o resultado aproveita necessariamente a João.</li>
+        <li><strong>Exceção — Efeito recursal expansivo no litisconsórcio simples (STJ):</strong> Excepcionalmente, mesmo em litisconsórcio simples, o STJ admitiu estender os efeitos do recurso ao litisconsorte que não recorreu para evitar <strong>situação de injustiça ou tratamento injustificadamente desigual</strong> (ex.: ação de rescisão de contrato de compra e venda de insumos agrícolas com aplicação do Código de Defesa do Consumidor — CDC estendida ao corréu/litisconsorte não recorrente).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>8. Confissão de um Litisconsorte e Efeitos sobre os Demais</h2>
+      <p>Quando há dois ou mais réus e apenas um deles confessa um fato desfavorável, o <strong>STJ (julgado de 2020)</strong> esclareceu a articulação entre o princípio da autonomia (art. 117), os limites da confissão (art. 391) e a dispensa de prova (art. 374, II):</p>
+
+      <div class="callout-warn">
+        <strong>Regra da Confissão no Litisconsórcio (STJ, 2020):</strong>
+        <ul>
+          <li>A confissão judicial faz prova <strong>contra o confitente</strong>, mas <strong>não prejudica os litisconsortes</strong> (art. 391, caput).</li>
+          <li>Se apenas um réu confessa e o outro não, o juiz <strong>não pode</strong> aplicar o <strong>art. 374, II, do CPC</strong> para dispensar a produção de provas e condenar automaticamente o corréu que não confessou.</li>
+          <li><strong>Condenação conjunta:</strong> O juiz somente pode julgar procedente contra ambos se analisar <strong>todo o conjunto probatório</strong> produzido nos autos, corroborado pela confissão de um deles — jamais com base na confissão isolada.</li>
+        </ul>
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 391 e 374 (inciso II)</span>
+        <p><strong>Art. 391.</strong> A confissão judicial faz prova contra o confitente, não prejudicando, todavia, os litisconsortes.<br>
+        <strong>Parágrafo único.</strong> Nas ações que versarem sobre bens imóveis ou direitos reais sobre imóveis alheios, a confissão de um cônjuge ou companheiro não valerá sem a do outro, salvo se o regime de casamento for o de separação absoluta de bens.</p>
+        <p><strong>Art. 374.</strong> Não dependem de prova os fatos:<br>
+        I – notórios;<br>
+        II – afirmados por uma parte e confessados pela parte contrária;<br>
+        III – admitidos no processo como incontroversos;<br>
+        IV – em cujo favor milita presunção legal de existência ou de veracidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 5 -->
+  <section id="tab5" class="panel">
+    <div class="card">
+      <h2>9. Quadro Sinóptico: Combinações de Classificação</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Combinação</th><th>Significado</th><th>Exemplo (Vault)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Necessário + Unitário</strong></td><td>Presença obrigatória de todos e decisão uniforme</td><td>Ação para anular deliberação/contrato indivisível atingindo todos os contratantes</td></tr>
+            <tr><td><strong>Necessário + Simples</strong></td><td>Presença obrigatória de todos, mas decisões podem variar</td><td>Ação de usucapião quanto aos confinantes citados obrigatoriamente</td></tr>
+            <tr><td><strong>Facultativo + Unitário</strong></td><td>Formação opcional; se reunidos, decisão deve ser uniforme</td><td>Condôminos que litigam conjuntamente na defesa da coisa comum</td></tr>
+            <tr><td><strong>Facultativo + Simples</strong></td><td>Formação opcional e decisões podem ser diferentes</td><td>Passageiros no mesmo atraso de voo ou acidente de ônibus pedindo indenizações distintas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>10. Mapa Rápido de Pegadinhas de Prova</h2>
+      <ul>
+        <li><strong>Necessário ≠ Unitário:</strong> "Necessário" diz respeito à <em>formação obrigatória</em> (art. 114); "Unitário" diz respeito à <em>uniformidade da decisão de mérito</em> (art. 116).</li>
+        <li><strong>Art. 115 do CPC:</strong> Falta de citação de litisconsorte necessário gera <strong>nulidade</strong> (se unitário) ou <strong>ineficácia apenas para o não citado</strong> (se simples).</li>
+        <li><strong>Solidariedade ≠ Litisconsórcio necessário:</strong> O credor pode demandar um, alguns ou todos os devedores solidários (litisconsórcio facultativo).</li>
+        <li><strong>Teto nos Juizados Especiais:</strong> 40 SM (JEC Estadual) / 60 SM (JEF e JEFP) aferidos <strong>por autor</strong>, não globalmente por ação (STJ).</li>
+        <li><strong>Prazo em dobro (art. 229):</strong> Exige escritórios <em>distintos</em>, autos <em>físicos</em> (§ 2º) e mais de um litisconsorte sucumbente (Súmula 641/STF). Cessa se, havendo 2 réus, apenas 1 contesta (§ 1º).</li>
+        <li><strong>Exclusão de litisconsorte:</strong> É <strong>decisão interlocutória</strong> (art. 203, § 2º) → <strong>Agravo de Instrumento</strong> (art. 1.015, VII), e não apelação. Honorários podem ficar abaixo de 10% (3% a 5% — art. 338, parágrafo único; STJ, 2024).</li>
+        <li><strong>Litisconsórcio ativo facultativo ulterior:</strong> Proibido após distribuição/despacho inicial (violação ao juiz natural; art. 10, § 2º, Lei 12.016/2009).</li>
+        <li><strong>Confissão de um corréu (art. 391):</strong> Não prejudica o outro réu e não autoriza dispensar provas contra ele pelo art. 374, II (STJ, 2020).</li>
+        <li><strong>Litisconsórcio multitudinário (art. 113, § 2º):</strong> O pedido de limitação <strong>interrompe</strong> o prazo de resposta (não suspende).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 6 -->
+  <section id="tab6" class="panel">
+    <div class="quiz-bar">
+      <div class="score-pill" id="scoreBox">Respondidas: 0 / 50 · Acertos: 0</div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Bateria</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<footer>
+  Material de Estudo Autossuficiente · Fontes Internas do Vault Obsidian (CPC, Leis 9.099/95, 10.259/01, 12.153/09, 12.016/09, Súmulas STF, Doutrina Elpídio Donizetti, TGP, Concurso e Aula ESA Nacional — Prof. Guilherme Hartmann).
+</footer>
+
+<script>
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Modo Escuro" : "Modo Claro";
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll("section.panel").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("button.tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const QUESTIONS = [
+  // 1-17: Baseadas nos tópicos da Aula ESA (Prof. Guilherme Hartmann)
+  { tag: "Aula ESA", q: "O que caracteriza o litisconsórcio no contexto da relação processual?", opts: ["A relação entre autor e réu ser sempre direta.", "A pluralidade de partes em um ou ambos os polos da relação processual.", "A ausência de partes conflitantes na relação.", "A presença de apenas um autor na relação processual.", "A existência de réus em número ímpar."], ans: 1, exp: "Litisconsórcio é a pluralidade de partes (cumulação subjetiva) no polo ativo, no polo passivo ou em ambos (CPC, art. 113)." },
+  { tag: "Aula ESA", q: "Por que a regra do prazo em dobro do art. 229 do CPC perdeu grande parte de sua razão prática no contexto do processo eletrônico?", opts: ["Porque o sistema eletrônico não permite mais prazos processuais.", "Porque a regra foi integralmente revogada pelo CPC.", "Porque todos os advogados têm acesso simultâneo aos autos digitais pela internet, sendo expressamente inaplicável aos autos eletrônicos (art. 229, § 2º).", "Porque a maioria dos processos no Brasil ainda é física.", "Porque os advogados sempre têm tempo suficiente."], ans: 2, exp: "CPC, art. 229, § 2º e STJ (2019): não se aplica o prazo em dobro aos processos em autos eletrônicos, que representam cerca de 90% dos feitos no Brasil (CNJ, 2024)." },
+  { tag: "Aula ESA", q: "Qual é o limite de valor (alçada) para a propositura de ações cíveis no Juizado Especial Estadual, segundo a Lei nº 9.099/1995?", opts: ["60 salários mínimos.", "70 salários mínimos.", "50 salários mínimos.", "30 salários mínimos.", "40 salários mínimos."], ans: 4, exp: "Lei nº 9.099/1995, art. 3º, I: causas cujo valor não exceda a 40 vezes o salário mínimo." },
+  { tag: "Aula ESA", q: "Como a confissão judicial de um réu impacta o processamento de provas contra outro corréu que não confessou?", opts: ["A confissão do réu que confessou automaticamente condena o outro.", "A confissão faz prova contra o confitente, não prejudica o outro réu e não dispensa a produção de provas quanto a este.", "O juiz deve sempre aceitar o pedido de prova apenas do réu que confessou.", "O juiz deve ignorar completamente a confissão do réu que confessou.", "A confissão isolada é suficiente para condenar ambos imediatamente."], ans: 1, exp: "CPC, arts. 117, 391 e 374, II; STJ (2020): a confissão não prejudica os litisconsortes e não autoriza dispensar provas contra o corréu não confitente." },
+  { tag: "Aula ESA", q: "Qual é a diferença fundamental entre litisconsórcio unitário e simples quanto ao conteúdo da decisão de mérito?", opts: ["No litisconsórcio unitário, o juiz deve decidir o mérito de modo uniforme para todos os litisconsortes; no simples, a decisão pode variar.", "No litisconsórcio unitário, cada litisconsorte pode ter uma decisão diferente.", "No litisconsórcio simples, a decisão é sempre favorável ao litisconsorte que recorre.", "No litisconsórcio unitário, a decisão é aplicável apenas ao litisconsorte que recorre.", "No litisconsórcio simples, a decisão deve ser aprovada por unanimidade."], ans: 0, exp: "CPC, art. 116: no litisconsórcio unitário, pela natureza da relação jurídica, a decisão de mérito deve ser uniforme para todos." },
+  { tag: "Aula ESA", q: "De acordo com o entendimento do STJ (2024) aplicando o art. 338, parágrafo único, do CPC, qual é a possibilidade na fixação de honorários quando um réu é excluído por ilegitimidade passiva no início do processo?", opts: ["A verba honorária deve ser sempre superior a 20%.", "É possível fixar verba honorária em percentual inferior ao mínimo geral de 10% (entre 3% e 5% do valor da causa).", "Fixar verba honorária é meramente opcional.", "Não cabe fixação de verba honorária em casos de ilegitimidade passiva.", "A verba honorária deve sempre ser fixada exatamente em 10%."], ans: 1, exp: "CPC, art. 338, parágrafo único, e STJ (2024): admite-se fixação entre 3% e 5% do valor da causa diante da exclusão precoce do réu ilegítimo." },
+  { tag: "Aula ESA", q: "Qual é uma das principais finalidades da cumulação subjetiva de partes (litisconsórcio) em um mesmo processo?", opts: ["Aumentar artificialmente o número de recursos.", "Facilitar a rotatividade de advogados.", "Prolongar a duração das ações judiciais.", "Atender à economia processual, evitando processos e produção de provas repetidos.", "Impedir que partes se comuniquem durante o processo."], ans: 3, exp: "O litisconsórcio visa à economia processual (além de assegurar o contraditório nos casos de formação necessária)." },
+  { tag: "Aula ESA", q: "Qual é a diferença entre sentença e decisão interlocutória no contexto da exclusão de um corréu por ilegitimidade passiva, prosseguindo o feito contra o outro réu?", opts: ["Decisões interlocutórias são impugnáveis por apelação.", "A sentença só existe após a fase de réplica.", "Ambas têm o mesmo efeito extintivo total.", "A decisão interlocutória não extingue integralmente o processo (extinção parcial), enquanto a sentença põe fim à fase cognitiva ou extingue a execução.", "A decisão interlocutória é sempre favorável ao autor."], ans: 3, exp: "CPC, art. 203, §§ 1º e 2º, e art. 1.015, VII (STJ, 2023): a exclusão de litisconsorte é decisão interlocutória impugnável por agravo de instrumento." },
+  { tag: "Aula ESA", q: "Como o princípio do contraditório se relaciona à formação do litisconsórcio necessário?", opts: ["O contraditório é opcional na formação do litisconsórcio.", "A formação do litisconsórcio é exigida por lei ou pela natureza da relação jurídica para garantir que todas as partes afetadas possam participar e se defender.", "O contraditório deve ser evitado em litígios com múltiplos réus.", "O litisconsórcio necessário existe apenas em ações penais.", "O contraditório não tem relação com o litisconsórcio."], ans: 1, exp: "CPC, arts. 114 e 115: o litisconsórcio necessário assegura a integração do contraditório de todos os atingidos pela eficácia da sentença." },
+  { tag: "Aula ESA", q: "Após a distribuição e o despacho da petição inicial, qual é a orientação legal e jurisprudencial quanto à inclusão de novos litisconsortes ativos facultativos no mesmo processo?", opts: ["É vedada a inclusão ulterior, devendo-se ajuizar ação em separado sujeita à livre distribuição.", "É livremente permitido incluir novos litisconsortes ativos em qualquer fase.", "A inclusão depende apenas da concordância do autor original.", "Os litisconsortes ativos podem ser acrescentados até a sentença.", "A inclusão é permitida sempre que houver liminar favorável."], ans: 0, exp: "Lei nº 12.016/2009, art. 10, § 2º, e jurisprudência (2011/2017): veda-se o litisconsórcio ativo facultativo ulterior para impedir burla ao princípio do juiz natural." },
+  { tag: "Aula ESA", q: "Qual das alternativas NÃO descreve uma modalidade de litisconsórcio quanto à posição nos polos?", opts: ["Litisconsórcio ativo (múltiplos autores).", "Litisconsórcio passivo (múltiplos réus).", "Litisconsórcio misto (múltiplos autores e múltiplos réus).", "Processo com apenas um autor e apenas um réu (demanda singular).", "Cumulação subjetiva de partes no polo passivo."], ans: 3, exp: "Com apenas um autor e um réu não há pluralidade de partes em nenhum dos polos, inexistindo litisconsórcio." },
+  { tag: "Aula ESA", q: "Por que o art. 229, caput, do CPC exige que os procuradores dos litisconsortes pertençam a escritórios de advocacia distintos?", opts: ["Para garantir mais tempo de defesa sem justificativa.", "Para aumentar o custo processual.", "Para promover a celeridade processual.", "Para evitar manobras processuais de advogados do mesmo escritório constituídos apenas para obter prazo dobrado.", "Para impedir a atuação de sociedades de advogados."], ans: 3, exp: "CPC, art. 229, caput: a exigência de escritórios distintos impede o uso abusivo do benefício do prazo em dobro." },
+  { tag: "Aula ESA", q: "Qual é a implicação do art. 374, inciso II, do CPC em relação à confissão judicial em litisconsórcio passivo?", opts: ["Permite condenar automaticamente o corréu que não confessou sem outras provas.", "Impede o juiz de analisar o restante do conjunto probatório.", "Dispensa a produção de todas as provas do processo para todos os réus.", "Dispensa prova apenas quanto ao fato confessado em relação ao confitente, não podendo ser usada isoladamente para dispensar provas contra o corréu que não confessou.", "Aplica-se exclusivamente a ações de estado."], ans: 3, exp: "STJ (2020) c/c arts. 374, II, e 391 do CPC: a confissão de um corréu não dispensa a instrução probatória em relação ao outro." },
+  { tag: "Aula ESA", q: "Como se caracteriza o efeito recursal expansivo no contexto do litisconsórcio?", opts: ["Não produz implicações sobre quem não recorreu.", "É sinônimo de litisconsórcio facultativo simples.", "Só existe em processos criminais.", "Permite que o recurso interposto por um litisconsorte gere efeitos para outro que não recorreu (regra no unitário; exceção no simples para evitar tratamento injustificadamente desigual).", "Limita-se ao litisconsórcio ativo inicial."], ans: 3, exp: "CPC, art. 1.005, e jurisprudência do STJ (caso de aplicação do CDC em insumos agrícolas): o recurso de um pode alcançar o não recorrente." },
+  { tag: "Aula ESA", q: "Segundo o entendimento do STJ sobre o teto de valor nos Juizados Especiais em caso de litisconsórcio ativo:", opts: ["O teto é sempre 60 salários mínimos no JEC Estadual.", "Cada autor só pode pedir até 20 salários mínimos.", "O teto é aferido por autor (por litisconsorte), permitindo que cada um formule pedido até o limite legal (ex.: 40 SM no JEC Estadual).", "O teto é global por ação, limitando a soma de todos os autores a 40 SM.", "O litisconsórcio é proibido nos Juizados Especiais."], ans: 2, exp: "Jurisprudência do STJ: o teto de 40 SM (JEC) ou 60 SM (JEF/JEFP) conta-se por litisconsorte ativo, prestigiando a economia processual." },
+  { tag: "Aula ESA", q: "Em relação às ações que versem sobre direito real imobiliário, o art. 73, §§ 1º e 3º, do CPC estabelece litisconsórcio passivo necessário envolvendo:", opts: ["Apenas o cônjuge que assinou o contrato.", "Ambos os cônjuges (salvo separação absoluta de bens) e, igualmente, os companheiros em união estável comprovada nos autos.", "Apenas os vizinhos confinantes.", "Apenas pessoas jurídicas.", "Qualquer parente até o 3º grau."], ans: 1, exp: "CPC, art. 73, § 1º, I, e § 3º: ambos os cônjuges ou companheiros em união estável comprovada devem ser necessariamente citados, salvo regime de separação absoluta de bens." },
+  { tag: "Aula ESA", q: "Qual é a principal razão pela qual o litisconsórcio ativo facultativo ulterior é vedado no mandado de segurança (art. 10, § 2º, da Lei nº 12.016/2009)?", opts: ["Para evitar que juízes diferentes decidam sobre temas idênticos.", "Para impedir a burla à livre distribuição e a violação ao princípio do juiz natural.", "Para garantir que o impetrante original receba honorários maiores.", "Para acelerar a execução fiscal.", "Para permitir que o autor escolha o juízo mais favorável."], ans: 1, exp: "Art. 10, § 2º, da Lei nº 12.016/2009: veda o ingresso de litisconsorte ativo após o despacho da inicial para resguardar o princípio do juiz natural." },
+
+  // 18-50: Aprofundamento em Lei Seca (CPC, Leis 9.099, 10.259, 12.153, 12.016, Súmulas STF) e Doutrina do Vault
+  { tag: "CPC Art. 113", q: "Segundo o art. 113 do CPC, NÃO é hipótese legal de formação do litisconsórcio facultativo:", opts: ["Comunhão de direitos ou de obrigações relativamente à lide.", "Conexão pelo pedido ou pela causa de pedir.", "Afinidade de questões por ponto comum de fato ou de direito.", "Mera conveniência pessoal das partes sem qualquer vínculo fático ou jurídico.", "Cumulação subjetiva ativa ou passiva fundada em ponto comum de direito."], ans: 3, exp: "O art. 113, I a III, exige comunhão de direitos/obrigações, conexão pelo pedido/causa de pedir ou afinidade por ponto comum de fato ou de direito." },
+  { tag: "CPC Art. 113", q: "Em quais fases processuais o juiz pode limitar o litisconsórcio facultativo multitudinário (art. 113, § 1º, do CPC)?", opts: ["Apenas na fase de conhecimento.", "Apenas na execução.", "Na fase de conhecimento, na liquidação de sentença ou na execução.", "Somente antes da citação do réu.", "Apenas em grau recursal."], ans: 2, exp: "CPC, art. 113, § 1º: expressamente autoriza a limitação na fase de conhecimento, na liquidação de sentença ou na execução." },
+  { tag: "CPC Art. 113", q: "Qual é o efeito do requerimento de limitação do litisconsórcio facultativo multitudinário sobre o prazo para manifestação ou resposta (art. 113, § 2º, CPC)?", opts: ["Suspende o prazo, retomando-se pelo saldo restante.", "Interrompe o prazo, que recomeçará por inteiro da intimação da decisão que o solucionar.", "Não produz qualquer efeito sobre o prazo.", "Dobra o prazo automaticamente.", "Extingue o prazo de defesa."], ans: 1, exp: "CPC, art. 113, § 2º: o requerimento interrompe o prazo, que recomeçará da intimação da decisão." },
+  { tag: "CPC Art. 1.015", q: "Qual é o recurso cabível contra a decisão interlocutória que REJEITA o pedido de limitação do litisconsórcio?", opts: ["Apelação.", "Embargos infringentes.", "Agravo de instrumento (art. 1.015, VIII, do CPC).", "Recurso inominado.", "Mandado de segurança obrigatório."], ans: 2, exp: "CPC, art. 1.015, VIII: cabe agravo de instrumento contra decisão interlocutória que versar sobre rejeição do pedido de limitação do litisconsórcio." },
+  { tag: "CPC Art. 115", q: "Proferida sentença de mérito sem a citação de litisconsorte passivo necessário em relação jurídica que exigia decisão UNIFORME para todos (litisconsórcio necessário-unitário), a sentença será:", opts: ["Válida e eficaz para todos.", "Nula (art. 115, I, do CPC).", "Apenas ineficaz para o não citado, mantendo-se válida para os demais.", "Anulável somente por acordo das partes.", "Inexistente apenas quanto aos honorários."], ans: 1, exp: "CPC, art. 115, I: será nula se a decisão deveria ser uniforme em relação a todos que deveriam ter integrado o processo." },
+  { tag: "CPC Art. 115", q: "Proferida sentença de mérito sem a citação de litisconsorte necessário em hipótese de litisconsórcio necessário-SIMPLES (decisão não precisava ser uniforme), a sentença será:", opts: ["Nula em relação a todas as partes.", "Ineficaz apenas para os que não foram citados (art. 115, II, do CPC).", "Totalmente inexistente.", "Automaticamente rescindida de ofício.", "Válida e eficaz inclusive contra quem não foi citado."], ans: 1, exp: "CPC, art. 115, II: nos demais casos (simples), a sentença é ineficaz apenas para os que não foram citados." },
+  { tag: "CPC Art. 115", q: "No litisconsórcio passivo necessário, se o autor deixar de requerer a citação dos litisconsortes faltantes no prazo assinado pelo juiz (art. 115, parágrafo único, CPC):", opts: ["O juiz julga procedente o pedido.", "O processo será extinto.", "Os litisconsortes são considerados revéis automaticamente.", "Aplica-se apenas multa de 1%.", "O juiz converte o litisconsórcio em facultativo."], ans: 1, exp: "CPC, art. 115, parágrafo único: sob pena de extinção do processo (regra replicada na Súmula 631/STF para o mandado de segurança)." },
+  { tag: "Súmula STF", q: "O que dispõe a Súmula 631 do STF?", opts: ["Não cabe prazo em dobro quando apenas um litisconsorte sucumbiu.", "Extingue-se o processo de mandado de segurança se o impetrante não promove, no prazo assinado, a citação do litisconsorte passivo necessário.", "É obrigatório o litisconsórcio ativo em mandado de segurança coletivo.", "O teto nos juizados é global por ação.", "A confissão de um corréu prejudica todos os demais."], ans: 1, exp: "Súmula 631/STF: extingue-se o processo de mandado de segurança se o impetrante não promove, no prazo assinado, a citação do litisconsorte passivo necessário." },
+  { tag: "Súmula STF", q: "Segundo a Súmula 641 do STF, quando apenas UM dos litisconsortes sucumbiu na decisão:", opts: ["O prazo recursal é contado em dobro em processos físicos.", "Não se conta em dobro o prazo para recorrer.", "O prazo recursal é triplicado.", "O prazo passa a ser de 30 dias úteis.", "Aplica-se o prazo em dobro apenas se os escritórios forem distintos."], ans: 1, exp: "Súmula 641/STF: 'Não se conta em dobro o prazo para recorrer, quando só um dos litisconsortes haja sucumbido.'" },
+  { tag: "CPC Art. 229", q: "Em um processo com autos FÍSICOS movido contra exatamente 2 (dois) réus com procuradores de escritórios distintos, se apenas UM deles oferecer defesa, o que ocorre com a contagem em dobro (art. 229, § 1º, CPC)?", opts: ["Permanece em dobro até o trânsito em julgado.", "Cessa a contagem do prazo em dobro.", "Passa a ser em quádruplo.", "Fica a critério do escrivão.", "Aplica-se apenas na apelação."], ans: 1, exp: "CPC, art. 229, § 1º: cessa a contagem do prazo em dobro se, havendo apenas 2 réus, é oferecida defesa por apenas um deles." },
+  { tag: "CPC Art. 73", q: "Nas ações possessórias, a participação do cônjuge do autor ou do réu (art. 73, § 2º, CPC):", opts: ["É sempre obrigatória em qualquer regime de bens.", "Somente é indispensável nas hipóteses de composse ou de ato por ambos praticado.", "É proibida pelo CPC.", "Depende do valor do imóvel superar 60 salários mínimos.", "Só se exige no regime de comunhão universal."], ans: 1, exp: "CPC, art. 73, § 2º: nas possessórias, a participação do cônjuge só é indispensável em caso de composse ou de ato por ambos praticado." },
+  { tag: "CPC Art. 73", q: "Em qual regime de bens matrimonial dispensa-se o consentimento e a citação necessária do outro cônjuge na ação sobre direito real imobiliário (art. 73, caput e § 1º, I, CPC)?", opts: ["Comunhão parcial de bens.", "Comunhão universal de bens.", "Participação final nos aquestos.", "Separação absoluta de bens.", "Em nenhum regime há dispensa."], ans: 3, exp: "CPC, art. 73, caput e § 1º, I: ressalva expressamente os casados sob o regime de separação absoluta de bens." },
+  { tag: "CPC Art. 391", q: "Nas ações que versarem sobre bens imóveis ou direitos reais sobre imóveis alheios, a confissão de um cônjuge ou companheiro sem a do outro (art. 391, parágrafo único, CPC):", opts: ["Vale integralmente como prova plena.", "Não valerá sem a do outro, salvo se o regime de casamento for o de separação absoluta de bens.", "Vale apenas se homologada pelo Ministério Público.", "Produz efeitos apenas contra terceiros.", "Dispensa a citação do outro cônjuge."], ans: 1, exp: "CPC, art. 391, parágrafo único: não valerá sem a do outro, salvo no regime de separação absoluta de bens." },
+  { tag: "CPC Art. 345", q: "Havendo pluralidade de réus, se um deles contestar a ação quanto aos fatos comuns, qual é o efeito sobre a revelia do corréu que não contestou (art. 345, I, CPC)?", opts: ["O corréu revel é condenado de imediato.", "A revelia não produz o efeito material da presunção de veracidade (art. 344) quanto aos fatos comuns contestados.", "O processo é extinto em relação ao revel.", "O corréu que contestou assume a dívida sozinho.", "Os prazos passam a ser contados em dobro em processo eletrônico."], ans: 1, exp: "CPC, art. 345, I: a revelia não produz o efeito do art. 344 se, havendo pluralidade de réus, algum deles contestar a ação." },
+  { tag: "CPC Art. 1.005", q: "Havendo solidariedade passiva, quando o recurso interposto por um devedor aproveitará aos demais codevedores (art. 1.005, parágrafo único, CPC)?", opts: ["Nunca, pois as obrigações solidárias são sempre autônomas.", "Sempre, mesmo que a defesa seja estritamente pessoal.", "Quando as defesas opostas ao credor lhes forem comuns.", "Apenas se o credor concordar.", "Somente no Juizado Especial Federal."], ans: 2, exp: "CPC, art. 1.005, parágrafo único: havendo solidariedade passiva, o recurso de um devedor aproveita aos outros quando as defesas opostas ao credor lhes forem comuns." },
+  { tag: "CPC Art. 118", q: "Sobre o andamento do processo e as intimações no litisconsórcio, o art. 118 do CPC estabelece que:", opts: ["Apenas o primeiro litisconsorte listado na inicial pode impulsionar o processo.", "Cada litisconsorte tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos.", "Basta intimar o advogado do litisconsorte principal.", "As intimações são dispensadas no litisconsórcio facultativo.", "O andamento depende de petição conjunta assinada por todos."], ans: 1, exp: "CPC, art. 118: cada litisconsorte pode promover o andamento do processo e todos devem ser intimados dos respectivos atos." },
+  { tag: "CPC Art. 117", q: "No litisconsórcio UNITÁRIO, segundo o art. 117 do CPC, os atos e as omissões de um litisconsorte em relação aos demais:", opts: ["Podem prejudicar, mas nunca beneficiar.", "Não prejudicarão os outros, mas os poderão beneficiar.", "Sempre vinculam os demais, tanto para beneficiar quanto para prejudicar.", "São nulos sem assinatura de todos.", "Geram automática extinção do processo."], ans: 1, exp: "CPC, art. 117, parte final: no litisconsórcio unitário, os atos e omissões de um não prejudicam os outros, mas podem beneficiá-los." },
+  { tag: "Doutrina Vault", q: "A existência de obrigação solidária entre vários devedores torna obrigatório o litisconsórcio passivo necessário?", opts: ["Sim, o credor é sempre obrigado a processar todos os devedores solidários juntos.", "Não. A solidariedade, por si só, não torna o litisconsórcio necessário: o credor pode demandar um, alguns ou todos.", "Sim, sob pena de nulidade absoluta da sentença.", "Apenas em contratos bancários.", "Sim, nos Juizados Especiais."], ans: 1, exp: "Nota de TGP (Vault): a solidariedade não impõe litisconsórcio necessário; trata-se de litisconsórcio facultativo (cabendo ao réu, querendo, o chamamento ao processo — art. 130, III)." },
+  { tag: "Doutrina Vault", q: "Como a doutrina (Vault — TGP/Elpídio Donizetti) diferencia 'conexão' (art. 113, II) de 'afinidade' (art. 113, III)?", opts: ["São expressões perfeitamente sinônimas.", "Na conexão há identidade pelo pedido ou pela causa de pedir; na afinidade basta um ponto comum de fato ou de direito.", "Na afinidade exige-se o mesmo contrato; na conexão, não.", "A conexão só vale para réus e a afinidade só para autores.", "A afinidade exige litisconsórcio necessário."], ans: 1, exp: "Nota de TGP (Vault): conexão (art. 113, II) refere-se ao pedido ou causa de pedir; afinidade (art. 113, III) contenta-se com ponto comum de fato ou de direito." },
+  { tag: "Doutrina Vault", q: "Na classificação doutrinária quanto à relação entre pedidos, o litisconsórcio em que o pedido contra o segundo litisconsorte só é apreciado se o primeiro pedido for ACOLHIDO chama-se:", opts: ["Alternativo.", "Eventual (ou subsidiário).", "Sucessivo.", "Multitudinário.", "Unitário."], ans: 2, exp: "Nota de TGP (Vault): sucessivo = segundo pedido só é examinado se o primeiro for acolhido (ex.: filiação + despesas de parto)." },
+  { tag: "Doutrina Vault", q: "Quando o autor formula pedido principal contra uma pessoa e outro pedido dirigido a pessoa diferente para ser apreciado apenas se o principal NÃO puder ser acolhido, tem-se litisconsórcio:", opts: ["Sucessivo.", "Eventual (ou subsidiário).", "Unitário necessário.", "Misto obrigatório.", "Multitudinário."], ans: 1, exp: "Nota de TGP (Vault): eventual ou subsidiário = segundo pedido só é analisado se o principal for rejeitado." },
+  { tag: "Doutrina Vault", q: "Quando o autor dirige pretensões a pessoas diferentes sem estabelecer preferência entre elas, de modo que o acolhimento de uma exclui a outra (ex.: dúvida sobre quem é o credor na consignação), trata-se de litisconsórcio:", opts: ["Alternativo.", "Sucessivo.", "Necessário-unitário.", "Ulterior.", "Passivo multitudinário."], ans: 0, exp: "Nota de TGP (Vault): litisconsórcio alternativo — sem ordem de preferência; o acolhimento de uma exclui a outra." },
+  { tag: "Doutrina Vault", q: "Qual é o exemplo clássico, constante nas notas do Vault, de litisconsórcio FACULTATIVO e UNITÁRIO?", opts: ["Passageiros de ônibus pedindo danos morais distintos.", "Condôminos que optam por litigar conjuntamente para defender a coisa comum.", "Cônjuges citados em ação real imobiliária.", "Confinantes citados em ação de usucapião.", "Correntistas cobrando tarifas bancárias diferentes."], ans: 1, exp: "Nota de TGP (Vault): condôminos defendendo conjuntamente o bem comum — a reunião é facultativa, mas a decisão sobre a coisa comum deve ser uniforme." },
+  { tag: "Doutrina Vault", q: "Segundo precedentes recentes do STJ registrados no Vault (2026 — AgInt no AREsp 3.000.964/PA), quando um herdeiro alega posse exclusiva para usucapir em nome próprio:", opts: ["É obrigatório incluir todos os demais coerdeiros no polo ativo como litisconsortes necessários.", "Não se deve impor a inclusão obrigatória dos demais coerdeiros como autores nesse quadro, reafirmando-se a excepcionalidade do litisconsórcio ativo necessário.", "A ação deve ser extinta de plano sem citação.", "O processo deve tramitar no Juizado Especial Cível.", "Os demais herdeiros são considerados terceiros interessados apenas na execução."], ans: 1, exp: "Nota de Concurso (Vault): STJ (2026) afastou a exigência automática de litisconsórcio ativo necessário quando o herdeiro alega posse exclusiva em nome próprio." },
+  { tag: "Lei 9.099/95", q: "Segundo o art. 10 da Lei nº 9.099/1995 (Juizados Especiais Cíveis), o que é admitido e o que é vedado?", opts: ["Admitem-se intervenção de terceiros e assistência, mas veda-se litisconsórcio.", "Não se admite qualquer forma de intervenção de terceiro nem de assistência, mas admite-se o litisconsórcio.", "Admitem-se todas as modalidades de intervenção de terceiros.", "Veda-se inclusive o litisconsórcio passivo.", "Admite-se apenas assistência simples."], ans: 1, exp: "Lei nº 9.099/1995, art. 10: 'Não se admitirá, no processo, qualquer forma de intervenção de terceiro nem de assistência. Admitir-se-á o litisconsórcio.' (Ressalvado o IDPJ — art. 1.062, CPC)." },
+  { tag: "Lei 10.259/01", q: "De acordo com o art. 3º da Lei nº 10.259/2001 (Juizados Especiais Federais), qual é o teto de valor e qual é a natureza da competência no foro onde estiver instalada Vara do JEF?", opts: ["40 salários mínimos; competência relativa.", "60 salários mínimos; competência absoluta.", "60 salários mínimos; competência relativa.", "100 salários mínimos; competência absoluta.", "30 salários mínimos; competência concorrente."], ans: 1, exp: "Lei nº 10.259/2001, art. 3º, caput (60 SM) e § 3º ('No foro onde estiver instalada Vara do Juizado Especial, a sua competência é absoluta')." },
+  { tag: "Lei 12.153/09", q: "Conforme o art. 2º da Lei nº 12.153/2009 (Juizados Especiais da Fazenda Pública), qual é o limite de valor e como se calculam obrigações vincendas (§ 2º)?", opts: ["40 SM; soma de 6 parcelas vincendas.", "60 salários mínimos; soma de 12 parcelas vincendas e de eventuais parcelas vencidas não pode exceder 60 SM.", "60 SM; apenas parcelas vencidas contam.", "80 SM; soma de 24 parcelas vincendas.", "30 SM; sem limite para vencidas."], ans: 1, exp: "Lei nº 12.153/2009, art. 2º, caput (60 SM) e § 2º (soma de 12 parcelas vincendas + eventuais parcelas vencidas)." },
+  { tag: "Lei 12.153/09", q: "Qual é a natureza da competência do Juizado Especial da Fazenda Pública no foro onde estiver instalado (art. 2º, § 4º, da Lei nº 12.153/2009)?", opts: ["Relativa, dependendo de opção do autor.", "Absoluta.", "Facultativa apenas para Municípios.", "Subsidiária ao JEC Estadual.", "Exclusiva para execuções fiscais."], ans: 1, exp: "Lei nº 12.153/2009, art. 2º, § 4º: 'No foro onde estiver instalado Juizado Especial da Fazenda Pública, a sua competência é absoluta.'" },
+  { tag: "Lei 12.016/09", q: "Nos termos do art. 10, § 1º, da Lei nº 12.016/2009, qual recurso cabe do indeferimento liminar da petição inicial de mandado de segurança pelo juiz de primeiro grau?", opts: ["Agravo de instrumento.", "Apelação.", "Recurso ordinário.", "Embargos de divergência.", "Reclamação."], ans: 1, exp: "Lei nº 12.016/2009, art. 10, § 1º: do indeferimento da inicial pelo juiz de primeiro grau cabe apelação (e, nos tribunais, agravo do ato do relator)." },
+  { tag: "Lei 12.016/09", q: "De acordo com o art. 10, § 2º, da Lei nº 12.016/2009, até que momento é admissível o ingresso de litisconsorte ativo no mandado de segurança?", opts: ["Até a prolação da sentença.", "Até a prestação de informações pela autoridade coatora.", "Não será admitido após o despacho da petição inicial.", "Até o parecer do Ministério Público.", "Em qualquer grau de jurisdição."], ans: 2, exp: "Lei nº 12.016/2009, art. 10, § 2º: 'O ingresso de litisconsorte ativo não será admitido após o despacho da petição inicial.'" },
+  { tag: "CPC Art. 338", q: "Alegando o réu, na contestação, ilegitimidade passiva ou não ser o responsável pelo prejuízo invocado, qual é o prazo que o juiz facultará ao autor para alterar a petição inicial e substituir o réu (art. 338, CPC)?", opts: ["5 dias.", "10 dias.", "15 dias.", "30 dias.", "20 dias."], ans: 2, exp: "CPC, art. 338, caput: o juiz facultará ao autor, em 15 dias, a alteração da petição inicial para substituição do réu." },
+  { tag: "CPC Art. 338", q: "Realizada a substituição do réu ilegítimo na forma do art. 338, parágrafo único, do CPC, quais são os percentuais de honorários fixados em favor do procurador do réu excluído?", opts: ["Entre 10% e 20% do valor da causa.", "Entre 3% e 5% do valor da causa (ou, sendo irrisório, nos termos do art. 85, § 8º).", "Fixos em 1% do valor da causa.", "Isenção total de honorários.", "Entre 5% e 15% do valor da causa."], ans: 1, exp: "CPC, art. 338, parágrafo único: reembolso de despesas e honorários entre 3% e 5% do valor da causa (ou art. 85, § 8º, se irrisório)." },
+  { tag: "CPC Art. 203", q: "Segundo a classificação dos pronunciamentos judiciais no art. 203 do CPC, como se define 'decisão interlocutória' (§ 2º)?", opts: ["Todo ato ordinatório praticado pelo servidor.", "Todo pronunciamento que põe fim à fase cognitiva do procedimento comum.", "Todo pronunciamento judicial de natureza decisória que não se enquadre no conceito de sentença (§ 1º).", "Apenas a decisão que concede tutela de urgência.", "Qualquer despacho de mero expediente."], ans: 2, exp: "CPC, art. 203, § 2º: decisão interlocutória é todo pronunciamento judicial de natureza decisória que não se enquadre no § 1º (sentença)." }
+];
+
+const state = {};
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const optsHtml = item.opts.map((opt, oi) =>
+      `<button class="opt-btn" id="q${idx}_o${oi}" onclick="answer(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`
+    ).join("");
+    card.innerHTML = `
+      <div class="q-head"><span class="q-tag">${item.tag}</span>${idx + 1}. ${item.q}</div>
+      ${optsHtml}
+      <div class="q-exp" id="q${idx}_exp"><strong>Gabarito (${letters[item.ans]}):</strong> ${item.exp}</div>`;
+    container.appendChild(card);
+  });
+  updateScore();
+}
+function answer(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi;
+  const item = QUESTIONS[qi];
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qi}_o${i}`);
+    btn.disabled = true;
+    if (i === item.ans) btn.classList.add("correct");
+    else if (i === oi) btn.classList.add("wrong");
+  }
+  document.getElementById(`q${qi}_exp`).classList.add("show");
+  updateScore();
+}
+function updateScore() {
+  const answered = Object.keys(state).length;
+  const correct = Object.entries(state).filter(([qi, oi]) => QUESTIONS[qi].ans === oi).length;
+  document.getElementById("scoreBox").textContent = `Respondidas: ${answered} / ${QUESTIONS.length} · Acertos: ${correct}`;
+}
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
