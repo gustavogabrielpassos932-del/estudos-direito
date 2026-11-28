@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honorários Advocatícios Sucumbenciais — Material Completo (ESA OAB + CPC + Doutrina)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --law-bg: #fefce8;
+    --law-border: #ca8a04;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ok-bg: #f0fdf4;
+    --ok-border: #16a34a;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --law-bg: #1c1917;
+    --law-border: #eab308;
+    --warn-bg: #2a1215;
+    --warn-border: #f87171;
+    --ok-bg: #052e16;
+    --ok-border: #4ade80;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; }
+  .subtitle { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tabs-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { color: var(--accent); font-size: 1.08rem; margin: 18px 0 8px; }
+  .law-box {
+    background: var(--law-bg); border-left: 4px solid var(--law-border);
+    border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 0.94rem;
+  }
+  .law-title { font-weight: 700; color: var(--law-border); margin-bottom: 6px; display: block; }
+  .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .callout-ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .vault-ref {
+    font-size: 0.85rem; color: var(--muted); background: var(--surface-2);
+    padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 4px;
+  }
+  .quiz-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); padding: 14px 18px;
+    border-radius: 12px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .score-pill { font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .q-head { font-weight: 700; margin-bottom: 12px; font-size: 0.98rem; }
+  .q-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-right: 8px;
+  }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
+    color: var(--text); cursor: pointer; font-size: 0.93rem; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+  .opt-btn.wrong { background: var(--warn-bg); border-color: var(--warn-border); }
+  .q-exp {
+    display: none; margin-top: 10px; padding: 10px 14px; border-radius: 8px;
+    background: var(--surface-2); border-left: 3px solid var(--accent); font-size: 0.9rem;
+  }
+  .q-exp.show { display: block; }
+  .btn-reset { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">ESA OAB · CPC/2015 · ESTATUTO DA OAB · TESES DO STJ</span>
+        <h1>Honorários Advocatícios Sucumbenciais</h1>
+        <p class="subtitle">Aula 5 (Prof. Guilherme Hartmann) integrada à Doutrina de Elpídio Donizetti (2026), TGP e Lei Seca do Vault</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">Alternar Tema</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="container tabs-inner">
+    <button class="tab-btn active" onclick="openTab('resumo', this)">1. Síntese &amp; Doutrina</button>
+    <button class="tab-btn" onclick="openTab('leiseca', this)">2. Lei Seca &amp; Súmulas</button>
+    <button class="tab-btn" onclick="openTab('mapa', this)">3. Mapa Mental &amp; Tabelas</button>
+    <button class="tab-btn" onclick="openTab('quiz', this)">4. Bateria de 50 Questões</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- ABA 1 -->
+  <section id="resumo" class="panel active">
+    <div class="card">
+      <h2>1. Espécies de Honorários e Regime Financeiro do Processo</h2>
+      <p>Os honorários advocatícios garantem a remuneração do advogado (<strong>Art. 22 da Lei nº 8.906/1994 — Estatuto da OAB</strong>) e dividem-se em três espécies:</p>
+      <ul>
+        <li><strong>Contratuais (Convencionais):</strong> Ajustados entre advogado e cliente. O <strong>contrato escrito</strong> constitui <strong>título executivo extrajudicial</strong>, dispensando testemunhas (<strong>Art. 24 do EOAB</strong>); se verbal, exige ação de conhecimento.</li>
+        <li><strong>Por Arbitramento Judicial (Art. 22, § 2º, EOAB e Art. 85, § 20, CPC):</strong> Fixados judicialmente em ação própria quando não há contrato escrito nem sucumbência fixada, observando obrigatoriamente os critérios do Art. 85 do CPC.</li>
+        <li><strong>Sucumbenciais (Art. 85, CPC):</strong> Fixados na sentença/acórdão, condenando o vencido a pagar verba autônoma pertencente ao <strong>advogado do vencedor</strong>.</li>
+      </ul>
+      <p>Na doutrina do CPC (<strong>Elpídio Donizetti, Cap. 4</strong> e nota <em>Sucumbência e Sucumbido</em>), a distribuição dos ônus rege-se pelo <strong>Princípio da Sucumbência</strong> (quem perde paga) corrigido pelo <strong>Princípio da Causalidade</strong> (paga quem deu causa indevida à demanda — ex.: Súmula 303/STJ em embargos de terceiro; redução pela metade no reconhecimento com cumprimento imediato do Art. 90, § 4º).</p>
+      <span class="vault-ref">Vault: 04 - Partes, Procuradores e Litisconsórcio · Sucumbência e Sucumbido - Processo Civil · Estatuto da OAB</span>
+    </div>
+
+    <div class="card">
+      <h2>2. Percentuais, Equidade (Tema 1.076/STJ) e Vedação à Compensação</h2>
+      <ul>
+        <li><strong>Entre Particulares (Art. 85, § 2º, CPC):</strong> Fixação entre <strong>10% e 20%</strong> sobre: (1º) condenação; (2º) proveito econômico obtido; ou (3º) valor atualizado da causa, atendidos zelo, lugar, natureza/importância da causa e trabalho/tempo.</li>
+        <li><strong>Sucumbência Recíproca e Mínima (Art. 86 e Art. 85, § 14, CPC):</strong> Na sucumbência parcial, há rateio proporcional, <strong>vedada a compensação</strong> entre honorários (superada a antiga Súmula 306/STJ). Na sucumbência mínima, quem decaiu em parcela irrelevante não paga honorários.</li>
+        <li><strong>Acordo sem o Advogado (Art. 24, § 4º, EOAB e STJ, AR 4.374/2025):</strong> Transação entre as partes que renuncie a honorários já fixados é <strong>ineficaz</strong> em relação ao advogado.</li>
+      </ul>
+      <div class="callout-ok">
+        <strong>Tema 1.076/STJ e Lei nº 14.365/2022 (Art. 85, §§ 6º-A, 8º e 8º-A):</strong> É <strong>proibida a fixação equitativa</strong> em causas de alto valor ou proveito econômico liquidável. A equidade restringe-se a proveito <em>inestimável/irrisório</em> ou valor da causa <em>muito baixo</em>, devendo respeitar a <strong>Tabela da OAB</strong> ou o piso de <strong>10%</strong> (o que for maior).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Natureza Alimentar, Fazenda Pública e Impenhorabilidade de Salário</h2>
+      <ul>
+        <li><strong>Fazenda Pública (Art. 85, §§ 3º e 5º, CPC):</strong> Percentuais escalonados e progressivos por faixas (de 10–20% até 200 SM até 1–3% acima de 100.000 SM). Aplica-se a faixa inicial e, sobre o excedente, a faixa seguinte.</li>
+        <li><strong>Destaque de RPV / Precatório (Súmula Vinculante 47/STF e Tema 608/STJ):</strong> Por terem natureza alimentar e pertencerem ao advogado, os honorários podem ser <strong>destacados</strong> do crédito principal e executados por <strong>RPV</strong> (mais rápido), mesmo quando o crédito principal do cliente siga a fila de precatórios (Art. 100, CF/88).</li>
+      </ul>
+      <div class="callout-warn">
+        <strong>Tema 1.153/STJ (jun/2024) — Limite à Penhora de Salário (Art. 833, IV e § 2º, CPC):</strong> Embora os honorários tenham <em>natureza alimentar</em>, não se confundem com <em>prestação alimentícia</em> do Direito de Família. Logo, <strong>não permitem penhora de salário/vencimentos</strong> (nem prisão civil), ressalvada a regra geral acima de 50 SM.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Honorários Recursais (Tema 1.059/STJ) e Legitimidade Autônoma</h2>
+      <ul>
+        <li><strong>Majoração Recursal (Art. 85, § 11, CPC e Tema 1.059/STJ):</strong> Exige recurso <strong>integralmente desprovido ou não conhecido</strong> (monocrática ou colegiada), prévia fixação na origem e respeito ao teto de <strong>20%</strong> (fase de conhecimento). Independe de contrarrazões.</li>
+        <li><strong>Não cabimento na mesma instância:</strong> Não incidem em Embargos de Declaração nem em Agravo Interno (julgados no mesmo órgão/instância). Se o recurso for provido, ocorre inversão, não majoração.</li>
+        <li><strong>Legitimidade Autônoma e Lei nº 15.109/2025 (Art. 82, § 3º, CPC):</strong> O advogado pode recorrer isoladamente para majorar honorários e executá-los em nome próprio, ficando <strong>dispensado de adiantar custas processuais</strong> nas ações de cobrança e execuções/cumprimentos de sentença de honorários.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 2: LEI SECA -->
+  <section id="leiseca" class="panel">
+    <div class="card">
+      <h2>Lei Seca Literal e Súmula Vinculante (Textos do Vault)</h2>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Art. 82, § 3º (Lei nº 15.109/2025 — Código de Processo Civil.md)</span>
+        <strong>§ 3º</strong> Nas ações de cobrança por qualquer procedimento, comum ou especial, bem como nas execuções ou cumprimentos de sentença de honorários advocatícios, o advogado ficará dispensado de adiantar o pagamento de custas processuais, e caberá ao réu ou executado suprir, ao final do processo, o seu pagamento, se tiver dado causa ao processo.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Art. 85 (Código de Processo Civil.md)</span>
+        <strong>Art. 85.</strong> A sentença condenará o vencido a pagar honorários ao advogado do vencedor.<br>
+        <strong>§ 1º</strong> São devidos honorários advocatícios na reconvenção, no cumprimento de sentença, provisório ou definitivo, na execução, resistida ou não, e nos recursos interpostos, cumulativamente.<br>
+        <strong>§ 2º</strong> Os honorários serão fixados entre o mínimo de dez e o máximo de vinte por cento sobre o valor da condenação, do proveito econômico obtido ou, não sendo possível mensurá-lo, sobre o valor atualizado da causa, atendidos: I – o grau de zelo do profissional; II – o lugar de prestação do serviço; III – a natureza e a importância da causa; IV – o trabalho realizado pelo advogado e o tempo exigido para o seu serviço.<br>
+        <strong>§ 3º</strong> Nas causas em que a Fazenda Pública for parte, a fixação dos honorários observará os critérios estabelecidos nos incisos I a IV do § 2º e os seguintes percentuais: I – 10% a 20% até 200 SM; II – 8% a 10% acima de 200 até 2.000 SM; III – 5% a 8% acima de 2.000 até 20.000 SM; IV – 3% a 5% acima de 20.000 até 100.000 SM; V – 1% a 3% acima de 100.000 SM.<br>
+        <strong>§ 5º</strong> Quando, conforme o caso, a condenação contra a Fazenda Pública ou o benefício econômico obtido pelo vencedor ou o valor da causa for superior ao valor previsto no inciso I do § 3º, a fixação do percentual de honorários deve observar a faixa inicial e, naquilo que a exceder, a faixa subsequente, e assim sucessivamente.<br>
+        <strong>§ 6º-A.</strong> Quando o valor da condenação ou do proveito econômico obtido ou o valor atualizado da causa for líquido ou liquidável, para fins de fixação dos honorários advocatícios, nos termos dos §§ 2º e 3º, é proibida a apreciação equitativa, salvo nas hipóteses expressamente previstas no § 8º deste artigo.<br>
+        <strong>§ 8º</strong> Nas causas em que for inestimável ou irrisório o proveito econômico ou, ainda, quando o valor da causa for muito baixo, o juiz fixará o valor dos honorários por apreciação equitativa, observando o disposto nos incisos do § 2º.<br>
+        <strong>§ 8º-A.</strong> Na hipótese do § 8º deste artigo, para fins de fixação equitativa de honorários sucumbenciais, o juiz deverá observar os valores recomendados pelo Conselho Seccional da Ordem dos Advogados do Brasil a título de honorários advocatícios ou o limite mínimo de 10% (dez por cento) estabelecido no § 2º deste artigo, aplicando-se o que for maior.<br>
+        <strong>§ 11.</strong> O tribunal, ao julgar recurso, majorará os honorários fixados anteriormente levando em conta o trabalho adicional realizado em grau recursal, observando, conforme o caso, o disposto nos §§ 2º a 6º, sendo vedado ao tribunal, no cômputo geral da fixação de honorários devidos ao advogado do vencedor, ultrapassar os respectivos limites estabelecidos nos §§ 2º e 3º para a fase de conhecimento.<br>
+        <strong>§ 14.</strong> Os honorários constituem direito do advogado e têm natureza alimentar, com os mesmos privilégios dos créditos oriundos da legislação do trabalho, sendo vedada a compensação em caso de sucumbência parcial.<br>
+        <strong>§ 18.</strong> Caso a decisão transitada em julgado seja omissa quanto ao direito aos honorários ou ao seu valor, é cabível ação autônoma para sua definição e cobrança.<br>
+        <strong>§ 20.</strong> O disposto nos §§ 2º, 3º, 4º, 5º, 6º, 6º-A, 8º, 8º-A, 9º e 10 deste artigo aplica-se aos honorários fixados por arbitramento judicial.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Código de Processo Civil — Art. 86 e Art. 833, IV e § 2º (Código de Processo Civil.md)</span>
+        <strong>Art. 86.</strong> Se cada litigante for, em parte, vencedor e vencido, serão proporcionalmente distribuídas entre eles as despesas.<br>
+        <strong>Parágrafo único.</strong> Se um litigante sucumbir em parte mínima do pedido, o outro responderá, por inteiro, pelas despesas e pelos honorários.<br><br>
+        <strong>Art. 833.</strong> São impenhoráveis: (...) <strong>IV –</strong> os vencimentos, os subsídios, os soldos, os salários, as remunerações, os proventos de aposentadoria, as pensões, os pecúlios e os montepios, bem como as quantias recebidas por liberalidade de terceiro e destinadas ao sustento do devedor e de sua família, os ganhos de trabalhador autônomo e os honorários de profissional liberal, ressalvado o § 2º;<br>
+        <strong>§ 2º</strong> O disposto nos incisos IV e X do caput não se aplica à hipótese de penhora para pagamento de prestação alimentícia, independentemente de sua origem, bem como às importâncias excedentes a 50 (cinquenta) salários mínimos mensais, devendo a constrição observar o disposto no art. 528, § 8º, e no art. 529, § 3º.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Estatuto da OAB (Lei nº 8.906/1994) — Arts. 22 e 24 (Estatuto da OAB.md)</span>
+        <strong>Art. 22.</strong> A prestação de serviço profissional assegura aos inscritos na OAB o direito aos honorários convencionados, aos fixados por arbitramento judicial e aos de sucumbência.<br>
+        <strong>§ 2º</strong> Na falta de estipulação ou de acordo, os honorários são fixados por arbitramento judicial, em remuneração compatível com o trabalho e o valor econômico da questão, observado obrigatoriamente o disposto nos §§ 2º, 3º, 4º, 5º, 6º, 6º-A, 8º, 8º-A, 9º e 10 do art. 85 da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil).<br><br>
+        <strong>Art. 24.</strong> O ato judicial que fixar ou arbitrar honorários e o contrato escrito que os estipular são títulos executivos e constituem crédito privilegiado na falência, na concordata, na recuperação judicial e extrajudicial, no concurso de credores, na insolvência civil e na liquidação extrajudicial.<br>
+        <strong>§ 1º</strong> A execução dos honorários pode ser promovida nos mesmos autos da ação em que tenha atuado o advogado, se assim lhe convier.<br>
+        <strong>§ 4º</strong> O acordo feito pelo cliente do advogado e a parte contrária, salvo aquiescência do profissional, não lhe prejudica os honorários, quer os convencionados, quer os concedidos por sentença.
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">Súmula Vinculante 47 do STF (Súmulas Vinculantes STF.md)</span>
+        <strong>Súmula Vinculante 47:</strong> Os honorários advocatícios incluídos na condenação ou destacados do montante principal devido ao credor consubstanciam verba de natureza alimentar cuja satisfação ocorrerá com a expedição de precatório ou requisição de pequeno valor, observada ordem especial restrita aos créditos dessa natureza.
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3: MAPA MENTAL & TABELAS -->
+  <section id="mapa" class="panel">
+    <div class="card">
+      <h2>Mapa Mental da Aula (Linha do Tempo — Prof. Guilherme Hartmann)</h2>
+      <table>
+        <thead><tr><th>Minuto</th><th>Eixo Temático</th><th>Pontos Centrais</th></tr></thead>
+        <tbody>
+          <tr><td><strong>00:00</strong></td><td>Conceito e tipos</td><td>Importância dos honorários; CPC (Art. 85) e Estatuto da OAB (Lei 8.906/94).</td></tr>
+          <tr><td><strong>00:47</strong></td><td>Contratuais e arbitramento</td><td>Contrato escrito como título executivo (Art. 24 EOAB); arbitramento (Art. 22, § 2º).</td></tr>
+          <tr><td><strong>02:55</strong></td><td>Sucumbenciais: regras gerais</td><td>Condenação do vencido em favor do advogado do vencedor; natureza alimentar (§ 14).</td></tr>
+          <tr><td><strong>04:05</strong></td><td>Percentuais e critérios</td><td>10% a 20% entre particulares (§ 2º); escalonamento na Fazenda Pública (§ 3º).</td></tr>
+          <tr><td><strong>05:34</strong></td><td>Fixação equitativa</td><td>Tema 1.076/STJ e Lei 14.365/2022 (§ 6º-A): vedada equidade em causas de alto valor.</td></tr>
+          <tr><td><strong>08:07</strong></td><td>Fazenda Pública e RPV</td><td>SV 47/STF e Tema 608/STJ: destaque dos honorários para recebimento via RPV.</td></tr>
+          <tr><td><strong>10:41</strong></td><td>Execução e penhora</td><td>Tema 1.153/STJ: honorários não autorizam penhora de salário (Art. 833, IV e § 2º).</td></tr>
+          <tr><td><strong>12:59</strong></td><td>Faixas na Fazenda Pública</td><td>Aplicação progressiva das 5 faixas; exemplo de 20.000 SM (10% até 200 SM + faixas).</td></tr>
+          <tr><td><strong>14:20</strong></td><td>Honorários recursais</td><td>Art. 85, § 11 e Tema 1.059/STJ: desprovimento/não conhecimento integral; teto de 20%.</td></tr>
+          <tr><td><strong>17:40</strong></td><td>Legitimidade autônoma</td><td>Recurso e execução em nome próprio; Lei 15.109/2025 (Art. 82, § 3º — sem custas iniciais).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Quadro das Teses Repetitivas do STJ &amp; SV 47/STF</h2>
+      <table>
+        <thead><tr><th>Precedente</th><th>Tese Fixada</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tema 1.076/STJ</strong></td><td>Proibida fixação por equidade quando o valor da condenação/proveito econômico for elevado ou liquidável (Art. 85, § 6º-A).</td></tr>
+          <tr><td><strong>SV 47/STF + Tema 608/STJ</strong></td><td>Honorários têm natureza alimentar e podem ser destacados da execução contra a Fazenda Pública para pagamento autônomo via RPV.</td></tr>
+          <tr><td><strong>Tema 1.153/STJ (2024)</strong></td><td>Honorários sucumbenciais não se enquadram na exceção do art. 833, § 2º, CPC — vedada penhora de salário do devedor.</td></tr>
+          <tr><td><strong>Tema 1.059/STJ (2023)</strong></td><td>Majoração recursal (§ 11) exige desprovimento ou não conhecimento integral do recurso e respeito ao teto de 20%; não incide em ED/AgInt.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ABA 4: 50 QUESTOES -->
+  <section id="quiz" class="panel">
+    <div class="quiz-bar">
+      <div class="score-pill" id="scoreBox">Respondidas: 0 / 50 · Acertos: 0</div>
+      <button class="btn-reset" onclick="resetQuiz()">Reiniciar Bateria (50 Questões)</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+</main>
+
+<script>
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+function openTab(id, btn) {
+  document.querySelectorAll("section.panel").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("button.tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+const QUESTIONS = [
+  // 1-25: Questões da Aula 5 (ESA OAB)
+  { tag: "Aula ESA", q: "Qual é o entendimento do STJ sobre a possibilidade de majoração de honorários advocatícios em caso de recurso desprovido?", opts: ["A majoração só pode ocorrer antes da sentença.", "A majoração é automática em todos os casos de recurso.", "A majoração ocorre independentemente da perda do recurso.", "A majoração pressupõe que o recurso tenha sido integralmente desprovido ou não conhecido.", "A majoração é permitida apenas em primeira instância."], ans: 3, exp: "Tema 1.059/STJ e Art. 85, § 11, CPC: a majoração exige que o recurso seja integralmente desprovido ou não conhecido." },
+  { tag: "Aula ESA", q: "Qual é a principal vantagem que a natureza alimentar da verba honorária proporciona ao advogado em uma execução contra a Fazenda Pública?", opts: ["Proporciona ao advogado um pagamento mais alto que o cliente.", "Faculta a possibilidade de não pagar impostos sobre os honorários.", "Garante que os honorários sejam pagos após todos os débitos do cliente.", "Permite que o advogado receba antes do cliente.", "Assegura que os honorários sejam pagos em primeiro lugar sempre."], ans: 3, exp: "SV 47/STF e Tema 608/STJ: os honorários podem ser destacados para expedição de RPV autônoma, recebendo antes do precatório do cliente." },
+  { tag: "Aula ESA", q: "Qual é a implicação da natureza alimentar da verba honorária no recebimento dos honorários do advogado em relação ao crédito do cliente?", opts: ["Os honorários devem ser pagos apenas após o cliente receber.", "Os honorários podem ser recebidos antes do cliente por serem destacados.", "Os honorários não têm natureza alimentar.", "Os honorários são pagos com prioridade na fila de precatórios.", "Os honorários são sempre pagos após o pagamento do crédito principal."], ans: 1, exp: "Tema 608/STJ: não há óbice ao destaque dos honorários para pagamento via RPV quando não excederem o limite legal." },
+  { tag: "Aula ESA", q: "Qual é a relação entre o percentual de honorários advocatícios e o valor da condenação em ações envolvendo particulares?", opts: ["Não há percentual mínimo ou máximo estabelecido.", "O percentual varia entre 20% e 30%.", "O percentual é fixo em 15%.", "O percentual varia entre 10% e 20%.", "O percentual varia entre 5% e 15%."], ans: 3, exp: "Art. 85, § 2º, CPC: entre o mínimo de 10% e o máximo de 20%." },
+  { tag: "Aula ESA", q: "Como a sistemática de honorários advocatícios difere quando se advoga contra a Fazenda Pública em comparação com causas comuns?", opts: ["Os honorários são zero.", "Os percentuais aplicáveis variam e podem ser menores do que os comuns.", "Os percentuais são sempre os mesmos.", "Os percentuais são sempre maiores.", "Não há diferença na sistemática."], ans: 1, exp: "Art. 85, § 3º, CPC: aplicam-se faixas decrescentes de 10-20% até 1-3% conforme o valor em salários mínimos." },
+  { tag: "Aula ESA", q: "O que o artigo 833 do CPC estabelece sobre a penhorabilidade do salário do executado?", opts: ["O salário do executado é sempre penhorável.", "O salário do executado não pode ser penhorado em qualquer situação.", "A penhorabilidade depende do acordo entre as partes.", "O salário do executado é impenhorável, salvo exceções.", "O salário é penhorável apenas para dívidas não alimentares."], ans: 3, exp: "Art. 833, IV e § 2º, CPC: salários são impenhoráveis, salvo prestação alimentícia ou quantias excedentes a 50 SM." },
+  { tag: "Aula ESA", q: "De acordo com o artigo 85 do CPC-15, qual é a natureza dos honorários sucumbenciais?", opts: ["Civil", "Indenizatório", "Estrutural", "Alimentar", "Penal"], ans: 3, exp: "Art. 85, § 14, CPC: 'têm natureza alimentar, com os mesmos privilégios dos créditos oriundos da legislação do trabalho'." },
+  { tag: "Aula ESA", q: "Qual é a legitimidade do advogado em recorrer isoladamente, mesmo que seu cliente não o deseje?", opts: ["Legitimidade limitada ao interesse do cliente.", "Legitimidade autônoma para ampliar a verba honorária.", "Dependente da autorização do juiz.", "Legitimidade apenas em casos de erro material.", "Legitimidade somente com a presença do cliente em juízo."], ans: 1, exp: "Art. 85, § 14, CPC e Art. 24 EOAB: os honorários pertencem ao advogado, que tem legitimidade autônoma para recorrer." },
+  { tag: "Aula ESA", q: "O que acontece se um advogado não tiver um contrato escrito com seu cliente?", opts: ["Ele pode executar diretamente.", "Ele deve procurar a OAB para executar.", "Ele pode usar testemunhas para executar diretamente.", "Ele deve entrar com uma ação de conhecimento.", "Ele não tem direito a honorários."], ans: 3, exp: "Sem contrato escrito (título executivo extrajudicial do Art. 24 EOAB), o advogado precisa de ação de conhecimento/arbitramento." },
+  { tag: "Aula ESA", q: "Qual foi a posição do STJ em relação à penhora de salário para pagamento de honorários advocatícios?", opts: ["O STJ não se pronunciou.", "Honorários têm a mesma natureza que alimentos de parentesco.", "Honorários permitem sempre a penhora de salário.", "Honorários advocatícios não se enquadram na exceção do artigo 833, parágrafo segundo.", "Podem ser penhorados em qualquer circunstância."], ans: 3, exp: "Tema 1.153/STJ (2024): honorários não se confundem com prestação alimentícia familiar e não autorizam penhora salarial." },
+  { tag: "Aula ESA", q: "Quando se considera a primeira faixa para o cálculo de honorários contra a Fazenda Pública em condenação de 20 mil salários mínimos, qual é o percentual mínimo inicial?", opts: ["20% sobre 400 SM.", "5% sobre 100 SM.", "10% sobre 200 salários mínimos.", "8% sobre 160 SM.", "15% sobre 300 SM."], ans: 2, exp: "Art. 85, § 3º, I e § 5º, CPC: aplica-se inicialmente o mínimo de 10% sobre os primeiros 200 SM e, sobre o excedente, as faixas seguintes." },
+  { tag: "Aula ESA", q: "Qual a importância de compartilhar informações sobre obras jurídicas entre profissionais da área?", opts: ["Garantir a venda das obras.", "Aumentar a popularidade individual.", "Reduzir a concorrência.", "Facilitar a troca de conhecimento e atualização contínua.", "Obter feedback imediato."], ans: 3, exp: "Referência final da aula sobre atualização jurisprudencial contínua na advocacia." },
+  { tag: "Aula ESA", q: "De acordo com a Súmula Vinculante 47 do STF, qual a forma de satisfação dos honorários advocatícios contra a Fazenda?", opts: ["Somente por pagamento em parcela única.", "Por meio da expedição de precatório ou requisição de pequeno valor.", "Apenas por precatório.", "Através de carta de crédito.", "Por ato administrativo simples."], ans: 1, exp: "SV 47/STF: 'com a expedição de precatório ou requisição de pequeno valor, observada ordem especial restrita aos créditos dessa natureza'." },
+  { tag: "Aula ESA", q: "Quem é o beneficiário dos honorários sucumbenciais segundo a legislação?", opts: ["O Estado", "O juiz", "O demandado", "O advogado do vencedor", "O demandante"], ans: 3, exp: "Art. 85, caput e § 14, CPC: o vencido paga honorários ao advogado do vencedor." },
+  { tag: "Aula ESA", q: "Qual é o artigo que trata especificamente dos honorários advocatícios no CPC/2015?", opts: ["Artigo 75.", "Artigo 95.", "Artigo 110.", "Artigo 100.", "Artigo 85."], ans: 4, exp: "Art. 85 do CPC disciplina os honorários advocatícios sucumbenciais." },
+  { tag: "Aula ESA", q: "Qual é a condição que permite a fixação de honorários por apreciação equitativa segundo a jurisprudência?", opts: ["Quando o juiz decide por sua própria justiça.", "Quando a lei autoriza ou quando há proveito econômico inestimável ou irrisório.", "Quando o valor da causa é elevado.", "Quando a ação tem condenação milionária.", "Quando há condenação anterior."], ans: 1, exp: "Art. 85, §§ 6º-A e 8º, CPC e Tema 1.076/STJ: apenas quando o proveito é inestimável/irrisório ou o valor da causa muito baixo." },
+  { tag: "Aula ESA", q: "Qual a faixa percentual nos honorários envolvendo a Fazenda Pública de acordo com o valor da causa?", opts: ["Depende do valor da causa, variando conforme as faixas do Art. 85, § 3º (de 1%/3% a 20%).", "Percentual fixo de 15%.", "Somente 5% a 10%.", "Apenas 3% a 5%.", "Sempre 10% a 20%."], ans: 0, exp: "Art. 85, § 3º, I a V, CPC: varia escalonadamente de 10–20% (até 200 SM) até 1–3% (acima de 100.000 SM)." },
+  { tag: "Aula ESA", q: "Com a alteração normativa de 2025 (Lei nº 15.109/2025 — Art. 82, § 3º, CPC), que benefício foi concedido aos advogados na execução de honorários?", opts: ["Devem apresentar documentos do cliente.", "Não precisam adiantar custas.", "Podem recorrer em nome do cliente.", "Precisam pagar taxas adicionais.", "Não podem receber de forma autônoma."], ans: 1, exp: "Art. 82, § 3º, CPC: 'o advogado ficará dispensado de adiantar o pagamento de custas processuais'." },
+  { tag: "Aula ESA", q: "Quais fatores podem influenciar o valor dos honorários sucumbenciais segundo o Art. 85, § 2º, CPC?", opts: ["As taxas de Justiça.", "A quantidade de testemunhas.", "A quantidade de provas.", "A complexidade/natureza do caso, zelo profissional, lugar e tempo dedicado.", "O prestígio pessoal do advogado."], ans: 3, exp: "Art. 85, § 2º, I a IV, CPC: grau de zelo, lugar, natureza/importância da causa, trabalho e tempo exigido." },
+  { tag: "Aula ESA", q: "Quais fatores podem influenciar a aplicação prática das regras de honorários em diferentes contextos?", opts: ["O valor cobrado.", "Variações nas legislações e interpretações locais/estaduais (ex.: teto de RPV e tabela da OAB seccional).", "A popularidade do juiz.", "A reputação do escritório.", "A formação acadêmica."], ans: 1, exp: "Teto de RPV estadual/municipal e tabela da Seccional da OAB variam localmente." },
+  { tag: "Aula ESA", q: "Qual é a característica principal dos honorários contratuais ou convencionais?", opts: ["Dependem do resultado da ação.", "São fixados pelo juiz.", "Só podem ser cobrados via contrato verbal.", "São definidos na audiência.", "São aqueles que o advogado firma diretamente com seu cliente."], ans: 4, exp: "Art. 22 do EOAB: decorrem de acordo/contrato entre advogado e constituinte." },
+  { tag: "Aula ESA", q: "Qual é a consequência para o sucumbente em uma ação judicial em relação aos honorários advocatícios?", opts: ["Deve pagar honorários ao advogado do vencedor.", "Pagar apenas custas judiciais.", "Transferir honorários ao seu próprio advogado.", "Ser isento de honorários.", "Receber honorários do vencedor."], ans: 0, exp: "Art. 85, caput, CPC: 'A sentença condenará o vencido a pagar honorários ao advogado do vencedor'." },
+  { tag: "Aula ESA", q: "Como os percentuais de honorários mudam em ações que envolvem a Fazenda Pública?", opts: ["Variam de acordo com faixas progressivas relativas a valores em salários mínimos.", "São iguais aos das ações particulares.", "São fixos em 10%.", "São sempre maiores que 20%.", "Não há diferença."], ans: 0, exp: "Art. 85, §§ 3º e 5º, CPC: sistema escalonado progressivo em 5 faixas." },
+  { tag: "Aula ESA", q: "Qual estratégia um advogado pode usar para tentar aumentar o percentual fixado em 10%?", opts: ["Recorrer demonstrando zelo profissional e maior atuação/complexidade na causa.", "Argumentar sem base legal.", "Pedir a troca do juiz.", "Aguardar a execução.", "Apresentar novas provas em execução."], ans: 0, exp: "Demonstrar os critérios dos incisos I a IV do § 2º do Art. 85 em recurso autônomo ou da parte." },
+  { tag: "Aula ESA", q: "De acordo com a jurisprudência de 2022 (Tema 1.076/STJ), por que é proibida a fixação equitativa em causas de alto valor?", opts: ["Porque advogados não podem receber honorários altos.", "Porque não existe valor irrisório.", "Porque a ação precisa transitar antes.", "Porque o juiz só analisa mérito.", "Porque a mera alta quantia não justifica a fixação em nível mínimo/irrisório fora das hipóteses legais."], ans: 4, exp: "Tema 1.076/STJ e Art. 85, § 6º-A, CPC: veda-se a equidade quando o valor é líquido ou liquidável." },
+
+  // 26-50: Questões de aprofundamento (CPC + Donizetti + Estatuto da OAB + STJ)
+  { tag: "CPC Art. 85", q: "Na hipótese de sucumbência recíproca (Art. 85, § 14 e Art. 86, CPC), é correto afirmar:", opts: ["Os honorários devem ser compensados automaticamente.", "A compensação é facultativa ao juiz.", "É expressamente vedada a compensação dos honorários em caso de sucumbência parcial.", "Aplica-se a Súmula 306/STJ.", "Ninguém paga honorários."], ans: 2, exp: "Art. 85, § 14, CPC: 'sendo vedada a compensação em caso de sucumbência parcial' (superada a Súmula 306/STJ)." },
+  { tag: "CPC Art. 86", q: "Se um litigante sucumbir em parte mínima do pedido (Art. 86, parágrafo único, CPC):", opts: ["As despesas são divididas por igual.", "O outro responderá, por inteiro, pelas despesas e pelos honorários.", "Ninguém paga honorários.", "Aplica-se equidade.", "Compensam-se as custas."], ans: 1, exp: "Art. 86, parágrafo único, CPC: sucumbência mínima transfere integralmente despesas e honorários à parte contrária." },
+  { tag: "CPC Art. 85", q: "Em relação ao acordo celebrado entre cliente e parte contrária sem anuência do advogado (Art. 24, § 4º, EOAB e STJ AR 4.374/2025):", opts: ["Extingue os honorários sucumbenciais.", "Reduz os honorários à metade.", "Não prejudica os honorários convencionados nem os concedidos por sentença.", "Transfere a cobrança para a OAB.", "Depende de homologação do MP."], ans: 2, exp: "Art. 24, § 4º, EOAB e Donizetti (Cap. 4): transação sem o advogado é ineficaz quanto aos seus honorários." },
+  { tag: "CPC Art. 85", q: "Sobre a incidência de honorários recursais (Art. 85, § 11, CPC) em Embargos de Declaração e Agravo Interno:", opts: ["Incidem normalmente até 20%.", "Incidem apenas no Agravo Interno.", "Não incidem, pois são julgados na mesma instância/órgão, não inaugurando novo grau recursal.", "São obrigatórios em dobro.", "Incidem apenas contra a Fazenda."], ans: 2, exp: "Jurisprudência do STJ (Tema 1.059): não cabem honorários recursais em ED ou AgInt na mesma instância." },
+  { tag: "CPC Art. 85", q: "Para que haja majoração de honorários em sede recursal (Art. 85, § 11, CPC), a apresentação de contrarrazões pelo recorrido:", opts: ["É requisito obrigatório.", "É dispensada (independe de contrarrazões ou sustentação oral).", "Dobra o percentual.", "Impede a majoração.", "Só vale no REsp."], ans: 1, exp: "Aula 5 e STJ: o recorrido não precisa apresentar contrarrazões para fazer jus à majoração recursal." },
+  { tag: "CPC Art. 85", q: "Se a sentença já fixou honorários no patamar máximo de 20% em favor do vencedor (Art. 85, § 11, CPC), ao desprover a apelação do vencido, o tribunal:", opts: ["Majora para 25%.", "Majora para 30%.", "Não pode majorar além do teto global de 20% para a fase de conhecimento.", "Converte em multa.", "Reduz para 15%."], ans: 2, exp: "Art. 85, § 11, CPC: vedado ultrapassar os limites máximos dos §§ 2º e 3º para a fase de conhecimento." },
+  { tag: "CPC Art. 85", q: "Os honorários recursais (Art. 85, § 11) são cumuláveis com multas e sanções processuais (Art. 85, § 12, CPC)?", opts: ["Não, há bis in idem.", "Sim, são cumuláveis com multas e outras sanções processuais, inclusive as do art. 77.", "Apenas com multa de litigância de má-fé trabalhista.", "Somente se não ultrapassarem 10%.", "Apenas na execução."], ans: 1, exp: "Art. 85, § 12, CPC: expressamente cumuláveis com multas e outras sanções processuais." },
+  { tag: "CPC Art. 85", q: "Caso a decisão transitada em julgado seja omissa quanto aos honorários ou ao seu valor (Art. 85, § 18, CPC):", opts: ["Ocorreu coisa julgada negativa definitiva.", "É cabível ação autônoma para sua definição e cobrança.", "Só cabe ação rescisória.", "Cabe reclamação constitucional.", "Perde-se o direito."], ans: 1, exp: "Art. 85, § 18, CPC: superada a antiga Súmula 453/STJ, admite-se ação autônoma." },
+  { tag: "CPC Art. 85", q: "Quando o advogado atua em causa própria (Art. 85, § 17, CPC):", opts: ["Não faz jus a honorários sucumbenciais.", "Recebe apenas metade.", "Os honorários serão devidos normalmente.", "Só recebe se tiver sócio.", "Precisa de contrato consigo mesmo."], ans: 2, exp: "Art. 85, § 17, CPC: 'Os honorários serão devidos quando o advogado atuar em causa própria'." },
+  { tag: "CPC Art. 85", q: "O advogado pode requerer que o pagamento dos honorários sucumbenciais seja feito em favor da sociedade de advogados da qual é sócio (Art. 85, § 15, CPC)?", opts: ["Não, é direito personalíssimo intransferível.", "Sim, aplicando-se igualmente a natureza alimentar do § 14.", "Apenas com autorização do cliente.", "Somente após o trânsito em julgado da execução.", "Apenas em ações contra a Fazenda."], ans: 1, exp: "Art. 85, § 15, CPC: permite pagamento à sociedade de advogados com manutenção da natureza alimentar." },
+  { tag: "CPC Art. 85", q: "Quando os honorários forem fixados em quantia certa, a partir de quando incidem juros moratórios (Art. 85, § 16, CPC)?", opts: ["Da citação.", "Da sentença.", "Da data do trânsito em julgado da decisão.", "Do ajuizamento da ação.", "Da intimação para cumprimento."], ans: 2, exp: "Art. 85, § 16, CPC: juros moratórios incidem a partir da data do trânsito em julgado da decisão." },
+  { tag: "CPC Art. 85", q: "No cumprimento de sentença contra a Fazenda Pública que enseje expedição de precatório e NÃO tenha sido impugnado (Art. 85, § 7º, CPC):", opts: ["São devidos honorários de 10%.", "Não serão devidos honorários.", "São devidos honorários de 5%.", "Aplica-se equidade.", "São devidos apenas se for RPV."], ans: 1, exp: "Art. 85, § 7º, CPC: não são devidos honorários no cumprimento de sentença contra a Fazenda sujeito a precatório não impugnado." },
+  { tag: "CPC Art. 85", q: "Na ação de indenização por ato ilícito contra pessoa (Art. 85, § 9º, CPC), o percentual de honorários incide sobre:", opts: ["Apenas as prestações vencidas.", "A soma das prestações vencidas acrescida de 12 prestações vincendas.", "60 prestações vincendas.", "O valor do salário mínimo vigente.", "O valor dado à causa exclusivamente."], ans: 1, exp: "Art. 85, § 9º, CPC: soma das prestações vencidas + 12 prestações vincendas." },
+  { tag: "CPC Art. 85", q: "Nos casos de perda superveniente do objeto da demanda (Art. 85, § 10, CPC), os honorários serão devidos:", opts: ["Sempre pelo autor.", "Sempre pelo réu.", "Por quem deu causa ao processo.", "Rateados em 50% para cada parte.", "Não são devidos."], ans: 2, exp: "Art. 85, § 10, CPC: consagração expressa do princípio da causalidade." },
+  { tag: "CPC Art. 85", q: "Nas hipóteses excepcionais em que cabe apreciação equitativa (Art. 85, § 8º e § 8º-A, CPC), o juiz deve observar:", opts: ["Livre arbítrio sem piso.", "Os valores da Tabela da OAB Seccional ou o mínimo de 10%, aplicando-se o que for maior.", "O máximo de 5%.", "Apenas o teto da RPV.", "1 salário mínimo fixo."], ans: 1, exp: "Art. 85, § 8º-A, CPC (Lei 14.365/2022): Tabela da OAB ou mínimo de 10%, o que for maior." },
+  { tag: "CPC Art. 90", q: "Se o réu reconhecer a procedência do pedido e, simultaneamente, cumprir integralmente a prestação reconhecida (Art. 90, § 4º, CPC):", opts: ["Fica isento de honorários.", "Os honorários serão reduzidos pela metade.", "Paga honorários em dobro.", "Paga apenas custas.", "Aplica-se multa de 10%."], ans: 1, exp: "Art. 90, § 4º, CPC (Donizetti, Cap. 4): redução dos honorários pela metade." },
+  { tag: "STJ Causalidade", q: "Segundo o STJ (REsp 1.675.741/PR — Donizetti, Cap. 4), a desistência do credor na execução por não localizar bens penhoráveis do devedor:", opts: ["Condena o credor em honorários de 10%.", "Não gera condenação em honorários ao exequente, pois a frustração decorre da insolvência do devedor.", "Condena o advogado do exequente.", "Gera multa por litigância de má-fé.", "Exige pagamento de caução."], ans: 1, exp: "Princípio da causalidade: não há sucumbência do credor quando a execução fracassa por ausência de bens do devedor." },
+  { tag: "STJ Prisão/FGTS", q: "Segundo a Corte Especial do STJ (REsps 1.954.382/SP e 1.954.380/SP — 2024), os honorários advocatícios:", opts: ["Autorizam prisão civil do devedor.", "Autorizam penhora irrestrita de FGTS.", "Têm preferência em falência e precatórios, mas não autorizam prisão civil nem penhora salarial ampla.", "São créditos quirografários comuns.", "Prescrevem em 1 ano."], ans: 2, exp: "Distinção entre 'natureza alimentar' e 'prestação alimentícia' de direito de família." },
+  { tag: "EOAB Art. 22", q: "Na falta de estipulação ou acordo, os honorários arbitrados judicialmente (Art. 22, § 2º, EOAB):", opts: ["Seguem apenas a tabela de custas estaduais.", "Devem observar obrigatoriamente os §§ 2º, 3º, 4º, 5º, 6º, 6º-A, 8º, 8º-A, 9º e 10 do Art. 85 do CPC.", "São fixados em até 5%.", "Não admitem execução.", "São pagos pela OAB."], ans: 1, exp: "Art. 22, § 2º, EOAB (redação da Lei 14.365/2022) e Art. 85, § 20, CPC." },
+  { tag: "EOAB Art. 24", q: "Na hipótese de falecimento ou incapacidade civil do advogado (Art. 24, § 2º, EOAB), os honorários de sucumbência proporcionais ao trabalho realizado:", opts: ["Extinguem-se com a morte.", "Revertem ao cliente.", "São recebidos por seus sucessores ou representantes legais.", "São recolhidos ao Estado.", "Passam integralmente ao novo advogado sem divisão."], ans: 2, exp: "Art. 24, § 2º, EOAB: recebidos por sucessores ou representantes legais proporcionalmente." },
+  { tag: "EOAB Art. 24", q: "É válida cláusula contratual ou convenção coletiva que retire do advogado empregado ou sócio o direito aos honorários de sucumbência (Art. 24, § 3º, EOAB)?", opts: ["Sim, pela autonomia da vontade.", "É nula qualquer disposição, cláusula, regulamento ou convenção que retire do advogado o direito aos honorários de sucumbência.", "É válida se homologada pelo sindicato.", "É válida acima de 100 SM.", "Depende de registro em cartório."], ans: 1, exp: "Art. 24, § 3º, EOAB: nulidade absoluta da cláusula que retire os honorários sucumbenciais do advogado." },
+  { tag: "EOAB Art. 22", q: "Se o advogado juntar aos autos seu contrato escrito de honorários antes de expedir-se o mandado de levantamento ou precatório (Art. 22, § 4º, EOAB):", opts: ["O juiz deve indeferir por ser matéria estranha.", "O juiz deve determinar que lhe sejam pagos diretamente, por dedução da quantia a ser recebida pelo constituinte, salvo prova de quitação.", "Depende de ação autônoma.", "Apenas se houver anuência da parte contrária.", "Só vale na Justiça Federal."], ans: 1, exp: "Art. 22, § 4º, EOAB: retenção direta nos autos antes da expedição do mandado/precatório." },
+  { tag: "CPC Art. 85", q: "Na Fazenda Pública, se a sentença for ilíquida (Art. 85, § 4º, II, CPC), a definição do percentual das faixas do § 3º ocorrerá:", opts: ["Já na sentença, por estimativa.", "Somente quando liquidado o julgado.", "Apenas no STF.", "Na petição inicial.", "Pela média de 10%."], ans: 1, exp: "Art. 85, § 4º, II, CPC: não sendo líquida a sentença, a definição do percentual ocorrerá na liquidação." },
+  { tag: "CPC Art. 85", q: "Os limites e critérios dos §§ 2º e 3º do Art. 85 aplicam-se aos casos de improcedência ou de sentença sem resolução de mérito (Art. 85, § 6º, CPC)?", opts: ["Não, nesses casos usa-se sempre equidade.", "Sim, aplicam-se independentemente de qual seja o conteúdo da decisão.", "Apenas na improcedência.", "Apenas se houver condenação em pecúnia.", "Reduzem-se à metade."], ans: 1, exp: "Art. 85, § 6º, CPC: aplicam-se independentemente do conteúdo da decisão." },
+  { tag: "CPC Art. 85", q: "As verbas de sucumbência arbitradas em embargos à execução rejeitados e em cumprimento de sentença (Art. 85, § 13, CPC):", opts: ["Exigem ação de conhecimento apartada.", "Serão acrescidas no valor do débito principal, para todos os efeitos legais.", "São compensadas com o principal.", "Prescrevem em 6 meses.", "Não incidem juros."], ans: 1, exp: "Art. 85, § 13, CPC: acrescem-se ao valor do débito principal." }
+];
+
+const state = {};
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const optsHtml = item.opts.map((opt, oi) =>
+      `<button class="opt-btn" id="q${idx}_o${oi}" onclick="answer(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`
+    ).join("");
+    card.innerHTML = `
+      <div class="q-head"><span class="q-tag">${item.tag}</span>${idx + 1}. ${item.q}</div>
+      ${optsHtml}
+      <div class="q-exp" id="q${idx}_exp"><strong>Gabarito (${letters[item.ans]}):</strong> ${item.exp}</div>`;
+    container.appendChild(card);
+  });
+  updateScore();
+}
+function answer(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi;
+  const item = QUESTIONS[qi];
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qi}_o${i}`);
+    btn.disabled = true;
+    if (i === item.ans) btn.classList.add("correct");
+    else if (i === oi) btn.classList.add("wrong");
+  }
+  document.getElementById(`q${qi}_exp`).classList.add("show");
+  updateScore();
+}
+function updateScore() {
+  const answered = Object.keys(state).length;
+  const correct = Object.entries(state).filter(([qi, oi]) => QUESTIONS[qi].ans === oi).length;
+  document.getElementById("scoreBox").textContent = `Respondidas: ${answered} / ${QUESTIONS.length} · Acertos: ${correct}`;
+}
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
