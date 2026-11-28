@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negócios Jurídicos Processuais — Material Completo (ESA OAB + CPC + FPPC + STJ + Vault)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --law-bg: #fefce8;
+    --law-border: #ca8a04;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ok-bg: #f0fdf4;
+    --ok-border: #16a34a;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --law-bg: #1c1917;
+    --law-border: #eab308;
+    --warn-bg: #2a1215;
+    --warn-border: #f87171;
+    --ok-bg: #052e16;
+    --ok-border: #4ade80;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; }
+  .subtitle { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tabs-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.3rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { color: var(--accent); font-size: 1.08rem; margin: 18px 0 8px; }
+  .law-box {
+    background: var(--law-bg); border-left: 4px solid var(--law-border);
+    border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 0.94rem;
+  }
+  .law-title { font-weight: 700; color: var(--law-border); margin-bottom: 6px; display: block; }
+  .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .callout-ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .vault-ref {
+    font-size: 0.85rem; color: var(--muted); background: var(--surface-2);
+    padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 4px;
+  }
+  .quiz-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); padding: 14px 18px;
+    border-radius: 12px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .score-pill { font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+  .reset-btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .q-head { font-weight: 700; margin-bottom: 12px; font-size: 0.98rem; }
+  .q-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-right: 8px;
+  }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    cursor: pointer; font-size: 0.93rem; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+  .opt-btn.wrong { background: var(--warn-bg); border-color: var(--warn-border); }
+  .q-exp {
+    display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px;
+    background: var(--surface-2); border-left: 4px solid var(--accent); font-size: 0.9rem;
+  }
+  .q-exp.show { display: block; }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 40px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">ESA Nacional · Processo Civil · Aula 10 · Teses dos Tribunais + Vault Obsidian</span>
+        <h1>Negócios Jurídicos Processuais na Jurisprudência e no CPC</h1>
+        <p class="subtitle">Aula Prof. Guilherme Hartmann integrada com Doutrina (Elpídio Donizetti Cap. 7), CPC (arts. 63, 82, 178, 190, 191, 200, 313, 373 e 471), Enunciados do FPPC e STJ (REsp 1.810.444/SP) · 50 Questões Comentadas</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="container tabs-inner">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1. Conceito &amp; Típicos</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">2. Atípicos &amp; FPPC</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">3. Limites &amp; Descabimento</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4. Homologação &amp; Controle</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. Quadros &amp; Pegadinhas</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">6. Bateria (50 Questões)</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ABA 1 -->
+  <section id="tab1" class="panel active">
+    <div class="card">
+      <h2>1. Distinção: Negócio Jurídico Material vs. Negócio Jurídico Processual</h2>
+      <p>Os <strong>negócios jurídicos processuais</strong> (ou <em>convenções processuais</em>) são acordos celebrados pelas partes versando sobre <strong>regras, ônus, poderes, faculdades, deveres ou o próprio procedimento</strong> do processo.</p>
+      <ul>
+        <li><strong>Negócio jurídico material:</strong> Dispõe sobre o <em>direito material</em> em disputa (ex.: acordo em audiência para parcelar uma dívida de R$ 100.000 em 10 vezes — mesmo homologado pelo juiz, continua sendo negócio material porque resolve o objeto litigioso).</li>
+        <li><strong>Negócio jurídico processual:</strong> Dispõe sobre o <em>meio/instrumento</em> (ex.: foro de eleição, suspensão consensual do processo por 90 dias, convenção sobre ônus da prova ou escolha consensual do perito).</li>
+      </ul>
+      <span class="vault-ref">Fontes: Aula 10 ESA (Prof. Hartmann) · Elpídio Donizetti (Cap. 7)</span>
+    </div>
+
+    <div class="card">
+      <h2>2. Negócios Processuais Típicos (Previstos Expressamente no CPC)</h2>
+      <ol>
+        <li><strong>Foro de eleição (art. 63):</strong> Convenção sobre competência territorial (e valor), sujeita à pertinência obrigatória e vedação ao juízo aleatório (Lei nº 14.879/2024).</li>
+        <li><strong>Distribuição convencional do ônus da prova (art. 373, §§ 3º e 4º):</strong> Celebrável antes ou durante o processo, salvo direito indisponível ou dificuldade excessiva ao exercício do direito.</li>
+        <li><strong>Suspensão consensual do processo (art. 313, II e § 4º):</strong> Prazo máximo legal de <strong>6 meses</strong> (ex.: 90 dias para tentativa de composição).</li>
+        <li><strong>Perícia consensual / escolha do perito (art. 471):</strong> Substitui, para todos os efeitos, a perícia realizada por perito nomeado pelo juiz (§ 3º), reduzindo custos.</li>
+        <li><strong>Calendário processual (art. 191):</strong> Negócio plurilateral (partes + juiz) fixando datas de atos processuais, vinculando a todos e dispensando intimações (§ 2º).</li>
+      </ol>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 313 (II e § 4º), 373 (§§ 3º e 4º) e 471</span>
+        <p><strong>Art. 313.</strong> Suspende-se o processo: (...) <strong>II</strong> – pela convenção das partes; (...)<br>
+        <strong>§ 4º</strong> O prazo de suspensão do processo nunca poderá exceder 1 (um) ano nas hipóteses do inciso V e 6 (seis) meses naquela prevista no inciso II.</p>
+        <p><strong>Art. 373, § 3º</strong> A distribuição diversa do ônus da prova também pode ocorrer por convenção das partes, salvo quando:<br>
+        I – recair sobre direito indisponível da parte;<br>
+        II – tornar excessivamente difícil a uma parte o exercício do direito.<br>
+        <strong>§ 4º</strong> A convenção de que trata o § 3º pode ser celebrada antes ou durante o processo.</p>
+        <p><strong>Art. 471.</strong> As partes podem, de comum acordo, escolher o perito, indicando-o mediante requerimento, desde que: I – sejam plenamente capazes; II – a causa possa ser resolvida por autocomposição.<br>
+        <strong>§ 1º</strong> As partes, ao escolher o perito, já devem indicar os respectivos assistentes técnicos para acompanhar a realização da perícia, que se realizará em data e local previamente anunciados.<br>
+        <strong>§ 2º</strong> O perito e os assistentes técnicos devem entregar, respectivamente, laudo e pareceres em prazo fixado pelo juiz.<br>
+        <strong>§ 3º</strong> A perícia consensual substitui, para todos os efeitos, a que seria realizada por perito nomeado pelo juiz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2 -->
+  <section id="tab2" class="panel">
+    <div class="card">
+      <h2>3. Cláusula Geral dos Negócios Processuais Atípicos (Art. 190, CPC)</h2>
+      <p>Valorizando o princípio do <strong>autorregramento da vontade</strong> (autonomia privada), o art. 190 do CPC inaugurou uma cláusula geral que permite às partes criar <strong>negócios processuais atípicos</strong> (antes ou durante o processo), desde que preenchidos dois requisitos cumulativos:</p>
+      <ol>
+        <li><strong>Partes plenamente capazes</strong>;</li>
+        <li><strong>Causa que verse sobre direitos que admitam autocomposição</strong>.</li>
+      </ol>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 190 e 82</span>
+        <p><strong>Art. 190.</strong> Versando o processo sobre direitos que admitam autocomposição, é lícito às partes plenamente capazes estipular mudanças no procedimento para ajustá-lo às especificidades da causa e convencionar sobre os seus ônus, poderes, faculdades e deveres processuais, antes ou durante o processo.<br>
+        <strong>Parágrafo único.</strong> De ofício ou a requerimento, o juiz controlará a validade das convenções previstas neste artigo, recusando-lhes aplicação somente nos casos de nulidade ou de inserção abusiva em contrato de adesão ou em que alguma parte se encontre em manifesta situação de vulnerabilidade.</p>
+        <p><strong>Art. 82.</strong> Salvo as disposições concernentes à gratuidade da justiça, incumbe às partes prover as despesas dos atos que realizarem ou requererem no processo, antecipando-lhes o pagamento, desde o início até a sentença final ou, na execução, até a plena satisfação do direito reconhecido no título.</p>
+      </div>
+
+      <h3>Exemplos Práticos, Enunciados do FPPC e Jurisprudência</h3>
+      <ul>
+        <li><strong>Supressão do efeito suspensivo da apelação:</strong> Permite a execução provisória imediata da sentença, conferindo maior efetividade.</li>
+        <li><strong>Vedação à nomeação de assistente técnico:</strong> Reduz custos processuais e impacto na sucumbência (art. 82, CPC).</li>
+        <li><strong>Enunciado 19/FPPC:</strong> Admite ampliação de prazos, sustentação oral, rateio convencional de despesas, dispensa de audiência de conciliação e <strong>meios alternativos de comunicação</strong> (ex.: <strong>TJRJ, 2024</strong> — validou cláusula contratual prevendo citação por e-mail).</li>
+        <li><strong>Enunciado 21/FPPC:</strong> Admite pactuação de contagem de prazos em <strong>dias corridos</strong> (ou ampliação/redução de prazos peremptórios).</li>
+        <li><strong>Exclusão de prova pericial (TJSP, 2023):</strong> Reconheceu negócio processual afastando perícia custosa e desnecessária, decidindo com base nos elementos dos autos (ressalvados os limites dos poderes instrutórios do juiz e a ausência de vulnerabilidade).</li>
+        <li><strong>Enunciado 490/FPPC:</strong> Alteração convencional da ordem legal de penhora de bens.</li>
+        <li><strong>Enunciado 742/FPPC:</strong> Previsão de medidas executivas atípicas (ex.: retenção de CNH) mediante anuência prévia.</li>
+        <li><strong>STJ (2019):</strong> A cláusula geral do art. 190 amplia a participação das partes para uma tutela efetiva, célere e justa, sem retirar do magistrado o poder de controle.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 3 -->
+  <section id="tab3" class="panel">
+    <div class="card">
+      <h2>4. Limites e Hipóteses de Descabimento dos Negócios Processuais</h2>
+      <p>A autonomia privada das partes encontra barreira intransponível nas normas de <strong>ordem pública</strong> e nas prerrogativas/deveres funcionais do Estado-Juiz e do Ministério Público.</p>
+
+      <div class="callout-warn">
+        <strong>Hipóteses Expressas de Descabimento (Aula + FPPC + STJ):</strong>
+        <ol>
+          <li><strong>Competência absoluta:</strong> Vedado modificar competência absoluta ou afastar juízo especializado (ex.: vara empresarial ou de família), pois envolve interesse público.</li>
+          <li><strong>Supressão de instâncias:</strong> Vedado pactuar a eliminação da primeira instância (julgamento <em>per saltum</em> direto no tribunal).</li>
+          <li><strong>Criação de novos recursos:</strong> Vedado criar recursos não previstos em lei, por força do <strong>princípio da taxatividade</strong> recursal.</li>
+          <li><strong>Exclusão do Ministério Público (Enunciado 254/FPPC e art. 178, CPC):</strong> Inválida a convenção que pretenda afastar a intervenção do MP como fiscal da ordem jurídica.</li>
+          <li><strong>Disposição sobre a situação jurídica do magistrado (STJ, REsp 1.810.444/SP — 2021, Vault):</strong> As partes não podem dispor sobre poderes/deveres funcionais do juiz (ex.: impedir que reconheça de ofício questão de ordem pública ou impor concessão automática de tutela de urgência sem análise judicial do art. 300 do CPC).</li>
+        </ol>
+      </div>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Art. 178 (Intervenção do Ministério Público como Fiscal da Ordem Jurídica)</span>
+        <p><strong>Art. 178.</strong> O Ministério Público será intimado para, no prazo de 30 (trinta) dias, intervir como fiscal da ordem jurídica nas hipóteses previstas em lei ou na Constituição Federal e nos processos que envolvam:<br>
+        I – interesse público ou social;<br>
+        II – interesse de incapaz;<br>
+        III – litígios coletivos pela posse de terra rural ou urbana.<br>
+        <strong>Parágrafo único.</strong> A participação da Fazenda Pública não configura, por si só, hipótese de intervenção do Ministério Público.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 4 -->
+  <section id="tab4" class="panel">
+    <div class="card">
+      <h2>5. Homologação Judicial, Calendário Processual e Controle de Abusividade</h2>
+      <ul>
+        <li><strong>Dispensa de homologação judicial (regra — art. 200, caput):</strong> Os negócios processuais produzem efeitos <strong>imediatamente</strong>, independentemente de homologação judicial, <strong>salvo</strong> quando a lei exigir expressamente — como ocorre na <strong>desistência da ação</strong> (art. 200, parágrafo único) e no <strong>calendário processual</strong> (art. 191, que exige comum acordo com o juiz).</li>
+        <li><strong>Calendário processual (art. 191):</strong> Fixado de comum acordo entre juiz e partes, vincula todos e <strong>dispensa intimações</strong> para os atos e audiências com datas agendadas (§ 2º); seus prazos só podem ser modificados em casos excepcionais devidamente justificados (§ 1º).</li>
+        <li><strong>Controle judicial de validade (art. 190, parágrafo único):</strong> O juiz controla apenas a <strong>validade</strong> (nulidade, inserção abusiva em contrato de adesão ou manifesta vulnerabilidade) — <em>não</em> o mérito ou a conveniência do acordo.</li>
+        <li><strong>Vulnerabilidade e assistência de advogado (Enunciado 18/FPPC):</strong> Há indício de vulnerabilidade quando a parte celebra negócio processual sem assistência técnica de advogado; a assinatura por advogados afasta essa presunção.</li>
+        <li><strong>Controle de foro de eleição abusivo/aleatório (art. 63, §§ 3º e 5º — Lei nº 14.879/2024):</strong> O juiz pode declinar de ofício antes da citação caso o foro escolhido seja aleatório (sem vinculação com domicílio/residência das partes ou local da obrigação).</li>
+      </ul>
+
+      <div class="law-box">
+        <span class="law-title">CPC — Arts. 191, 200 e 63 (§§ 3º e 5º)</span>
+        <p><strong>Art. 191.</strong> De comum acordo, o juiz e as partes podem fixar calendário para a prática dos atos processuais, quando for o caso.<br>
+        <strong>§ 1º</strong> O calendário vincula as partes e o juiz, e os prazos nele previstos somente serão modificados em casos excepcionais, devidamente justificados.<br>
+        <strong>§ 2º</strong> Dispensa-se a intimação das partes para a prática de ato processual ou a realização de audiência cujas datas tiverem sido designadas no calendário.</p>
+        <p><strong>Art. 200.</strong> Os atos das partes consistentes em declarações unilaterais ou bilaterais de vontade produzem imediatamente a constituição, modificação ou extinção de direitos processuais.<br>
+        <strong>Parágrafo único.</strong> A desistência da ação só produzirá efeitos após homologação judicial.</p>
+        <p><strong>Art. 63, § 3º</strong> Antes da citação, a cláusula de eleição de foro, se abusiva, pode ser reputada ineficaz de ofício pelo juiz, que determinará a remessa dos autos ao juízo do foro de domicílio do réu.<br>
+        <strong>§ 5º</strong> O ajuizamento de ação em juízo aleatório, entendido como aquele sem vinculação com o domicílio ou a residência das partes ou com o negócio jurídico discutido na demanda, constitui prática abusiva que justifica a declinação de competência de ofício.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 5 -->
+  <section id="tab5" class="panel">
+    <div class="card">
+      <h2>6. Quadro Sinóptico: Negócios Processuais Típicos vs. Atípicos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Categoria</th><th>Base Legal</th><th>Exemplos</th><th>Homologação / Participação do Juiz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Típicos (Bilaterais)</strong></td>
+              <td>Arts. 63, 313, II, 373, §§ 3º–4º, 471</td>
+              <td>Foro de eleição, suspensão (até 6 meses), ônus da prova, escolha consensual de perito</td>
+              <td>Regra: dispensam homologação (art. 200), sujeitos a controle de validade</td>
+            </tr>
+            <tr>
+              <td><strong>Típico Plurilateral</strong></td>
+              <td>Art. 191</td>
+              <td>Calendário processual (dispensa intimações)</td>
+              <td><strong>Exige</strong> concordância/participação do juiz</td>
+            </tr>
+            <tr>
+              <td><strong>Atípicos (Cláusula Geral)</strong></td>
+              <td>Art. 190 + FPPC (19, 21, 490, 742)</td>
+              <td>Supressão do efeito suspensivo da apelação, dispensa de assistente técnico, citação por e-mail/WhatsApp, prazos em dias corridos, ordem de penhora</td>
+              <td>Dispensam homologação; controle judicial apenas de <strong>validade</strong> (nulidade, adesão abusiva, vulnerabilidade)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7. Mapa Rápido de Pegadinhas de Prova</h2>
+      <ul>
+        <li><strong>Parcelamento de dívida em audiência:</strong> É negócio jurídico <strong>material</strong>, e NÃO processual.</li>
+        <li><strong>Requisitos do art. 190:</strong> Partes <strong>plenamente capazes</strong> + direitos que <strong>admitam autocomposição</strong> (celebrável antes ou durante o processo).</li>
+        <li><strong>Homologação judicial:</strong> Em regra, <strong>não depende</strong> de homologação (art. 200); exceções: <strong>desistência da ação</strong> (art. 200, p. ún.) e <strong>calendário processual</strong> (art. 191, que exige acordo com o juiz).</li>
+        <li><strong>Poderes do juiz (STJ, REsp 1.810.444/SP):</strong> Partes <strong>não</strong> podem dispor sobre a situação jurídica do magistrado (ex.: concessão automática de tutela de urgência sem análise judicial).</li>
+        <li><strong>Controle judicial (art. 190, p. ún.):</strong> Apenas controle de <strong>validade</strong> (nulidade, contrato de adesão abusivo ou manifesta vulnerabilidade) — nunca de conveniência.</li>
+        <li><strong>Assistência de advogado (Enunciado 18/FPPC):</strong> Ausência de advogado gera indício de vulnerabilidade; assinatura por advogados afasta a vulnerabilidade.</li>
+        <li><strong>Proibições absolutas:</strong> Modificar competência absoluta, suprimir instâncias, criar novos recursos (princípio da taxatividade) e excluir intervenção do MP (Enunciado 254/FPPC).</li>
+        <li><strong>Suspensão consensual (art. 313, II e § 4º):</strong> Nunca pode exceder <strong>6 meses</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABA 6 -->
+  <section id="tab6" class="panel">
+    <div class="quiz-bar">
+      <div class="score-pill" id="scoreBox">Respondidas: 0 / 50 · Acertos: 0</div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Bateria</button>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<footer>
+  Material de Estudo Autossuficiente · Fontes Internas do Vault Obsidian (CPC arts. 63, 82, 178, 190, 191, 200, 313, 373 e 471, Enunciados FPPC, STJ REsp 1.810.444/SP, Doutrina Elpídio Donizetti Cap. 7 e Aula 10 ESA Nacional — Prof. Guilherme Hartmann).
+</footer>
+
+<script>
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Modo Escuro" : "Modo Claro";
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll("section.panel").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("button.tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const QUESTIONS = [
+  // 1-20: Tópicos da Aula 10 ESA (Prof. Guilherme Hartmann)
+  { tag: "Aula ESA", q: "Qual é a diferença fundamental entre um negócio jurídico material e um negócio jurídico processual?", opts: ["O negócio material trata apenas de bens imóveis.", "O negócio material dispõe sobre o direito material em litígio (ex.: parcelamento de dívida), enquanto o negócio processual versa sobre regras, ônus e procedimentos do processo.", "Ambos são sinônimos perfeitos no CPC.", "O negócio processual exige sempre escritura pública.", "O negócio material só pode ser feito fora de audiência."], ans: 1, exp: "O negócio material resolve o bem da vida (objeto litigioso); o negócio processual regula o instrumento (o processo)." },
+  { tag: "Aula ESA", q: "De que maneira um negócio processual atípico pode alterar o efeito suspensivo do recurso de apelação?", opts: ["Apenas aumentando o efeito suspensivo.", "Suprimindo o efeito suspensivo da apelação, permitindo a execução provisória imediata da sentença.", "Eliminando o direito de recorrer em qualquer caso.", "Substituindo a apelação por recurso inominado.", "Não é possível convencionar sobre o efeito suspensivo."], ans: 1, exp: "Aula 10: a supressão convencional do efeito suspensivo da apelação viabiliza a execução provisória." },
+  { tag: "Aula ESA", q: "Qual princípio impede que as partes criem, por meio de negócio jurídico processual, novos recursos não previstos em lei?", opts: ["Princípio da razoabilidade.", "Princípio da taxatividade (dos recursos).", "Princípio da eventualidade.", "Princípio da fungibilidade.", "Princípio da identidade física do juiz."], ans: 1, exp: "Pelo princípio da taxatividade recursal, só existem os recursos expressamente previstos em lei federal." },
+  { tag: "Aula ESA", q: "Quais são os dois requisitos cumulativos impostos pelo art. 190, caput, do CPC para a celebração de negócios processuais atípicos?", opts: ["Autorização do Ministério Público e registro em cartório.", "Partes plenamente capazes e causa que verse sobre direitos que admitam autocomposição.", "Valor da causa superior a 60 salários mínimos e homologação judicial prévia.", "Processo em fase de execução e anuência do juiz.", "Contrato de adesão e ausência de advogados."], ans: 1, exp: "CPC, art. 190, caput: partes plenamente capazes + direitos que admitam autocomposição." },
+  { tag: "Aula ESA", q: "Qual é o impacto da celebração de um negócio jurídico processual sem a assistência técnica de advogado (Enunciado 18 do FPPC)?", opts: ["Anula automaticamente o acordo em 100% dos casos.", "Gera indício de vulnerabilidade da parte (que pode ser afastado quando há assinatura por advogados).", "Não possui qualquer relevância para o controle judicial.", "Obriga o juiz a homologar o acordo.", "Impede a distribuição da petição inicial."], ans: 1, exp: "Enunciado 18/FPPC: a ausência de advogado constitui indício de vulnerabilidade para fins do art. 190, parágrafo único." },
+  { tag: "Aula ESA", q: "Por que as partes NÃO podem afastar um juízo especializado (ex.: vara empresarial ou de família) por meio de negócio jurídico processual?", opts: ["Porque não há previsão no Código Civil.", "Porque trata-se de competência absoluta (matéria de interesse público), indisponível às partes.", "Porque exige escritura pública.", "Porque a doutrina veda negócios sobre competência territorial.", "Porque depende de aprovação do CNJ."], ans: 1, exp: "A competência absoluta (matéria, pessoa, função) envolve interesse público e não pode ser modificada por convenção das partes." },
+  { tag: "Aula ESA", q: "Qual enunciado do FPPC afirma ser inválida a convenção processual para excluir a intervenção do Ministério Público como fiscal da ordem jurídica?", opts: ["Enunciado 18 do FPPC.", "Enunciado 19 do FPPC.", "Enunciado 21 do FPPC.", "Enunciado 254 do FPPC.", "Enunciado 490 do FPPC."], ans: 3, exp: "Enunciado 254/FPPC c/c art. 178 do CPC: é inválida a convenção que exclui a intervenção obrigatória do MP." },
+  { tag: "Aula ESA", q: "No calendário processual (art. 191 do CPC), o que permite a dispensa de intimação das partes?", opts: ["A discordância entre as partes.", "A fixação prévia de datas, de comum acordo entre juiz e partes, para a prática dos atos processuais e audiências.", "A atuação do Ministério Público.", "A ausência de advogados.", "O pagamento antecipado de custas."], ans: 1, exp: "CPC, art. 191, § 2º: dispensa-se a intimação para a prática de ato ou audiência cujas datas foram designadas no calendário." },
+  { tag: "Aula ESA", q: "Qual das alternativas apresenta exemplos de negócios processuais TÍPICOS expressamente previstos no CPC?", opts: ["Criação de recurso extraordinário municipal e exclusão do MP.", "Foro de eleição (art. 63), convenção sobre ônus da prova (art. 373, §§ 3º e 4º), suspensão consensual (art. 313, II) e escolha consensual de perito (art. 471).", "Apenas parcelamento de dívida em audiência.", "Supressão da primeira instância.", "Alteração de competência absoluta."], ans: 1, exp: "Foro de eleição, ônus da prova, suspensão consensual, perícia consensual e calendário são negócios processuais típicos." },
+  { tag: "Aula ESA", q: "Como se caracteriza o controle judicial sobre o negócio jurídico processual (art. 190, parágrafo único, CPC)?", opts: ["O juiz analisa a conveniência econômica do acordo.", "O juiz controla a validade (recusando aplicação em caso de nulidade, inserção abusiva em contrato de adesão ou manifesta vulnerabilidade), sem substituir a conveniência das partes.", "O juiz não pode exercer qualquer controle de ofício.", "O juiz precisa sempre homologar previamente qualquer negócio processual.", "O controle só existe em grau recursal."], ans: 1, exp: "CPC, art. 190, parágrafo único: controle de validade (de ofício ou a requerimento), não de conveniência." },
+  { tag: "Aula ESA", q: "Em relação à exclusão consensual de prova pericial por negócio processual (ex.: julgado do TJSP de 2023 citado na aula):", opts: ["É sempre vedada pelo CPC.", "Pode ser aceita quando inexistente vulnerabilidade e desnecessária a perícia, observando-se os limites relacionados aos poderes instrutórios do juiz.", "Obriga o juiz a julgar improcedente o pedido.", "Só vale em processos criminais.", "Dispensa o pagamento de custas iniciais."], ans: 1, exp: "TJSP (2023): validou negócio processual afastando perícia custosa, ressalvando-se os poderes instrutórios do juiz e a ausência de vulnerabilidade." },
+  { tag: "Aula ESA", q: "Um acordo celebrado em audiência de conciliação para parcelar uma dívida de R$ 100.000 em 10 parcelas mensais classifica-se como:", opts: ["Negócio jurídico processual típico.", "Negócio jurídico processual atípico.", "Negócio jurídico material (pois dispõe sobre o direito material litigioso, mesmo homologado em juízo).", "Calendário processual.", "Cláusula de foro de eleição."], ans: 2, exp: "O acordo que parcela a dívida dispõe sobre o objeto litigioso (direito material), não sendo negócio processual." },
+  { tag: "Aula ESA", q: "Qual é o fundamento principiológico principal da cláusula geral de negócios processuais atípicos do art. 190 do CPC?", opts: ["Princípio do autorregramento da vontade (valorização da autonomia privada).", "Princípio da inquisitoriedade absoluta.", "Princípio da indisponibilidade do procedimento.", "Princípio da irrecorribilidade das sentenças.", "Princípio da sigilosidade universal."], ans: 0, exp: "O art. 190 do CPC concretiza o princípio do autorregramento da vontade no processo civil." },
+  { tag: "Aula ESA", q: "Segundo o Enunciado 21 do FPPC, é possível celebrar negócio jurídico processual para:", opts: ["Estabelecer a contagem de prazos processuais em dias corridos.", "Suprimir o direito de defesa do réu.", "Abolir o duplo grau de jurisdição obrigatório.", "Impedir a atuação do juiz.", "Criar novo tribunal estadual."], ans: 0, exp: "Enunciado 21/FPPC: admite convenção sobre contagem de prazos (como dias corridos ou alteração de prazos)." },
+  { tag: "Aula ESA", q: "Qual enunciado do FPPC admite negócio processual para alterar a ordem legal de penhora de bens na execução?", opts: ["Enunciado 18 do FPPC.", "Enunciado 254 do FPPC.", "Enunciado 490 do FPPC.", "Enunciado 1 do FPPC.", "Enunciado 100 do FPPC."], ans: 2, exp: "Enunciado 490/FPPC: admite alteração convencional da ordem de penhora." },
+  { tag: "Aula ESA", q: "Qual enunciado do FPPC trata da possibilidade de convencionar medidas executivas atípicas (como retenção de CNH), desde que haja anuência prévia?", opts: ["Enunciado 18 do FPPC.", "Enunciado 21 do FPPC.", "Enunciado 254 do FPPC.", "Enunciado 742 do FPPC.", "Enunciado 19 do FPPC."], ans: 3, exp: "Enunciado 742/FPPC (citado na aula): trata de medidas executivas atípicas convencionadas previamente." },
+  { tag: "Aula ESA", q: "Segundo julgado do TJRJ (2024) destacado na aula, é válida cláusula contratual que prevê:", opts: ["A exclusão do Ministério Público em ação de incapaz.", "A realização de citação por e-mail entre os contratantes (negócio processual sobre comunicação).", "A escolha de foro totalmente aleatório sem vínculo com o contrato.", "A criação de recurso inominado para o STF.", "A supressão da primeira instância."], ans: 1, exp: "TJRJ (2024) c/c Enunciado 19/FPPC: aceitou cláusula contratual prevendo citação por e-mail." },
+  { tag: "Aula ESA", q: "Por que as partes podem convencionar a vedação à nomeação de assistente técnico (negócio processual atípico)?", opts: ["Para aumentar o valor da causa.", "Para evitar custos elevados que impactam as despesas e a sucumbência (art. 82, CPC).", "Para impedir a nomeação de perito judicial.", "Para afastar a competência absoluta.", "Para dispensar a sentença."], ans: 1, exp: "Aula 10: a renúncia consensual à indicação de assistentes técnicos reduz despesas processuais (art. 82, CPC)." },
+  { tag: "Aula ESA", q: "Os negócios jurídicos processuais dependem, em regra, de homologação judicial para produzirem efeitos?", opts: ["Sim, todos dependem de homologação por sentença.", "Não. Em regra produzem efeitos imediatamente (art. 200, CPC), salvo quando a lei expressamente exigir (como no calendário processual — art. 191 — ou na desistência da ação).", "Sim, apenas os celebrados antes do processo.", "Não, nem mesmo a desistência da ação depende de homologação.", "Dependem sempre de homologação do STJ."], ans: 1, exp: "CPC, art. 200, caput e parágrafo único, e art. 191." },
+  { tag: "Aula ESA", q: "Segundo o julgado do STJ de 2019 mencionado na aula sobre a cláusula geral do art. 190 do CPC:", opts: ["O art. 190 retira do juiz todo e qualquer poder de controle.", "O art. 190 promove maior participação das partes na busca por tutela efetiva, célere e justa, sem retirar do magistrado o poder de controle do negócio processual.", "O art. 190 só vale para empresas públicas.", "O art. 190 revogou os negócios processuais típicos.", "O art. 190 impede a execução provisória."], ans: 1, exp: "STJ (2019): concilia autonomia das partes com o controle judicial de validade." },
+
+  // 21-50: Aprofundamento em Lei Seca (CPC) e Doutrina/Jurisprudência do Vault (Elpídio Donizetti Cap. 7)
+  { tag: "STJ Vault", q: "Conforme o STJ (REsp 1.810.444/SP — 2021, Vault, Cap. 7 de Donizetti), qual é o limite negativo imposto às partes na celebração de negócios processuais?", opts: ["Não podem convencionar sobre prazos.", "Não podem dispor sobre a situação jurídica, poderes ou deveres funcionais do magistrado (sendo nula, por exemplo, cláusula que estipule concessão automática de tutela de urgência sem análise judicial do art. 300).", "Não podem escolher perito consensual.", "Não podem suspender o processo por 90 dias.", "Não podem pactuar sobre o ônus da prova."], ans: 1, exp: "STJ, REsp 1.810.444/SP (Donizetti, Cap. 7): vedado dispor sobre poderes/deveres funcionais do juiz." },
+  { tag: "CPC Art. 191", q: "Fixado o calendário processual de comum acordo entre juiz e partes (art. 191, § 1º, CPC), em qual hipótese os prazos nele previstos podem ser modificados?", opts: ["Livremente a pedido unilateral do autor.", "Somente em casos excepcionais, devidamente justificados.", "Nunca, sob nenhuma hipótese.", "Apenas por decisão do tribunal superior.", "Mediante simples petição sem justificativa."], ans: 1, exp: "CPC, art. 191, § 1º: vincula partes e juiz; modificação somente em casos excepcionais, devidamente justificados." },
+  { tag: "CPC Art. 200", q: "Nos termos do art. 200, parágrafo único, do CPC, qual ato unilateral da parte constitui exceção expressa à regra da produção imediata de efeitos, dependendo de homologação judicial?", opts: ["O protocolo da contestação.", "A desistência da ação.", "A escolha do foro de eleição.", "A convenção sobre ônus da prova.", "A indicação de assistente técnico."], ans: 1, exp: "CPC, art. 200, parágrafo único: 'A desistência da ação só produzirá efeitos após homologação judicial.'" },
+  { tag: "CPC Art. 313", q: "Qual é o prazo MÁXIMO permitido pelo art. 313, § 4º, do CPC para a suspensão do processo por convenção das partes (inciso II)?", opts: ["30 dias.", "90 dias.", "6 (seis) meses.", "1 (um) ano.", "2 (dois) anos."], ans: 2, exp: "CPC, art. 313, § 4º: nunca poderá exceder 6 meses na hipótese do inciso II (convenção das partes) e 1 ano no inciso V." },
+  { tag: "CPC Art. 313", q: "Esgotado o prazo máximo de suspensão convencional do processo (art. 313, § 5º, CPC), qual deve ser a conduta do juiz?", opts: ["Extinguir o processo sem mérito automaticamente.", "Determinar o prosseguimento do processo assim que esgotado o prazo.", "Prorrogar por mais 2 anos de ofício.", "Remeter os autos ao arquivo definitivo.", "Aplicar multa de 10% às partes."], ans: 1, exp: "CPC, art. 313, § 5º: o juiz determinará o prosseguimento do processo assim que esgotados os prazos do § 4º." },
+  { tag: "CPC Art. 373", q: "Segundo o art. 373, § 3º, do CPC, em quais duas hipóteses NÃO é admitida a convenção das partes sobre distribuição diversa do ônus da prova?", opts: ["Quando celebrada antes do processo ou em contratos escritos.", "Quando recair sobre direito indisponível da parte ou tornar excessivamente difícil a uma parte o exercício do direito.", "Quando envolver pessoas jurídicas ou valor acima de 60 SM.", "Quando celebrada em audiência de conciliação.", "Quando houver advogado constituído nos autos."], ans: 1, exp: "CPC, art. 373, § 3º, I e II: veda quando recair sobre direito indisponível ou tornar excessivamente difícil o exercício do direito." },
+  { tag: "CPC Art. 373", q: "Em que momento pode ser celebrada a convenção sobre distribuição diversa do ônus da prova (art. 373, § 4º, CPC)?", opts: ["Apenas durante o processo, após o saneamento.", "Apenas antes do processo, em contrato escrito.", "Antes ou durante o processo.", "Somente na fase recursal.", "Somente na execução."], ans: 2, exp: "CPC, art. 373, § 4º: 'A convenção de que trata o § 3º pode ser celebrada antes ou durante o processo.'" },
+  { tag: "CPC Art. 471", q: "Sobre a escolha consensual do perito (art. 471 do CPC), assinale a alternativa CORRETA:", opts: ["A perícia consensual tem valor meramente informativo e não substitui a judicial.", "Exige partes plenamente capazes e causa que possa ser resolvida por autocomposição, e a perícia consensual substitui, para todos os efeitos, a que seria realizada por perito nomeado pelo juiz.", "Dispensa a indicação de assistentes técnicos mesmo se as partes quiserem acompanhá-la.", "Só pode ser feita após a sentença.", "O perito escolhido fixa sozinho o prazo de entrega sem o juiz."], ans: 1, exp: "CPC, art. 471, I, II e § 3º." },
+  { tag: "CPC Art. 471", q: "Na perícia consensual (art. 471, § 2º, CPC), quem fixa o prazo para que o perito escolhido e os assistentes técnicos entreguem o laudo e os pareceres?", opts: ["O perito escolhido.", "O juiz.", "O Ministério Público.", "A OAB.", "O escrivão."], ans: 1, exp: "CPC, art. 471, § 2º: devem entregar laudo e pareceres em prazo fixado pelo juiz." },
+  { tag: "CPC Art. 63", q: "Como negócio jurídico processual típico, a cláusula de eleição de foro (art. 63, §§ 1º, 3º e 5º, CPC — Lei nº 14.879/2024):", opts: ["Permite eleger qualquer comarca do país sem vínculo com as partes.", "Exige pertinência com o domicílio ou residência de uma das partes ou local da obrigação, sob pena de o juiz declinar de ofício por prática abusiva (juízo aleatório).", "Não pode ser controlada de ofício pelo juiz em nenhuma hipótese.", "Não obriga os herdeiros das partes.", "Só vale se constar de acordo verbal."], ans: 1, exp: "CPC, art. 63, §§ 1º, 3º e 5º (Lei nº 14.879/2024)." },
+  { tag: "CPC Art. 178", q: "Segundo o art. 178, parágrafo único, do CPC, a simples participação da Fazenda Pública no processo:", opts: ["Torna obrigatória a intervenção do Ministério Público como fiscal da ordem jurídica.", "NÃO configura, por si só, hipótese de intervenção do Ministério Público.", "Impede a celebração de negócios processuais.", "Exige a suspensão do processo por 6 meses.", "Transforma a competência relativa em absoluta."], ans: 1, exp: "CPC, art. 178, parágrafo único: a participação da Fazenda Pública não configura, por si só, hipótese de intervenção do MP." },
+  { tag: "CPC Art. 178", q: "Qual é o prazo de que dispõe o Ministério Público quando intimado para intervir como fiscal da ordem jurídica (art. 178, caput, CPC)?", opts: ["5 dias.", "10 dias.", "15 dias.", "30 dias.", "60 dias."], ans: 3, exp: "CPC, art. 178, caput: no prazo de 30 (trinta) dias." },
+  { tag: "CPC Art. 178", q: "NÃO é hipótese expressa do art. 178, I a III, do CPC de intervenção obrigatória do Ministério Público como fiscal da ordem jurídica:", opts: ["Processos que envolvam interesse público ou social.", "Processos que envolvam interesse de incapaz.", "Litígios coletivos pela posse de terra rural ou urbana.", "Ação de cobrança privada entre duas empresas plenamente capazes sem interesse público.", "Hipóteses previstas em lei ou na Constituição Federal."], ans: 3, exp: "Litígio estritamente privado entre partes capazes não enseja intervenção obrigatória do MP (art. 178)." },
+  { tag: "CPC Art. 82", q: "Nos termos do art. 82, § 1º, do CPC, a quem incumbe adiantar as despesas relativas a ato determinado de ofício pelo juiz ou a requerimento do Ministério Público (quando atua como fiscal da ordem jurídica)?", opts: ["Ao réu.", "Ao autor.", "Ao Ministério Público.", "Ao Estado sempre.", "Ao perito."], ans: 1, exp: "CPC, art. 82, § 1º: incumbe ao autor adiantar tais despesas." },
+  { tag: "CPC Art. 82", q: "De acordo com o art. 82, § 3º, do CPC (incluído pela Lei nº 15.109/2025 no Vault), nas ações de cobrança, execuções ou cumprimentos de sentença de honorários advocatícios:", opts: ["O advogado deve adiantar as custas em dobro.", "O advogado ficará dispensado de adiantar o pagamento de custas processuais, cabendo ao réu ou executado suprir ao final se tiver dado causa.", "Não incidem custas nem ao final.", "Apenas a OAB pode propor a cobrança.", "Depende de negócio processual prévio."], ans: 1, exp: "CPC, art. 82, § 3º: dispensa o advogado de adiantar custas na cobrança/execução de honorários." },
+  { tag: "Doutrina Vault", q: "Na classificação doutrinária dos atos processuais (Elpídio Donizetti, Cap. 7 — Vault), o que diferencia 'fato processual' de 'ato processual'?", opts: ["São exatamente a mesma coisa.", "Fato processual é acontecimento natural/fático que repercute no processo independentemente de vontade (ex.: morte, decurso do tempo); ato processual é manifestação humana volitiva dos sujeitos do processo.", "Fato processual é praticado apenas pelo juiz.", "Ato processual independe de manifestação de vontade.", "Fato processual só existe em contratos escritos."], ans: 1, exp: "Elpídio Donizetti (Cap. 7): fato processual independe de vontade; ato processual é manifestação da vontade humana." },
+  { tag: "Doutrina Vault", q: "Na classificação dos atos das partes (Elpídio Donizetti, Cap. 7 — Vault), a renúncia ao direito material, o reconhecimento do pedido, a desistência e a transação classificam-se como atos:", opts: ["Postulatórios.", "Probatórios.", "Dispositivos.", "Ordinatórios.", "Jurisdicionais."], ans: 2, exp: "Elpídio Donizetti (Cap. 7): são atos dispositivos (abdicação, aceitação ou modificação de posições jurídicas)." },
+  { tag: "Doutrina Vault", q: "Pelo art. 190 do CPC, o negócio jurídico processual atípico pode ser celebrado:", opts: ["Apenas durante o processo judicial já instaurado.", "Apenas antes do processo, em contrato prévio.", "Antes ou durante o processo.", "Somente após a sentença de primeiro grau.", "Apenas perante o STJ."], ans: 2, exp: "CPC, art. 190, caput: 'antes ou durante o processo'." },
+  { tag: "Doutrina Vault", q: "Segundo o Enunciado 19 do FPPC (registrado também no Cap. 7 de Elpídio Donizetti no Vault), qual das opções abaixo é ADMISSÍVEL como negócio processual atípico?", opts: ["Pacto de impenhorabilidade, rateio convencional de custas periciais e julgamento antecipado consensual.", "Supressão do recurso especial previsto na Constituição.", "Escolha de vara criminal para julgar ação de divórcio.", "Exclusão do Ministério Público em ação de interdição de incapaz.", "Dispensa de fundamentação das decisões judiciais."], ans: 0, exp: "Elpídio Donizetti (Cap. 7) e Enunciado 19/FPPC." },
+  { tag: "Doutrina Vault", q: "Em relação ao uso da língua portuguesa nos atos processuais (art. 192, CPC — Vault, Cap. 7 de Donizetti), documentos redigidos em língua estrangeira:", opts: ["Podem ser juntados livremente sem tradução.", "Devem ser vertidos ao vernáculo oficial mediante tradução juramentada ou via canal diplomático/autoridade central.", "São sempre inadmissíveis como prova.", "Podem ser dispensados de tradução por negócio processual unilateral.", "Só valem em inglês ou espanhol."], ans: 1, exp: "CPC, art. 192, parágrafo único (Donizetti, Cap. 7)." },
+  { tag: "Doutrina Vault", q: "Conforme o art. 189, IV, do CPC (Vault — Cap. 7 de Donizetti), os processos que versem sobre arbitragem tramitam em segredo de justiça:", opts: ["Sempre, automaticamente.", "Desde que a confidencialidade estipulada na arbitragem seja comprovada perante o juízo.", "Nunca, pois prevalece publicidade absoluta.", "Apenas se envolverem incapazes.", "Apenas por 30 dias."], ans: 1, exp: "CPC, art. 189, IV (Donizetti, Cap. 7): exige comprovação da confidencialidade convencionada." },
+  { tag: "Doutrina Vault", q: "Durante o recesso dos advogados (art. 220 do CPC — Vault, Cap. 7 de Donizetti), de 20 de dezembro a 20 de janeiro:", opts: ["Os prazos correm normalmente em dias úteis.", "Ficam suspensos todos os prazos processuais e não se realizam audiências nem sessões de julgamento.", "Os juízes ficam proibidos de proferir sentenças internas.", "Suspende-se apenas o prazo de apelação.", "Os prazos contam-se em dobro."], ans: 1, exp: "CPC, art. 220 (Donizetti, Cap. 7): suspensão dos prazos de 20/12 a 20/01." },
+  { tag: "Doutrina Vault", q: "Os prazos destinados aos juízes (despachos em 5 dias, interlocutórias em 10 dias e sentenças em 30 dias — art. 226, CPC — Vault, Donizetti Cap. 7) classificam-se como:", opts: ["Prazos próprios (geram preclusão temporal).", "Prazos impróprios (não acarretam preclusão processual nem nulidade).", "Prazos convencionais.", "Prazos decadenciais.", "Prazos peremptórios das partes."], ans: 1, exp: "Elpídio Donizetti (Cap. 7): prazos dos magistrados são impróprios." },
+  { tag: "Doutrina Vault", q: "Na omissão da lei e do juiz, qual é o prazo supletivo geral para a parte praticar um ato processual (art. 218, § 3º, CPC — Vault, Donizetti Cap. 7)?", opts: ["48 horas.", "3 dias.", "5 dias.", "10 dias.", "15 dias."], ans: 2, exp: "CPC, art. 218, § 3º: prazo supletivo de 5 dias (e § 2º: antecedência mínima de 48h para comparecimento)." },
+  { tag: "Doutrina Vault", q: "Segundo o STJ (REsp 1.708.348/RJ — Vault, Cap. 7 de Donizetti), o prazo de 15 dias para pagamento voluntário no cumprimento de sentença (art. 523, CPC) conta-se em:", opts: ["Dias corridos.", "Dias úteis (natureza processual híbrida).", "Horas corridas.", "Meses.", "Dias úteis apenas para a Fazenda Pública."], ans: 1, exp: "STJ, REsp 1.708.348/RJ e Enunciado 89/CJF: conta-se estritamente em dias úteis." },
+  { tag: "CPC Art. 190", q: "Se uma cláusula de negócio jurídico processual for inserida de forma abusiva em contrato de adesão (art. 190, parágrafo único, CPC), o juiz:", opts: ["Deve aplicá-la por força do pacta sunt servanda.", "Pode recusar-lhe aplicação, de ofício ou a requerimento da parte.", "Só pode afastá-la se o Ministério Público requerer.", "Deve anular o contrato inteiro obrigatoriamente.", "Deve remetê-la ao tribunal para homologação."], ans: 1, exp: "CPC, art. 190, parágrafo único: o juiz recusa aplicação de ofício ou a requerimento." },
+  { tag: "CPC Art. 190", q: "Em uma ação envolvendo direito INDISPONÍVEL (que não admite autocomposição), é válida a celebração de negócio jurídico processual atípico com base no art. 190 do CPC?", opts: ["Sim, basta que as partes sejam maiores.", "Não, pois o art. 190 exige expressamente que o processo verse sobre direitos que admitam autocomposição.", "Sim, desde que homologado pelo juiz.", "Sim, se constar em contrato de adesão.", "Sim, se assinado por dois advogados."], ans: 1, exp: "CPC, art. 190, caput: requisito objetivo indispensável — direitos que admitam autocomposição." },
+  { tag: "CPC Art. 190", q: "Sobre a possibilidade de as partes convencionarem a supressão da primeira instância para que a ação seja julgada diretamente pelo Tribunal de Justiça:", opts: ["É válida pelo art. 190 do CPC.", "É inválida, pois viola competência funcional/hierárquica absoluta e normas de organização judiciária de ordem pública.", "É válida se o valor da causa superar 1.000 salários mínimos.", "É válida mediante pagamento de custas em dobro.", "É válida se prevista em calendário processual."], ans: 1, exp: "Aula 10: vedada a supressão de instâncias por negócio processual." },
+  { tag: "CPC Art. 191", q: "Para que o calendário processual (art. 191 do CPC) produza efeitos vinculantes e dispense intimações, é necessária a participação/concordância do juiz?", opts: ["Não, basta acordo bilateral entre autor e réu.", "Sim, trata-se de negócio processual plurilateral fixado de comum acordo entre o juiz e as partes.", "Não, apenas o escrivão precisa assinar.", "Sim, mas não dispensa as intimações pelo DJEN.", "Não existe calendário processual no CPC/2015."], ans: 1, exp: "CPC, art. 191, caput: 'De comum acordo, o juiz e as partes podem fixar calendário...'." },
+  { tag: "Revisão Geral", q: "Assinale a alternativa INTEIRAMENTE CORRETA sobre os Negócios Jurídicos Processuais no CPC/2015 e na jurisprudência do STJ:", opts: ["Todo negócio processual depende de homologação judicial prévia para ter eficácia.", "As partes podem criar novos recursos e excluir a intervenção do MP em causas de incapazes.", "Os negócios processuais atípicos (art. 190) exigem partes plenamente capazes e direitos que admitam autocomposição, dispensam homologação em regra (art. 200), não podem dispor sobre poderes/deveres funcionais do juiz (STJ, REsp 1.810.444/SP) nem alterar competência absoluta, e sujeitam-se ao controle judicial de validade.", "O acordo para parcelar uma dívida em audiência é o exemplo clássico de negócio jurídico processual.", "No calendário processual (art. 191), as partes continuam precisando ser intimadas de todas as datas agendadas."], ans: 2, exp: "Síntese exata dos arts. 190, 191 e 200 do CPC, Enunciados do FPPC e STJ (REsp 1.810.444/SP)." }
+];
+
+const state = {};
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const optsHtml = item.opts.map((opt, oi) =>
+      `<button class="opt-btn" id="q${idx}_o${oi}" onclick="answer(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`
+    ).join("");
+    card.innerHTML = `
+      <div class="q-head"><span class="q-tag">${item.tag}</span>${idx + 1}. ${item.q}</div>
+      ${optsHtml}
+      <div class="q-exp" id="q${idx}_exp"><strong>Gabarito (${letters[item.ans]}):</strong> ${item.exp}</div>`;
+    container.appendChild(card);
+  });
+  updateScore();
+}
+function answer(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi;
+  const item = QUESTIONS[qi];
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`q${qi}_o${i}`);
+    btn.disabled = true;
+    if (i === item.ans) btn.classList.add("correct");
+    else if (i === oi) btn.classList.add("wrong");
+  }
+  document.getElementById(`q${qi}_exp`).classList.add("show");
+  updateScore();
+}
+function updateScore() {
+  const answered = Object.keys(state).length;
+  const correct = Object.entries(state).filter(([qi, oi]) => QUESTIONS[qi].ans === oi).length;
+  document.getElementById("scoreBox").textContent = `Respondidas: ${answered} / ${QUESTIONS.length} · Acertos: ${correct}`;
+}
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
