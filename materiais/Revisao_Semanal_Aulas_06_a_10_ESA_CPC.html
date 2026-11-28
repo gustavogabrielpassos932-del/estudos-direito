@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão Semanal Integrada (Aulas 06 a 10) — Processo Civil ESA Nacional</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent: #0284c7;
+    --law-bg: #fefce8;
+    --law-border: #ca8a04;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+    --ok-bg: #f0fdf4;
+    --ok-border: #16a34a;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #60a5fa;
+    --primary-light: #1e3a8a;
+    --accent: #38bdf8;
+    --law-bg: #1c1917;
+    --law-border: #eab308;
+    --warn-bg: #2a1215;
+    --warn-border: #f87171;
+    --ok-bg: #052e16;
+    --ok-border: #4ade80;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0369a1);
+    color: #ffffff;
+    padding: 28px 20px;
+    box-shadow: var(--shadow);
+  }
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; }
+  .subtitle { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+  .theme-btn {
+    background: rgba(255,255,255,0.16); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 8px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tabs-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  main { padding: 24px 0 60px; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.28rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { color: var(--accent); font-size: 1.06rem; margin: 16px 0 8px; }
+  .law-box {
+    background: var(--law-bg); border-left: 4px solid var(--law-border);
+    border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 0.93rem;
+  }
+  .law-title { font-weight: 700; color: var(--law-border); margin-bottom: 6px; display: block; }
+  .callout-warn { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .callout-ok { background: var(--ok-bg); border-left: 4px solid var(--ok-border); border-radius: 8px; padding: 13px 16px; margin: 12px 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .quiz-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); padding: 14px 18px;
+    border-radius: 12px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .quiz-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .qf-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 12px;
+  }
+  .qf-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .score-pill { font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+  .reset-btn {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .q-head { font-weight: 700; margin-bottom: 12px; font-size: 0.97rem; }
+  .q-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: var(--primary-light); color: var(--primary); margin-right: 8px;
+  }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+    cursor: pointer; font-size: 0.92rem; transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+  .opt-btn.wrong { background: var(--warn-bg); border-color: var(--warn-border); }
+  .q-exp {
+    display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px;
+    background: var(--surface-2); border-left: 4px solid var(--accent); font-size: 0.89rem;
+  }
+  .q-exp.show { display: block; }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 40px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div style="background:#0f172a;padding:8px 16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:13px;border-bottom:1px solid #334155;"><a href="../index.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Voltar ao Portal de Estudos</a></div>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">Revisão Semanal · 21/11 a 28/11/2026 · Processo Civil — ESA Nacional (Prof. Guilherme Hartmann)</span>
+        <h1>Revisão Integrada: Aulas 06 a 10</h1>
+        <p class="subtitle">Litisconsórcio · IDPJ · Competência Territorial · Citação Eletrônica · Negócios Jurídicos Processuais · Lei Seca Literal + Mega Quadro de Pegadinhas + Simulado de 50 Questões</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Modo Escuro</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="container tabs-inner">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">Aula 06: Litisconsórcio</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">Aula 07: IDPJ</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">Aula 08: Competência</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">Aula 09: Citação Eletrônica</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">Aula 10: Negócios Processuais</button>
+    <button class="tab-btn" onclick="openTab('tab6', this)">Mega Quadro &amp; Pegadinhas</button>
+    <button class="tab-btn" onclick="openTab('tab7', this)">Simulado Semanal (50 Q)</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- AULA 06 -->
+  <section id="tab1" class="panel active">
+    <div class="card">
+      <h2>Aula 06 — Litisconsórcio na Jurisprudência (Revisão Expressa)</h2>
+      <ul>
+        <li><strong>Classificação independente:</strong> <em>Necessário</em> (presença obrigatória — art. 114) ≠ <em>Unitário</em> (decisão de mérito uniforme — art. 116). Ausência de citação de necessário (art. 115): <strong>nulidade</strong> (se unitário) ou <strong>ineficácia apenas para o não citado</strong> (se simples).</li>
+        <li><strong>Direitos reais imobiliários e união estável:</strong> Litisconsórcio passivo necessário de cônjuges/companheiros (art. 73, §§ 1º e 3º, CPC), salvo separação absoluta de bens.</li>
+        <li><strong>Teto nos Juizados Especiais (STJ):</strong> 40 SM (Lei 9.099, art. 3º, I) e 60 SM (Lei 10.259, art. 3º; Lei 12.153, art. 2º) aferidos <strong>por autor (por litisconsorte)</strong>, não globalmente por ação.</li>
+        <li><strong>Prazo em dobro (art. 229, CPC):</strong> Exige escritórios <em>distintos</em>, autos <em>físicos</em> (§ 2º — inaplicável no processo eletrônico, STJ 2019) e mais de um sucumbente (Súmula 641/STF).</li>
+        <li><strong>Exclusão de litisconsorte por ilegitimidade:</strong> Decisão <strong>interlocutória</strong> (art. 203, § 2º) → <strong>Agravo de Instrumento</strong> (art. 1.015, VII; STJ 2023). Honorários podem ficar abaixo de 10% (3% a 5% — art. 338, p. ún.; STJ 2024).</li>
+        <li><strong>Litisconsórcio ativo facultativo ulterior:</strong> Vedado após distribuição/despacho inicial por violação ao <strong>juiz natural</strong> (Lei 12.016/2009, art. 10, § 2º).</li>
+        <li><strong>Recursos e confissão:</strong> Recurso de um aproveita aos demais no unitário (art. 1.005) e excepcionalmente no simples (<em>efeito expansivo</em> — STJ/CDC). Confissão de um corréu (art. 391) não prejudica os demais nem dispensa provas pelo art. 374, II (STJ 2020).</li>
+      </ul>
+      <div class="law-box">
+        <span class="law-title">Lei Seca Essencial — CPC Arts. 115, 229 (§ 2º), 338 (p. ún.), 391 e Lei 12.016 Art. 10 (§ 2º)</span>
+        <p><strong>Art. 115 (CPC):</strong> A sentença de mérito, quando proferida sem a integração do contraditório, será: I – nula, se a decisão deveria ser uniforme em relação a todos que deveriam ter integrado o processo; II – ineficaz, nos outros casos, apenas para os que não foram citados.</p>
+        <p><strong>Art. 229, § 2º (CPC):</strong> Não se aplica o disposto no caput aos processos em autos eletrônicos.</p>
+        <p><strong>Art. 338, parágrafo único (CPC):</strong> Realizada a substituição, o autor reembolsará as despesas e pagará os honorários ao procurador do réu excluído, que serão fixados entre três e cinco por cento do valor da causa ou, sendo este irrisório, nos termos do art. 85, § 8º.</p>
+        <p><strong>Art. 391 (CPC):</strong> A confissão judicial faz prova contra o confitente, não prejudicando, todavia, os litisconsortes.</p>
+        <p><strong>Art. 10, § 2º (Lei 12.016/2009):</strong> O ingresso de litisconsorte ativo não será admitido após o despacho da petição inicial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 07 -->
+  <section id="tab2" class="panel">
+    <div class="card">
+      <h2>Aula 07 — Desconsideração da Personalidade Jurídica / IDPJ (Revisão Expressa)</h2>
+      <ul>
+        <li><strong>Natureza:</strong> Modalidade de intervenção de terceiros (arts. 133–137, CPC) para assegurar contraditório prévio (CF/88, art. 5º, LV). <strong>Vedada instauração de ofício</strong> (só parte ou MP quando intervenha).</li>
+        <li><strong>Teoria Maior (art. 50, CC):</strong> Exige abuso (desvio de finalidade ou confusão patrimonial) + insuficiência patrimonial. <strong>Grupo econômico</strong> isolado não autoriza (§ 4º; STJ fev./2025). <strong>Teoria Menor (art. 28, § 5º, CDC):</strong> Basta a PJ ser obstáculo ao ressarcimento do consumidor.</li>
+        <li><strong>Modalidades:</strong> Direta, <strong>Inversa</strong> (art. 133, § 2º, CPC / art. 50, § 3º, CC), <strong>Expansiva</strong> (sócio oculto/"laranja") e <strong>Indireta</strong> (grupo econômico).</li>
+        <li><strong>Sócio minoritário (STJ 2024):</strong> Em regra, a medida alcança apenas administradores, majoritários ou quem contribuiu/se beneficiou do abuso.</li>
+        <li><strong>Procedimento e STJ:</strong> Prazo de defesa = <strong>15 dias úteis</strong> (art. 135); decisão interlocutória agravável (art. 136 e art. 1.015, IV; relator → agravo interno). Pedido na inicial dispensa incidente e não suspende (art. 134, § 2º). Na execução, <strong>não suspende</strong> buscas contra o executado originário (STJ fev./2025 + Enun. 110/CJF).</li>
+        <li><strong>Preclusão (STJ 2024):</strong> Indeferimento no mérito transitado em julgado impede novo pedido pelos <em>mesmos fatos</em>; admite-se com <em>fatos novos</em> ou se extinto sem mérito.</li>
+        <li><strong>Juizados &amp; Honorários:</strong> Cabível nos Juizados Especiais (<strong>art. 1.062, CPC</strong>). Corte Especial do STJ (<strong>REsp 2.072.206</strong> — 2025): cabem <strong>honorários sucumbenciais</strong> na rejeição do IDPJ quando há contraditório efetivo.</li>
+      </ul>
+      <div class="law-box">
+        <span class="law-title">Lei Seca Essencial — CC Art. 50 (§ 4º), CDC Art. 28 (§ 5º) e CPC Arts. 133, 135 e 1.062</span>
+        <p><strong>Art. 50, § 4º (CC):</strong> A mera existência de grupo econômico sem a presença dos requisitos de que trata o caput deste artigo não autoriza a desconsideração da personalidade da pessoa jurídica.</p>
+        <p><strong>Art. 28, § 5º (CDC):</strong> Também poderá ser desconsiderada a pessoa jurídica sempre que sua personalidade for, de alguma forma, obstáculo ao ressarcimento de prejuízos causados aos consumidores.</p>
+        <p><strong>Art. 133 (CPC):</strong> O incidente de desconsideração da personalidade jurídica será instaurado a pedido da parte ou do Ministério Público, quando lhe couber intervir no processo.</p>
+        <p><strong>Art. 135 (CPC):</strong> Instaurado o incidente, o sócio ou a pessoa jurídica será citado para manifestar-se e requerer as provas cabíveis no prazo de 15 (quinze) dias.</p>
+        <p><strong>Art. 1.062 (CPC):</strong> O incidente de desconsideração da personalidade jurídica aplica-se ao processo de competência dos juizados especiais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 08 -->
+  <section id="tab3" class="panel">
+    <div class="card">
+      <h2>Aula 08 — Competência Territorial na Jurisprudência (Revisão Expressa)</h2>
+      <ul>
+        <li><strong>Recurso contra decisão sobre competência:</strong> Decisão interlocutória (art. 203, § 2º) → <strong>Agravo de Instrumento</strong> pela <strong>taxatividade mitigada (Tema 988/STJ</strong>, art. 927, III, CPC; STJ 2023).</li>
+        <li><strong>Ações contra Estados-membros (art. 52, p. ún. + STF ADI 5.737/DF e ADI 5.492/DF):</strong> Foro do domicílio do autor fica <strong>restrito às comarcas dentro dos limites territoriais do Estado réu</strong>. Não se aplica à União nem aos Municípios.</li>
+        <li><strong>Inventário (art. 48):</strong> Último domicílio do falecido; competência <strong>relativa</strong> — juiz não declina de ofício (<strong>Súmula 33/STJ</strong>).</li>
+        <li><strong>Alimentos (art. 53, II), Divórcio (art. 53, I) e Acidente de Veículo/DPVAT (art. 53, V + Súmula 540/STJ):</strong> Alimentos → domicílio do alimentando (relativa); Acidente/DPVAT → tríplice opção (domicílio do autor, local do fato ou domicílio do réu).</li>
+        <li><strong>Consumidor (art. 101, I, CDC + STJ fev./2025):</strong> Pode escolher seu domicílio, domicílio do réu ou local da obrigação. Contrato de adesão não invalida automaticamente foro de eleição sem vulnerabilidade concreta (STJ 2018).</li>
+        <li><strong>Reforma do Foro de Eleição (Lei nº 14.879/2024 — art. 63, §§ 1º, 3º e 5º, CPC):</strong> Exige pertinência com domicílio/residência das partes ou local da obrigação. <strong>Juízo aleatório</strong> = prática abusiva que autoriza <strong>declinação de ofício antes da citação</strong> (exceção à Súmula 33/STJ). Aplica-se a ações ajuizadas a partir de 05/06/2024 (STJ, CC 206.933/SP).</li>
+      </ul>
+      <div class="law-box">
+        <span class="law-title">Lei Seca Essencial — CPC Art. 63 (§§ 1º e 5º) + Súmulas 33 e 540/STJ</span>
+        <p><strong>Art. 63, § 1º (CPC):</strong> A eleição de foro somente produz efeito quando constar de instrumento escrito, aludir expressamente a determinado negócio jurídico e guardar pertinência com o domicílio ou a residência de uma das partes ou com o local da obrigação, ressalvada a pactuação consumerista, quando favorável ao consumidor.</p>
+        <p><strong>Art. 63, § 5º (CPC):</strong> O ajuizamento de ação em juízo aleatório, entendido como aquele sem vinculação com o domicílio ou a residência das partes ou com o negócio jurídico discutido na demanda, constitui prática abusiva que justifica a declinação de competência de ofício.</p>
+        <p><strong>Súmula 33/STJ:</strong> "A incompetência relativa não pode ser declarada de ofício."</p>
+        <p><strong>Súmula 540/STJ:</strong> "Na ação de cobrança do seguro DPVAT, constitui faculdade do autor escolher entre os foros do seu domicílio, do local do acidente ou ainda do domicílio do réu."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 09 -->
+  <section id="tab4" class="panel">
+    <div class="card">
+      <h2>Aula 09 — Citação Eletrônica na Jurisprudência (Revisão Expressa)</h2>
+      <ul>
+        <li><strong>Preferência legal (Lei nº 14.195/2021 — art. 246, CPC):</strong> Citação preferencial por meio eletrônico em até <strong>2 dias úteis</strong> da decisão, exigindo <strong>cadastro prévio</strong> (Lei 11.419/2006, arts. 2º e 6º). Obrigatório para PJs públicas/privadas (ME/EPP aproveitam e-mail da Redesim — § 5º); facultativo para PFs.</li>
+        <li><strong>DJE vs. DJEN (Resoluções CNJ nº 455/2022 e nº 569/2024):</strong>
+          <ul>
+            <li><strong>DJE:</strong> Exclusivo para citação eletrônica e intimação/vista pessoal de <em>partes e terceiros</em> (exceto edital).</li>
+            <li><strong>DJEN:</strong> Publicações, editais e intimações comuns de <em>advogados</em>.</li>
+          </ul>
+        </li>
+        <li><strong>Silêncio no DJE:</strong>
+          <ul>
+            <li><em>PJ privada / PF cadastrada (3 dias úteis):</em> <strong>NÃO</strong> há citação automática → citação tradicional + dever de justa causa, sob pena de <strong>multa de até 5%</strong> (art. 246, §§ 1º-A a 1º-C).</li>
+            <li><em>PJ de direito público (10 dias corridos — Res. 569/2024, art. 20, § 3º-A):</em> <strong>Citação automática</strong> ao fim dos 10 dias corridos.</li>
+            <li><em>Início do prazo de resposta:</em> <strong>5º dia útil seguinte</strong> à confirmação (art. 231, IX, CPC; art. 20, § 3º-B, Res. 455).</li>
+          </ul>
+        </li>
+        <li><strong>Comparecimento espontâneo (art. 239, §§ 1º e 2º):</strong> Supre falta/nulidade da citação (advogado exige poderes específicos — STJ EREsp 1.709.915/CE). Se o réu comparece tardiamente só alegando nulidade e o juiz a <em>rejeita</em>, é considerado <strong>revel</strong>.</li>
+        <li><strong>WhatsApp e e-mail:</strong> Não previstos no art. 246 (TJRJ 2024; TJMG 2025). Validação excepcional pela <strong>instrumentalidade das formas (art. 277)</strong> com 3 elementos de autenticidade (número, confirmação escrita, foto — STJ) ou por <strong>negócio processual (art. 190 / Enun. 19 FPPC)</strong>.</li>
+      </ul>
+      <div class="law-box">
+        <span class="law-title">Lei Seca Essencial — CPC Art. 246 (§§ 1º-A e 1º-C) e Res. CNJ 455/2022 Art. 20 (§§ 3º-A e 3º-B)</span>
+        <p><strong>Art. 246, § 1º-A (CPC):</strong> A ausência de confirmação, em até 3 (três) dias úteis, contados do recebimento da citação eletrônica, implicará a realização da citação: I – pelo correio; II – por oficial de justiça; III – pelo escrivão ou chefe de secretaria, se o citando comparecer em cartório; IV – por edital.</p>
+        <p><strong>Art. 246, § 1º-C (CPC):</strong> Considera-se ato atentatório à dignidade da justiça, passível de multa de até 5% (cinco por cento) do valor da causa, deixar de confirmar no prazo legal, sem justa causa, o recebimento da citação recebida por meio eletrônico.</p>
+        <p><strong>Art. 20, § 3º-A (Res. CNJ 455/2022 — Res. 569/2024):</strong> No caso das pessoas jurídicas de direito público, não havendo consulta no prazo de até 10 (dez) dias corridos, contados do envio da citação ao Domicílio Judicial Eletrônico, o ente será considerado automaticamente citado na data do término desse prazo, não se aplicando o disposto no art. 219 do CPC a esse período.</p>
+        <p><strong>Art. 20, § 3º-B (Res. CNJ 455/2022 — Res. 569/2024):</strong> No caso de consulta à citação eletrônica dentro dos prazos previstos nos §§ 3º e 3º-A, o prazo para resposta começa a correr no quinto dia útil seguinte à confirmação, na forma do art. 231, IX, do CPC.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AULA 10 -->
+  <section id="tab5" class="panel">
+    <div class="card">
+      <h2>Aula 10 — Negócios Jurídicos Processuais (Revisão Expressa)</h2>
+      <ul>
+        <li><strong>Distinção:</strong> Negócio <em>material</em> dispõe sobre o bem da vida (ex.: parcelamento de dívida em audiência); negócio <em>processual</em> dispõe sobre o procedimento/meio.</li>
+        <li><strong>Típicos:</strong> Foro de eleição (art. 63), ônus da prova (art. 373, §§ 3º e 4º), suspensão consensual até <strong>6 meses</strong> (art. 313, II e § 4º), escolha consensual de perito (art. 471) e calendário processual (art. 191 — exige juiz e dispensa intimações).</li>
+        <li><strong>Atípicos (art. 190 — autorregramento da vontade):</strong> Exigem partes <strong>plenamente capazes</strong> + direitos que <strong>admitam autocomposição</strong> (antes ou durante o processo). Exemplos: supressão do efeito suspensivo da apelação, dispensa de assistente técnico (art. 82), citação por e-mail/WhatsApp (TJRJ 2024; Enun. 19/FPPC), prazos em dias corridos ou redução/ampliação até de prazos peremptórios (art. 222, § 1º; Enun. 21/FPPC), exclusão de perícia (TJSP 2023), ordem de penhora (Enun. 490/FPPC) e medidas executivas atípicas (Enun. 742/FPPC).</li>
+        <li><strong>Limites absolutos:</strong> Vedado alterar competência absoluta, suprimir instâncias, criar recursos (<strong>princípio da taxatividade</strong>), excluir intervenção do MP (Enun. 254/FPPC; art. 178) ou dispor sobre poderes/deveres funcionais do magistrado (<strong>STJ, REsp 1.810.444/SP</strong>).</li>
+        <li><strong>Homologação e controle:</strong> Em regra, <strong>dispensa homologação</strong> (art. 200; exceções: desistência da ação e calendário do art. 191). O juiz controla apenas a <strong>validade</strong> (nulidade, contrato de adesão abusivo ou manifesta vulnerabilidade — Enun. 18/FPPC: ausência de advogado gera indício de vulnerabilidade).</li>
+      </ul>
+      <div class="law-box">
+        <span class="law-title">Lei Seca Essencial — CPC Arts. 190, 191, 200 e 222 (§ 1º)</span>
+        <p><strong>Art. 190 (CPC):</strong> Versando o processo sobre direitos que admitam autocomposição, é lícito às partes plenamente capazes estipular mudanças no procedimento para ajustá-lo às especificidades da causa e convencionar sobre os seus ônus, poderes, faculdades e deveres processuais, antes ou durante o processo.</p>
+        <p><strong>Art. 191, § 2º (CPC):</strong> Dispensa-se a intimação das partes para a prática de ato processual ou a realização de audiência cujas datas tiverem sido designadas no calendário.</p>
+        <p><strong>Art. 200 (CPC):</strong> Os atos das partes consistentes em declarações unilaterais ou bilaterais de vontade produzem imediatamente a constituição, modificação ou extinção de direitos processuais. Parágrafo único. A desistência da ação só produzirá efeitos após homologação judicial.</p>
+        <p><strong>Art. 222, § 1º (CPC):</strong> Ao juiz é vedado reduzir prazos peremptórios sem anuência das partes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEGA QUADRO -->
+  <section id="tab6" class="panel">
+    <div class="card">
+      <h2>Mega Quadro Comparativo da Semana (Prazos, Recursos &amp; Súmulas)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Aula / Tema</th><th>Prazos-Chave</th><th>Recurso / Controle</th><th>Súmulas &amp; Precedentes Chave</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>06. Litisconsórcio</strong></td>
+              <td>Prazo em dobro (art. 229) só em autos <em>físicos</em>; limitação multitudinária <strong>interrompe</strong> prazo (art. 113, § 2º)</td>
+              <td>Exclusão de litisconsorte ou rejeição de limitação → <strong>Agravo de Instrumento</strong> (art. 1.015, VII e VIII)</td>
+              <td>Súmulas 631 e 641/STF · STJ: teto 40/60 SM <em>por autor</em> · art. 338 p. ún. (3–5%) · confissão (art. 391)</td>
+            </tr>
+            <tr>
+              <td><strong>07. IDPJ</strong></td>
+              <td>Defesa do citado no IDPJ: <strong>15 dias úteis</strong> (art. 135)</td>
+              <td>1º grau → <strong>Agravo de Instrumento</strong> (art. 1.015, IV); Relator → <strong>Agravo Interno</strong> (art. 136, p. ún.)</td>
+              <td>STJ fev./2025 (não suspende execução contra PJ — Enun. 110/CJF) · STJ REsp 2.072.206 (honorários na rejeição) · STJ 2024 (sócio minoritário e preclusão)</td>
+            </tr>
+            <tr>
+              <td><strong>08. Competência Territorial</strong></td>
+              <td>Declinação de ofício de foro abusivo/aleatório: <strong>antes da citação</strong> (art. 63, § 3º); após, na contestação (§ 4º)</td>
+              <td>Decisão sobre competência → <strong>Agravo de Instrumento</strong> (Tema 988/STJ — taxatividade mitigada)</td>
+              <td>Tema 988/STJ · STF ADI 5.737/DF e ADI 5.492/DF · Súmulas 1, 33 e 540/STJ · STJ CC 206.933/SP (05/06/2024)</td>
+            </tr>
+            <tr>
+              <td><strong>09. Citação Eletrônica</strong></td>
+              <td>Expedição: 2 dias úteis · Confirmação PJ privada: 3 dias úteis · PJ pública: 10 dias corridos · Início defesa: <strong>5º dia útil</strong> (art. 231, IX)</td>
+              <td>Multa de até <strong>5%</strong> sem justa causa (art. 246, § 1º-C); comparecimento espontâneo supre nulidade (art. 239, § 1º)</td>
+              <td>Res. CNJ 455/2022 e 569/2024 · STJ EREsp 1.709.915/CE (poderes específicos) · TJRJ 2024 / TJMG 2025 / STJ 2021 (WhatsApp)</td>
+            </tr>
+            <tr>
+              <td><strong>10. Negócios Processuais</strong></td>
+              <td>Suspensão consensual: máximo <strong>6 meses</strong> (art. 313, § 4º); MP fiscal: 30 dias (art. 178)</td>
+              <td>Controle judicial de <strong>validade</strong> (de ofício ou a requerimento — art. 190, p. ún.); dispensa homologação (art. 200)</td>
+              <td>STJ REsp 1.810.444/SP (não dispõe sobre poderes do juiz) · FPPC 18, 19, 21, 254, 490 e 742 · TJSP 2023 · TJRJ 2024</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Top 10 Pegadinhas Cruzadas da Semana (Para Não Errar Nunca)</h2>
+      <ol>
+        <li><strong>Agravo de Instrumento (Art. 1.015):</strong> Está <em>expresso</em> para IDPJ (IV), exclusão de litisconsorte (VII) e rejeição de limitação (VIII); <strong>NÃO</strong> está expresso para competência, mas cabe por <strong>taxatividade mitigada (Tema 988/STJ)</strong>.</li>
+        <li><strong>Conhecimento de ofício:</strong> Vedado na incompetência relativa (Súmula 33/STJ) e no IDPJ (art. 133); <strong>PERMITIDO</strong> na incompetência absoluta (art. 64, § 1º), no foro abusivo/aleatório antes da citação (art. 63, §§ 3º e 5º) e no controle de validade do NJP (art. 190, p. ún.).</li>
+        <li><strong>Juizados Especiais:</strong> Veda intervenção de terceiros (art. 10, Lei 9.099), mas <strong>admite litisconsórcio</strong> (teto 40/60 SM <em>por autor</em>) e <strong>admite IDPJ</strong> (art. 1.062, CPC).</li>
+        <li><strong>Silêncio no DJE (CNJ 569/2024):</strong> PJ privada (3 dias úteis) → <strong>NÃO</strong> cita automaticamente (vai para correio/oficial + multa até 5%). PJ de direito público (10 dias corridos) → <strong>CITAÇÃO AUTOMÁTICA</strong>!</li>
+        <li><strong>Prazos peremptórios:</strong> Juiz sozinho <em>não</em> reduz (art. 222, § 1º); <strong>partes em consenso podem</strong> ampliar ou reduzir (art. 190 + art. 222, § 1º + Enun. 21/FPPC).</li>
+        <li><strong>Litisconsórcio necessário × unitário:</strong> Necessário sem citação → nulidade (se unitário) ou ineficácia apenas para o não citado (se simples) — art. 115.</li>
+        <li><strong>Grupo econômico:</strong> Mera existência <strong>não</strong> autoriza IDPJ nem solidariedade (art. 50, § 4º, CC; STJ fev./2025).</li>
+        <li><strong>Ações contra Estados × União:</strong> Restrição territorial da ADI 5.737/DF vale só para <strong>Estados-membros</strong>; não vale para União nem Municípios.</li>
+        <li><strong>Nulidade de citação rejeitada:</strong> Se o réu compareceu tarde apenas alegando nulidade e o juiz rejeita, a citação antiga valeu → <strong>revelia</strong> (art. 239, § 2º, I).</li>
+        <li><strong>Homologação de NJP:</strong> Regra = <strong>dispensada</strong> (art. 200); exceções = <strong>desistência da ação</strong> (art. 200, p. ún.) e <strong>calendário processual</strong> (art. 191, acordo com o juiz).</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SIMULADO 50 QUESTÕES -->
+  <section id="tab7" class="panel">
+    <div class="quiz-bar">
+      <div class="score-pill" id="scoreBox">Respondidas: 0 / 50 · Acertos: 0</div>
+      <button class="reset-btn" onclick="resetQuiz()">Reiniciar Simulado</button>
+    </div>
+    <div class="quiz-filters" id="quizFilters"></div>
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+
+<footer>
+  Revisão Semanal Integrada · Aulas 06 a 10 (ESA Nacional — Prof. Guilherme Hartmann) + Vault Obsidian (CPC, CC, CDC, Leis 9.099, 10.259, 12.153, 12.016, 11.419, Res. CNJ 455/569, Súmulas STF/STJ e Elpídio Donizetti).
+</footer>
+
+<script>
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Modo Escuro" : "Modo Claro";
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll("section.panel").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("button.tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const QUESTIONS = [
+  // BLOCO 1 — AULA 06: LITISCONSÓRCIO (1-10)
+  { tag: "Aula 06", q: "Dois passageiros prejudicados no mesmo atraso de voo ajuízam ação conjunta no Juizado Especial Cível Estadual pedindo 40 salários mínimos cada um (total de 80 SM). Segundo o STJ:", opts: ["A ação é incabível por superar 40 SM no total.", "É perfeitamente cabível, pois o teto de 40 SM nos Juizados Especiais é aferido por autor (por litisconsorte), e não globalmente por ação.", "Cada autor só pode pedir 20 SM.", "O litisconsórcio é vedado pela Lei nº 9.099/1995.", "O feito deve ser remetido ao JEF."], ans: 1, exp: "STJ + Lei nº 9.099/95, arts. 3º, I, e 10: o teto é por autor, prestigiando a economia processual." },
+  { tag: "Aula 06", q: "Em processo eletrônico (PJe) com dois réus defendidos por advogados de escritórios distintos, o prazo para contestação é contado em dobro?", opts: ["Sim, pelo art. 229, caput, do CPC.", "Não, pois o art. 229, § 2º, do CPC veda expressamente o prazo em dobro em autos eletrônicos (STJ, 2019).", "Sim, se o valor superar 60 SM.", "Apenas se ambos recorrerem.", "Sim, desde que requerido na inicial."], ans: 1, exp: "CPC, art. 229, § 2º: não se aplica o prazo em dobro aos processos em autos eletrônicos." },
+  { tag: "Aula 06", q: "O juiz acolhe preliminar de ilegitimidade passiva de um dos dois réus, excluindo-o do processo, que prossegue contra o outro corréu. Qual a natureza do ato e o recurso cabível?", opts: ["Sentença; apelação.", "Decisão interlocutória; agravo de instrumento (art. 203, § 2º, e art. 1.015, VII, CPC; STJ 2023).", "Despacho; irrecorrível.", "Sentença parcial; recurso inominado.", "Decisão interlocutória; apelação."], ans: 1, exp: "Exclusão de litisconsorte é decisão interlocutória impugnável por agravo de instrumento (art. 1.015, VII)." },
+  { tag: "Aula 06", q: "Na hipótese de exclusão precoce de réu ilegítimo logo após a contestação, qual o entendimento do STJ (2024) sobre os honorários advocatícios?", opts: ["Devem ser sempre de 10% a 20%.", "Admitem fixação abaixo de 10% (entre 3% e 5% do valor da causa), aplicando-se o art. 338, parágrafo único, do CPC.", "São dispensados por completo.", "São pagos pelo corréu remanescente.", "Devem ser fixados em 20%."], ans: 1, exp: "CPC, art. 338, parágrafo único, e STJ (2024): 3% a 5% do valor da causa." },
+  { tag: "Aula 06", q: "Após o despacho da petição inicial de mandado de segurança com liminar favorável, outro candidato pede ingresso como litisconsorte ativo facultativo. Segundo a Lei nº 12.016/2009 (art. 10, § 2º):", opts: ["O ingresso é livre até a sentença.", "O ingresso de litisconsorte ativo não será admitido após o despacho da petição inicial, evitando burla ao princípio do juiz natural.", "Depende apenas da concordância do impetrante.", "É permitido se houver conexão.", "É permitido mediante pagamento de custas em dobro."], ans: 1, exp: "Lei nº 12.016/2009, art. 10, § 2º: vedação expressa para proteger o juiz natural." },
+  { tag: "Aula 06", q: "Proferida sentença de mérito sem citação de litisconsorte passivo necessário em relação que exigia decisão UNIFORME para todos (art. 115, I, CPC), a sentença será:", opts: ["Ineficaz apenas para o não citado.", "Nula.", "Válida e eficaz para todos.", "Anulável apenas por acordo.", "Inexistente apenas quanto às custas."], ans: 1, exp: "CPC, art. 115, I: nula (se unitário); II: ineficaz apenas para o não citado (se simples)." },
+  { tag: "Aula 06", q: "Dois réus são demandados em litisconsórcio passivo. Apenas um deles confessa os fatos alegados pelo autor. Segundo o STJ (2020) e os arts. 391 e 374, II, do CPC:", opts: ["A confissão de um condena automaticamente o outro sem outras provas.", "A confissão faz prova contra o confitente, não prejudica o corréu e não dispensa a produção de provas quanto ao réu que não confessou.", "A confissão é nula para ambos.", "O juiz deve excluir o réu que não confessou.", "Dispensa-se toda a instrução probatória."], ans: 1, exp: "CPC, arts. 117, 391 e 374, II; STJ (2020): a confissão isolada não pode condenar o corréu." },
+  { tag: "Aula 06", q: "Qual é o efeito do pedido de limitação do litisconsórcio facultativo multitudinário sobre o prazo de defesa (art. 113, § 2º, CPC)?", opts: ["Suspende o prazo pelo saldo restante.", "Interrompe o prazo, que recomeçará da intimação da decisão que o solucionar.", "Não altera o prazo.", "Dobra o prazo.", "Extingue o prazo."], ans: 1, exp: "CPC, art. 113, § 2º: interrompe o prazo para manifestação ou resposta." },
+  { tag: "Aula 06", q: "Segundo a Súmula 641 do STF, quando apenas UM dos litisconsortes sucumbiu na sentença:", opts: ["O prazo recursal é dobrado em processos físicos.", "Não se conta em dobro o prazo para recorrer.", "O prazo recursal é de 30 dias.", "Aplica-se o art. 229, caput, automaticamente.", "Cabe agravo de instrumento."], ans: 1, exp: "Súmula 641/STF: não se conta em dobro o prazo para recorrer quando só um dos litisconsortes sucumbiu." },
+  { tag: "Aula 06", q: "Em litisconsórcio simples (relações divisíveis), o recurso interposto por um litisconsorte:", opts: ["Sempre beneficia todos os demais automaticamente.", "Em regra não aproveita aos que não recorreram, salvo excepcional efeito recursal expansivo reconhecido pelo STJ para evitar tratamento injustificadamente desigual (ex.: aplicação do CDC).", "Sempre prejudica quem não recorreu.", "É incabível sem assinatura de todos.", "Gera nulidade do processo."], ans: 1, exp: "CPC, art. 1.005, e jurisprudência do STJ sobre efeito recursal expansivo." },
+
+  // BLOCO 2 — AULA 07: IDPJ (11-20)
+  { tag: "Aula 07", q: "Pode o juiz instaurar o Incidente de Desconsideração da Personalidade Jurídica (IDPJ) de ofício na fase de execução?", opts: ["Sim, em qualquer execução frustrada.", "Não. O art. 133 do CPC exige requerimento da parte ou do Ministério Público quando lhe couber intervir.", "Sim, nas relações de consumo.", "Sim, nos Juizados Especiais.", "Sim, se o réu for revel."], ans: 1, exp: "CPC, art. 133, caput: vedada instauração de ofício." },
+  { tag: "Aula 07", q: "Qual é a diferença essencial entre a Teoria Maior (art. 50, CC) e a Teoria Menor (art. 28, § 5º, CDC)?", opts: ["Não há diferença prática.", "A Teoria Maior exige prova de abuso (desvio de finalidade ou confusão patrimonial); a Teoria Menor dispensa essa prova, bastando que a PJ seja obstáculo ao ressarcimento do consumidor.", "A Teoria Menor é mais rigorosa que a Maior.", "A Teoria Maior aplica-se apenas ao CDC.", "A Teoria Menor exige falência decretada."], ans: 1, exp: "CC, art. 50 vs. CDC, art. 28, § 5º." },
+  { tag: "Aula 07", q: "Segundo o art. 50, § 4º, do Código Civil e julgado do STJ de fevereiro de 2025, a mera existência de grupo econômico:", opts: ["Autoriza automaticamente a desconsideração indireta e a responsabilidade solidária.", "NÃO autoriza a desconsideração da personalidade jurídica nem a responsabilidade solidária sem a presença dos requisitos legais do caput.", "Impõe responsabilidade objetiva à controladora.", "Dispensa a instauração de IDPJ.", "Extingue a autonomia patrimonial de todas as empresas."], ans: 1, exp: "CC, art. 50, § 4º, e STJ (fev./2025)." },
+  { tag: "Aula 07", q: "Sobre a responsabilidade de sócios minoritários na desconsideração da personalidade jurídica, qual o entendimento do STJ (2024)?", opts: ["Todos os sócios respondem igualmente independentemente de gestão.", "Em regra, a desconsideração alcança apenas sócios administradores, majoritários ou que comprovadamente contribuíram/se beneficiaram do abuso ou fraude.", "Apenas sócios minoritários respondem.", "Sócio com 1% responde sempre solidariamente.", "Administradores não sócios nunca respondem."], ans: 1, exp: "STJ (2024) c/c art. 50, caput, CC." },
+  { tag: "Aula 07", q: "Instaurado o IDPJ no curso de execução contra empresa devedora, o credor pode continuar fazendo buscas patrimoniais contra a própria empresa (STJ, fev./2025 e Enunciado 110/CJF)?", opts: ["Não, a execução fica totalmente paralisada.", "Sim, pois a instauração do IDPJ não suspende a execução ou cumprimento de sentença contra os executados originários.", "Só após trânsito em julgado do IDPJ.", "Apenas se o sócio concordar.", "Apenas nos Juizados Especiais."], ans: 1, exp: "STJ (fev./2025) e Enunciado 110/CJF sobre a interpretação do art. 134, § 3º, CPC." },
+  { tag: "Aula 07", q: "Se um pedido de IDPJ foi indeferido no mérito e a decisão transitou em julgado sem recurso, pode a parte formular novo pedido no mesmo processo (STJ, 2024)?", opts: ["Sim, com os mesmos fundamentos.", "Não com base nos mesmos fatos (preclusão), sendo admissível apenas se fundado em fatos novos/nova causa de pedir (ou se o anterior foi extinto sem mérito).", "Nunca mais, mesmo com fatos novos.", "Apenas por ação rescisória.", "Apenas após 5 anos."], ans: 1, exp: "STJ (2024): preclusão de mérito impede repetição dos mesmos fatos, mas admite fatos novos ou extinção anterior sem mérito." },
+  { tag: "Aula 07", q: "É cabível o Incidente de Desconsideração da Personalidade Jurídica (IDPJ) nos Juizados Especiais Cíveis?", opts: ["Não, pois o art. 10 da Lei nº 9.099/1995 proíbe intervenções de terceiros.", "Sim, por autorização expressa do art. 1.062 do CPC.", "Apenas nos Juizados Federais.", "Apenas se o valor for inferior a 20 SM.", "Não, pois não existe execução nos Juizados."], ans: 1, exp: "CPC, art. 1.062: expressamente aplicável aos Juizados Especiais." },
+  { tag: "Aula 07", q: "Qual a posição firmada pela Corte Especial do STJ (REsp 2.072.206 — 2025) sobre honorários advocatícios sucumbenciais no IDPJ?", opts: ["Nunca cabem honorários em incidentes processuais.", "São cabíveis honorários sucumbenciais na rejeição do pedido de desconsideração quando houver contraditório efetivamente desenvolvido.", "Cabem honorários apenas se não houver defesa.", "Os honorários são fixados em 1% fixo.", "São pagos pelo Estado."], ans: 1, exp: "STJ, Corte Especial, REsp 2.072.206 (Vault — Donizetti, Cap. 5): princípio da causalidade e pretensão resistida." },
+  { tag: "Aula 07", q: "Qual o prazo de defesa do citado no IDPJ e o recurso cabível da decisão que o resolve em 1º grau (arts. 135, 136 e 1.015, IV, CPC)?", opts: ["5 dias; apelação.", "10 dias; recurso inominado.", "15 dias úteis; agravo de instrumento.", "30 dias; agravo interno.", "15 dias; apelação."], ans: 2, exp: "CPC, art. 135 (15 dias) e art. 136 c/c art. 1.015, IV (agravo de instrumento)." },
+  { tag: "Aula 07", q: "Quando o pedido de desconsideração é formulado já na PETIÇÃO INICIAL (art. 134, § 2º, CPC):", opts: ["Instaura-se incidente apartado com suspensão do processo.", "Dispensa-se a instauração do incidente autônomo, cita-se o sócio ou a PJ e não há suspensão do processo.", "O pedido é indeferido liminarmente.", "Exige-se caução prévia.", "Não há citação do sócio."], ans: 1, exp: "CPC, art. 134, §§ 2º e 3º." },
+
+  // BLOCO 3 — AULA 08: COMPETÊNCIA TERRITORIAL (21-30)
+  { tag: "Aula 08", q: "Contra a decisão interlocutória que acolhe ou rejeita alegação de incompetência (absoluta ou relativa), qual o recurso cabível segundo o STJ?", opts: ["Apelação.", "Agravo de instrumento, com base na taxatividade mitigada do Tema 988/STJ (art. 927, III, CPC).", "Recurso especial direto.", "Embargos infringentes.", "É irrecorrível até a sentença."], ans: 1, exp: "STJ, Tema 988 (repetitivo vinculante) e julgado de 2023." },
+  { tag: "Aula 08", q: "Segundo o STF na ADI 5.737/DF (2023), um cidadão domiciliado em Belo Horizonte (MG) deseja processar o Estado do Rio de Janeiro com base no art. 52, parágrafo único, do CPC. Ele pode ajuizar em Belo Horizonte?", opts: ["Sim, pois o art. 52 permite o domicílio do autor em qualquer estado.", "Não. A interpretação conforme do STF restringe o foro do domicílio do autor às comarcas dentro dos limites territoriais do Estado-membro réu.", "Sim, mas apenas na Justiça Federal.", "Não, só pode ajuizar em Brasília.", "Sim, se o valor for inferior a 60 SM."], ans: 1, exp: "STF, ADI 5.737/DF (e ADI 5.492/DF): domicílio do autor limitado ao território do Estado réu." },
+  { tag: "Aula 08", q: "A restrição territorial firmada pelo STF na ADI 5.737/DF para ações contra Estados-membros aplica-se à União e aos Municípios?", opts: ["Sim, a ambos.", "Não se aplica à União (cuja AGU atua nacionalmente) nem aos Municípios.", "Aplica-se apenas à União.", "Aplica-se apenas aos Municípios.", "Foi revogada pela Lei 14.879/2024."], ans: 1, exp: "Aula 08: não se aplica à União nem aos Municípios." },
+  { tag: "Aula 08", q: "Os herdeiros ajuízam inventário em comarca onde estão todos os bens e onde residem, diferente do último domicílio do falecido. Pode o juiz declinar da competência de ofício?", opts: ["Sim, pois inventário é competência absoluta.", "Não, pois a competência territorial do inventário (art. 48, CPC) é relativa, aplicando-se a Súmula 33/STJ.", "Sim, após ouvir o MP.", "Sim, se houver bens imóveis.", "Não, mas o processo é nulo."], ans: 1, exp: "CPC, art. 48, e Súmula 33/STJ: incompetência relativa não pode ser declarada de ofício." },
+  { tag: "Aula 08", q: "Quais são os foros concorrentes disponíveis ao autor na ação de cobrança do seguro DPVAT (Súmula 540/STJ) e na reparação de danos por acidente de veículo (art. 53, V, CPC)?", opts: ["Apenas o local do acidente.", "Domicílio do autor, local do acidente (fato) ou domicílio do réu.", "Apenas a sede da seguradora.", "Apenas o domicílio do réu.", "Capital federal."], ans: 1, exp: "Súmula 540/STJ e CPC, art. 53, V, c/c art. 46." },
+  { tag: "Aula 08", q: "Com a reforma da Lei nº 14.879/2024 no art. 63 do CPC, o que ocorre quando uma ação é ajuizada em 'juízo aleatório' (sem vinculação com domicílio/residência das partes ou local da obrigação)?", opts: ["O juiz é proibido de agir de ofício pela Súmula 33/STJ.", "Constitui prática abusiva que justifica a declinação de competência de ofício pelo juiz (art. 63, § 5º).", "O contrato inteiro é anulado.", "Só se aplica a relações de consumo.", "Prorroga-se automaticamente antes da citação."], ans: 1, exp: "CPC, art. 63, §§ 1º, 3º e 5º (Lei nº 14.879/2024)." },
+  { tag: "Aula 08", q: "Qual o marco intertemporal fixado pelo STJ (CC 206.933/SP — 2025) para aplicação da Lei nº 14.879/2024 (juízo aleatório)?", opts: ["Contratos assinados após 05/06/2024.", "Processos ajuizados a partir de 05/06/2024, independentemente da data de assinatura do contrato.", "Apenas processos iniciados em 2026.", "Sentenças proferidas após 2024.", "Não se aplica a contratos antigos."], ans: 1, exp: "STJ, CC 206.933/SP (Vault — Donizetti, Cap. 3): norma processual aplica-se a ações ajuizadas a partir de 05/06/2024." },
+  { tag: "Aula 08", q: "Nas ações de consumo, segundo o art. 101, I, do CDC e julgado do STJ de fevereiro de 2025:", opts: ["O consumidor só pode ajuizar no seu domicílio.", "O consumidor pode optar pelo seu domicílio, pelo domicílio do réu ou pelo local de cumprimento da obrigação.", "Em compras online, vale apenas a sede da loja.", "Toda cláusula de foro em contrato de adesão é nula mesmo sem vulnerabilidade.", "Não se aplica aos Juizados Especiais."], ans: 1, exp: "CDC, art. 101, I; STJ fev./2025; Lei 9.099, art. 4º, III." },
+  { tag: "Aula 08", q: "Declarada a incompetência (absoluta ou relativa), o que ocorre com os efeitos das decisões já proferidas pelo juízo incompetente (art. 64, § 4º, CPC)?", opts: ["São nulos imediatamente.", "Conservam-se até que outra decisão seja proferida, se for o caso, pelo juízo competente (salvo decisão em contrário).", "Caducam em 15 dias.", "Só valem na incompetência relativa.", "Dependem de ratificação do MP."], ans: 1, exp: "CPC, art. 64, § 4º: conservação dos efeitos dos atos decisórios." },
+  { tag: "Aula 08", q: "Na ação de alimentos (art. 53, II, CPC), o alimentando que reside em Belo Horizonte pode optar por ajuizar a ação em Brasília (domicílio do réu)?", opts: ["Não, pois a competência é absoluta.", "Sim, pois a competência territorial do art. 53, II, é relativa e instituída em favor do autor, que pode dela dispor.", "Apenas se o réu pagar custas.", "Apenas com autorização do MP.", "Não, gera extinção sem mérito."], ans: 1, exp: "Competência territorial relativa favorável ao alimentando." },
+
+  // BLOCO 4 — AULA 09: CITAÇÃO ELETRÔNICA (31-40)
+  { tag: "Aula 09", q: "Após a Lei nº 14.195/2021 (art. 246, CPC), qual é a modalidade PREFERENCIAL de citação e em qual prazo deve ser realizada após a decisão que a determina?", opts: ["Postal; 5 dias.", "Meio eletrônico; em até 2 dias úteis.", "Oficial de justiça; 10 dias.", "WhatsApp; 24 horas.", "Edital; 20 dias."], ans: 1, exp: "CPC, art. 246, caput: preferencialmente por meio eletrônico, em até 2 dias úteis." },
+  { tag: "Aula 09", q: "Se uma EMPRESA PRIVADA cadastrada no DJE não confirmar o recebimento da citação eletrônica no prazo de 3 dias úteis (art. 246, §§ 1º-A a 1º-C, CPC):", opts: ["Considera-se automaticamente citada.", "A citação será feita pelos meios tradicionais (correio, oficial, cartório ou edital), devendo apresentar justa causa na 1ª fala sob pena de multa de até 5% do valor da causa.", "Aplica-se revelia imediata.", "O prazo é prorrogado para 10 dias corridos com citação automática.", "O processo é arquivado."], ans: 1, exp: "CPC, art. 246, §§ 1º-A, 1º-B e 1º-C; Res. CNJ 455/2022, art. 20, § 3º." },
+  { tag: "Aula 09", q: "Se uma PESSOA JURÍDICA DE DIREITO PÚBLICO não consultar a citação enviada ao DJE no prazo de 10 dias corridos (Res. CNJ 455/2022, art. 20, § 3º-A — incluído pela Res. 569/2024):", opts: ["A citação será feita por oficial de justiça.", "O ente será considerado automaticamente citado na data do término desse prazo (não se aplicando o art. 219 do CPC a esse período).", "Aplica-se multa de 5% à Fazenda Pública.", "O prazo é de 3 dias úteis sem citação automática.", "Publica-se edital no DJEN."], ans: 1, exp: "Res. CNJ 455/2022, art. 20, § 3º-A (Res. CNJ 569/2024): regra específica de citação automática após 10 dias corridos para PJs de direito público." },
+  { tag: "Aula 09", q: "Confirmada a citação eletrônica no DJE dentro do prazo legal, quando começa a correr o prazo para resposta (art. 231, IX, CPC e art. 20, § 3º-B, Res. CNJ 455/2022)?", opts: ["No mesmo dia da consulta.", "No 1º dia útil seguinte.", "No 5º (quinto) dia útil seguinte à confirmação.", "Após 10 dias corridos.", "Na data da distribuição."], ans: 2, exp: "CPC, art. 231, IX, e Res. CNJ 455/2022, art. 20, § 3º-B." },
+  { tag: "Aula 09", q: "Qual a diferença de finalidade entre o Domicílio Judicial Eletrônico (DJE) e o DJEN (Res. CNJ 455/2022 e 569/2024)?", opts: ["Ambos servem exclusivamente para advogados.", "O DJE é exclusivo para citação eletrônica e comunicações que exijam vista/intimação pessoal de partes ou terceiros (exceto edital); o DJEN destina-se às publicações, editais e intimações comuns aos advogados.", "O DJE publica editais e o DJEN faz citações.", "O DJEN substituiu o DJE em 2024.", "O DJE é apenas para processos físicos."], ans: 1, exp: "Res. CNJ 455/2022, arts. 11, 13 e 18 (redação da Res. 569/2024)." },
+  { tag: "Aula 09", q: "Sobre o comparecimento espontâneo do réu (art. 239, §§ 1º e 2º, CPC), quando ele comparece tardiamente apenas para alegar nulidade da citação e o juiz REJEITA a alegação no processo de conhecimento:", opts: ["Abre-se novo prazo de 15 dias para contestar.", "O réu será considerado revel (pois a citação original era válida e o prazo já venceu).", "O processo é extinto sem mérito.", "Repete-se a citação por oficial.", "Aplica-se multa de 5% e abre-se prazo."], ans: 1, exp: "CPC, art. 239, § 2º, I." },
+  { tag: "Aula 09", q: "Para que o comparecimento espontâneo por advogado supra a falta de citação (STJ, Corte Especial, EREsp 1.709.915/CE):", opts: ["Basta procuração com cláusula ad judicia geral.", "Exige-se procuração com poderes expressos e especiais para receber citação.", "Dispensa-se procuração.", "Só vale em processos físicos.", "Exige presença física do réu em cartório."], ans: 1, exp: "STJ, Corte Especial, EREsp 1.709.915/CE (Vault — Donizetti, Cap. 7)." },
+  { tag: "Aula 09", q: "Sobre a citação por WhatsApp (TJRJ 2024, TJMG 2025 e STJ 2021):", opts: ["Está prevista expressamente no art. 246 do CPC como preferencial.", "Não é modalidade prevista no art. 246, mas pode ser excepcionalmente validada pela instrumentalidade das formas (art. 277) com prova robusta de autenticidade e ciência inequívoca, ou por negócio processual prévio (art. 190).", "É válida automaticamente com um simples print da foto de perfil.", "É proibida até mesmo por negócio processual.", "Dispensa qualquer confirmação."], ans: 1, exp: "CPC, arts. 246, 277 e 190; TJRJ 2024, TJMG 2025 e STJ 2021." },
+  { tag: "Aula 09", q: "Microempresas e empresas de pequeno porte que já possuam endereço eletrônico cadastrado na Redesim (art. 246, § 5º, CPC e art. 17, Res. CNJ 455/2022):", opts: ["São obrigadas a fazer segundo cadastro no DJE sob pena de multa.", "Ficam dispensadas do cadastro do § 1º, aproveitando-se o endereço eletrônico da Redesim.", "Só podem ser citadas por carta precatória.", "Não podem receber citações eletrônicas.", "Têm prazo de 30 dias para confirmar."], ans: 1, exp: "CPC, art. 246, § 5º, e Res. CNJ 455/2022, art. 17." },
+  { tag: "Aula 09", q: "De acordo com o art. 6º da Lei nº 11.419/2006, quais citações ficam EXCETUADAS da regra geral de citação eletrônica daquela lei?", opts: ["Fazenda Pública.", "Direitos Processuais Criminal e Infracional.", "Juizados Especiais Cíveis.", "Execuções fiscais.", "Ações trabalhistas."], ans: 1, exp: "Lei nº 11.419/2006, art. 6º." },
+
+  // BLOCO 5 — AULA 10: NEGÓCIOS PROCESSUAIS (41-50)
+  { tag: "Aula 10", q: "Um acordo em audiência que parcela uma dívida de R$ 100.000 em 10 vezes é:", opts: ["Negócio jurídico processual típico.", "Negócio jurídico processual atípico.", "Negócio jurídico material (dispõe sobre o objeto litigioso, não sobre regras do processo).", "Calendário processual.", "Convenção de ônus da prova."], ans: 2, exp: "Acordo sobre o crédito/dívida é negócio material, mesmo celebrado em audiência." },
+  { tag: "Aula 10", q: "Quais os dois requisitos do art. 190, caput, do CPC para a celebração de negócios jurídicos processuais atípicos?", opts: ["Partes plenamente capazes e direitos que admitam autocomposição.", "Homologação judicial prévia e escritura pública.", "Anuência do Ministério Público e valor acima de 60 SM.", "Contrato de adesão e processo já em curso.", "Autorização do tribunal superior."], ans: 0, exp: "CPC, art. 190, caput." },
+  { tag: "Aula 10", q: "Qual é o prazo MÁXIMO da suspensão convencional do processo (art. 313, II e § 4º, CPC)?", opts: ["30 dias.", "90 dias.", "6 (seis) meses.", "1 (um) ano.", "2 (dois) anos."], ans: 2, exp: "CPC, art. 313, § 4º: 6 meses na convenção das partes (inciso II)." },
+  { tag: "Aula 10", q: "Sobre a distribuição convencional do ônus da prova (art. 373, §§ 3º e 4º, CPC), ela pode ser celebrada:", opts: ["Apenas durante o processo.", "Antes ou durante o processo, salvo se recair sobre direito indisponível ou tornar excessivamente difícil o exercício do direito.", "Mesmo sobre direitos indisponíveis.", "Apenas com homologação do MP.", "Mesmo impondo prova impossível ao consumidor."], ans: 1, exp: "CPC, art. 373, §§ 3º e 4º." },
+  { tag: "Aula 10", q: "As partes podem, em consenso (art. 190 e art. 222, § 1º, CPC; Enunciado 21/FPPC), ampliar ou reduzir prazos peremptórios e pactuar contagem em dias corridos?", opts: ["Não, prazos peremptórios são absolutamente imutáveis até por acordo.", "Sim, desde que presentes os requisitos do art. 190 e sem abusividade/vulnerabilidade (ao juiz sozinho é que se veda reduzir prazo peremptório sem anuência das partes).", "Sim, inclusive contra incapazes.", "Não, apenas o juiz pode reduzir prazo peremptório de ofício.", "Apenas em processos físicos."], ans: 1, exp: "CPC, art. 190 + art. 222, § 1º + Enunciado 21/FPPC." },
+  { tag: "Aula 10", q: "Qual a regra sobre homologação judicial nos negócios jurídicos processuais (art. 200 e art. 191, CPC)?", opts: ["Todos dependem de homologação judicial.", "Produzem efeitos imediatamente independentemente de homologação, salvo quando a lei exigir (ex.: desistência da ação — art. 200, p. ún. — e calendário processual — art. 191, que exige acordo com o juiz).", "Nenhum ato das partes exige homologação.", "Só produzem efeitos após o trânsito em julgado.", "Exigem homologação do MP."], ans: 1, exp: "CPC, arts. 191 e 200." },
+  { tag: "Aula 10", q: "Segundo o STJ (REsp 1.810.444/SP — 2021), as partes podem pactuar cláusula determinando a concessão automática de tutela de urgência sem análise judicial do art. 300 do CPC?", opts: ["Sim, pela autonomia privada.", "Não, pois o negócio processual não pode dispor sobre a situação jurídica, poderes ou deveres funcionais do magistrado.", "Sim, se ambas tiverem advogados.", "Sim, em contratos empresariais.", "Apenas em execução fiscal."], ans: 1, exp: "STJ, REsp 1.810.444/SP (Vault — Donizetti, Cap. 7)." },
+  { tag: "Aula 10", q: "Qual das convenções abaixo é INVÁLIDA por violar normas de ordem pública?", opts: ["Supressão do efeito suspensivo da apelação.", "Escolha consensual do perito (art. 471).", "Exclusão da intervenção do Ministério Público como fiscal da ordem jurídica (Enunciado 254/FPPC) ou criação de novo recurso (princípio da taxatividade).", "Dispensa de indicação de assistente técnico.", "Cláusula contratual prevendo citação por e-mail (TJRJ, 2024)."], ans: 2, exp: "Enunciado 254/FPPC, art. 178 do CPC e princípio da taxatividade recursal." },
+  { tag: "Aula 10", q: "Sobre o controle judicial do negócio processual (art. 190, parágrafo único, CPC e Enunciado 18/FPPC):", opts: ["O juiz controla a conveniência econômica do acordo.", "O juiz controla apenas a validade (nulidade, inserção abusiva em contrato de adesão ou manifesta vulnerabilidade — sendo a falta de advogado indício de vulnerabilidade).", "O juiz só controla se o réu requerer.", "O juiz nunca pode recusar aplicação de ofício.", "A assinatura de advogados não afeta a análise de vulnerabilidade."], ans: 1, exp: "CPC, art. 190, parágrafo único, e Enunciado 18/FPPC." },
+  { tag: "Aula 10", q: "No calendário processual (art. 191, CPC), qual é a consequência direta da designação prévia de datas para atos e audiências?", opts: ["As intimações passam a ser feitas em dobro.", "Dispensa-se a intimação das partes para a prática de ato processual ou realização de audiência cujas datas foram designadas no calendário.", "Os prazos podem ser alterados livremente por qualquer parte sem justificativa.", "Não vincula o juiz.", "Substitui a sentença."], ans: 1, exp: "CPC, art. 191, §§ 1º e 2º." }
+];
+
+let activeQuizFilter = "Todas";
+const state = {};
+
+function renderQuizFilters() {
+  const tags = ["Todas", "Aula 06", "Aula 07", "Aula 08", "Aula 09", "Aula 10"];
+  document.getElementById("quizFilters").innerHTML = tags.map(t =>
+    `<button class="qf-btn ${t === activeQuizFilter ? "active" : ""}" onclick="setQuizFilter('${t}')">${t === "Todas" ? "Todas (50)" : t + " (10)"}</button>`
+  ).join("");
+}
+
+function setQuizFilter(tag) {
+  activeQuizFilter = tag;
+  renderQuizFilters();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+  QUESTIONS.forEach((item, idx) => {
+    if (activeQuizFilter !== "Todas" && item.tag !== activeQuizFilter) return;
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const chosen = state[idx];
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = "opt-btn";
+      if (chosen !== undefined) {
+        if (oi === item.ans) cls += " correct";
+        else if (oi === chosen) cls += " wrong";
+      }
+      return `<button class="${cls}" id="q${idx}_o${oi}" ${chosen !== undefined ? "disabled" : ""} onclick="answer(${idx}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="q-head"><span class="q-tag">${item.tag}</span>${idx + 1}. ${item.q}</div>
+      ${optsHtml}
+      <div class="q-exp ${chosen !== undefined ? "show" : ""}" id="q${idx}_exp"><strong>Gabarito (${letters[item.ans]}):</strong> ${item.exp}</div>`;
+    container.appendChild(card);
+  });
+  updateScore();
+}
+
+function answer(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi;
+  renderQuiz();
+}
+
+function updateScore() {
+  const answered = Object.keys(state).length;
+  const correct = Object.entries(state).filter(([qi, oi]) => QUESTIONS[qi].ans === oi).length;
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById("scoreBox").textContent = `Respondidas: ${answered} / ${QUESTIONS.length} · Acertos: ${correct} (${pct}%)`;
+}
+
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+
+renderQuizFilters();
+renderQuiz();
+</script>
+</body>
+</html>
