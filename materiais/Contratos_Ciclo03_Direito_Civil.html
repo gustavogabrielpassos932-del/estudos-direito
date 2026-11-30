@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direito Civil: Contratos — Revisão 3º Ciclo (5 Contratos + 50 Questões)</title>
+<style>
+  :root {
+    --bg-void: #07070a;
+    --bg-surface: #111319;
+    --bg-elevated: #171a23;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text-primary: #f1f5f9;
+    --text-secondary: #a1acc2;
+    --text-muted: #64748b;
+    --accent-gold: #e5b869;
+    --accent-gold-dim: rgba(229, 184, 105, 0.12);
+    --accent-blue: #60a5fa;
+    --accent-blue-dim: rgba(96, 165, 250, 0.12);
+    --accent-emerald: #34d399;
+    --accent-emerald-dim: rgba(52, 211, 153, 0.12);
+    --accent-rose: #fb7185;
+    --accent-rose-dim: rgba(251, 113, 133, 0.12);
+    --accent-violet: #a78bfa;
+    --accent-violet-dim: rgba(167, 139, 250, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+    --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at 18% 0%, rgba(96,165,250,0.07), transparent 42%),
+                radial-gradient(circle at 82% 10%, rgba(229,184,105,0.06), transparent 40%),
+                var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.72;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #read-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+    z-index: 1000; transition: width 0.1s ease-out;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 13, 19, 0.88);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .topbar-inner {
+    max-width: 920px; margin: 0 auto; padding: 10px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .back-link { color: var(--accent-gold); text-decoration: none; font-size: 0.84rem; font-weight: 700; }
+  .back-link:hover { text-decoration: underline; }
+  .top-meta { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+  .top-score-pill {
+    background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    padding: 3px 10px; border-radius: 999px; color: var(--accent-gold); font-weight: 700;
+  }
+  .btn-print {
+    background: var(--bg-elevated); color: var(--text-secondary);
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    padding: 4px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-print:hover { color: var(--text-primary); border-color: var(--accent-gold); }
+
+  .toc-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .toc-pills a {
+    text-decoration: none; color: var(--text-secondary); background: var(--bg-surface);
+    border: 1px solid var(--border-subtle); padding: 4px 11px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; white-space: nowrap; transition: all 0.16s ease;
+  }
+  .toc-pills a:hover { color: var(--text-primary); border-color: rgba(229,184,105,0.45); background: var(--bg-elevated); }
+
+  .page-wrap {
+    max-width: 920px; margin: 0 auto; padding: 28px 20px 84px;
+    display: flex; flex-direction: column; gap: 26px;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, rgba(23,26,35,0.96), rgba(13,15,20,0.98));
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    padding: 34px 36px; position: relative; overflow: hidden; box-shadow: var(--shadow-card);
+  }
+  .hero::after {
+    content: ""; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(229,184,105,0.16), transparent 70%); pointer-events: none;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .badge { font-size: 0.74rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; letter-spacing: 0.03em; border: 1px solid transparent; }
+  .badge-gold { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.28); }
+  .badge-blue { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(96,165,250,0.28); }
+  .badge-violet { background: var(--accent-violet-dim); color: var(--accent-violet); border-color: rgba(167,139,250,0.28); }
+  .badge-emerald { background: var(--accent-emerald-dim); color: var(--accent-emerald); border-color: rgba(52,211,153,0.28); }
+
+  .hero h1 { font-family: var(--font-serif); font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; line-height: 1.22; color: #fff; margin-bottom: 12px; }
+  .hero p { color: var(--text-secondary); font-size: 0.98rem; max-width: 74ch; margin: 0; }
+
+  .section-card {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 30px 32px; box-shadow: var(--shadow-card);
+    scroll-margin-top: 96px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .section-num {
+    font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+    color: var(--accent-gold); background: var(--accent-gold-dim);
+    border: 1px solid rgba(229,184,105,0.25); padding: 4px 10px; border-radius: var(--radius-sm); flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.28rem; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+
+  h3 { font-size: 1.06rem; color: #e2e8f0; margin: 22px 0 10px; font-weight: 650; }
+  p { color: var(--text-secondary); margin-bottom: 12px; }
+  strong { color: var(--text-primary); }
+  em { color: #cbd5e1; }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 10px 0 16px; }
+  ul.clean li { position: relative; padding-left: 18px; color: var(--text-secondary); }
+  ul.clean li::before { content: "›"; position: absolute; left: 0; color: var(--accent-gold); font-weight: 700; }
+
+  .lei-seca {
+    background: linear-gradient(135deg, rgba(229,184,105,0.07), rgba(17,19,25,0.95));
+    border: 1px solid rgba(229,184,105,0.26); border-left: 4px solid var(--accent-gold);
+    border-radius: var(--radius-md); padding: 18px 22px; margin: 16px 0;
+    font-family: var(--font-serif); font-size: 0.95rem; color: #e2e8f0; line-height: 1.68;
+  }
+  .lei-seca .lei-title {
+    font-family: var(--font-mono); font-size: 0.77rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-gold);
+    display: block; margin-bottom: 8px;
+  }
+
+  .callout {
+    border-radius: var(--radius-md); padding: 16px 20px; margin: 16px 0;
+    border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 0.94rem;
+  }
+  .callout-blue { border-left: 4px solid var(--accent-blue); background: rgba(96,165,250,0.07); }
+  .callout-emerald { border-left: 4px solid var(--accent-emerald); background: rgba(52,211,153,0.07); }
+  .callout-rose { border-left: 4px solid var(--accent-rose); background: rgba(251,113,133,0.07); }
+  .callout-title { display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .callout-blue .callout-title { color: var(--accent-blue); }
+  .callout-emerald .callout-title { color: var(--accent-emerald); }
+  .callout-rose .callout-title { color: var(--accent-rose); }
+
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: var(--bg-elevated); color: var(--accent-gold); text-align: left;
+    padding: 12px 14px; font-weight: 700; font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.04em; border-bottom: 1px solid var(--border-strong);
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid transparent; }
+  .pill.conc { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.3); }
+  .pill.acad { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(96,165,250,0.3); }
+
+  details.flash {
+    background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md); padding: 13px 16px; margin-bottom: 10px;
+  }
+  details.flash summary { cursor: pointer; font-weight: 650; color: var(--text-primary); font-size: 0.95rem; }
+  details.flash p { margin: 10px 0 0; color: var(--text-secondary); font-size: 0.92rem; }
+
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .quiz-stats { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 700; font-family: var(--font-mono); }
+  .stat-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 6px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); }
+  .progress-bar { height: 6px; background: var(--bg-elevated); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold)); transition: width 0.25s; }
+  .quiz-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .q-filter {
+    border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-secondary);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.82rem; transition: all 0.16s ease;
+  }
+  .q-filter:hover { color: var(--text-primary); border-color: var(--accent-gold); }
+  .q-filter.active { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.45); }
+  .q-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 16px; background: var(--bg-elevated); }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; font-family: var(--font-mono); }
+  .q-text { font-weight: 600; color: var(--text-primary); margin-bottom: 14px; font-size: 0.96rem; }
+  .opts { display: flex; flex-direction: column; gap: 9px; }
+  .opt-btn {
+    text-align: left; padding: 11px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
+    cursor: pointer; font-size: 0.92rem; line-height: 1.5; transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: rgba(229,184,105,0.45); color: var(--text-primary); background: rgba(229,184,105,0.05); }
+  .opt-btn.correct { background: var(--accent-emerald-dim); border-color: rgba(52,211,153,0.55); color: var(--accent-emerald); font-weight: 650; }
+  .opt-btn.wrong { background: var(--accent-rose-dim); border-color: rgba(251,113,133,0.55); color: var(--accent-rose); font-weight: 650; }
+  .q-feedback {
+    display: none; margin-top: 14px; padding: 13px 16px; border-radius: var(--radius-sm);
+    font-size: 0.9rem; background: var(--bg-surface); border-left: 3px solid var(--accent-gold); color: var(--text-secondary);
+  }
+  .q-feedback.show { display: block; }
+
+  @media (max-width: 640px) {
+    .hero, .section-card { padding: 22px 18px; }
+    .page-wrap { padding: 18px 12px 64px; }
+  }
+  @media print {
+    #read-progress, .topbar, .quiz-filters { display: none !important; }
+    body { background: #fff; color: #000; }
+    .section-card, .hero, .q-card { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div id="read-progress"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="back-link" href="../index.html">← Voltar ao Portal de Estudos</a>
+      <div class="top-meta">
+        <span class="top-score-pill" id="top-score">Simulado: 0/50 · 0%</span>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+      </div>
+    </div>
+    <nav class="toc-pills">
+      <a href="#m1">01. Empréstimo</a>
+      <a href="#m2">02. Depósito</a>
+      <a href="#m3">03. Transporte</a>
+      <a href="#m4">04. Fiança</a>
+      <a href="#m5">05. Transação</a>
+      <a href="#m6">06. Quadro &amp; Pegadinhas</a>
+      <a href="#m7">07. 50 Questões</a>
+    </nav>
+  </div>
+</div>
+
+<main class="page-wrap">
+  <header class="hero">
+    <div class="badges">
+      <span class="badge badge-gold">Direito Civil: Contratos — 3º Ciclo</span>
+      <span class="badge badge-blue">Prof.ª Larissa · 4º Período</span>
+      <span class="badge badge-emerald">40 Questões Concurso (80%) + 10 Acadêmicas (20%)</span>
+      <span class="badge badge-violet">CC Arts. 579–850 · SV 25 · Súmulas STF/STJ</span>
+    </div>
+    <h1>Contratos em Espécie — Guia Especializado para a Prova do 3º Ciclo</h1>
+    <p>Estudo completo e cirúrgico dos 5 contratos cobrados na prova: <strong>Empréstimo (Comodato e Mútuo)</strong>, <strong>Depósito</strong>, <strong>Transporte</strong>, <strong>Fiança</strong> e <strong>Transação</strong> — com lei seca do Código Civil, súmulas do STF e STJ, pegadinhas clássicas de bancas (FGV, CESPE, FCC, VUNESP, OAB) e 50 questões comentadas.</p>
+  </header>
+
+  <div class="callout callout-blue">
+    <span class="callout-title">🎯 Estratégia Calibrada para esta Prova (80% Concurso · 20% Acadêmico)</span>
+    Como cerca de <strong>80% da prova</strong> segue o estilo de <strong>bancas de concurso</strong> (como visto nas APS 15 e 16: VUNESP, FGV, FCC, CESPE, COTEC e FUNDATEC), o segredo aqui é dominar a <strong>literalidade das exceções do Código Civil</strong> (arts. 583, 589, 592, 633, 637, 642, 735, 736, 740, 754, 828, 835, 838, 844, 845 e 849) e as <strong>7 Súmulas obrigatórias</strong> (SV 25/STF, STF 161 e 187, STJ 145, 214, 332 e 549).
+  </div>
+
+  <!-- MÓDULO 01 -->
+  <section class="section-card" id="m1">
+    <div class="section-header"><span class="section-num">01</span><h2>Empréstimo: Comodato (Arts. 579–585) e Mútuo (Arts. 586–592)</h2></div>
+
+    <h3>1.1. Comodato — Empréstimo de Uso (Coisa Não Fungível)</h3>
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Arts. 579 a 585</span>
+      <strong>Art. 579.</strong> O comodato é o empréstimo gratuito de coisas não fungíveis. Perfaz-se com a tradição do objeto.<br>
+      <strong>Art. 580.</strong> Os tutores, curadores e em geral todos os administradores de bens alheios não poderão dar em comodato, sem autorização especial, os bens confiados à sua guarda.<br>
+      <strong>Art. 581.</strong> Se o comodato não tiver prazo convencional, presumir-se-lhe-á o necessário para o uso concedido; não podendo o comodante, salvo necessidade imprevista e urgente, reconhecida pelo juiz, suspender o uso e gozo da coisa emprestada, antes de findo o prazo convencional, ou o que se determine pelo uso outorgado.<br>
+      <strong>Art. 582.</strong> O comodatário é obrigado a conservar, como se sua própria fora, a coisa emprestada, não podendo usá-la senão de acordo com o contrato ou a natureza dela, sob pena de responder por perdas e danos. O comodatário constituído em mora, além de por ela responder, pagará, até restituí-la, o aluguel da coisa que for arbitrado pelo comodante.<br>
+      <strong>Art. 583.</strong> Correndo risco o objeto do comodato juntamente com outros do comodatário, antepuser este a salvação dos seus abandonando o do comodante, responderá pelo dano ocorrido, ainda que se possa atribuir a caso fortuito, ou força maior.<br>
+      <strong>Art. 584.</strong> O comodatário não poderá jamais recobrar do comodante as despesas feitas com o uso e gozo da coisa emprestada.<br>
+      <strong>Art. 585.</strong> Se duas ou mais pessoas forem simultaneamente comodatárias de uma coisa, ficarão solidariamente responsáveis para com o comodante.
+    </div>
+
+    <h3>1.2. Mútuo — Empréstimo de Consumo (Coisa Fungível)</h3>
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Arts. 586 a 592</span>
+      <strong>Art. 586.</strong> O mútuo é o empréstimo de coisas fungíveis. O mutuário é obrigado a restituir ao mutuante o que dele recebeu em coisa do mesmo gênero, qualidade e quantidade.<br>
+      <strong>Art. 587.</strong> Este empréstimo transfere o domínio da coisa emprestada ao mutuário, por cuja conta correm todos os riscos dela desde a tradição.<br>
+      <strong>Art. 588.</strong> O mútuo feito a pessoa menor, sem prévia autorização daquele sob cuja guarda estiver, não pode ser reavido nem do mutuário, nem de seus fiadores.<br>
+      <strong>Art. 589.</strong> Cessa a disposição do artigo antecedente: <strong>I –</strong> se a pessoa, de cuja autorização necessitava o mutuário para contrair o empréstimo, o ratificar posteriormente; <strong>II –</strong> se o menor, estando ausente essa pessoa, se viu obrigado a contrair o empréstimo para os seus alimentos habituais; <strong>III –</strong> se o menor tiver bens ganhos com o seu trabalho (mas a execução do credor não lhes poderá ultrapassar as forças); <strong>IV –</strong> se o empréstimo reverteu em benefício do menor; <strong>V –</strong> se o menor obteve o empréstimo maliciosamente.<br>
+      <strong>Art. 590.</strong> O mutuante pode exigir garantia da restituição, se antes do vencimento o mutuário sofrer notória mudança em sua situação econômica.<br>
+      <strong>Art. 591.</strong> Destinando-se o mútuo a fins econômicos, presumem-se devidos juros, os quais, sob pena de redução, não poderão exceder a taxa a que se refere o art. 406, permitida a capitalização anual.<br>
+      <strong>Art. 592.</strong> Não se tendo convencionado expressamente, o prazo do mútuo será: <strong>I –</strong> até a próxima colheita, se o mútuo for de produtos agrícolas; <strong>II –</strong> de trinta dias, pelo menos, se for de dinheiro; <strong>III –</strong> do espaço de tempo que declarar o mutuante, se for de qualquer outra coisa fungível.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Critério</th><th>Comodato (Arts. 579–585)</th><th>Mútuo (Arts. 586–592)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Objeto</strong></td><td>Coisa <strong>infungível</strong> (devolve a mesma coisa)</td><td>Coisa <strong>fungível</strong> (mesmo gênero, qualidade e quantidade)</td></tr>
+          <tr><td><strong>Natureza</strong></td><td><strong>Real</strong> (tradição), <strong>gratuito</strong>, unilateral, temporário</td><td><strong>Real</strong> (tradição), gratuito em regra ou <strong>oneroso</strong> (art. 591)</td></tr>
+          <tr><td><strong>Domínio e Riscos</strong></td><td>Comodante continua dono</td><td><strong>Transfere domínio e riscos</strong> ao mutuário (art. 587)</td></tr>
+          <tr><td><strong>Pegadinha de Banca</strong></td><td>Art. 583 (salvar próprios bens = responde até por caso fortuito) e Art. 585 (solidariedade)</td><td>Arts. 588–589 (mútuo a menor + 5 exceções) e Art. 592 (30 dias p/ dinheiro)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MÓDULO 02 -->
+  <section class="section-card" id="m2">
+    <div class="section-header"><span class="section-num">02</span><h2>Contrato de Depósito (Arts. 627–652 e Súmula Vinculante 25/STF)</h2></div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Artigos-Chave do Depósito Voluntário e Necessário</span>
+      <strong>Art. 627.</strong> Pelo contrato de depósito recebe o depositário um objeto móvel, para guardar, até que o depositante o reclame.<br>
+      <strong>Art. 628.</strong> O contrato de depósito é gratuito, exceto se houver convenção em contrário, se resultante de atividade negocial ou se o depositário o praticar por profissão.<br>
+      <strong>Art. 633.</strong> Ainda que o contrato fixe prazo à restituição, o depositário entregará o depósito logo que se lhe exija, salvo se tiver o direito de retenção a que se refere o art. 644, se o objeto for judicialmente embargado, se sobre ele pender execução, notificada ao depositário, ou se houver motivo razoável de suspeitar que a coisa foi dolosamente obtida.<br>
+      <strong>Art. 637.</strong> O herdeiro do depositário, que de boa-fé vendeu a coisa depositada, é obrigado a assistir o depositante na reivindicação, e a restituir ao comprador o preço recebido.<br>
+      <strong>Art. 642.</strong> O depositário não responde pelos casos de força maior; mas, para que lhe valha a escusa, terá de prová-los.<br>
+      <strong>Art. 644.</strong> O depositário poderá reter o depósito até que se lhe pague a retribuição devida, o líquido valor das despesas, ou dos prejuízos a que se refere o artigo anterior, provando imediatamente esses prejuízos ou despesas.<br>
+      <strong>Art. 645.</strong> O depósito de coisas fungíveis, em que o depositário se obrigue a restituir objetos do mesmo gênero, qualidade e quantidade, regular-se-á pelo disposto acerca do mútuo.<br>
+      <strong>Art. 646.</strong> O depósito voluntário provar-se-á por escrito.<br>
+      <strong>Art. 647.</strong> É depósito necessário: <strong>I –</strong> o que se faz em desempenho de obrigação legal; <strong>II –</strong> o que se efetua por ocasião de alguma calamidade, como o incêndio, a inundação, o naufrágio ou o saque <em>(depósito miserável)</em>.<br>
+      <strong>Art. 649.</strong> Aos depósitos previstos no artigo antecedente é equiparado o das bagagens dos viajantes ou hóspedes nas hospedarias onde estiverem. <em>Parágrafo único. Os hospedeiros responderão como depositários, assim como pelos furtos e roubos que perpetrarem as pessoas empregadas ou admitidas nos seus estabelecimentos</em> (cessa apenas se provarem que não podiam ter sido evitados — art. 650).<br>
+      <strong>Art. 651.</strong> O depósito necessário não se presume gratuito.
+    </div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Súmula Vinculante nº 25 do STF</span>
+      "É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito."
+    </div>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">⚠️ Pegadinhas que JÁ caíram na APS 16!</span>
+      <ul class="clean" style="margin:6px 0 0;">
+        <li><strong>Herdeiro de boa-fé (art. 637):</strong> deve <strong>assistir o depositante na reivindicação</strong> e <strong>restituir ao comprador o preço recebido</strong>.</li>
+        <li><strong>Força maior (art. 642):</strong> o depositário <strong>não responde</strong>, mas o <strong>ônus de provar</strong> a força maior é dele.</li>
+        <li><strong>Depósito voluntário vs. necessário:</strong> o voluntário presume-se <strong>gratuito</strong> (art. 628) e prova-se <strong>por escrito</strong> (art. 646); o necessário <strong>não se presume gratuito</strong> (art. 651) e admite qualquer prova.</li>
+        <li><strong>Depósito irregular (art. 645):</strong> coisa fungível → regras do <strong>mútuo</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MÓDULO 03 -->
+  <section class="section-card" id="m3">
+    <div class="section-header"><span class="section-num">03</span><h2>Contrato de Transporte (Arts. 730–756, CDC e Convenção de Montreal)</h2></div>
+
+    <ul class="clean">
+      <li><strong>Classificação (Aula 18/11/2026):</strong> bilateral, consensual, oneroso, comutativo e, em regra, de adesão; regime de <strong>responsabilidade objetiva</strong>. Dialoga com o <strong>CDC</strong> e, no transporte aéreo internacional, com a <strong>Convenção de Montreal (Decreto nº 5.910/2006)</strong>.</li>
+    </ul>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Transporte de Pessoas e de Coisas (Arts. 730 a 754)</span>
+      <strong>Art. 730.</strong> Pelo contrato de transporte alguém se obriga, mediante retribuição, a transportar, de um lugar para outro, pessoas ou coisas.<br>
+      <strong>Art. 734.</strong> O transportador responde pelos danos causados às pessoas transportadas e suas bagagens, salvo motivo de força maior, sendo nula qualquer cláusula excludente da responsabilidade.<br>
+      <strong>Art. 735.</strong> A responsabilidade contratual do transportador por acidente com o passageiro não é elidida por culpa de terceiro, contra o qual tem ação regressiva.<br>
+      <strong>Art. 736.</strong> Não se subordina às normas do contrato de transporte o feito gratuitamente, por amizade ou cortesia. <strong>Parágrafo único.</strong> Não se considera gratuito o transporte quando, embora feito sem remuneração, o transportador auferir vantagens indiretas.<br>
+      <strong>Art. 738, parágrafo único.</strong> Se o prejuízo sofrido pela pessoa transportada for atribuível à transgressão de normas e instruções regulamentares, o juiz reduzirá equitativamente a indenização, na medida em que a vítima houver concorrido para a ocorrência do dano.<br>
+      <strong>Art. 740, caput e § 3º.</strong> O passageiro tem direito a rescindir o contrato antes de iniciada a viagem, sendo-lhe devida a restituição do valor da passagem, desde que feita a comunicação ao transportador em tempo de ser renegociada; o transportador terá direito de reter <strong>até 5% (cinco por cento)</strong> da importância a ser restituída, a título de multa compensatória.<br>
+      <strong>Art. 741.</strong> Interrompida a viagem por qualquer motivo alheio à vontade do transportador, ainda que em consequência de evento imprevisível, fica ele obrigado a concluir o transporte em outro veículo da mesma categoria, à sua custa, correndo também por sua conta as despesas de estada e alimentação do passageiro durante a espera.<br>
+      <strong>Art. 742.</strong> O transportador tem direito de retenção sobre a bagagem de passageiro e outros objetos pessoais deste, para garantir-se do pagamento do valor da passagem que não tiver sido feito no início ou durante o percurso.<br>
+      <strong>Art. 754, parágrafo único (Transporte de coisas).</strong> No caso de perda parcial ou de avaria não perceptível à primeira vista, o destinatário conserva a sua ação contra o transportador, desde que denuncie o dano em <strong>dez dias</strong> a contar da entrega.
+    </div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Súmulas Obrigatórias de Transporte (STF e STJ)</span>
+      <strong>Súmula 161/STF:</strong> "Em contrato de transporte, é inoperante a cláusula de não indenizar."<br>
+      <strong>Súmula 187/STF:</strong> "A responsabilidade contratual do transportador, pelo acidente com o passageiro, não é elidida por culpa de terceiro, contra o qual tem ação regressiva."<br>
+      <strong>Súmula 145/STJ:</strong> "No transporte desinteressado, de simples cortesia, o transportador só será civilmente responsável por danos causados ao transportado quando incorrer em dolo ou culpa grave."
+    </div>
+  </section>
+
+  <!-- MÓDULO 04 -->
+  <section class="section-card" id="m4">
+    <div class="section-header"><span class="section-num">04</span><h2>Contrato de Fiança (Arts. 818–839 e Súmulas 214, 332 e 549/STJ)</h2></div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Artigos-Chave da Fiança</span>
+      <strong>Art. 818.</strong> Pelo contrato de fiança, uma pessoa garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.<br>
+      <strong>Art. 819.</strong> A fiança dar-se-á <strong>por escrito</strong>, e <strong>não admite interpretação extensiva</strong>.<br>
+      <strong>Art. 820.</strong> Pode-se estipular a fiança, ainda que sem consentimento do devedor ou contra a sua vontade.<br>
+      <strong>Art. 823.</strong> A fiança pode ser de valor inferior ao da obrigação principal e contraída em condições menos onerosas, e, quando exceder o valor da dívida, ou for mais onerosa que ela, não valerá senão até ao limite da obrigação afiançada.<br>
+      <strong>Art. 827.</strong> O fiador demandado pelo pagamento da dívida tem direito a exigir, até a contestação da lide, que sejam primeiro executados os bens do devedor <em>(benefício de ordem — nomeando bens sitos no mesmo município, livres e desembargados)</em>.<br>
+      <strong>Art. 828.</strong> Não aproveita este benefício ao fiador: <strong>I –</strong> se ele o renunciou expressamente; <strong>II –</strong> se se obrigou como principal pagador, ou devedor solidário; <strong>III –</strong> se o devedor for insolvente, ou falido.<br>
+      <strong>Art. 829.</strong> A fiança conjuntamente prestada a um só débito por mais de uma pessoa importa o compromisso de solidariedade entre elas, se declaradamente não se reservarem o <strong>benefício de divisão</strong>.<br>
+      <strong>Art. 831.</strong> O fiador que pagar integralmente a dívida fica <strong>sub-rogado</strong> nos direitos do credor; mas só poderá demandar a cada um dos outros fiadores pela respectiva quota.<br>
+      <strong>Art. 835.</strong> O fiador poderá exonerar-se da fiança que tiver assinado sem limitação de tempo, sempre que lhe convier, ficando obrigado por todos os efeitos da fiança, durante <strong>sessenta dias</strong> após a notificação do credor.<br>
+      <strong>Art. 836.</strong> A obrigação do fiador passa aos herdeiros; mas a responsabilidade da fiança se limita ao <strong>tempo decorrido até a morte do fiador</strong>, e <strong>não pode ultrapassar as forças da herança</strong>.<br>
+      <strong>Art. 838.</strong> O fiador, ainda que solidário, ficará desobrigado: <strong>I –</strong> se, sem consentimento seu, o credor conceder moratória ao devedor; <strong>II –</strong> se, por fato do credor, for impossível a sub-rogação nos seus direitos e preferências; <strong>III –</strong> se o credor, em pagamento da dívida, aceitar amigavelmente do devedor objeto diverso do que este era obrigado a lhe dar, ainda que depois venha a perdê-lo por evicção.
+    </div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Súmulas Obrigatórias de Fiança (STJ)</span>
+      <strong>Súmula 214/STJ:</strong> "O fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu."<br>
+      <strong>Súmula 332/STJ:</strong> "A fiança prestada sem autorização de um dos cônjuges implica a ineficácia total da garantia."<br>
+      <strong>Súmula 549/STJ:</strong> "É válida a penhora de bem de família pertencente a fiador de contrato de locação."
+    </div>
+  </section>
+
+  <!-- MÓDULO 05 -->
+  <section class="section-card" id="m5">
+    <div class="section-header"><span class="section-num">05</span><h2>Contrato de Transação (Arts. 840–850)</h2></div>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Arts. 840 a 850 (Transação)</span>
+      <strong>Art. 840.</strong> É lícito aos interessados prevenirem ou terminarem o litígio mediante <strong>concessões mútuas</strong>.<br>
+      <strong>Art. 841.</strong> Só quanto a <strong>direitos patrimoniais de caráter privado</strong> se permite a transação.<br>
+      <strong>Art. 842.</strong> A transação far-se-á por escritura pública, nas obrigações em que a lei o exige, ou por instrumento particular, nas em que ela o admite; se recair sobre direitos contestados em juízo, será feita por escritura pública, ou por termo nos autos, assinado pelos transigentes e homologado pelo juiz.<br>
+      <strong>Art. 843.</strong> A transação <strong>interpreta-se restritivamente</strong>, e por ela <strong>não se transmitem, apenas se declaram ou reconhecem direitos</strong>.<br>
+      <strong>Art. 844.</strong> A transação não aproveita, nem prejudica senão aos que nela intervierem, ainda que diga respeito a coisa indivisível. <strong>§ 1º</strong> Se for concluída entre o credor e o devedor, desobrigará o fiador. <strong>§ 2º</strong> Se entre um dos credores solidários e o devedor, extingue a obrigação deste para com os outros credores. <strong>§ 3º</strong> Se entre um dos devedores solidários e seu credor, extingue a dívida em relação aos codevedores.<br>
+      <strong>Art. 845.</strong> Dada a evicção da coisa renunciada por um dos transigentes, ou por ele transferida à outra parte, <strong>não revive a obrigação extinta</strong> pela transação; mas ao evicto cabe o direito de reclamar <strong>perdas e danos</strong>.<br>
+      <strong>Art. 846.</strong> A transação concernente a obrigações resultantes de delito <strong>não extingue a ação penal pública</strong>.<br>
+      <strong>Art. 847.</strong> É admissível, na transação, a <strong>pena convencional</strong>.<br>
+      <strong>Art. 848.</strong> Sendo nula qualquer das cláusulas da transação, nula será esta <em>(indivisibilidade — salvo se versar sobre diversos direitos contestados independentes)</em>.<br>
+      <strong>Art. 849.</strong> A transação só se anula por <strong>dolo, coação, ou erro essencial quanto à pessoa ou coisa controversa</strong>. <strong>Parágrafo único.</strong> A transação <strong>não se anula por erro de direito</strong> a respeito das questões que foram objeto de controvérsia entre as partes.<br>
+      <strong>Art. 850.</strong> É <strong>nula</strong> a transação a respeito do litígio decidido por sentença passada em julgado, se dela não tinha ciência algum dos transatores, ou quando, por título ulteriormente descoberto, se verificar que nenhum deles tinha direito sobre o objeto da transação.
+    </div>
+  </section>
+
+  <!-- MÓDULO 06 -->
+  <section class="section-card" id="m6">
+    <div class="section-header"><span class="section-num">06</span><h2>Quadro Sinóptico &amp; Top 10 Pegadinhas de Concurso</h2></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Contrato</th><th>Artigos CC</th><th>Aperfeiçoamento</th><th>Forma / Prova</th><th>Prazos &amp; Súmulas-Chave</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Comodato</strong></td><td>579–585</td><td>Real (tradição)</td><td>Livre</td><td>Uso concedido (art. 581); solidariedade (585)</td></tr>
+          <tr><td><strong>Mútuo</strong></td><td>586–592</td><td>Real (tradição)</td><td>Livre</td><td>30 dias p/ dinheiro (art. 592, II); 5 exceções menor (589)</td></tr>
+          <tr><td><strong>Depósito</strong></td><td>627–652</td><td>Real (tradição)</td><td>Escrito (voluntário, 646)</td><td>SV 25/STF (sem prisão civil); herdeiro boa-fé (637)</td></tr>
+          <tr><td><strong>Transporte</strong></td><td>730–756</td><td>Consensual</td><td>Livre / Bilhete / Adesão</td><td>5% multa desistência (740); 10 dias avaria (754); STF 161/187; STJ 145</td></tr>
+          <tr><td><strong>Fiança</strong></td><td>818–839</td><td>Consensual / Acessório</td><td><strong>Escrita (solene, 819)</strong></td><td>60 dias exoneração (835); STJ 214, 332 e 549</td></tr>
+          <tr><td><strong>Transação</strong></td><td>840–850</td><td>Consensual / Declaratório</td><td>Escritura / Particular / Termo (842)</td><td>Sem erro de direito (849); evicção não revive dívida (845)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Flashcards — Top 6 Pegadinhas de Banca (Clique para revisar)</h3>
+    <details class="flash"><summary>1. O comodatário responde por caso fortuito ou força maior?</summary><p>Em regra não, <strong>EXCETO</strong> se, correndo risco o bem emprestado junto com seus próprios bens, preferir salvar os seus abandonando o do comodante (<strong>art. 583, CC</strong>) ou se estiver em mora.</p></details>
+    <details class="flash"><summary>2. A fiança prestada sem outorga do cônjuge anula só a meação?</summary><p><strong>NÃO!</strong> Pela <strong>Súmula 332/STJ</strong>, implica a <strong>ineficácia TOTAL</strong> da garantia.</p></details>
+    <details class="flash"><summary>3. Na fiança por prazo indeterminado, a exoneração é imediata?</summary><p><strong>NÃO!</strong> O fiador permanece obrigado por todos os efeitos durante <strong>60 dias</strong> após a notificação do credor (<strong>art. 835, CC</strong>).</p></details>
+    <details class="flash"><summary>4. Culpa de terceiro exclui a responsabilidade do transportador de passageiros?</summary><p><strong>NÃO!</strong> Art. 735 do CC e <strong>Súmula 187/STF</strong>: não elide a responsabilidade contratual, cabendo ação regressiva contra o terceiro.</p></details>
+    <details class="flash"><summary>5. A evicção na transação faz reviver a obrigação extinta?</summary><p><strong>NÃO!</strong> Art. 845 do CC: não revive a obrigação extinta; cabe apenas reclamar <strong>perdas e danos</strong>.</p></details>
+    <details class="flash"><summary>6. A transação pode ser anulada por erro de direito?</summary><p><strong>NÃO!</strong> Art. 849, parágrafo único, do CC: só se anula por dolo, coação ou erro essencial quanto à pessoa ou coisa controversa.</p></details>
+  </section>
+
+  <!-- MÓDULO 07: SIMULADO 50 QUESTÕES -->
+  <section class="section-card" id="m7">
+    <div class="section-header"><span class="section-num">07</span><h2>Bateria de Fixação — 50 Questões Comentadas (80% Concurso · 20% Acadêmico)</h2></div>
+    <div class="quiz-header">
+      <div class="quiz-stats">
+        <span class="stat-box">Respondidas: <span id="st-ans">0</span>/50</span>
+        <span class="stat-box" style="color:var(--accent-emerald)">Acertos: <span id="st-ok">0</span></span>
+        <span class="stat-box" style="color:var(--accent-rose)">Erros: <span id="st-err">0</span></span>
+        <span class="stat-box">Aproveitamento: <span id="st-pct">0%</span></span>
+      </div>
+      <button class="q-filter" onclick="resetQuiz()">🔄 Reiniciar Simulado</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+
+    <div class="quiz-filters">
+      <button class="q-filter active" onclick="setFilter('all', this)">Todas (50)</button>
+      <button class="q-filter" onclick="setFilter('concurso', this)">Estilo Concurso (40)</button>
+      <button class="q-filter" onclick="setFilter('academica', this)">Perfil Acadêmico (10)</button>
+      <button class="q-filter" onclick="setFilter('wrong', this)">Somente Erradas</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [{"n":1,"tipo":"concurso","tema":"Comodato — Art. 583 (Salvamento dos próprios bens)","enunciado":"[FGV / Estilo Concurso] João tomou emprestada gratuitamente a motocicleta de Pedro (comodato) por 10 dias. Durante uma enchente súbita e imprevisível na garagem de João, este conseguiu salvar seu próprio carro, mas deixou que a motocicleta de Pedro fosse levada e destruída pela água, embora pudesse tê-la salvo em vez do seu veículo. Segundo o Código Civil, João:","alternativas":["Não responde pelo dano, pois a enchente constitui caso fortuito ou força maior.","Responderá pelo dano ocorrido, ainda que se possa atribuir a caso fortuito ou força maior, pois preferiu salvar seus próprios bens abandonando a coisa emprestada (art. 583, CC).","Responderá apenas por metade do valor da motocicleta, rateando-se o prejuízo com o comodante.","Somente responderia se o contrato de comodato tivesse sido firmado por escritura pública."],"gabarito":1,"comentario":"Literalidade clássica de concurso! Art. 583 do CC: \u0027Correndo risco o objeto do comodato juntamente com outros do comodatário, antepuser este a salvação dos seus abandonando o do comodante, responderá pelo dano ocorrido, ainda que se possa atribuir a caso fortuito, ou força maior.\u0027"},{"n":2,"tipo":"concurso","tema":"Comodato — Art. 580 (Tutores e Curadores)","enunciado":"[CESPE / Estilo Concurso] Carlos, tutor de um menor de 12 anos, decidiu emprestar gratuitamente um imóvel rural pertencente ao tutelado para um amigo próximo pelo prazo de 6 meses, sem autorização judicial. Nos termos do art. 580 do Código Civil, a conduta de Carlos é:","alternativas":["Válida, pois o tutor tem livre administração para dar bens do tutelado em comodato por prazo inferior a 1 ano.","Inválida/vedada, pois os tutores, curadores e em geral todos os administradores de bens alheios não poderão dar em comodato, sem autorização especial, os bens confiados à sua guarda.","Válida se o amigo se comprometer a pagar as despesas ordinárias de conservação.","Apenas anulável mediante prova de prejuízo material efetivo ao imóvel."],"gabarito":1,"comentario":"Art. 580 do CC: \u0027Os tutores, curadores e em geral todos os administradores de bens alheios não poderão dar em comodato, sem autorização especial, os bens confiados à sua guarda.\u0027"},{"n":3,"tipo":"concurso","tema":"Comodato — Art. 581 (Prazo e Suspensão Antecipada)","enunciado":"[VUNESP / Estilo Concurso] Marina emprestou gratuitamente um trator a Lucas, sem estipular prazo de devolução, para que este realizasse a colheita da safra de soja em sua fazenda. Passados 5 dias, sem qualquer motivo urgente, Marina exigiu a devolução imediata do trator. À luz do art. 581 do Código Civil:","alternativas":["Marina pode retomar o trator a qualquer momento, pois o comodato sem prazo é sempre revogável ad nutum.","Não tendo o comodato prazo convencional, presumir-se-lhe-á o necessário para o uso concedido, não podendo o comodante, salvo necessidade imprevista e urgente, reconhecida pelo juiz, suspender o uso e gozo da coisa emprestada antes de findo o prazo.","O contrato é nulo por ausência de fixação expressa de prazo.","Marina só pode pedir a devolução após 30 dias da entrega do trator."],"gabarito":1,"comentario":"Art. 581 do CC: sem prazo convencional, presume-se o necessário para o uso concedido (no caso, a colheita). O comodante não pode suspender o uso antes do término, salvo necessidade imprevista e urgente reconhecida pelo juiz."},{"n":4,"tipo":"concurso","tema":"Comodato — Art. 582 (Mora e Aluguel Arbitrado)","enunciado":"[FCC / Estilo Concurso] Findo o prazo do comodato de um apartamento, o comodatário se recusa a restituir o imóvel, mesmo após regularmente constituído em mora pelo comodante. De acordo com o art. 582 do Código Civil, além de responder por perdas e danos, o comodatário em mora:","alternativas":["Nada pagará pelo uso, pois o comodato é contrato essencialmente gratuito.","Pagará, até restituir a coisa, o aluguel dela que for arbitrado pelo comodante.","Pagará multa fixa de 5% sobre o valor venal do imóvel.","Adquire automaticamente o direito de transformar o comodato em locação residencial por 30 meses."],"gabarito":1,"comentario":"Art. 582 do CC: o comodatário constituído em mora, além de por ela responder, pagará, até restituir a coisa, o aluguel da coisa que for arbitrado pelo comodante (aluguel-pena)."},{"n":5,"tipo":"concurso","tema":"Comodato — Art. 584 (Despesas de Uso e Gozo)","enunciado":"[OAB / Estilo Concurso] Beatriz emprestou gratuitamente seu carro a Rafael por 15 dias. Durante o período, Rafael gastou R$ 400,00 com combustível, lavagem e troca de óleo de rotina. Ao devolver o veículo, exigiu reembolso de Beatriz. Conforme o art. 584 do Código Civil:","alternativas":["Rafael tem direito ao reembolso integral, sob pena de enriquecimento sem causa.","Rafael tem direito apenas ao reembolso da troca de óleo, mas não do combustível.","O comodatário não poderá jamais recobrar do comodante as despesas feitas com o uso e gozo da coisa emprestada.","Beatriz deve pagar metade das despesas ordinárias por ser a proprietária do bem."],"gabarito":2,"comentario":"Literalidade do art. 584 do CC: \u0027O comodatário não poderá jamais recobrar do comodante as despesas feitas com o uso e gozo da coisa emprestada.\u0027 (Despesas ordinárias correm por conta de quem usa gratuitamente.)"},{"n":6,"tipo":"concurso","tema":"Comodato — Art. 585 (Solidariedade)","enunciado":"[CESPE / Estilo Concurso] Ana e Bruno tomaram emprestado simultaneamente, em comodato, um gerador de energia pertencente a Tiago. Por descuido de Ana, o equipamento sofreu avaria grave. Quanto à responsabilidade perante Tiago (art. 585, CC):","alternativas":["Apenas Ana responde, pois a solidariedade não se presume.","Ana e Bruno respondem proporcionalmente (50% cada), por se tratar de obrigação divisível.","Se duas ou mais pessoas forem simultaneamente comodatárias de uma coisa, ficarão solidariamente responsáveis para com o comodante.","Nenhum deles responde se o comodato foi verbal."],"gabarito":2,"comentario":"Exceção legal expressa (solidariedade decorrente de lei)! Art. 585 do CC: \u0027Se duas ou mais pessoas forem simultaneamente comodatárias de uma coisa, ficarão solidariamente responsáveis para com o comodante.\u0027"},{"n":7,"tipo":"concurso","tema":"Mútuo — Art. 587 (Domínio e Riscos)","enunciado":"[FGV / Estilo Concurso] Paulo emprestou 50 sacas de café a Ricardo (contrato de mútuo). Na noite seguinte à entrega (tradição), um incêndio fortuito destruiu o armazém de Ricardo e todas as sacas de café. À luz do art. 587 do Código Civil:","alternativas":["Ricardo fica liberado da obrigação, pois a coisa pereceu sem culpa sua (res perit domino, sendo Paulo o dono).","O mútuo transfere o domínio da coisa emprestada ao mutuário, por cuja conta correm todos os riscos dela desde a tradição; logo, Ricardo continua obrigado a restituir 50 sacas do mesmo gênero, qualidade e quantidade.","O prejuízo deve ser dividido igualmente entre mutuante e mutuário.","O contrato resolve-se automaticamente porque café é bem fungível."],"gabarito":1,"comentario":"Pegadinha clássica! No comodato o comodante continua dono; no mútuo (art. 587, CC), o empréstimo transfere o domínio da coisa ao mutuário, por cuja conta correm todos os riscos dela desde a tradição."},{"n":8,"tipo":"concurso","tema":"Mútuo a Menor — Arts. 588 e 589 (Exceções)","enunciado":"[FUNDATEC / Estilo Concurso] Marcos emprestou R$ 3.000,00 a Felipe, de 16 anos, sem prévia autorização dos pais deste. Felipe utilizou integralmente o dinheiro para pagar alimentos indispensáveis à sua subsistência enquanto seus pais estavam ausentes. Conforme os arts. 588 e 589 do Código Civil, Marcos:","alternativas":["Não pode reaver o valor nem de Felipe nem de eventuais fiadores, sem exceção.","Pode reaver o valor, pois o art. 589, II, do CC excepciona a regra do art. 588 quando o menor, estando ausente a pessoa sob cuja guarda vive, viu-se obrigado a contrair o empréstimo para os seus alimentos habituais.","Só pode cobrar o valor dos fiadores, mas jamais do menor.","Pode cobrar o valor em dobro por má-fé do adolescente."],"gabarito":1,"comentario":"Regra (art. 588): mútuo feito a menor sem autorização prévia não pode ser reavido nem do mutuário nem dos fiadores. Exceções (art. 589): I - ratificação posterior; II - empréstimo para alimentos habituais na ausência do responsável; III - menor tiver bens ganhos com seu trabalho (execução não pode ultrapassar tais bens); IV - empréstimo reverteu em benefício do menor; V - menor obteve empréstimo maliciosamente."},{"n":9,"tipo":"concurso","tema":"Mútuo Feneratício — Art. 591 (Juros e Capitalização)","enunciado":"[FCC / Estilo Concurso] Em um contrato de mútuo de dinheiro destinado a fins econômicos, celebrado entre dois particulares, as partes nada estipularam sobre juros. De acordo com o art. 591 do Código Civil:","alternativas":["Não incidem juros, pois o mútuo civil é sempre gratuito se não houver cláusula expressa.","Presumem-se devidos juros, os quais, sob pena de redução, não poderão exceder a taxa a que se refere o art. 406, permitida a capitalização anual.","Incidem juros livres de qualquer limitação legal, com capitalização mensal automática.","O contrato é nulo por omissão quanto à remuneração."],"gabarito":1,"comentario":"Art. 591 do CC: destinando-se o mútuo a fins econômicos, presumem-se devidos juros, limitados à taxa do art. 406, permitida a capitalização anual."},{"n":10,"tipo":"concurso","tema":"Mútuo — Art. 592 (Prazos Supletivos)","enunciado":"[VUNESP / Estilo Concurso] Se as partes não tiverem convencionado expressamente o prazo de restituição em um contrato de mútuo, o art. 592 do Código Civil estabelece prazos legais supletivos. Em se tratando de mútuo de dinheiro, o prazo será de:","alternativas":["15 (quinze) dias, pelo menos.","30 (trinta) dias, pelo menos.","60 (sessenta) dias, pelo menos.","Até a próxima colheita."],"gabarito":1,"comentario":"Decore os 3 incisos do art. 592 do CC: I – até a próxima colheita (produtos agrícolas); II – de 30 (trinta) dias, pelo menos (dinheiro); III – do espaço de tempo que declarar o mutuante (qualquer outra coisa fungível)."},{"n":11,"tipo":"concurso","tema":"Mútuo — Art. 590 (Garantia por Mudança Patrimonial)","enunciado":"[CESPE / Estilo Concurso] Antes do vencimento de um mútuo oneroso de R$ 50.000,00, o mutuário sofre notória mudança em sua situação econômica, acumulando protestos e execuções. Nos termos do art. 590 do Código Civil, o mutuante:","alternativas":["Nada pode fazer antes do vencimento da dívida.","Pode exigir garantia da restituição, se antes do vencimento o mutuário sofrer notória mudança em sua situação econômica.","Pode decretar diretamente a falência do mutuário sem processo judicial.","Deve obrigatoriamente converter o mútuo em comodato."],"gabarito":1,"comentario":"Literalidade do art. 590 do CC: \u0027O mutuante pode exigir garantia da restituição, se antes do vencimento o mutuário sofrer notória mudança em sua situação econômica.\u0027"},{"n":12,"tipo":"concurso","tema":"Depósito — Art. 637 (Herdeiro de Boa-Fé — Caiu na APS 16!)","enunciado":"[COTEC / APS 16 / Estilo Concurso] Roberto recebeu uma obra de arte em depósito voluntário e faleceu antes de restituí-la. Seu herdeiro, ignorando de boa-fé que o quadro era objeto de depósito, vendeu-o a um terceiro. Segundo o art. 637 do Código Civil, o herdeiro:","alternativas":["Fica totalmente isento de qualquer obrigação por ter agido de boa-fé.","É obrigado a assistir o depositante na reivindicação e a restituir ao comprador o preço recebido.","Deve pagar ao depositante o dobro do valor de mercado do quadro.","Responde criminalmente por apropriação indébita culposa."],"gabarito":1,"comentario":"Questão cobrada na sua APS 16! Art. 637 do CC: \u0027O herdeiro do depositário, que de boa-fé vendeu a coisa depositada, é obrigado a assistir o depositante na reivindicação, e a restituir ao comprador o preço recebido.\u0027"},{"n":13,"tipo":"concurso","tema":"Depósito — Art. 642 (Força Maior e Ônus da Prova — Caiu na APS 16!)","enunciado":"[FCC / APS 16 / Estilo Concurso] Sobre a responsabilidade do depositário pelos casos de força maior, conforme o art. 642 do Código Civil, assinale a alternativa CORRETA:","alternativas":["O depositário responde objetivamente pelos casos de força maior, sem exceção.","O depositário não responde pelos casos de força maior; mas, para que lhe valha a escusa, terá de prová-los.","Cabe ao depositante o ônus de provar que não houve força maior.","A força maior só exclui a responsabilidade no depósito oneroso."],"gabarito":1,"comentario":"Também cobrada na sua APS 16! Art. 642 do CC: \u0027O depositário não responde pelos casos de força maior; mas, para que lhe valha a escusa, terá de prová-los.\u0027"},{"n":14,"tipo":"concurso","tema":"Depósito — Art. 628 (Gratuidade e Exceções)","enunciado":"[FGV / Estilo Concurso] Em relação à onerosidade ou gratuidade do contrato de depósito voluntário (art. 628 do CC), assinale a alternativa CORRETA:","alternativas":["O depósito voluntário é sempre oneroso, presumindo-se retribuição de 10%.","O depósito voluntário é gratuito, exceto se houver convenção em contrário, se resultar de atividade negocial ou se o depositário o praticar por profissão.","O depósito voluntário é sempre gratuito, sendo nula qualquer cláusula de remuneração.","O depósito necessário presume-se gratuito, enquanto o voluntário presume-se oneroso."],"gabarito":1,"comentario":"Atenção à inversão de banca! Depósito voluntário (art. 628): gratuito em regra, salvo convenção em contrário, atividade negocial ou exercício por profissão. Já o depósito necessário (art. 651) NÃO se presume gratuito!"},{"n":15,"tipo":"concurso","tema":"Depósito — Art. 633 (Restituição Antes do Prazo)","enunciado":"[CESPE / Estilo Concurso] Mesmo que o contrato de depósito voluntário fixe prazo de 6 meses para a guarda do bem móvel, o depositante exige a restituição após 10 dias. Nos termos do art. 633 do Código Civil, o depositário:","alternativas":["Pode recusar a devolução até o fim dos 6 meses, pois o prazo é sempre em seu favor.","Deve entregar a coisa logo que se lhe exija, salvo se tiver o direito de retenção (art. 644), se o objeto for judicialmente embargado, se sobre ele pender execução notificada ao depositário, ou se houver motivo razoável de suspeitar que a coisa foi dolosamente obtida.","Só devolve antes do prazo se o depositante pagar multa de 50% do valor do bem.","Pode leiloar o bem se o depositante pedir antes do prazo."],"gabarito":1,"comentario":"Art. 633 do CC: o prazo no depósito é em favor do depositante; o depositário deve restituir assim que exigido, ressalvadas as 4 hipóteses legais (retenção do art. 644, embargo judicial, execução notificada ou fundada suspeita de origem dolosa/ilícita)."},{"n":16,"tipo":"concurso","tema":"Depósito Irregular — Art. 645","enunciado":"[VUNESP / Estilo Concurso] O depósito de coisas fungíveis, em que o depositário se obriga a restituir objetos do mesmo gênero, qualidade e quantidade (depósito irregular), nos termos do art. 645 do Código Civil:","alternativas":["É nulo por contrariar a natureza infungível do depósito.","Regular-se-á pelo disposto acerca do mútuo.","Regular-se-á pelo disposto acerca do comodato.","Converte-se automaticamente em contrato de fiança."],"gabarito":1,"comentario":"Literalidade do art. 645 do CC: \u0027O depósito de coisas fungíveis, em que o depositário se obrigue a restituir objetos do mesmo gênero, qualidade e quantidade, regular-se-á pelo disposto acerca do mútuo.\u0027"},{"n":17,"tipo":"concurso","tema":"Depósito — Prisão Civil e Súmula Vinculante 25/STF","enunciado":"[OAB / Estilo Concurso] Embora o art. 652 do Código Civil ainda contenha menção à prisão do depositário infiel por até um ano, qual é o entendimento vinculante do Supremo Tribunal Federal sobre o tema?","alternativas":["A prisão civil é válida apenas no depósito necessário (miserável).","A prisão civil é válida apenas para o depositário judicial.","É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito (Súmula Vinculante nº 25 do STF).","A prisão civil é válida mediante autorização prévia do Ministério Público."],"gabarito":2,"comentario":"Súmula Vinculante nº 25 do STF: \u0027É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito.\u0027 (Em razão do status supralegal do Pacto de São José da Costa Rica.)"},{"n":18,"tipo":"concurso","tema":"Depósito — Art. 646 (Prova do Depósito Voluntário)","enunciado":"[FCC / Estilo Concurso] Sobre a forma e a prova do contrato de depósito voluntário, o art. 646 do Código Civil estabelece que:","alternativas":["Só pode ser provado por escritura pública lavrada em cartório.","O depósito voluntário provar-se-á por escrito.","Pode ser provado exclusivamente por testemunhas, independentemente do valor.","Aplica-se a exigência de prova escrita apenas ao depósito miserável."],"gabarito":1,"comentario":"Art. 646 do CC: \u0027O depósito voluntário provar-se-á por escrito.\u0027 Já o depósito necessário (art. 648, parágrafo único) não se presume gratuito e admite qualquer meio de prova (inclusive testemunhal, pela urgência da calamidade)."},{"n":19,"tipo":"concurso","tema":"Depósito Necessário — Art. 649 (Hospedeiros / Hotéis)","enunciado":"[CESPE / Estilo Concurso] Um hóspede teve sua mala furtada dentro do quarto de um hotel durante sua estadia. À luz do art. 649 do Código Civil, o hospedeiro:","alternativas":["Não responde por furtos praticados por terceiros dentro do hotel.","É equiparado ao depositário necessário pelas bagagens dos viajantes ou hóspedes, respondendo pelos furtos e roubos perpetrados pelas pessoas empregadas ou admitidas no estabelecimento (cessando apenas se provar que os fatos não podiam ser evitados — art. 650).","Responde apenas se o hóspede tiver pago taxa extra de cofre.","Responde apenas se houver contrato de seguro firmado pelo hóspede."],"gabarito":1,"comentario":"Arts. 649 e 650 do CC: aos depósitos necessários equipara-se o das bagagens dos viajantes ou hóspedes nas hospedarias; os hospedeiros respondem como depositários e pelos furtos/roubos das pessoas empregadas ou admitidas no estabelecimento, salvo se provarem que os fatos prejudiciais não podiam ter sido evitados."},{"n":20,"tipo":"concurso","tema":"Transporte — Art. 734 e Súmula 161/STF (Cláusula de Não Indenizar)","enunciado":"[FGV / Estilo Concurso] Uma empresa de ônibus interestadual inseriu no verso do bilhete de passagem cláusula expressa eximindo-se de qualquer responsabilidade por danos causados aos passageiros e suas bagagens durante a viagem. Conforme o art. 734 do CC e a Súmula nº 161 do STF, tal cláusula:","alternativas":["É válida se o passageiro assinar o bilhete.","É nula / inoperante, pois o transportador responde objetivamente pelos danos causados às pessoas transportadas e suas bagagens, salvo motivo de força maior, sendo nula qualquer cláusula excludente da responsabilidade.","É válida apenas para as bagagens, mas nula para a integridade física do passageiro.","Reduz a indenização pela metade."],"gabarito":1,"comentario":"Art. 734 do CC + Súmula 161/STF: \u0027Em contrato de transporte, é inoperante a cláusula de não indenizar.\u0027 O transportador responde objetivamente, salvo força maior (podendo exigir declaração do valor da bagagem para fixar limite da indenização — parágrafo único)."},{"n":21,"tipo":"concurso","tema":"Transporte — Art. 735 e Súmula 187/STF (Culpa de Terceiro)","enunciado":"[OAB / Estilo Concurso] Durante viagem em ônibus comercial, um caminhão desgovernado dirigido por terceiro embriagado invadiu a contramão e colidiu com o ônibus, ferindo gravemente um passageiro. A empresa de ônibus alegou culpa exclusiva de terceiro para não indenizar o passageiro. Segundo o art. 735 do CC e a Súmula nº 187 do STF:","alternativas":["A empresa tem razão, pois a culpa de terceiro rompe o nexo causal e afasta sua responsabilidade.","A responsabilidade contratual do transportador por acidente com o passageiro não é elidida por culpa de terceiro, contra o qual tem ação regressiva.","O passageiro deve primeiro executar o motorista do caminhão e só depois a empresa de ônibus.","A empresa responde apenas se o motorista do ônibus também tiver agido com culpa."],"gabarito":1,"comentario":"Pegadinha campeã em concursos! Art. 735 do CC e Súmula 187/STF: a responsabilidade contratual do transportador pelo acidente com o passageiro NÃO é elidida por culpa de terceiro, contra o qual cabe ação regressiva."},{"n":22,"tipo":"concurso","tema":"Transporte Gratuito / Cortesia — Art. 736 e Súmula 145/STJ","enunciado":"[CESPE / Estilo Concurso] Henrique deu carona puramente gratuita e por simples amizade a seu vizinho Fábio. Por culpa leve de Henrique, o carro colidiu em um poste e Fábio sofreu lesões. À luz do art. 736 do CC e da Súmula nº 145 do STJ:","alternativas":["Henrique responde objetivamente como qualquer transportador profissional.","Não se subordina às normas do contrato de transporte o feito gratuitamente por amizade ou cortesia, e no transporte desinteressado o transportador só responde civilmente quando incorrer em dolo ou culpa grave (não respondendo por culpa leve).","Henrique responde mesmo em caso de força maior.","Fábio não pode exigir indenização nem em caso de dolo de Henrique."],"gabarito":1,"comentario":"Art. 736 do CC (caput e parágrafo único) + Súmula 145/STJ: \u0027No transporte desinteressado, de simples cortesia, o transportador só será civilmente responsável por danos causados ao transportado quando incorrer em dolo ou culpa grave.\u0027 Atenção: se houver vantagem indireta do transportador, NÃO é gratuito!"},{"n":23,"tipo":"concurso","tema":"Transporte — Art. 736, Parágrafo Único (Vantagem Indireta)","enunciado":"[FGV / Estilo Concurso] Uma construtora oferece traslado gratuito em van própria para levar potenciais compradores até o estande de vendas de um novo condomínio. Ocorrendo acidente com um cliente durante o trajeto, a construtora alega transporte de cortesia (art. 736, CC). Tal alegação:","alternativas":["Procede, pois o cliente não pagou passagem.","Não procede, pois não se considera gratuito o transporte quando, embora feito sem remuneração, o transportador auferir vantagens indiretas (art. 736, parágrafo único, CC).","Procede apenas se o cliente não comprar o imóvel.","Aplica-se a Súmula 145/STJ exigindo prova de dolo."],"gabarito":1,"comentario":"Art. 736, parágrafo único, do CC: \u0027Não se considera gratuito o transporte quando, embora feito sem remuneração, o transportador auferir vantagens indiretas.\u0027 Logo, aplica-se o regime normal de responsabilidade objetiva!"},{"n":24,"tipo":"concurso","tema":"Transporte — Art. 740 (Desistência e Multa de 5%)","enunciado":"[VUNESP / Estilo Concurso] Um passageiro adquiriu passagem rodoviária e comunicou à transportadora, em tempo hábil para renegociação do bilhete antes do embarque, que desistiria da viagem, solicitando a restituição do valor pago. Conforme o art. 740, caput e § 3º, do Código Civil:","alternativas":["O passageiro perde 100% do valor pago.","O passageiro tem direito à restituição do valor da passagem, podendo o transportador reter até 5% (cinco por cento) da importância a ser restituída, a título de multa compensatória.","O transportador pode reter até 30% a título de multa compensatória.","O passageiro só tem direito à devolução se comprovar doença grave."],"gabarito":1,"comentario":"Art. 740, caput e § 3º, do CC: comunicada a desistência em tempo de ser renegociada a passagem, o passageiro tem direito à restituição, podendo o transportador reter até 5% a título de multa compensatória."},{"n":25,"tipo":"concurso","tema":"Transporte — Art. 754 (Prazo Decadencial de 10 Dias)","enunciado":"[FCC / Estilo Concurso] No transporte de coisas, ao receber a mercadoria sem ressalvas aparentes, o destinatário descobre, dias depois, avaria interna que não era perceptível à primeira vista. Segundo o art. 754, parágrafo único, do Código Civil, sob pena de decadência, a reclamação deve ser feita no prazo de:","alternativas":["5 (cinco) dias, a contar da entrega.","10 (dez) dias, a contar da entrega.","30 (trinta) dias, a contar da entrega.","90 (noventa) dias, a contar do conhecimento do vício."],"gabarito":1,"comentario":"Art. 754, parágrafo único, do CC: \u0027No caso de perda parcial ou de avaria não perceptível à primeira vista, o destinatário conserva a sua ação contra o transportador, desde que denuncie o dano em dez dias a contar da entrega.\u0027"},{"n":26,"tipo":"concurso","tema":"Transporte — Arts. 738 e 742 (Deveres do Passageiro e Retenção)","enunciado":"[CESPE / Estilo Concurso] Sobre os deveres do passageiro e a garantia do pagamento do preço no transporte de pessoas (arts. 738 e 742 do CC), assinale a alternativa CORRETA:","alternativas":["Mesmo que o passageiro concorra culposamente para o dano, a indenização jamais poderá ser reduzida.","Se o prejuízo sofrido pela pessoa transportada for atribuível à transgressão de normas e instruções regulamentares, o juiz reduzirá equitativamente a indenização na medida em que a vítima houver concorrido para o dano (art. 738, parágrafo único); ademais, o transportador tem direito de retenção sobre a bagagem para garantir o pagamento da passagem não feito no início ou durante o percurso (art. 742).","O transportador não pode reter bagagem em nenhuma hipótese.","A culpa concorrente do passageiro exclui totalmente o dever de indenizar."],"gabarito":1,"comentario":"Art. 738, parágrafo único (culpa concorrente do passageiro reduz equitativamente a indenização) e art. 742 (direito de retenção da bagagem e objetos pessoais para pagamento do valor da passagem)."},{"n":27,"tipo":"concurso","tema":"Fiança — Art. 819 e Súmula 214/STJ (Forma e Interpretação)","enunciado":"[FGV / Estilo Concurso] Sobre a forma e a interpretação do contrato de fiança (art. 819 do CC e Súmula nº 214 do STJ), assinale a alternativa CORRETA:","alternativas":["A fiança pode ser prestada verbalmente e admite interpretação extensiva em favor do credor.","A fiança dar-se-á por escrito, não admite interpretação extensiva, e o fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu.","A fiança pode ser presumida quando o parente acompanha o devedor na assinatura do contrato.","O fiador responde automaticamente por qualquer aumento de aluguel pactuado sem sua ciência."],"gabarito":1,"comentario":"Art. 819 do CC (\u0027A fiança dar-se-á por escrito, e não admite interpretação extensiva\u0027) + Súmula 214/STJ (\u0027O fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu\u0027)."},{"n":28,"tipo":"concurso","tema":"Fiança — Art. 820 (Sem Consentimento do Devedor)","enunciado":"[CESPE / Estilo Concurso] João, preocupado com a dívida de seu irmão Pedro perante um credor, celebrou contrato escrito de fiança diretamente com o credor, mesmo contra a vontade expressa de Pedro. Nos termos do art. 820 do Código Civil, essa fiança é:","alternativas":["Nula de pleno direito por vício de consentimento.","Anulável mediante ação do devedor em 4 anos.","Plenamente válida, pois pode-se estipular a fiança ainda que sem consentimento do devedor ou contra a sua vontade.","Ineficaz até que Pedro a ratifique por escrito."],"gabarito":2,"comentario":"Pegadinha clássica! Art. 820 do CC: \u0027Pode-se estipular a fiança, ainda que sem consentimento do devedor ou contra a sua vontade.\u0027 O contrato de fiança é firmado entre credor e fiador."},{"n":29,"tipo":"concurso","tema":"Fiança — Outorga Conjugal e Súmula 332/STJ","enunciado":"[OAB / Estilo Concurso] Eduardo, casado sob o regime da comunhão parcial de bens, prestou fiança em contrato de locação sem a autorização (outorga uxória) de sua esposa. Cobrado judicialmente, qual é a consequência jurídica segundo a Súmula nº 332 do STJ?","alternativas":["A fiança é válida em relação à meação de Eduardo, resguardando-se apenas a metade da esposa.","A fiança prestada sem autorização de um dos cônjuges implica a ineficácia total da garantia.","A fiança é válida se o imóvel locado for comercial.","A esposa responde solidariamente pela dívida."],"gabarito":1,"comentario":"Súmula 332/STJ: \u0027A fiança prestada sem autorização de um dos cônjuges implica a ineficácia total da garantia.\u0027 (Exceção à exigência de outorga no CC: regime de separação absoluta — art. 1.647, caput e III.)"},{"n":30,"tipo":"concurso","tema":"Fiança — Bem de Família do Fiador (Súmula 549/STJ)","enunciado":"[VUNESP / Estilo Concurso] Sobre a penhorabilidade do único imóvel residencial (bem de família) pertencente ao fiador em contrato de locação, assinale a alternativa CORRETA de acordo com a Súmula nº 549 do STJ:","alternativas":["É absolutamente impenhorável em qualquer espécie de locação.","É válida a penhora de bem de família pertencente a fiador de contrato de locação.","Somente é penhorável se o fiador possuir mais de dois imóveis.","A penhora é nula por ofensa ao direito constitucional à moradia."],"gabarito":1,"comentario":"Súmula 549/STJ: \u0027É válida a penhora de bem de família pertencente a fiador de contrato de locação.\u0027 (Fundamento legal: art. 3º, VII, da Lei nº 8.009/1990)."},{"n":31,"tipo":"concurso","tema":"Fiança — Arts. 827 e 828 (Benefício de Ordem e Exclusões)","enunciado":"[FCC / Estilo Concurso] O fiador demandado pelo pagamento da dívida pode invocar o benefício de ordem (art. 827, CC), exigindo que primeiro sejam executados os bens do devedor. Contudo, nos termos do art. 828 do Código Civil, NÃO aproveita este benefício ao fiador quando:","alternativas":["O contrato for escrito e por prazo determinado.","Ele o renunciou expressamente, se obrigou como principal pagador ou devedor solidário, ou se o devedor for insolvente ou falido.","A dívida for inferior a 40 salários mínimos.","O credor não tiver notificado o fiador por carta com aviso de recebimento."],"gabarito":1,"comentario":"Art. 828 do CC (decorar os 3 incisos!): não aproveita o benefício de ordem se: I – o fiador o renunciou expressamente; II – se obrigou como principal pagador, ou devedor solidário; III – o devedor for insolvente, ou falido. (Lembrar: quando cabível, deve ser alegado até a contestação da lide, nomeando bens do devedor sitos no mesmo município, livres e desembargados — art. 827, parágrafo único.)"},{"n":32,"tipo":"concurso","tema":"Fiança — Art. 835 (Exoneração e Prazo de 60 Dias)","enunciado":"[FGV / Estilo Concurso] Em um contrato de fiança sem limitação de tempo (prazo indeterminado), o fiador notifica validamente o credor comunicando sua exoneração da garantia. Segundo o art. 835 do Código Civil, o fiador:","alternativas":["Fica imediatamente liberado no dia da notificação.","Ficará obrigado por todos os efeitos da fiança durante 60 (sessenta) dias após a notificação do credor.","Ficará obrigado por 30 (trinta) dias após a notificação.","Não pode se exonerar sem a concordância expressa do credor e do devedor."],"gabarito":1,"comentario":"Prazo queridinho das bancas! Art. 835 do CC: \u0027O fiador poderá exonerar-se da fiança que tiver assinado sem limitação de tempo, sempre que lhe convier, ficando obrigado por todos os efeitos da fiança, durante sessenta dias após a notificação do credor.\u0027"},{"n":33,"tipo":"concurso","tema":"Fiança — Art. 836 (Morte do Fiador)","enunciado":"[CESPE / Estilo Concurso] Falecendo o fiador antes do término do contrato garantido, o que ocorre com a obrigação da fiança segundo o art. 836 do Código Civil?","alternativas":["A obrigação se extingue integralmente, inclusive quanto às dívidas já vencidas antes da morte.","A obrigação do fiador passa aos herdeiros, mas a responsabilidade da fiança se limita ao tempo decorrido até a morte do fiador, e não pode ultrapassar as forças da herança.","Os herdeiros passam a responder pelas dívidas futuras geradas após o óbito, ilimitadamente.","A fiança converte-se em penhor legal sobre os bens dos herdeiros."],"gabarito":1,"comentario":"Art. 836 do CC: a obrigação passa aos herdeiros com duplo limite: (1) temporal — apenas obrigações até a data da morte do fiador; (2) patrimonial — não pode ultrapassar as forças da herança."},{"n":34,"tipo":"concurso","tema":"Fiança — Art. 838 (Causas de Desoneração do Fiador)","enunciado":"[OAB / Estilo Concurso] Mesmo quando o fiador se obrigou como devedor solidário, o art. 838 do Código Civil prevê hipóteses em que ele ficará desobrigado. Assinale a alternativa que apresenta CORRETAMENTE tais hipóteses:","alternativas":["Se o credor, sem consentimento do fiador, conceder moratória ao devedor; se, por fato do credor, for impossível a sub-rogação nos seus direitos e preferências; ou se o credor, em pagamento da dívida, aceitar amigavelmente do devedor objeto diverso (dação em pagamento), ainda que depois venha a perdê-lo por evicção.","Apenas se o devedor mudar de domicílio para outro Estado.","Se o fiador sofrer redução em sua renda mensal.","Se o credor ajuizar ação de cobrança após 10 dias do vencimento."],"gabarito":0,"comentario":"Literalidade do art. 838, I, II e III, do CC! Atenção especial ao inciso III: aceita a dação em pagamento amigável pelo credor, o fiador fica desobrigado AINDA QUE depois o credor perca o bem por evicção!"},{"n":35,"tipo":"concurso","tema":"Fiança — Art. 823 (Limites da Fiança)","enunciado":"[VUNESP / Estilo Concurso] Um fiador assumiu garantia por valor superior ao da dívida principal e em condições mais onerosas do que as do devedor. Conforme o art. 823 do Código Civil, tal fiança:","alternativas":["É totalmente nula.","Não valerá senão até ao limite da obrigação afiançada (redução automática ao limite da dívida principal).","É válida integralmente pelo princípio da autonomia da vontade.","Só pode ser reduzida se o devedor principal concordar."],"gabarito":1,"comentario":"Art. 823 do CC: a fiança pode ser de valor inferior ao da obrigação principal e em condições menos onerosas; quando exceder o valor da dívida ou for mais onerosa, não valerá senão até ao limite da obrigação afiançada."},{"n":36,"tipo":"concurso","tema":"Transação — Art. 841 e 843 (Objeto e Natureza Declaratória)","enunciado":"[FCC / Estilo Concurso] Sobre o objeto e os efeitos jurídicos do contrato de transação (arts. 841 e 843 do CC), assinale a alternativa CORRETA:","alternativas":["Pode recair sobre direitos indisponíveis de estado de família, como filiação e poder familiar.","Só quanto a direitos patrimoniais de caráter privado se permite a transação (art. 841), a qual interpreta-se restritivamente e não transmite, apenas declara ou reconhece direitos (art. 843).","A transação sempre transmite propriedade e admite interpretação extensiva.","Não exige concessões mútuas, bastando a renúncia unilateral de uma das partes."],"gabarito":1,"comentario":"Arts. 840, 841 e 843 do CC: exige concessões mútuas; só abrange direitos patrimoniais de caráter privado; interpreta-se restritivamente; e por ela não se transmitem, apenas se declaram ou reconhecem direitos."},{"n":37,"tipo":"concurso","tema":"Transação — Art. 844 (Efeitos em Relação a Terceiros e Solidariedade)","enunciado":"[CESPE / Estilo Concurso] Em regra, a transação não aproveita nem prejudica senão aos que nela intervierem (art. 844, caput, CC). Contudo, os parágrafos do mesmo artigo estabelecem exceções importantes. Assinale a alternativa CORRETA:","alternativas":["Concluída a transação entre o credor e o devedor principal, o fiador continua obrigado pelo restante da dívida.","Se for concluída entre o credor e o devedor, desobrigará o fiador (§ 1º); se entre um dos credores solidários e o devedor, extingue a obrigação deste para com os outros credores (§ 2º); se entre um dos devedores solidários e seu credor, extingue a dívida em relação aos codevedores (§ 3º).","A transação entre credor e um devedor solidário jamais beneficia os demais codevedores.","A transação sempre prejudica terceiros estranhos ao acordo se recair sobre imóvel."],"gabarito":1,"comentario":"Literalidade do art. 844, §§ 1º, 2º e 3º, do CC — um dos dispositivos mais cobrados em concursos sobre transação!"},{"n":38,"tipo":"concurso","tema":"Transação — Art. 845 (Evicção na Coisa Renunciada/Transferida)","enunciado":"[FGV / Estilo Concurso] Em uma transação para pôr fim a litígio de cobrança, o devedor transferiu um veículo ao credor. Meses depois, o credor perdeu o veículo por evicção em favor de terceiro. Segundo o art. 845 do Código Civil:","alternativas":["A evicção faz reviver automaticamente a obrigação originária extinta pela transação.","A evicção não faz reviver a obrigação extinta pela transação, mas ao evicto cabe o direito de reclamar perdas e danos.","A transação torna-se nula de pleno direito, sem direito a indenização.","O credor não tem direito nem a reviver a dívida nem a perdas e danos."],"gabarito":1,"comentario":"Pegadinha clássica! Art. 845 do CC: \u0027Dada a evicção da coisa renunciada por um dos transigentes, ou por ele transferida à outra parte, não revive a obrigação extinta pela transação; mas ao evicto cabe o direito de reclamar perdas e danos.\u0027"},{"n":39,"tipo":"concurso","tema":"Transação — Arts. 848 e 849 (Indivisibilidade e Erro de Direito)","enunciado":"[OAB / Estilo Concurso] Após firmar acordo de transação sobre um único contrato controvertido, uma das partes ingressa em juízo pleiteando a anulação do ajuste alegando \u0027erro de direito\u0027 quanto à interpretação de uma lei tributária. À luz dos arts. 848 e 849 do Código Civil:","alternativas":["A transação é anulável por erro de direito.","A transação só se anula por dolo, coação ou erro essencial quanto à pessoa ou coisa controversa, NÃO se anulando por erro de direito a respeito das questões que foram objeto de controvérsia (art. 849, parágrafo único); ademais, sendo indivisível, a nulidade de qualquer cláusula anula a transação inteira (art. 848).","A nulidade de uma cláusula nunca afeta as demais cláusulas da transação.","A transação não pode ser anulada nem em caso de dolo ou coação."],"gabarito":1,"comentario":"Arts. 848 e 849 do CC: a transação é indivisível (salvo se versar sobre diversos direitos contestados independentes) e NÃO se anula por erro de direito — apenas por dolo, coação ou erro essencial quanto à pessoa ou coisa controversa."},{"n":40,"tipo":"concurso","tema":"Transação — Art. 850 (Coisa Julgada)","enunciado":"[VUNESP / Estilo Concurso] Duas partes celebram transação sobre um litígio que, sem o conhecimento de uma delas, já havia sido decidido por sentença passada em julgado na semana anterior. Nos termos do art. 850 do Código Civil, essa transação é:","alternativas":["Válida, pois a autonomia privada prevalece sobre a sentença judicial.","Apenas anulável no prazo decadencial de 2 anos.","Nula, pois é nula a transação a respeito do litígio decidido por sentença passada em julgado, se dela não tinha ciência algum dos transatores.","Válida se homologada posteriormente pelo cartório."],"gabarito":2,"comentario":"Art. 850 do CC: \u0027É nula a transação a respeito do litígio decidido por sentença passada em julgado, se dela não tinha ciência algum dos transatores, ou quando, por título ulteriormente descoberto, se verificar que nenhum deles tinha direito sobre o objeto da transação.\u0027"},{"n":41,"tipo":"academica","tema":"Empréstimo — Classificação do Comodato x Mútuo","enunciado":"[Perfil Acadêmico] Assinale a alternativa que diferencia CORRETAMENTE o comodato (arts. 579–585) do mútuo (arts. 586–592) quanto ao objeto, à gratuidade e à transferência de domínio:","alternativas":["O comodato recai sobre coisa fungível e transfere o domínio; o mútuo recai sobre coisa infungível e não transfere o domínio.","O comodato é o empréstimo gratuito de coisas não fungíveis (não transfere domínio); o mútuo é o empréstimo de coisas fungíveis (transfere domínio e riscos ao mutuário e pode ser oneroso, como no mútuo feneratício). Ambos são contratos reais, aperfeiçoando-se com a tradição.","Ambos são contratos consensuais que se aperfeiçoam com o simples acordo de vontades, dispensando a tradição.","O comodato é sempre oneroso e o mútuo é sempre gratuito."],"gabarito":1,"comentario":"Síntese estrutural essencial de aula: tanto comodato quanto mútuo são contratos reais (aperfeiçoam-se com a tradição). Comodato = coisa infungível, gratuito, não transfere domínio. Mútuo = coisa fungível, transfere domínio e riscos (art. 587), gratuito em regra mas pode ser oneroso (art. 591)."},{"n":42,"tipo":"academica","tema":"Depósito — Conceito, Objeto e Espécies","enunciado":"[Perfil Acadêmico] De acordo com os arts. 627 e 647 do Código Civil e o conteúdo trabalhado em sala, sobre o contrato de depósito é CORRETO afirmar que:","alternativas":["Recai exclusivamente sobre bens imóveis e se aperfeiçoa antes da entrega da coisa.","Tem por objeto um bem móvel entregue ao depositário para guarda, com obrigação de restituição quando reclamado; classifica-se em voluntário (acordo livre) e necessário (legal — desempenho de obrigação legal — ou miserável — ocasião de calamidade pública).","O depósito miserável é aquele feito sem pagamento de remuneração.","O depositário pode usar livremente a coisa depositada, mesmo sem licença expressa do depositante."],"gabarito":1,"comentario":"Art. 627 (coisa móvel, contrato real) e art. 647 (depósito necessário: I – legal; II – miserável, em calamidade como incêndio, inundação, naufrágio ou saque). Sem licença expressa do depositante, o depositário não pode servir-se da coisa (art. 640)."},{"n":43,"tipo":"academica","tema":"Depósito — Direito de Retenção (Art. 644)","enunciado":"[Perfil Acadêmico] Em qual situação o art. 644 do Código Civil autoriza o depositário a reter a coisa depositada até ser pago?","alternativas":["Para cobrar qualquer dívida pessoal antiga do depositante, mesmo sem relação com o depósito.","Até que se lhe pague a retribuição devida, o líquido valor das despesas ou dos prejuízos provenientes do depósito (art. 643), provando-os imediatamente.","Em nenhuma hipótese, pois o depositário é sempre obrigado a devolver a coisa de imediato.","Apenas no depósito judicial."],"gabarito":1,"comentario":"Art. 644 do CC: o depositário poderá reter o depósito até que se lhe pague a retribuição devida, o líquido valor das despesas ou dos prejuízos a que se refere o art. 643, provando imediatamente esses prejuízos ou despesas."},{"n":44,"tipo":"academica","tema":"Transporte — Classificação e Legislação Aplicável","enunciado":"[Perfil Acadêmico] Conforme visto em sala (aula de 18/11/2026) sobre o contrato de transporte (arts. 730 a 756 do CC), assinale a alternativa CORRETA quanto à sua classificação e regime jurídico:","alternativas":["É contrato unilateral, gratuito, real e de responsabilidade subjetiva.","É contrato bilateral, consensual, oneroso, comutativo e, em regra, de adesão, com responsabilidade objetiva do transportador, aplicando-se também o CDC (relação de consumo) e a Convenção de Montreal no transporte aéreo internacional.","A Convenção de Montreal substitui o Código Civil em transportes rodoviários municipais.","O transporte de pessoas e o de coisas seguem exatamente as mesmas regras sem distinções no CC."],"gabarito":1,"comentario":"Anotação direta da aula de 18/11/2026: o contrato de transporte é bilateral, consensual, oneroso, comutativo e frequentemente de adesão, sob responsabilidade objetiva, dialogando com o CDC e a Convenção de Montreal (Decreto nº 5.910/2006)."},{"n":45,"tipo":"academica","tema":"Transporte — Art. 741 (Interrupção da Viagem)","enunciado":"[Perfil Acadêmico] Caso uma viagem de ônibus seja interrompida por qualquer motivo alheio à vontade do transportador (mesmo em decorrência de evento fortuito), o que determina o art. 741 do Código Civil?","alternativas":["O contrato se extingue e o passageiro deve arcar com sua hospedagem e retorno.","O transportador fica obrigado a concluir o transporte contratado em outro veículo da mesma categoria (ou, com anuência do passageiro, por modalidade diferente), à sua custa, correndo também por sua conta as despesas de estada e alimentação do passageiro durante a espera de novo transporte.","O transportador apenas devolve metade do valor da passagem.","O transportador só paga alimentação se a interrupção durar mais de 48 horas."],"gabarito":1,"comentario":"Literalidade do art. 741 do CC: interrompida a viagem por qualquer motivo alheio à vontade do transportador, ainda que em consequência de evento imprevisível, ele deve concluir o transporte em outro veículo da mesma categoria e arcar com estada e alimentação durante a espera."},{"n":46,"tipo":"academica","tema":"Fiança — Natureza Jurídica e Características","enunciado":"[Perfil Acadêmico] Quanto à natureza jurídica e às características doutrinárias do contrato de fiança (arts. 818 e seguintes do CC), assinale a alternativa CORRETA:","alternativas":["É contrato principal, real, não solene e bilateral perfeito.","É contrato acessório (segue a sorte da obrigação principal — art. 824/823), solene (exige forma escrita — art. 819), em regra gratuito e unilateral, e personalíssimo (intuitu personae).","É garantia real que recai diretamente sobre um bem imóvel específico do fiador.","Independe da validade da obrigação principal para produzir efeitos."],"gabarito":1,"comentario":"A fiança é garantia pessoal (fidejussória — não real!), acessória, solene (forma escrita), em regra gratuita e unilateral (obriga apenas o fiador perante o credor). Dívidas nulas não são suscetíveis de fiança, salvo se a nulidade resultar apenas de incapacidade pessoal do devedor (art. 824)."},{"n":47,"tipo":"academica","tema":"Fiança — Benefício de Divisão (Art. 829) e Sub-rogação (Art. 831)","enunciado":"[Perfil Acadêmico] Quando duas ou mais pessoas prestam fiança conjuntamente a um mesmo débito (cofiança), sem estipularem o benefício de divisão, e um dos fiadores paga integralmente a dívida, o que estabelecem os arts. 829 e 831 do Código Civil?","alternativas":["Cada fiador responde automaticamente apenas por sua cota-parte, mesmo sem cláusula expressa.","A cofiança importa compromisso de solidariedade entre os fiadores se não declararem o benefício de divisão (art. 829); e o fiador que pagar integralmente a dívida fica sub-rogado nos direitos do credor, podendo demandar cada um dos outros fiadores pela respectiva cota (art. 831).","O fiador que paga a dívida não tem direito de regresso contra o devedor principal.","A fiança prestada por mais de um fiador é nula."],"gabarito":1,"comentario":"Art. 829 (solidariedade presumida entre cofiadores, salvo reserva expressa do benefício de divisão) e art. 831 (sub-rogação legal do fiador que paga integralmente a dívida nos direitos do credor, podendo cobrar do devedor principal ou a cota-parte dos demais cofiadores)."},{"n":48,"tipo":"academica","tema":"Transação — Conceito e Concessões Mútuas (Art. 840)","enunciado":"[Perfil Acadêmico] De acordo com o art. 840 do Código Civil, qual é o elemento estrutural indispensável que caracteriza o contrato de transação e o distingue da simples renúncia ou do reconhecimento do pedido?","alternativas":["A existência de processo judicial já ajuizado.","A existência de concessões mútuas (recíprocas) entre os interessados para prevenir ou terminar o litígio.","A intervenção obrigatória de um fiador.","A lavratura obrigatória por escritura pública em qualquer valor."],"gabarito":1,"comentario":"Art. 840 do CC: \u0027É lícito aos interessados prevenirem ou terminarem o litígio mediante concessões mútuas.\u0027 Se apenas uma parte cede tudo sem contrapartida, há renúncia ou reconhecimento, e não transação."},{"n":49,"tipo":"academica","tema":"Transação — Forma (Art. 842) e Pena Convencional (Art. 847)","enunciado":"[Perfil Acadêmico] Sobre a forma da transação (art. 842) e a possibilidade de cláusula penal (art. 847) no Código Civil, assinale a alternativa CORRETA:","alternativas":["É proibida a inserção de pena convencional (multa) em contratos de transação.","A transação faz-se por escritura pública nas obrigações em que a lei o exige, ou por instrumento particular nas em que ela o admite; recaindo sobre direitos contestados em juízo, será feita por escritura pública ou por termo nos autos (art. 842); e é admissível na transação a pena convencional (art. 847).","A transação sobre direitos contestados em juízo só pode ser feita por escritura pública, nunca por termo nos autos.","A transação pode ser feita verbalmente mesmo quando recai sobre bem imóvel."],"gabarito":1,"comentario":"Arts. 842 e 847 do CC: direitos contestados em juízo -\u003e escritura pública OU termo nos autos (assinado pelos transigentes e homologado pelo juiz); é plenamente admissível a pena convencional (art. 847)."},{"n":50,"tipo":"academica","tema":"Transação — Transação em Ação Penal / Responsabilidade Civil (Art. 846)","enunciado":"[Perfil Acadêmico] Em relação à transação concernente a obrigações resultantes de delito (art. 846 do Código Civil), assinale a alternativa CORRETA:","alternativas":["A transação cível sobre a indenização de um crime extingue automaticamente a ação penal pública.","A transação concernente a obrigações resultantes de delito não extingue a ação penal pública.","É proibida qualquer transação patrimonial sobre indenização decorrente de crime.","A transação só produz efeito se o réu for absolvido no juízo criminal."],"gabarito":1,"comentario":"Literalidade do art. 846 do CC: \u0027A transação concernente a obrigações resultantes de delito não extingue a ação penal pública.\u0027 (Independência relativa das esferas civil e penal.)"}];
+const state = {};
+let currentFilter = 'all';
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('read-progress').style.width = pct + '%';
+});
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.quiz-filters .q-filter').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = document.getElementById('quiz-container');
+  box.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const list = QUESTIONS.filter(q => {
+    if (currentFilter === 'concurso') return q.tipo === 'concurso';
+    if (currentFilter === 'academica') return q.tipo === 'academica';
+    if (currentFilter === 'wrong') return state[q.n] !== undefined && state[q.n] !== q.gabarito;
+    return true;
+  });
+
+  if (!list.length) {
+    box.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Nenhuma questão neste filtro no momento.</p>';
+    return;
+  }
+
+  list.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const chosen = state[q.n];
+    const badge = q.tipo === 'concurso'
+      ? '<span class="pill conc">Estilo Concurso</span>'
+      : '<span class="pill acad">Perfil Acadêmico</span>';
+
+    let optsHtml = '';
+    q.alternativas.forEach((alt, idx) => {
+      let cls = 'opt-btn';
+      let dis = '';
+      if (chosen !== undefined) {
+        dis = 'disabled';
+        if (idx === q.gabarito) cls += ' correct';
+        else if (idx === chosen) cls += ' wrong';
+      }
+      optsHtml += '<button class="' + cls + '" ' + dis + ' onclick="answer(' + q.n + ', ' + idx + ')"><strong>' + letters[idx] + ')</strong> ' + alt + '</button>';
+    });
+
+    const fbCls = chosen !== undefined ? 'q-feedback show' : 'q-feedback';
+    const fbHead = chosen === q.gabarito
+      ? '<strong style="color:var(--accent-emerald)">✔ Correta!</strong> '
+      : (chosen !== undefined ? '<strong style="color:var(--accent-rose)">✘ Incorreta (Gabarito: ' + letters[q.gabarito] + ').</strong> ' : '');
+
+    card.innerHTML =
+      '<div class="q-meta"><span>Questão ' + String(q.n).padStart(2,'0') + ' · ' + q.tema + '</span>' + badge + '</div>' +
+      '<div class="q-text">' + q.enunciado + '</div>' +
+      '<div class="opts">' + optsHtml + '</div>' +
+      '<div class="' + fbCls + '">' + fbHead + q.comentario + '</div>';
+    box.appendChild(card);
+  });
+  updateStats();
+}
+
+function answer(n, idx) {
+  if (state[n] !== undefined) return;
+  state[n] = idx;
+  renderQuiz();
+}
+
+function updateStats() {
+  const keys = Object.keys(state);
+  const ans = keys.length;
+  let ok = 0, err = 0;
+  keys.forEach(k => {
+    const q = QUESTIONS.find(x => x.n === Number(k));
+    if (state[k] === q.gabarito) ok++; else err++;
+  });
+  const pct = ans ? Math.round((ok / ans) * 100) + '%' : '0%';
+  document.getElementById('st-ans').textContent = ans;
+  document.getElementById('st-ok').textContent = ok;
+  document.getElementById('st-err').textContent = err;
+  document.getElementById('st-pct').textContent = pct;
+  document.getElementById('prog-fill').style.width = ((ans / QUESTIONS.length) * 100) + '%';
+  document.getElementById('top-score').textContent = 'Simulado: ' + ans + '/50 · ' + pct;
+}
+
+function resetQuiz() {
+  Object.keys(state).forEach(k => delete state[k]);
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
