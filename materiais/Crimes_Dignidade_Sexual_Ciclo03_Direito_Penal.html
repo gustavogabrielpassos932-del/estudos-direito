@@ -6,207 +6,354 @@
 <title>Crimes contra a Dignidade Sexual — Revisão 3º Ciclo (Direito Penal)</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #e2e8f0;
-    --primary: #7f1d1d;
-    --primary-2: #991b1b;
-    --primary-light: #fee2e2;
-    --accent: #b45309;
-    --accent-light: #fef3c7;
-    --info: #1e40af;
-    --info-light: #dbeafe;
-    --ok: #166534;
-    --ok-bg: #dcfce7;
-    --err: #991b1b;
-    --err-bg: #fee2e2;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+    --bg-void: #07070a;
+    --bg-surface: #111319;
+    --bg-elevated: #171a23;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text-primary: #f1f5f9;
+    --text-secondary: #a1acc2;
+    --text-muted: #64748b;
+    --accent-gold: #e5b869;
+    --accent-gold-dim: rgba(229, 184, 105, 0.12);
+    --accent-blue: #60a5fa;
+    --accent-blue-dim: rgba(96, 165, 250, 0.12);
+    --accent-emerald: #34d399;
+    --accent-emerald-dim: rgba(52, 211, 153, 0.12);
+    --accent-rose: #fb7185;
+    --accent-rose-dim: rgba(251, 113, 133, 0.12);
+    --accent-violet: #a78bfa;
+    --accent-violet-dim: rgba(167, 139, 250, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+    --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   }
-  [data-theme="dark"] {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #0b1120;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #334155;
-    --primary: #f87171;
-    --primary-2: #ef4444;
-    --primary-light: #450a0a;
-    --accent: #fbbf24;
-    --accent-light: #451a03;
-    --info: #60a5fa;
-    --info-light: #1e3a8a;
-    --ok: #4ade80;
-    --ok-bg: #052e16;
-    --err: #fca5a5;
-    --err-bg: #450a0a;
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
-  }
-  * { box-sizing: border-box; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
+    background: radial-gradient(circle at 18% 0%, rgba(96,165,250,0.07), transparent 42%),
+                radial-gradient(circle at 82% 10%, rgba(229,184,105,0.06), transparent 40%),
+                var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.72;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
   }
-  .portal-bar {
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 8px 16px;
-    font-size: 0.85rem;
+
+  #read-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 13, 19, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .topbar-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 8px;
   }
-  .portal-bar a {
-    color: #93c5fd;
+  .back-link {
+    color: var(--accent-gold);
     text-decoration: none;
+    font-size: 0.84rem;
     font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-  .portal-bar a:hover { text-decoration: underline; }
-  header {
-    background: linear-gradient(135deg, #7f1d1d, #991b1b 55%, #b45309);
-    color: #ffffff;
-    padding: 32px 20px 28px;
-    box-shadow: var(--shadow);
-  }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.18);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.2; }
-  .subtitle { margin: 0; opacity: 0.94; font-size: 0.96rem; max-width: 780px; }
-  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn-top {
-    background: rgba(255,255,255,0.16);
-    color: #ffffff;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 8px;
-    padding: 8px 13px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 13px;
-  }
-  nav.toc {
-    position: sticky;
-    top: 0;
-    z-index: 25;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  }
-  .toc-inner {
+  .back-link:hover { text-decoration: underline; }
+  .top-meta {
     display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 10px 16px;
-    max-width: 1040px;
-    margin: 0 auto;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
   }
-  .toc a {
-    text-decoration: none;
-    color: var(--text);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
+  .top-score-pill {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 12.5px;
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+  .btn-print {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-print:hover { color: var(--text-primary); border-color: var(--accent-gold); }
+
+  .toc-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .toc-pills a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
+    transition: all 0.16s ease;
   }
-  .toc a:hover { border-color: var(--primary); color: var(--primary); }
-  main { padding: 26px 0 70px; }
-  section.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px 24px 20px;
-    margin-bottom: 22px;
-    box-shadow: var(--shadow);
-    scroll-margin-top: 66px;
+  .toc-pills a:hover {
+    color: var(--text-primary);
+    border-color: rgba(229,184,105,0.45);
+    background: var(--bg-elevated);
   }
-  h2 {
-    margin: 0 0 14px;
-    font-size: 1.32rem;
-    color: var(--primary);
-    border-bottom: 2px solid var(--primary-light);
-    padding-bottom: 8px;
+
+  .page-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
   }
-  h3 { margin: 18px 0 8px; font-size: 1.07rem; color: var(--text); }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0 0 14px; padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  .lei-seca {
-    background: var(--surface-2);
-    border-left: 4px solid var(--primary);
-    padding: 13px 16px;
-    border-radius: 0 10px 10px 0;
-    margin: 12px 0 16px;
-    font-size: 0.93rem;
+
+  .hero {
+    background: linear-gradient(145deg, rgba(23,26,35,0.96), rgba(13,15,20,0.98));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 34px 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
   }
-  .lei-seca .lei-title {
-    font-weight: 800;
-    color: var(--primary);
-    display: block;
-    margin-bottom: 5px;
-    font-size: 0.88rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(229,184,105,0.16), transparent 70%);
+    pointer-events: none;
   }
-  .callout {
-    padding: 14px 16px;
-    border-radius: 10px;
-    margin: 14px 0;
-    font-size: 0.94rem;
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
     border: 1px solid transparent;
   }
-  .callout.info { background: var(--info-light); border-color: var(--info); }
-  .callout.warn { background: var(--accent-light); border-color: var(--accent); }
-  .callout.danger { background: var(--primary-light); border-color: var(--primary); }
-  .callout strong.ctitle { display: block; margin-bottom: 4px; }
-  .table-wrap { overflow-x: auto; margin: 14px 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 9px 11px;
-    text-align: left;
-    vertical-align: top;
+  .badge-gold { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.28); }
+  .badge-blue { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(96,165,250,0.28); }
+  .badge-violet { background: var(--accent-violet-dim); color: var(--accent-violet); border-color: rgba(167,139,250,0.28); }
+  .badge-emerald { background: var(--accent-emerald-dim); color: var(--accent-emerald); border-color: rgba(52,211,153,0.28); }
+  .badge-rose { background: var(--accent-rose-dim); color: var(--accent-rose); border-color: rgba(251,113,133,0.28); }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.22;
+    color: #fff;
+    margin-bottom: 12px;
   }
-  th { background: var(--surface-2); font-weight: 700; color: var(--primary); }
-  .pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
+  .hero p { color: var(--text-secondary); font-size: 0.98rem; max-width: 74ch; margin: 0; }
+
+  .section-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 96px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: var(--accent-gold-dim);
+    border: 1px solid rgba(229,184,105,0.25);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  h3 { font-size: 1.06rem; color: #e2e8f0; margin: 22px 0 10px; font-weight: 650; }
+  p { color: var(--text-secondary); margin-bottom: 12px; }
+  strong { color: var(--text-primary); }
+  em { color: #cbd5e1; }
+
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 10px 0 16px;
+  }
+  ul.clean li { position: relative; padding-left: 18px; color: var(--text-secondary); }
+  ul.clean li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
     font-weight: 700;
   }
-  .pill.hed { background: var(--primary-light); color: var(--primary); }
-  .pill.no { background: var(--surface-2); color: var(--muted); }
-  .pill.acad { background: var(--info-light); color: var(--info); }
-  .pill.conc { background: var(--accent-light); color: var(--accent); }
-  details.flash {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 14px;
-    margin-bottom: 9px;
+
+  .lei-seca {
+    background: linear-gradient(135deg, rgba(229,184,105,0.07), rgba(17,19,25,0.95));
+    border: 1px solid rgba(229,184,105,0.26);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    line-height: 1.68;
   }
-  details.flash summary { cursor: pointer; font-weight: 700; color: var(--text); }
-  details.flash p { margin: 8px 0 0; color: var(--muted); font-size: 0.93rem; }
+  .lei-seca .lei-title {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+  .callout-blue { border-left: 4px solid var(--accent-blue); background: rgba(96,165,250,0.07); }
+  .callout-emerald { border-left: 4px solid var(--accent-emerald); background: rgba(52,211,153,0.07); }
+  .callout-rose { border-left: 4px solid var(--accent-rose); background: rgba(251,113,133,0.07); }
+  .callout-title {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .callout-blue .callout-title { color: var(--accent-blue); }
+  .callout-emerald .callout-title { color: var(--accent-emerald); }
+  .callout-rose .callout-title { color: var(--accent-rose); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: var(--bg-elevated);
+    color: var(--accent-gold);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+  .pill.hed { background: var(--accent-rose-dim); color: var(--accent-rose); border-color: rgba(251,113,133,0.3); }
+  .pill.no { background: var(--bg-elevated); color: var(--text-muted); border-color: var(--border-subtle); }
+  .pill.acad { background: var(--accent-blue-dim); color: var(--accent-blue); border-color: rgba(96,165,250,0.3); }
+  .pill.conc { background: var(--accent-gold-dim); color: var(--accent-gold); border-color: rgba(229,184,105,0.3); }
+
+  details.flash {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.flash summary {
+    cursor: pointer;
+    font-weight: 650;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+  details.flash p { margin: 10px 0 0; color: var(--text-secondary); font-size: 0.92rem; }
 
   /* Quiz */
   .quiz-header {
@@ -219,28 +366,30 @@
   }
   .quiz-stats {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
     font-weight: 700;
+    font-family: var(--font-mono);
   }
   .stat-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     padding: 6px 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
   }
   .progress-bar {
-    height: 8px;
-    background: var(--surface-2);
+    height: 6px;
+    background: var(--bg-elevated);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #991b1b, #d97706);
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
     transition: width 0.25s;
   }
   .quiz-filters {
@@ -250,22 +399,28 @@
     margin-bottom: 18px;
   }
   .q-filter {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 7px 13px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    padding: 7px 14px;
     border-radius: 999px;
     cursor: pointer;
-    font-weight: 700;
-    font-size: 12.5px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: all 0.16s ease;
   }
-  .q-filter.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-filter:hover { color: var(--text-primary); border-color: var(--accent-gold); }
+  .q-filter.active {
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    border-color: rgba(229,184,105,0.45);
+  }
   .q-card {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
     margin-bottom: 16px;
-    background: var(--surface);
+    background: var(--bg-elevated);
   }
   .q-meta {
     display: flex;
@@ -274,95 +429,113 @@
     gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 10px;
-    font-size: 0.82rem;
-    color: var(--muted);
+    font-size: 0.8rem;
+    color: var(--text-muted);
     font-weight: 700;
+    font-family: var(--font-mono);
   }
-  .q-text { font-weight: 600; margin-bottom: 12px; }
-  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-text { font-weight: 600; color: var(--text-primary); margin-bottom: 14px; font-size: 0.96rem; }
+  .opts { display: flex; flex-direction: column; gap: 9px; }
   .opt-btn {
     text-align: left;
-    padding: 10px 13px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
     cursor: pointer;
     font-size: 0.92rem;
-    line-height: 1.45;
-    transition: 0.15s;
+    line-height: 1.5;
+    transition: all 0.15s ease;
   }
-  .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
-  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
-  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 700; }
+  .opt-btn:hover:not(:disabled) {
+    border-color: rgba(229,184,105,0.45);
+    color: var(--text-primary);
+    background: rgba(229,184,105,0.05);
+  }
+  .opt-btn.correct {
+    background: var(--accent-emerald-dim);
+    border-color: rgba(52,211,153,0.55);
+    color: var(--accent-emerald);
+    font-weight: 650;
+  }
+  .opt-btn.wrong {
+    background: var(--accent-rose-dim);
+    border-color: rgba(251,113,133,0.55);
+    color: var(--accent-rose);
+    font-weight: 650;
+  }
   .q-feedback {
     display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 9px;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
     font-size: 0.9rem;
-    background: var(--surface-2);
-    border-left: 4px solid var(--info);
+    background: var(--bg-surface);
+    border-left: 3px solid var(--accent-gold);
+    color: var(--text-secondary);
   }
   .q-feedback.show { display: block; }
+
+  @media (max-width: 640px) {
+    .hero, .section-card { padding: 22px 18px; }
+    .page-wrap { padding: 18px 12px 64px; }
+  }
   @media print {
-    .portal-bar, nav.toc, .header-actions, .quiz-filters { display: none !important; }
-    section.card { box-shadow: none; break-inside: avoid; }
+    #read-progress, .topbar, .quiz-filters { display: none !important; }
+    body { background: #fff; color: #000; }
+    .section-card, .hero, .q-card { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
   }
 </style>
 </head>
 <body>
+<div id="read-progress"></div>
 
-<div class="portal-bar">
-  <a href="../index.html">← Voltar ao Portal de Estudos</a>
-  <span>Direito Penal: Crimes em Espécie · 4º Período · 3º Ciclo</span>
-</div>
-
-<header>
-  <div class="container">
-    <div class="header-top">
-      <div>
-        <div class="badge-row">
-          <span class="badge">Direito Penal — 3º Ciclo (4º Semestre)</span>
-          <span class="badge">Prof. Laurentino Xavier</span>
-          <span class="badge">Perfil Acadêmico/Autoral (90%) + Concurso (10%)</span>
-        </div>
-        <h1>Crimes contra a Dignidade Sexual — Guia Especializado para a Prova</h1>
-        <p class="subtitle">Título VI do Código Penal (Arts. 213 a 234-B), ECA (Arts. 240 a 241-C), Lei Mariana Ferrer, Súmulas 593 e 670/STJ, Informativo 909/STJ e atualizações das Leis nº 15.035/2024, 15.280/2025 e 15.353/2026 + 50 Questões Comentadas.</p>
-      </div>
-      <div class="header-actions">
-        <button class="btn-top" onclick="toggleTheme()">🌙 Tema</button>
-        <button class="btn-top" onclick="window.print()">🖨️ Imprimir</button>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <a class="back-link" href="../index.html">← Voltar ao Portal de Estudos</a>
+      <div class="top-meta">
+        <span class="top-score-pill" id="top-score">Simulado: 0/50 · 0%</span>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
       </div>
     </div>
+    <nav class="toc-pills">
+      <a href="#m1">01. Evolução &amp; Leis</a>
+      <a href="#m2">02. Estupro (213)</a>
+      <a href="#m3">03. Liberdade Sexual</a>
+      <a href="#m4">04. Vulneráveis &amp; ECA</a>
+      <a href="#m5">05. Ação, Sigilo &amp; Mariana Ferrer</a>
+      <a href="#m6">06. Lenocínio &amp; Pudor</a>
+      <a href="#m7">07. Quadro &amp; Flashcards</a>
+      <a href="#m8">08. 50 Questões</a>
+    </nav>
   </div>
-</header>
+</div>
 
-<nav class="toc">
-  <div class="toc-inner">
-    <a href="#m1">1. Evolução &amp; Leis</a>
-    <a href="#m2">2. Estupro (213)</a>
-    <a href="#m3">3. Liberdade Sexual (215–216-B)</a>
-    <a href="#m4">4. Vulneráveis &amp; ECA (217-A–218-C)</a>
-    <a href="#m5">5. Ação, Majorantes, Sigilo &amp; Mariana Ferrer</a>
-    <a href="#m6">6. Lenocínio &amp; Pudor (227–234)</a>
-    <a href="#m7">7. Quadro-Resumo &amp; Flashcards</a>
-    <a href="#m8">8. Simulado (50 Questões)</a>
-  </div>
-</nav>
+<main class="page-wrap">
+  <header class="hero">
+    <div class="badges">
+      <span class="badge badge-gold">Direito Penal — 3º Ciclo (4º Semestre)</span>
+      <span class="badge badge-blue">Prof. Laurentino Xavier</span>
+      <span class="badge badge-emerald">45 Questões Acadêmicas + 5 Concurso</span>
+      <span class="badge badge-violet">Leis 15.035/24 · 15.280/25 · 15.353/26</span>
+    </div>
+    <h1>Crimes contra a Dignidade Sexual — Guia Especializado para a Prova</h1>
+    <p>Título VI do Código Penal (Arts. 213 a 234-B), ECA (Arts. 240 a 241-C), Lei Mariana Ferrer, Súmulas 593 e 670/STJ, Informativo 909/STJ e doutrina de Rogério Greco — calibrado para prova acadêmica/autoral com 50 questões interativas comentadas.</p>
+  </header>
 
-<main class="container">
 
-  <div class="callout info">
-    <strong class="ctitle">🎯 Estratégia Calibrada para o Perfil desta Prova</strong>
+
+  <div class="callout callout-blue">
+    <strong class="callout-title">🎯 Estratégia Calibrada para o Perfil desta Prova</strong>
     Diferentemente de provas 100% de concurso, esta avaliação tem <strong>perfil majoritariamente acadêmico/autoral</strong> (cerca de 18 questões autorais e apenas 1 a 2 questões de concurso em uma prova de 20). Por isso, este material prioriza: <strong>conceitos doutrinários (Rogério Greco), elementos de cada tipo penal, distinções diretas entre crimes, pontos enfatizados em sala (09/11 e 16/11/2026) e lei seca atualizada</strong> — com <strong>45 questões autorais/acadêmicas</strong> e <strong>5 questões sinalizadas no estilo banca de concurso</strong>.
   </div>
 
   <!-- MÓDULO 1 -->
-  <section class="card" id="m1">
-    <h2>1. Evolução Dogmática e Marcos Legislativos (2009–2026)</h2>
+  <section class="section-card" id="m1"><div class="section-header"><span class="section-num">01</span><h2>Evolução Dogmática e Marcos Legislativos (2009–2026)</h2></div>
     <p>O Título VI da Parte Especial do Código Penal passou por profunda transformação paradigmática com a <strong>Lei nº 12.015/2009</strong>:</p>
-    <ul>
+    <ul class="clean">
       <li><strong>Antes ("Dos Crimes contra os Costumes"):</strong> visão vetusta e moralista voltada aos hábitos medianos e à honra familiar.</li>
       <li><strong>Atual ("Dos Crimes contra a Dignidade Sexual"):</strong> protege a dignidade sexual — espécie da <strong>dignidade da pessoa humana (art. 1º, III, da CF/88)</strong> — e a <strong>liberdade sexual</strong> (direito de ter ou não relação sexual, escolher parceiro e momento).</li>
     </ul>
@@ -388,8 +561,7 @@
   </section>
 
   <!-- MÓDULO 2 -->
-  <section class="card" id="m2">
-    <h2>2. Estupro (Art. 213) e Continuidade Normativo-Típica (Art. 214)</h2>
+  <section class="section-card" id="m2"><div class="section-header"><span class="section-num">02</span><h2>Estupro (Art. 213) e Continuidade Normativo-Típica (Art. 214)</h2></div>
 
     <div class="lei-seca">
       <span class="lei-title">Código Penal — Art. 213 (Estupro) e Art. 214 (Revogado)</span>
@@ -400,7 +572,7 @@
       <strong>Art. 214.</strong> (Revogado pela Lei nº 12.015, de 2009).
     </div>
 
-    <ul>
+    <ul class="clean">
       <li><strong>Etimologia e núcleo:</strong> deriva do latim <em>stuprum</em> (ato impudico). <strong>Constranger</strong> = coagir/obrigar mediante <em>vis absoluta</em> (violência física) ou <em>vis compulsiva</em> (grave ameaça), exigindo <strong>dissenso sincero</strong> da vítima.</li>
       <li><strong>Continuidade normativo-típica:</strong> a revogação do antigo art. 214 (atentado violento ao pudor) <strong>não gerou <em>abolitio criminis</em></strong>; suas condutas migraram para o art. 213.</li>
       <li><strong>Crime de ação múltipla (tipo misto alternativo / conteúdo variado):</strong> conjunção carnal (cópula pênis-vagina) + outro ato libidinoso (sexo oral/anal, felação, cunilíngua, introdução de objetos) contra a <strong>mesma vítima no mesmo contexto fático</strong> configuram <strong>crime único</strong> (e não concurso de crimes).</li>
@@ -411,15 +583,14 @@
       <li><strong>Hediondez:</strong> todas as modalidades (simples e qualificadas) são hediondas (<strong>art. 1º, V, Lei nº 8.072/1990</strong>).</li>
     </ul>
 
-    <div class="callout danger">
-      <strong class="ctitle">⚠️ Qualificadoras Preterdolosas (§§ 1º e 2º) — Ponto Certo em Prova!</strong>
+    <div class="callout callout-rose">
+      <strong class="callout-title">⚠️ Qualificadoras Preterdolosas (§§ 1º e 2º) — Ponto Certo em Prova!</strong>
       As qualificadoras de <strong>lesão grave (§ 1º)</strong> (lesão leve é absorvida pelo caput) e <strong>resultado morte (§ 2º)</strong> são <strong>preterdolosas</strong> (dolo no estupro + culpa no resultado agravador). Se o agente <strong>mata dolosamente</strong> a vítima durante ou após o estupro, responde por <strong>estupro em concurso material com homicídio qualificado</strong> (e não pelo art. 213, § 2º).
     </div>
   </section>
 
   <!-- MÓDULO 3 -->
-  <section class="card" id="m3">
-    <h2>3. Demais Crimes contra a Liberdade Sexual e Intimidade (Arts. 215 a 216-B)</h2>
+  <section class="section-card" id="m3"><div class="section-header"><span class="section-num">03</span><h2>Demais Crimes contra a Liberdade Sexual e Intimidade (Arts. 215 a 216-B)</h2></div>
 
     <h3>3.1. Violação Sexual Mediante Fraude (Art. 215 — "Estelionato Sexual")</h3>
     <div class="lei-seca">
@@ -428,7 +599,7 @@
       <strong>Pena</strong> – reclusão, de 2 (dois) a 6 (seis) anos.<br>
       <strong>Parágrafo único.</strong> Se o crime é cometido com o fim de obter vantagem econômica, aplica-se também multa.
     </div>
-    <ul>
+    <ul class="clean">
       <li><strong>Essência:</strong> não há violência nem grave ameaça; há <strong>consentimento viciado por engano</strong> (ex.: falso exame ginecológico, troca de parceiro no escuro). Não é hediondo.</li>
       <li><strong>Fronteira com o art. 217-A, § 1º:</strong> se o meio usado <strong>anula totalmente</strong> o discernimento ou a capacidade de resistência (coma alcoólico, anestesia, "boa noite, Cinderela"), o crime deixa de ser art. 215 e passa a ser <strong>estupro de vulnerável</strong>.</li>
     </ul>
@@ -439,7 +610,7 @@
       <strong>Art. 215-A.</strong> Praticar contra alguém e sem a sua anuência ato libidinoso com o objetivo de satisfazer a própria lascívia ou a de terceiro:<br>
       <strong>Pena</strong> – reclusão, de 1 (um) a 5 (cinco) anos, se o ato não constitui crime mais grave.
     </div>
-    <ul>
+    <ul class="clean">
       <li><strong>Características:</strong> dissenso sem violência ou grave ameaça; revogou o art. 61 da LCP; <strong>subsidiariedade expressa</strong>; médio potencial ofensivo (não é IMPO nem hediondo); exige <strong>vítima específica</strong>.</li>
       <li><strong>Informativo 909/STJ (10/11/2026 — 6ª Turma, dado em aula!):</strong> a ausência de contato físico <strong>não exclui de plano</strong> o art. 215-A; o conceito de ato libidinoso não é taxativo e pode abranger <strong>verbalizações de cunho sexual</strong> conforme o contexto e a intenção lasciva.</li>
       <li><strong>Tema Repetitivo 1.121/STJ:</strong> se a vítima for <strong>menor de 14 anos</strong>, é <strong>sempre art. 217-A</strong> (jamais cabe desclassificação para art. 215-A, ainda que o toque seja breve ou por cima da roupa).</li>
@@ -452,7 +623,7 @@
       <strong>Pena</strong> – detenção, de 1 (um) a 2 (dois) anos.<br>
       <strong>§ 2º</strong> A pena é aumentada em até um terço se a vítima é menor de 18 (dezoito) anos.
     </div>
-    <ul>
+    <ul class="clean">
       <li><strong>Crime próprio e formal:</strong> exige superioridade hierárquica ou ascendência funcional (pública ou privada); consuma-se com o <strong>mero constrangimento</strong>, independentemente de obter o favor sexual. Não existe entre colegas de mesma hierarquia.</li>
       <li><strong>Professor × Aluno (REsp 1.759.135/SP — Rel. Min. Rogério Schietti, dado em aula!):</strong> a 6ª Turma do STJ admite o art. 216-A na relação professor-aluno pela ascendência funcional do docente.</li>
     </ul>
@@ -464,7 +635,7 @@
       <strong>Pena</strong> – detenção, de 6 (seis) meses a 1 (um) ano, e multa.<br>
       <strong>Parágrafo único.</strong> Na mesma pena incorre quem realiza montagem em fotografia, vídeo, áudio ou qualquer outro registro com o fim de incluir pessoa em cena de nudez ou ato sexual ou libidinoso de caráter íntimo.
     </div>
-    <ul>
+    <ul class="clean">
       <li>Crime formal/mera conduta (consuma-se com o registro ou montagem/deepfake). A divulgação posterior pode caracterizar o delito autônomo do <strong>art. 218-C</strong>. Se envolver criança/adolescente, aplicam-se os <strong>arts. 240 e 241-C do ECA</strong>.</li>
     </ul>
 
@@ -484,8 +655,7 @@
   </section>
 
   <!-- MÓDULO 4 -->
-  <section class="card" id="m4">
-    <h2>4. Crimes Sexuais contra Vulnerável (Arts. 217-A a 218-C) e ECA</h2>
+  <section class="section-card" id="m4"><div class="section-header"><span class="section-num">04</span><h2>Crimes Sexuais contra Vulnerável (Arts. 217-A a 218-C) e ECA</h2></div>
 
     <h3>4.1. Estupro de Vulnerável (Art. 217-A)</h3>
     <div class="lei-seca">
@@ -504,7 +674,7 @@
       "O crime de estupro de vulnerável se configura com a conjunção carnal ou prática de ato libidinoso com menor de 14 anos, sendo irrelevante eventual consentimento da vítima para a prática do ato, sua experiência sexual anterior ou existência de relacionamento amoroso com o agente."
     </div>
 
-    <ul>
+    <ul class="clean">
       <li><strong>Critérios de aferição (anotação de aula):</strong> <em>biológico</em> (idade menor de 14 anos), <em>psicológico</em> (falta de discernimento) e <em>biopsicológico</em> (§ 1º: enfermidade/deficiência mental <strong>+</strong> ausência do necessário discernimento; logo, PCD com discernimento pode consentir validamente).</li>
       <li><strong>"Exceção de Romeu e Julieta" (atividade do 3º ciclo):</strong> tese defensiva (pequena diferença etária + consenso) rejeitada como regra pelo STJ (Súmula 593) e expressamente vedada hoje pelo <strong>§ 4º-A (Lei nº 15.353/2026)</strong> (mesmo após o <em>distinguishing</em> isolado do REsp 1.977.165/MS).</li>
       <li><strong>Erro de tipo (atividade do 3º ciclo):</strong> se o agente acredita sinceramente, pelas circunstâncias concretas, que a vítima tem 14 anos ou mais, há <strong>erro de tipo essencial (art. 20 do CP)</strong>, que exclui o dolo — fato atípico por inexistir estupro de vulnerável culposo.</li>
@@ -522,7 +692,7 @@
       <strong>Art. 218-B (Favorecimento da prostituição ou exploração sexual de vulnerável):</strong> Submeter, induzir ou atrair à prostituição ou outra forma de exploração sexual alguém menor de 18 anos ou que, por enfermidade ou deficiência mental, não tem o necessário discernimento para a prática do ato, facilitá-la, impedir ou dificultar que a abandone: <strong>Pena</strong> – reclusão, de 7 a 16 anos, e multa. <em>(§ 1º revogado; § 2º, I: cliente; § 2º, II: proprietário/gerente; § 3º: cassação obrigatória da licença do estabelecimento. Crime hediondo — art. 1º, VII, Lei 8.072/90.)</em><br>
       <strong>Art. 218-C (Divulgação de cena de estupro, sexo ou pornografia):</strong> Oferecer, trocar, disponibilizar, transmitir, vender ou expor à venda, distribuir, publicar ou divulgar, por qualquer meio, fotografia, vídeo ou registro audiovisual que contenha cena de estupro/estupro de vulnerável (ou apologia/indução), ou, sem consentimento da vítima, cena de sexo, nudez ou pornografia: <strong>Pena</strong> – reclusão, de 4 a 10 anos, e multa, se o fato não constitui crime mais grave. <strong>§ 1º</strong> (+1/3 a 2/3): relação íntima de afeto ou fim de vingança/humilhação (<em>revenge porn</em>). <strong>§ 2º</strong> (exclusão de ilicitude): publicação jornalística, científica, cultural ou acadêmica sem identificação da vítima (ressalvada prévia autorização se maior de 18 anos).
     </div>
-    <ul>
+    <ul class="clean">
       <li><strong>Art. 218 CP × Art. 244-B ECA:</strong> art. 218 = lascívia de terceiro determinado (vítima &lt; 14 anos); art. 244-B ECA = infração penal (vítima &lt; 18 anos; crime formal — Súmula 500/STJ).</li>
       <li><strong>Art. 218-B, § 2º, I (EREsp 1.530.637/SP — STJ):</strong> não exige terceiro intermediário; o cliente que paga diretamente adolescente de 14 a 18 anos responde pelo delito.</li>
       <li><strong>Art. 218-C:</strong> <strong>não é hediondo</strong>; quem apenas <em>recebe</em> vídeo íntimo de adulto no WhatsApp sem repassar não comete o delito (se for menor de 18 anos, armazenar já é crime do <strong>art. 241-B do ECA</strong>).</li>
@@ -540,8 +710,7 @@
   </section>
 
   <!-- MÓDULO 5 -->
-  <section class="card" id="m5">
-    <h2>5. Ação Penal, Causas de Aumento, Segredo de Justiça e Lei Mariana Ferrer</h2>
+  <section class="section-card" id="m5"><div class="section-header"><span class="section-num">05</span><h2>Ação Penal, Causas de Aumento, Segredo de Justiça e Lei Mariana Ferrer</h2></div>
 
     <h3>5.1. Ação Penal (Art. 225) e Súmula 670/STJ</h3>
     <div class="lei-seca">
@@ -579,8 +748,7 @@
   </section>
 
   <!-- MÓDULO 6 -->
-  <section class="card" id="m6">
-    <h2>6. Lenocínio, Exploração Sexual e Ultraje ao Pudor (Arts. 227 a 234)</h2>
+  <section class="section-card" id="m6"><div class="section-header"><span class="section-num">06</span><h2>Lenocínio, Exploração Sexual e Ultraje ao Pudor (Arts. 227 a 234)</h2></div>
     <p><strong>Sistemas de enfrentamento da prostituição (Rogério Greco):</strong> <em>Regulamentarista</em> (legaliza e regulamenta); <em>Proibicionista</em> (criminaliza quem se prostitui); e <strong>Abolicionista (adotado no Brasil)</strong> — prostituir-se é indiferente penal (atípico), punindo-se apenas terceiros que medeiam, fomentam ou parasitam a prostituição alheia (<em>lenocínio/proxenetismo</em>).</p>
 
     <div class="lei-seca">
@@ -594,15 +762,14 @@
       <strong>Art. 234 (Escrito ou objeto obsceno):</strong> Fazer, importar, exportar, adquirir ou ter sob guarda para fim de comércio, distribuição ou exposição pública objeto obsceno (Detenção, 6 meses a 2 anos, ou multa — IMPO).
     </div>
 
-    <div class="callout warn">
-      <strong class="ctitle">📌 Atenção ao Lapso de Numeração em Sala!</strong>
+    <div class="callout callout-emerald">
+      <strong class="callout-title">📌 Atenção ao Lapso de Numeração em Sala!</strong>
       Nas anotações de 16/11/2026 constou "Art. 223 CP: Ato obsceno". Cuidado: o <strong>art. 223 foi revogado</strong> pela Lei nº 12.015/2009; o crime de <strong>Ato Obsceno está no Art. 233 do CP</strong>!
     </div>
   </section>
 
   <!-- MÓDULO 7 -->
-  <section class="card" id="m7">
-    <h2>7. Quadro Sinóptico Atualizado (2025/2026) &amp; Flashcards de Revisão</h2>
+  <section class="section-card" id="m7"><div class="section-header"><span class="section-num">07</span><h2>Quadro Sinóptico Atualizado (2025/2026) &amp; Flashcards de Revisão</h2></div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -637,13 +804,12 @@
   </section>
 
   <!-- MÓDULO 8: SIMULADO 50 QUESTÕES -->
-  <section class="card" id="m8">
-    <h2>8. Bateria de Fixação — 50 Questões Comentadas (Calibradas para a Prova)</h2>
+  <section class="section-card" id="m8"><div class="section-header"><span class="section-num">08</span><h2>Bateria de Fixação — 50 Questões Comentadas (Calibradas para a Prova)</h2></div>
     <div class="quiz-header">
       <div class="quiz-stats">
         <span class="stat-box">Respondidas: <span id="st-ans">0</span>/50</span>
-        <span class="stat-box" style="color:var(--ok)">Acertos: <span id="st-ok">0</span></span>
-        <span class="stat-box" style="color:var(--err)">Erros: <span id="st-err">0</span></span>
+        <span class="stat-box" style="color:var(--accent-emerald)">Acertos: <span id="st-ok">0</span></span>
+        <span class="stat-box" style="color:var(--accent-rose)">Erros: <span id="st-err">0</span></span>
         <span class="stat-box">Aproveitamento: <span id="st-pct">0%</span></span>
       </div>
       <button class="q-filter" onclick="resetQuiz()">🔄 Reiniciar Simulado</button>
@@ -660,6 +826,7 @@
     <div id="quiz-container"></div>
   </section>
 
+
 </main>
 
 <script>
@@ -667,18 +834,12 @@ const QUESTIONS = [{"n":1,"tipo":"academica","tema":"Evolução Dogmática","enu
 const state = {};
 let currentFilter = 'all';
 
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('penal_c3_theme', next); } catch(e) {}
-}
-(function() {
-  try {
-    const t = localStorage.getItem('penal_c3_theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
-  } catch(e) {}
-})();
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('read-progress').style.width = pct + '%';
+});
 
 function setFilter(f, btn) {
   currentFilter = f;
@@ -699,7 +860,7 @@ function renderQuiz() {
   });
 
   if (!list.length) {
-    box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:24px 0;">Nenhuma questão neste filtro no momento.</p>';
+    box.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Nenhuma questão neste filtro no momento.</p>';
     return;
   }
 
@@ -720,23 +881,19 @@ function renderQuiz() {
         if (idx === q.gabarito) cls += ' correct';
         else if (idx === chosen) cls += ' wrong';
       }
-      optsHtml += `<button class="${cls}" ${dis} onclick="answer(${q.n}, ${idx})"><strong>${letters[idx]})</strong> ${alt}</button>`;
+      optsHtml += <button class=" + cls + "  + dis +  onclick="answer( + q.n + ,  + idx + )"><strong> + letters[idx] + )</strong>  + alt + </button>;
     });
 
     const fbCls = chosen !== undefined ? 'q-feedback show' : 'q-feedback';
     const fbHead = chosen === q.gabarito
-      ? '<strong style="color:var(--ok)">✔ Correta!</strong> '
-      : (chosen !== undefined ? `<strong style="color:var(--err)">✘ Incorreta (Gabarito: ${letters[q.gabarito]}).</strong> ` : '');
+      ? '<strong style="color:var(--accent-emerald)">✔ Correta!</strong> '
+      : (chosen !== undefined ? '<strong style="color:var(--accent-rose)">✘ Incorreta (Gabarito: ' + letters[q.gabarito] + ').</strong> ' : '');
 
-    card.innerHTML = `
-      <div class="q-meta">
-        <span>Questão ${String(q.n).padStart(2,'0')} · ${q.tema}</span>
-        ${badge}
-      </div>
-      <div class="q-text">${q.enunciado}</div>
-      <div class="opts">${optsHtml}</div>
-      <div class="${fbCls}">${fbHead}${q.comentario}</div>
-    `;
+    card.innerHTML =
+      '<div class="q-meta"><span>Questão ' + String(q.n).padStart(2,'0') + ' · ' + q.tema + '</span>' + badge + '</div>' +
+      '<div class="q-text">' + q.enunciado + '</div>' +
+      '<div class="opts">' + optsHtml + '</div>' +
+      '<div class="' + fbCls + '">' + fbHead + q.comentario + '</div>';
     box.appendChild(card);
   });
   updateStats();
@@ -756,11 +913,13 @@ function updateStats() {
     const q = QUESTIONS.find(x => x.n === Number(k));
     if (state[k] === q.gabarito) ok++; else err++;
   });
+  const pct = ans ? Math.round((ok / ans) * 100) + '%' : '0%';
   document.getElementById('st-ans').textContent = ans;
   document.getElementById('st-ok').textContent = ok;
   document.getElementById('st-err').textContent = err;
-  document.getElementById('st-pct').textContent = ans ? Math.round((ok / ans) * 100) + '%' : '0%';
+  document.getElementById('st-pct').textContent = pct;
   document.getElementById('prog-fill').style.width = ((ans / QUESTIONS.length) * 100) + '%';
+  document.getElementById('top-score').textContent = 'Simulado: ' + ans + '/50 · ' + pct;
 }
 
 function resetQuiz() {
