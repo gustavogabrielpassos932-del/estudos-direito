@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Direito Civil: Contratos — Revisão 3º Ciclo (Mapeamento 120 Questões + 50 Questões)</title>
+<title>Direito Civil: Contratos — Guia Completo 3º Ciclo (3 Pilares + 50 Questões)</title>
 <style>
   :root {
     --bg-void: #07070a;
@@ -94,7 +94,8 @@
   .section-num { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent-gold); background: var(--accent-gold-dim); border: 1px solid rgba(229,184,105,0.25); padding: 4px 10px; border-radius: var(--radius-sm); flex-shrink: 0; }
   .section-header h2 { font-size: 1.28rem; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
 
-  h3 { font-size: 1.06rem; color: #e2e8f0; margin: 22px 0 10px; font-weight: 650; }
+  h3 { font-size: 1.08rem; color: #e2e8f0; margin: 24px 0 10px; font-weight: 650; }
+  h4 { font-size: 0.96rem; color: var(--accent-gold); margin: 16px 0 8px; font-weight: 650; }
   p { color: var(--text-secondary); margin-bottom: 12px; }
   strong { color: var(--text-primary); }
   em { color: #cbd5e1; }
@@ -103,17 +104,15 @@
   ul.clean li { position: relative; padding-left: 18px; color: var(--text-secondary); }
   ul.clean li::before { content: "›"; position: absolute; left: 0; color: var(--accent-gold); font-weight: 700; }
 
-  .bar-grid { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; }
-  .bar-row { display: grid; grid-template-columns: 165px 1fr 56px; align-items: center; gap: 12px; font-size: 0.86rem; }
-  .bar-track { height: 10px; background: var(--bg-elevated); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-subtle); }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold)); border-radius: 999px; }
-  .bar-pct { font-family: var(--font-mono); font-weight: 700; color: var(--accent-gold); text-align: right; }
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 16px; }
+  .mini-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 18px; }
+  .mini-card h4 { margin-top: 0; margin-bottom: 8px; }
 
   .lei-seca {
     background: linear-gradient(135deg, rgba(229,184,105,0.07), rgba(17,19,25,0.95));
     border: 1px solid rgba(229,184,105,0.26); border-left: 4px solid var(--accent-gold);
     border-radius: var(--radius-md); padding: 18px 22px; margin: 16px 0;
-    font-family: var(--font-serif); font-size: 0.95rem; color: #e2e8f0; line-height: 1.68;
+    font-family: var(--font-serif); font-size: 0.94rem; color: #e2e8f0; line-height: 1.68;
   }
   .lei-seca .lei-title { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-gold); display: block; margin-bottom: 8px; }
 
@@ -161,15 +160,15 @@
   .q-feedback { display: none; margin-top: 14px; padding: 13px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; background: var(--bg-surface); border-left: 3px solid var(--accent-gold); color: var(--text-secondary); }
   .q-feedback.show { display: block; }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
+    .two-col { grid-template-columns: 1fr; }
     .hero, .section-card { padding: 22px 18px; }
     .page-wrap { padding: 18px 12px 64px; }
-    .bar-row { grid-template-columns: 120px 1fr 48px; }
   }
   @media print {
     #read-progress, .topbar, .quiz-filters { display: none !important; }
     body { background: #fff; color: #000; }
-    .section-card, .hero, .q-card { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+    .section-card, .hero, .q-card, .mini-card { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
   }
 </style>
 </head>
@@ -186,12 +185,11 @@
       </div>
     </div>
     <nav class="toc-pills">
-      <a href="#m0">00. Raio-X (120 Q)</a>
-      <a href="#m1">01. Fiança (35%)</a>
-      <a href="#m2">02. Empréstimo (37%)</a>
-      <a href="#m3">03. Transporte (11%)</a>
-      <a href="#m4">04. Transação (9%)</a>
-      <a href="#m5">05. Depósito (8%)</a>
+      <a href="#m1">01. Empréstimo</a>
+      <a href="#m2">02. Depósito</a>
+      <a href="#m3">03. Transporte</a>
+      <a href="#m4">04. Fiança</a>
+      <a href="#m5">05. Transação</a>
       <a href="#m6">06. Quadro &amp; Flashcards</a>
       <a href="#m7">07. 50 Questões</a>
     </nav>
@@ -201,179 +199,362 @@
 <main class="page-wrap">
   <header class="hero">
     <div class="badges">
-      <span class="badge badge-gold">Direito Civil: Contratos — 3º Ciclo (Retificado)</span>
+      <span class="badge badge-gold">Direito Civil: Contratos — 3º Ciclo</span>
       <span class="badge badge-blue">Prof.ª Larissa · 4º Período</span>
-      <span class="badge badge-emerald">Mapeado em 120 Questões Reais (2022–2026)</span>
+      <span class="badge badge-emerald">3 Pilares: Aulas/AVA + Doutrina + Concursos</span>
       <span class="badge badge-violet">40 Concurso (80%) + 10 Acadêmicas (20%)</span>
     </div>
-    <h1>Contratos em Espécie — Guia Cirúrgico Calibrado pelas Bancas</h1>
-    <p>Material retificado com base na análise estatística de <strong>120 questões reais do Gran Questões (FGV, VUNESP, CESPE, FCC, Consulplan, FUNDATEC — 2022 a 2026)</strong> sobre os 5 contratos da prova: <strong>Fiança</strong>, <strong>Empréstimo (Comodato e Mútuo)</strong>, <strong>Transporte</strong>, <strong>Transação</strong> e <strong>Depósito</strong> — incluindo Lei nº 14.905/2024, Tema 1.368/STJ, Tema 1.127/STF e as 9 Súmulas campeãs.</p>
+    <h1>Contratos em Espécie — Guia Completo dos 5 Contratos da Prova</h1>
+    <p>Exposição doutrinária integral, lei seca do Código Civil (arts. 579 a 850), aulas de sala, materiais do AVA/APS e apontamentos estratégicos baseados em <strong>120 questões reais de concurso (2022–2026)</strong> sobre <strong>Empréstimo (Comodato e Mútuo)</strong>, <strong>Depósito</strong>, <strong>Transporte</strong>, <strong>Fiança</strong> e <strong>Transação</strong>.</p>
   </header>
 
-  <!-- MÓDULO 00: RAIO-X -->
-  <section class="section-card" id="m0">
-    <div class="section-header"><span class="section-num">00</span><h2>Raio-X Estatístico das 120 Questões Reais (Gran Questões 2022–2026)</h2></div>
-    <p>Ao analisar 120 questões recentes (FGV 31,7%, VUNESP 16,7%, CESPE 11,7%, FCC 8,3%, Consulplan 5% e demais bancas), fica evidente que <strong>Fiança + Empréstimo (Comodato e Mútuo) representam mais de 71% de tudo que cai em concurso</strong>:</p>
-    <div class="bar-grid">
-      <div class="bar-row"><strong>1. Fiança</strong><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">35,0%</span></div>
-      <div class="bar-row"><strong>2. Comodato</strong><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="bar-pct">21,7%</span></div>
-      <div class="bar-row"><strong>3. Mútuo &amp; Juros</strong><div class="bar-track"><div class="bar-fill" style="width:43%"></div></div><span class="bar-pct">15,0%</span></div>
-      <div class="bar-row"><strong>4. Transporte</strong><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><span class="bar-pct">10,8%</span></div>
-      <div class="bar-row"><strong>5. Transação</strong><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div><span class="bar-pct">9,2%</span></div>
-      <div class="bar-row"><strong>6. Depósito</strong><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div><span class="bar-pct">8,3%</span></div>
-    </div>
-    <div class="callout callout-blue">
-      <span class="callout-title">📌 Por que organizamos os módulos na ordem do que MAIS cai?</span>
-      Como ~80% da sua prova usa questões de concurso, priorizamos exatamente a incidência real das bancas — trazendo em destaque as <strong>pegadinhas de 2024–2026</strong> (ex.: fiador empresário, 60 vs. 120 dias na exoneração, art. 392 CC no comodato, despesas extraordinárias urgentes, Lei nº 14.905/2024 + Tema 1.368/STJ, e art. 814, § 1º).
-    </div>
-  </section>
+  <div class="callout callout-blue">
+    <span class="callout-title">📚 Metodologia dos 3 Pilares</span>
+    Cada contrato abaixo apresenta <strong>todo o conteúdo completo do tema</strong> (conceito, partes, natureza jurídica, características, requisitos, modalidades, direitos/obrigações, efeitos e extinção — com base na doutrina do Vault e nas aulas/AVA), seguido da <strong>lei seca literal</strong> e de <strong>apontamentos específicos do que as bancas mais cobram</strong> dentro daquele instituto (FGV, VUNESP, CESPE, FCC, Consulplan, FUNDATEC).
+  </div>
 
-  <!-- MÓDULO 01: FIANÇA -->
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 01: EMPRÉSTIMO (COMODATO E MÚTUO)                              -->
+  <!-- ===================================================================== -->
   <section class="section-card" id="m1">
-    <div class="section-header"><span class="section-num">01</span><h2>Fiança (Arts. 818–839 CC) — Campeã das Bancas (35% das Questões)</h2></div>
+    <div class="section-header"><span class="section-num">01</span><h2>Contrato de Empréstimo: Comodato e Mútuo (Arts. 579 a 592 do CC)</h2></div>
+
+    <p><strong>Conceito Geral:</strong> Empréstimo é o contrato pelo qual uma pessoa entrega a outra uma coisa, conferindo-lhe o direito de uso ou de consumo, com a obrigação de restituí-la (a mesma coisa ou seu equivalente) ao término do prazo estipulado. Divide-se em duas espécies: <strong>comodato</strong> (empréstimo de uso — coisa infungível) e <strong>mútuo</strong> (empréstimo de consumo — coisa fungível).</p>
+
+    <h3>1.1. Comodato (Arts. 579 a 585)</h3>
+    <p><strong>Definição:</strong> Contrato unilateral, gratuito e real pelo qual uma parte (<strong>comodante</strong>) entrega a outra (<strong>comodatário</strong>) coisa móvel ou imóvel <strong>infungível</strong>, para ser usada temporariamente e depois restituída <em>in natura</em> (em sua própria individualidade).</p>
+
+    <h4>Características Doutrinárias &amp; Requisitos</h4>
+    <ul class="clean">
+      <li><strong>Unilateral e Gratuito:</strong> gera obrigações em regra apenas para o comodatário (pode tornar-se bilateral imperfeito se surgirem despesas extraordinárias indenizáveis pelo comodante). Impor ao comodatário encargos ordinários (IPTU, condomínio, manutenção) configura <em>comodato modal</em> e <strong>não</strong> desnatura a gratuidade nem o converte em locação.</li>
+      <li><strong>Real:</strong> perfaz-se somente com a <strong>tradição</strong> (entrega do bem). O comodante mantém a <strong>propriedade e a posse indireta</strong>; o comodatário recebe a <strong>posse direta</strong> (art. 1.197 CC), podendo defendê-la pelos interditos possessórios, mas sua posse é precária — logo, <strong>não gera usucapião</strong> (art. 1.208 CC).</li>
+      <li><strong>Direito pessoal (e não real):</strong> não se confunde com o direito real de uso ou habitação — por isso, <strong>independe de outorga conjugal</strong>, mesmo quando recai sobre imóvel.</li>
+      <li><strong>Infungibilidade e <em>commodatum ad pompam vel ostentationem</em>:</strong> recai sobre bens infungíveis/inconsumíveis; excepcionalmente, pode recair sobre coisa fungível/consumível (ex.: frutas raras ou garrafas de coleção) se emprestada apenas para exibição/ornamentação, devendo ser devolvida a mesma coisa.</li>
+      <li><strong><em>Intuitu personae</em> e Temporário:</strong> baseado na confiança pessoal (não pode subemprestar sem autorização); não existe comodato perpétuo (seria doação).</li>
+      <li><strong>Requisitos:</strong> (a) <em>Subjetivos:</em> capacidade civil + restrição do <strong>art. 580</strong> (tutores, curadores e administradores de bens alheios não podem dar em comodato sem autorização especial); (b) <em>Objetivos:</em> bem móvel ou imóvel infungível (ou local — <em>commodatum loci</em>); (c) <em>Formais:</em> forma livre (inclusive verbal; havendo dúvida entre comodato e locação, prevalece a locação).</li>
+    </ul>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Obrigações do Comodatário</h4>
+        <ul class="clean" style="margin:0;">
+          <li>Guardar e conservar a coisa como se fosse sua (não alugar, subemprestar nem alienar — alienar é estelionato, art. 171, § 2º, I, CP).</li>
+          <li>Arcar com as <strong>despesas ordinárias</strong> de uso e gozo (combustível, água, luz, limpeza, condomínio — art. 584).</li>
+          <li>Usar conforme o contrato ou a natureza do bem, sob pena de perdas e danos (art. 582).</li>
+          <li>Restituir <em>in natura</em> no termo; recusando após notificação, pratica <strong>esbulho</strong> (cabe reintegração de posse) e paga <strong>aluguel arbitrado</strong> pelo comodante (art. 582).</li>
+          <li>Salvar a coisa emprestada antes dos seus próprios bens em risco comum (art. 583).</li>
+          <li>Responsabilidade <strong>solidária</strong> se houver pluralidade de comodatários (art. 585).</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Obrigações do Comodante &amp; Extinção</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Não pedir a coisa antes do prazo</strong> convencional ou presumido pelo uso, salvo necessidade imprevista e urgente reconhecida pelo juiz (art. 581).</li>
+          <li>Reembolsar <strong>despesas extraordinárias urgentes e necessárias</strong> à conservação da coisa (com direito de retenção se benfeitorias necessárias de boa-fé — art. 1.219 CC).</li>
+          <li>Não responde por evicção ou vícios redibitórios (contrato gratuito), salvo dolo.</li>
+          <li><strong>Extinção:</strong> (1) vencimento do prazo ou fim do uso; (2) resolução por inadimplemento; (3) resilição unilateral (urgência judicial pelo comodante ou a qualquer tempo pelo comodatário); (4) distrato; (5) morte do comodatário (se estritamente pessoal); (6) alienação da coisa (salvo se o adquirente assumir o comodato).</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="lei-seca">
-      <span class="lei-title">Código Civil — Arts. 818 a 838 (Fiança)</span>
-      <strong>Art. 819.</strong> A fiança dar-se-á <strong>por escrito</strong>, e <strong>não admite interpretação extensiva</strong>.<br>
-      <strong>Art. 820.</strong> Pode-se estipular a fiança, ainda que sem consentimento do devedor ou <strong>contra a sua vontade</strong>.<br>
-      <strong>Art. 822.</strong> Não sendo limitada, a fiança compreenderá todos os acessórios da dívida principal, inclusive as <strong>despesas judiciais, desde a citação do fiador</strong>.<br>
-      <strong>Art. 823.</strong> Quando exceder o valor da dívida ou for mais onerosa que ela, <strong>não valerá senão até ao limite da obrigação afiançada</strong> <em>(não é nula, reduz-se!)</em>.<br>
-      <strong>Art. 824.</strong> As obrigações nulas não são suscetíveis de fiança, <strong>exceto se a nulidade resultar apenas de incapacidade pessoal do devedor</strong>. <strong>Parágrafo único.</strong> A exceção não abrange o caso do art. 588 <em>(mútuo feito a menor)</em>.<br>
-      <strong>Art. 827 e 828 (Benefício de Ordem):</strong> Existe <em>ope legis</em> (não depende de cláusula expressa!), devendo ser arguido até a contestação (indicando bens do devedor no mesmo município, livres e desembargados). <strong>NÃO aproveita</strong> se: <strong>I –</strong> renunciou expressamente; <strong>II –</strong> obrigou-se como <strong>principal pagador ou devedor solidário</strong>; <strong>III –</strong> devedor <strong>insolvente ou falido</strong>.<br>
-      <strong>Art. 829 (Cofiança — Inversão da regra geral!):</strong> Fiança conjuntamente prestada por mais de uma pessoa <strong>importa solidariedade entre elas</strong>, salvo se declaradamente reservarem o <strong>benefício de divisão</strong>.<br>
-      <strong>Art. 831:</strong> Fiador que paga integralmente sub-roga-se nos direitos do credor, podendo cobrar cada cofiador pela respectiva quota.<br>
-      <strong>Art. 835:</strong> Fiança sem limitação de tempo → exoneração por simples notificação ao credor, ficando obrigado por <strong>60 dias</strong>.<br>
-      <strong>Art. 836:</strong> Passa aos herdeiros, limitada ao <strong>tempo decorrido até a morte do fiador</strong> e às <strong>forças da herança</strong>.<br>
-      <strong>Art. 838 (Desoneração — ainda que solidário):</strong> <strong>I –</strong> moratória sem consentimento; <strong>II –</strong> impossibilidade de sub-rogação por fato do credor; <strong>III –</strong> dação em pagamento amigável, <strong>ainda que o credor perca o bem depois por evicção!</strong>
+      <span class="lei-title">Código Civil — Comodato (Arts. 579 a 585)</span>
+      <strong>Art. 579.</strong> O comodato é o empréstimo gratuito de coisas não fungíveis. Perfaz-se com a tradição do objeto.<br>
+      <strong>Art. 580.</strong> Os tutores, curadores e em geral todos os administradores de bens alheios não poderão dar em comodato, sem autorização especial, os bens confiados à sua guarda.<br>
+      <strong>Art. 581.</strong> Se o comodato não tiver prazo convencional, presumir-se-lhe-á o necessário para o uso concedido; não podendo o comodante, salvo necessidade imprevista e urgente, reconhecida pelo juiz, suspender o uso e gozo da coisa emprestada, antes de findo o prazo convencional, ou o que se determine pelo uso outorgado.<br>
+      <strong>Art. 582.</strong> O comodatário é obrigado a conservar, como se sua própria fora, a coisa emprestada, não podendo usá-la senão de acordo com o contrato ou a natureza dela, sob pena de responder por perdas e danos. O comodatário constituído em mora, além de por ela responder, pagará, até restituí-la, o aluguel da coisa que for arbitrado pelo comodante.<br>
+      <strong>Art. 583.</strong> Correndo risco o objeto do comodato juntamente com outros do comodatário, antepuser este a salvação dos seus abandonando o do comodante, responderá pelo dano ocorrido, ainda que se possa atribuir a caso fortuito, ou força maior.<br>
+      <strong>Art. 584.</strong> O comodatário não poderá jamais recobrar do comodante as despesas feitas com o uso e gozo da coisa emprestada.<br>
+      <strong>Art. 585.</strong> Se duas ou mais pessoas forem simultaneamente comodatárias de uma coisa, ficarão solidariamente responsáveis para com o comodante.
+    </div>
+
+    <h3>1.2. Mútuo (Arts. 586 a 592)</h3>
+    <p><strong>Definição:</strong> Contrato real pelo qual o <strong>mutuante</strong> transfere a propriedade de coisa <strong>fungível</strong> (ex.: dinheiro, grãos) ao <strong>mutuário</strong>, que se obriga a restituir coisa do mesmo gênero, qualidade e quantidade (art. 586 CC).</p>
+
+    <h4>Características Doutrinárias, Requisitos, Efeitos &amp; Extinção</h4>
+    <ul class="clean">
+      <li><strong>Real, Temporário e Translativo de Domínio:</strong> aperfeiçoa-se com a tradição e <strong>transfere a propriedade</strong> ao mutuário, que pode consumir, alienar ou submutuar o bem, assumindo <strong>todos os riscos desde a tradição</strong> (<em>res perit domino</em> — art. 587 CC).</li>
+      <li><strong>Gratuito em regra, mas pode ser Oneroso (Mútuo Feneratício):</strong> quando destinado a fins econômicos, presumem-se devidos juros (art. 591), limitados à taxa legal do art. 406 CC, permitida capitalização anual. Distingue-se juros <em>compensatórios</em> (remuneração do capital) de <em>moratórios</em> (indenização pelo atraso). Vige o <em>princípio nominalista</em> no mútuo de dinheiro.</li>
+      <li><strong>Requisitos:</strong> (a) <em>Subjetivos:</em> o mutuante deve ter poder de disposição/alienação; o mutuário deve poder obrigar-se — <strong>art. 588</strong> proíbe reaver mútuo feito a menor sem autorização (nem do menor nem dos fiadores), salvo nas <strong>5 exceções do art. 589</strong>; (b) <em>Objetivos:</em> coisa móvel fungível; (c) <em>Formais:</em> forma livre (cheque isolado não prova mútuo, por ser ordem de pagamento).</li>
+      <li><strong>Direitos e Deveres:</strong> o mutuário deve restituir coisa equivalente no prazo e pagar juros se feneratício; o mutuante pode exigir garantia antes do vencimento se houver notória mudança patrimonial do mutuário (art. 590 — sob pena de vencimento antecipado) e responde por vícios ocultos.</li>
+      <li><strong>Extinção:</strong> (1) vencimento do prazo convencionado ou dos prazos supletivos do art. 592; (2) resolução por inadimplemento (ex.: falta de pagamento de juros); (3) distrato; (4) resilição unilateral pelo mutuário pagando antes do prazo (presume-se prazo em favor do devedor — art. 133 CC).</li>
+    </ul>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil — Mútuo (Arts. 586 a 592)</span>
+      <strong>Art. 586.</strong> O mútuo é o empréstimo de coisas fungíveis. O mutuário é obrigado a restituir ao mutuante o que dele recebeu em coisa do mesmo gênero, qualidade e quantidade.<br>
+      <strong>Art. 587.</strong> Este empréstimo transfere o domínio da coisa emprestada ao mutuário, por cuja conta correm todos os riscos dela desde a tradição.<br>
+      <strong>Art. 588.</strong> O mútuo feito a pessoa menor, sem prévia autorização daquele sob cuja guarda estiver, não pode ser reavido nem do mutuário, nem de seus fiadores.<br>
+      <strong>Art. 589.</strong> Cessa a disposição do artigo antecedente: <strong>I –</strong> ratificação posterior; <strong>II –</strong> alimentos habituais na ausência do guardião; <strong>III –</strong> bens ganhos com seu trabalho (mas a execução do credor não lhes poderá ultrapassar as forças); <strong>IV –</strong> empréstimo reverteu em benefício do menor; <strong>V –</strong> obtido maliciosamente.<br>
+      <strong>Art. 590.</strong> O mutuante pode exigir garantia da restituição, se antes do vencimento o mutuário sofrer notória mudança em sua situação econômica.<br>
+      <strong>Art. 591.</strong> Destinando-se o mútuo a fins econômicos, presumem-se devidos juros, os quais, sob pena de redução, não poderão exceder a taxa a que se refere o art. 406, permitida a capitalização anual.<br>
+      <strong>Art. 592.</strong> Prazos supletivos: <strong>I –</strong> até a próxima colheita (produtos agrícolas); <strong>II –</strong> de 30 (trinta) dias, pelo menos (dinheiro); <strong>III –</strong> espaço de tempo que declarar o mutuante (outra coisa fungível).
     </div>
 
     <div class="callout callout-rose">
-      <span class="callout-title">🔥 Top 6 Pegadinhas de Concurso em Fiança (FGV · FCC · CESPE · CESGRANRIO)</span>
+      <span class="callout-title">📌 Apontamento de Concursos — O que mais cai em Empréstimo (Análise das 120 Questões)</span>
       <ul class="clean" style="margin:6px 0 0;">
-        <li><strong>Outorga conjugal (Art. 1.647, III + Súmula 332/STJ):</strong> falta de autorização gera <strong>ineficácia TOTAL</strong> (não só da meação!). <strong>3 exceções ultra-cobradas:</strong> (1) <strong>não</strong> se aplica à <strong>união estável</strong> (STJ); (2) <strong>não</strong> gera ineficácia se o fiador <strong>declarou falsamente</strong> ser solteiro/divorciado; (3) <strong>EXIGE-SE outorga mesmo do fiador empresário</strong> (art. 978 CC não dispensa — STJ, REsp 1.525.638/SP).</li>
-        <li><strong>60 dias (CC) × 120 dias (Lei de Locações nº 8.245/91):</strong> no CC (rt. 835), o fiador responde por <strong>60 dias</strong> após notificar o credor; na Lei 8.245/91 (rts. 12, § 2º e 40, X — inclusive após divórcio!), responde por <strong>120 dias</strong>!</li>
-        <li><strong>Prorrogação automática × Aditamento sem anuência:</strong> cláusula de prorrogação automática da fiança é <strong>válida</strong> (rt. 39, Lei 8.245/91); mas o fiador <strong>não responde</strong> por aditamento ao qual não anuiu (Súmula 214/STJ).</li>
-        <li><strong>Bem de família (Súmula 549/STJ + Tema 1.127/STF):</strong> penhorável tanto na locação <strong>residencial</strong> quanto na <strong>comercial</strong>.</li>
-        <li><strong>Prescrição (Art. 204, § 3º, CC):</strong> interrupção da prescrição produzida contra o devedor principal <strong>prejudica o fiador</strong> (ENAM/FGV 2025).</li>
-        <li><strong>Cofiança (Art. 829):</strong> entre cofiadores a solidariedade é <strong>presumida por lei</strong> (inverso do art. 265 CC!).</li>
+        <li><strong>Art. 583 CC (campeão em FGV/VUNESP):</strong> salvar bens próprios abandonando o do comodante gera responsabilidade mesmo por caso fortuito/força maior.</li>
+        <li><strong>Art. 392 CC no comodato (FGV 2026):</strong> como o contrato benéfico aproveita ao comodatário, este responde por <strong>simples culpa</strong> (não apenas dolo ou culpa grave).</li>
+        <li><strong>Despesas extraordinárias urgentes (ENAM/FGV 2024 e DPE RJ 2026):</strong> gasolina/condomínio nunca são reembolsados (art. 584), mas reparos emergenciais indispensáveis à conservação (ex.: vazamento degradante, telhado prestes a desabar) <strong>são reembolsáveis</strong>.</li>
+        <li><strong>Mora e aluguel-pena (FGV 2026):</strong> após notificação, há esbulho (impede usucapião) e o juiz pode reduzir aluguel-pena abusivo sem converter em locação.</li>
+        <li><strong>Mútuo a menor (Consulplan):</strong> atenção ao <strong>art. 589, III</strong> — a execução <strong>NÃO</strong> pode ultrapassar as forças dos bens ganhos com o trabalho!</li>
+        <li><strong>Lei nº 14.905/2024 + Tema 1.368/STJ (CESPE 2026):</strong> taxa legal do art. 406 = <strong>SELIC deduzida do IPCA</strong> (se negativa, igual a zero), aplicando-se a SELIC inclusive ao período anterior à lei. Em bancos: taxa média do Bacen se não pactuada (<strong>Súmula 530/STJ</strong>) e capitalização &lt; anual exige pactuação expressa (<strong>Súmula 539/STJ</strong>). Empréstimo no ato de jogo/aposta não pode ser cobrado judicialmente (<strong>art. 814, § 1º, CC</strong>).</li>
       </ul>
     </div>
   </section>
 
-  <!-- MÓDULO 02: EMPRÉSTIMO -->
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 02: DEPÓSITO                                                   -->
+  <!-- ===================================================================== -->
   <section class="section-card" id="m2">
-    <div class="section-header"><span class="section-num">02</span><h2>Empréstimo: Comodato (21,7%) e Mútuo (15%) — Arts. 579 a 592 CC</h2></div>
+    <div class="section-header"><span class="section-num">02</span><h2>Contrato de Depósito (Arts. 627 a 652 do CC e SV 25/STF)</h2></div>
 
-    <h3>2.1. Comodato (Arts. 579–585) — Empréstimo de Uso (Infungível)</h3>
-    <div class="lei-seca">
-      <span class="lei-title">Código Civil — Arts. 579 a 585</span>
-      <strong>Art. 579.</strong> Empréstimo gratuito de coisas não fungíveis. Perfaz-se com a tradição.<br>
-      <strong>Art. 580.</strong> Tutores, curadores e administradores de bens alheios não podem dar em comodato sem autorização especial.<br>
-      <strong>Art. 581.</strong> Sem prazo convencional, presume-se o necessário para o uso concedido; só suspende antes por <strong>necessidade imprevista e urgente reconhecida pelo juiz</strong>.<br>
-      <strong>Art. 582.</strong> Comodatário em mora responde por perdas e danos e paga o <strong>aluguel arbitrado pelo comodante</strong>.<br>
-      <strong>Art. 583.</strong> Se o comodatário antepuser a salvação dos seus próprios bens abandonando o do comodante, responde pelo dano <strong>ainda que decorrente de caso fortuito ou força maior</strong>.<br>
-      <strong>Art. 584.</strong> Não pode jamais recobrar despesas feitas com o <strong>uso e gozo</strong> (ordinárias).<br>
-      <strong>Art. 585.</strong> Pluralidade de comodatários → responsabilidade <strong>solidária</strong>.
+    <p><strong>Definição:</strong> Contrato pelo qual o <strong>depositário</strong> recebe do <strong>depositante</strong> um <strong>objeto móvel corpóreo</strong>, com a finalidade precípua de <strong>guardá-lo</strong> temporariamente e restituí-lo quando reclamado (art. 627 CC). Se o objeto for imóvel, não é depósito civil (será prestação de serviços/administração); se o fim principal for o uso, será comodato ou locação.</p>
+
+    <h4>Características Doutrinárias &amp; Requisitos</h4>
+    <ul class="clean">
+      <li><strong>Unilateral (em regra), Gratuito (em regra) e Real:</strong> perfaz-se com a entrega da coisa (não transfere propriedade nem autoriza o uso). Torna-se oneroso por convenção, atividade negocial ou profissão do depositário (art. 628 — determinando-se a retribuição pelos usos do lugar ou arbitramento).</li>
+      <li><strong>Temporário e <em>Intuitu Personae</em>:</strong> não há depósito perpétuo (Lei nº 2.313/54: cessa após 25 anos sem reclamação). Se o depositário se tornar incapaz, seu administrador deve restituir imediatamente a coisa ou recolhê-la ao Depósito Público (art. 641).</li>
+      <li><strong>Requisitos:</strong> (a) <em>Subjetivos:</em> capacidade para administrar (depositante não precisa ser proprietário); (b) <em>Objetivos:</em> coisa móvel corpórea individuada; (c) <em>Formais:</em> forma livre, mas o depósito voluntário exige prova escrita <em>ad probationem</em> (art. 646), enquanto o necessário admite qualquer meio de prova (art. 648, parágrafo único).</li>
+    </ul>
+
+    <h4>Modalidades de Depósito (Doutrina Completa)</h4>
+    <ul class="clean">
+      <li><strong>Depósito Voluntário / Convencional (arts. 627–646):</strong> decorre da livre escolha das partes; presume-se gratuito; prova-se por escrito.</li>
+      <li><strong>Depósito Necessário (arts. 647–652):</strong> independe de livre escolha; <strong>não se presume gratuito</strong> (art. 651); prova-se por qualquer meio. Subdivide-se em:
+        (1) <em>Legal</em> (art. 647, I — desempenho de obrigação legal, ex.: descobridor de coisa perdida, credor pignoratício com saldo);
+        (2) <em>Miserável</em> (art. 647, II — ocasião de calamidade como incêndio, inundação, naufrágio ou saque);
+        (3) <em>Do Hospedeiro / Hoteleiro</em> (art. 649 — bagagens de viajantes/hóspedes; tradição ficta pela entrada no hotel; responde por furtos e roubos de empregados ou pessoas admitidas, cessando apenas se provar inevitabilidade — art. 650 — ou culpa exclusiva do hóspede; remuneração incluída na hospedagem).</li>
+      <li><strong>Depósito Regular × Irregular (art. 645):</strong> o <em>regular</em> incide sobre bem infungível (restituição <em>in natura</em>); o <em>irregular</em> incide sobre bem <strong>fungível</strong> (restitui equivalente do mesmo gênero, qualidade e quantidade) e <strong>rege-se pelas normas do mútuo</strong> (difere do mútuo porque visa ao interesse do depositante, que pode exigir restituição a qualquer tempo — ex.: depósito bancário).</li>
+      <li><strong>Depósito Judicial (Sequestro):</strong> determinado pelo juiz sobre bem litigioso (móvel ou imóvel); remunerado, com poderes de administração.</li>
+    </ul>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Direitos e Deveres do Depositário</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Deveres:</strong> guardar com a diligência que usa com o que é seu (art. 629); manter fechado/lacrado o invólucro entregue assim (art. 630); <strong>não usar nem subdepositar</strong> sem licença expressa (art. 640); restituir com frutos e acrescidos quando exigido (salvo exceções do art. 633); não alegar propriedade alheia nem compensar, salvo com outro depósito (art. 638).</li>
+          <li><strong>Direitos:</strong> receber despesas necessárias e prejuízos (art. 643); <strong>direito de retenção</strong> provando imediatamente despesas/retribuição (art. 644 — ou exigir caução/depósito público se ilíquidos); requerer depósito judicial por motivo plausível se o depositante recusar receber (art. 635).</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Deveres do Depositante &amp; Extinção</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Deveres:</strong> pagar remuneração se oneroso; arcar com as <strong>despesas de restituição</strong> no local da guarda (art. 631); reembolsar despesas necessárias e prejuízos do depósito (art. 643); suportar os riscos da coisa por força maior (<em>res perit domino</em>).</li>
+          <li><strong>Extinção:</strong> (1) vencimento do prazo; (2) pedido unilateral do depositante a qualquer tempo; (3) devolução pelo depositário (ou depósito judicial — art. 635); (4) perecimento fortuito sem sub-rogação (se houver seguro/indenização, sub-roga-se — art. 636); (5) morte/incapacidade do depositário se <em>intuitu personae</em>; (6) decurso de 25 anos (Lei nº 2.313/54).</li>
+        </ul>
+      </div>
     </div>
-    <div class="callout callout-emerald">
-      <span class="callout-title">🔥 O que a FGV e a VUNESP cobraram em 2024–2026 sobre Comodato</span>
+
+    <div class="lei-seca">
+      <span class="lei-title">Código Civil (Arts. 627–651) &amp; Súmula Vinculante 25/STF</span>
+      <strong>Art. 627.</strong> Pelo contrato de depósito recebe o depositário um objeto móvel, para guardar, até que o depositante o reclame.<br>
+      <strong>Art. 628.</strong> O contrato de depósito é gratuito, exceto se houver convenção em contrário, se resultante de atividade negocial ou se o depositário o praticar por profissão.<br>
+      <strong>Art. 631.</strong> Salvo disposição em contrário, a restituição da coisa deve dar-se no lugar em que tiver de ser guardada. As despesas de restituição correm por conta do depositante.<br>
+      <strong>Art. 633.</strong> Ainda que o contrato fixe prazo à restituição, o depositário entregará o depósito logo que se lhe exija, salvo se tiver o direito de retenção (art. 644), se o objeto for judicialmente embargado, se sobre ele pender execução notificada ao depositário, ou se houver motivo razoável de suspeitar que a coisa foi dolosamente obtida.<br>
+      <strong>Art. 637.</strong> O herdeiro do depositário, que de boa-fé vendeu a coisa depositada, é obrigado a assistir o depositante na reivindicação, e a restituir ao comprador o preço recebido.<br>
+      <strong>Art. 640.</strong> Sob pena de responder por perdas e danos, não poderá o depositário, sem licença expressa do depositante, servir-se da coisa depositada, nem a dar em depósito a outrem.<br>
+      <strong>Art. 642.</strong> O depositário não responde pelos casos de força maior; mas, para que lhe valha a escusa, terá de prová-los.<br>
+      <strong>Art. 645.</strong> O depósito de coisas fungíveis, em que o depositário se obrigue a restituir objetos do mesmo gênero, qualidade e quantidade, regular-se-á pelo disposto acerca do mútuo.<br>
+      <strong>Art. 646.</strong> O depósito voluntário provar-se-á por escrito.<br>
+      <strong>Art. 651.</strong> O depósito necessário não se presume gratuito.<br>
+      <strong>Súmula Vinculante 25/STF:</strong> "É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito."
+    </div>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">📌 Apontamento de Concursos — O que mais cai em Depósito (APS 16 + 120 Questões)</span>
       <ul class="clean" style="margin:6px 0 0;">
-        <li><strong>Culpa simples (Art. 392 CC — FGV 2026 TJ RJ):</strong> nos contratos benéficos, o beneficiário (comodatário) responde por <strong>simples culpa</strong> (e não apenas dolo ou culpa grave!).</li>
-        <li><strong>Despesas extraordinárias urgentes (FGV 2024 ENAM / FGV 2026 DPE RJ):</strong> despesas ordinárias (gasolina, condomínio) nunca são reembolsadas; mas <strong>despesas extraordinárias urgentes e indispensáveis à conservação</strong> (ex.: vazamento degradante no motor, telhado prestes a desabar) <strong>são reembolsáveis</strong>!</li>
-        <li><strong>Mora, esbulho e aluguel-pena (FGV 2026 DPE RJ):</strong> após notificação, a recusa gera <strong>esbulho</strong> (impede usucapião), autoriza reintegração de posse + aluguel-pena (que não converte em locação e <strong>pode ser reduzido pelo juiz se abusivo</strong>).</li>
-        <li><strong><em>Intuitu personae</em> &amp; Vênia conjugal:</strong> extingue-se com a morte do comodatário (FGV 2024); pagar condomínio não tira gratuidade; e <strong>independe de outorga conjugal</strong> mesmo para imóvel (FGV 2023).</li>
+        <li><strong>Herdeiro de boa-fé (art. 637 — caiu na APS 16!):</strong> assiste o depositante na reivindicação e restitui ao comprador o preço recebido.</li>
+        <li><strong>Força maior (art. 642 — caiu na APS 16!):</strong> depositário não responde, <strong>mas tem o ônus de provar</strong> (pegadinha FCC: dizer "independentemente de prova").</li>
+        <li><strong>SV 25/STF (FUNDATEC 2026):</strong> prisão civil do depositário infiel é ilícita em <strong>qualquer modalidade</strong> (voluntário, necessário ou judicial — Súmula 419/STJ).</li>
+        <li><strong>Despesas de restituição (art. 631) e proibição de uso/subdepósito (art. 640 — FCC 2024):</strong> despesas são do depositante; uso sem licença gera perdas e danos.</li>
       </ul>
     </div>
-
-    <h3>2.2. Mútuo (Arts. 586–592) — Empréstimo de Consumo (Fungível) + Lei nº 14.905/2024</h3>
-    <div class="lei-seca">
-      <span class="lei-title">Código Civil — Arts. 586 a 592 + Art. 406 (Lei nº 14.905/2024)</span>
-      <strong>Art. 586 e 587:</strong> Empréstimo de coisa fungível (contrato <strong>real</strong>); <strong>transfere o domínio</strong> ao mutuário, por cuja conta correm todos os riscos desde a tradição.<br>
-      <strong>Art. 588 e 589 (Mútuo a menor):</strong> Não pode ser reavido nem do menor nem dos fiadores, <strong>salvo</strong>: I – ratificação; II – alimentos habituais na ausência do guardião; III – bens ganhos com trabalho (<strong>execução NÃO pode ultrapassar as forças desses bens!</strong>); IV – reverteu em benefício; V – obtido maliciosamente.<br>
-      <strong>Art. 590:</strong> Mutuante pode exigir garantia <strong>antes do vencimento</strong> se o mutuário sofrer notória mudança econômica.<br>
-      <strong>Art. 591 (Mútuo econômico):</strong> Presumem-se devidos juros, limitados à taxa do <strong>art. 406</strong>, permitida capitalização anual.<br>
-      <strong>Art. 592 (Prazos supletivos):</strong> I – até a <strong>próxima colheita</strong> (agrícolas); II – <strong>30 dias, pelo menos</strong> (dinheiro); III – espaço declarado pelo mutuante (demais coisas).
-    </div>
-    <ul class="clean">
-      <li><strong>Lei nº 14.905/2024 + Tema 1.368/STJ (CESPE 2026):</strong> taxa legal do art. 406 = <strong>SELIC deduzida do IPCA</strong> (se negativa, igual a <strong>zero</strong>). O STJ pacificou a SELIC inclusive para o período anterior à Lei 14.905/2024.</li>
-      <li><strong>Mútuo bancário (STJ):</strong> ausente taxa pactuada → <strong>taxa média de mercado do Bacen (Súmula 530/STJ)</strong>; capitalização inferior à anual exige pactuação expressa (<strong>Súmula 539/STJ</strong>).</li>
-      <li><strong>Mútuo para jogo (Art. 814, § 1º, CC — FGV OAB):</strong> empréstimo feito no ato de apostar/jogar <strong>não pode ser cobrado judicialmente</strong>.</li>
-    </ul>
   </section>
 
-  <!-- MÓDULO 03: TRANSPORTE -->
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 03: TRANSPORTE                                                 -->
+  <!-- ===================================================================== -->
   <section class="section-card" id="m3">
-    <div class="section-header"><span class="section-num">03</span><h2>Contrato de Transporte (Arts. 730–756, CDC e Convenção de Montreal)</h2></div>
+    <div class="section-header"><span class="section-num">03</span><h2>Contrato de Transporte (Arts. 730 a 756 do CC, CDC e Convenção de Montreal)</h2></div>
+
+    <p><strong>Definição:</strong> Contrato pelo qual uma pessoa ou empresa (<strong>transportador</strong>) se obriga, mediante retribuição (<strong>passagem</strong> ou <strong>frete</strong>), a transportar de um lugar para outro pessoas ou coisas animadas ou inanimadas (art. 730 CC). Trata-se de <strong>obrigação de resultado</strong> (levar incólume ao destino).</p>
+
+    <h4>Características Doutrinárias &amp; Diálogo de Fontes (Aula 18/11/2026 + Doutrina)</h4>
     <ul class="clean">
-      <li><strong>Classificação (Aula 18/11/2026):</strong> bilateral, consensual, oneroso, comutativo, em regra de adesão; <strong>responsabilidade objetiva</strong>. Dialoga com CDC e Convenção de Montreal (aéreo internacional).</li>
+      <li><strong>Classificação:</strong> contrato <strong>bilateral</strong>, <strong>oneroso</strong> (essencialmente), <strong>comutativo</strong>, <strong>consensual</strong> (aperfeiçoa-se pelo consenso — bilhete de passagem e conhecimento de frete são provas <em>ad probationem</em>) e, em regra, <strong>por adesão</strong> (tarifas e cláusulas uniformes).</li>
+      <li><strong>Regime de Responsabilidade:</strong> <strong>responsabilidade objetiva</strong> (independe de culpa), com cláusula de incolumidade implícita.</li>
+      <li><strong>Legislação Especial (arts. 731–732 CC):</strong> aplicam-se cumulativamente o <strong>CDC</strong> nas relações de consumo (Enunciado 369/CJF — norma mais benéfica) e a <strong>Convenção de Montreal (Decreto nº 5.910/2006)</strong> no transporte aéreo internacional (indenização tarifada para danos materiais/extravio de bagagem — Enunciado 37 JDC).</li>
+      <li><strong>Transporte Cumulativo (arts. 733 e 756):</strong> vários transportadores em um único contrato → no transporte de coisas, respondem <strong>solidariamente</strong> (com regresso contra o culpado); no de pessoas, cada qual responde pelo seu percurso, salvo substituição.</li>
     </ul>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Transporte de Pessoas (Arts. 734–742)</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Partes:</strong> transportador e passageiro (portador do bilhete de passagem — título de legitimação).</li>
+          <li><strong>Responsabilidade:</strong> objetiva por passageiros e bagagens, salvo <strong>força maior</strong>; cláusula excludente é <strong>nula</strong> (art. 734 + Súmula 161/STF). Culpa de terceiro <strong>não</strong> afasta (art. 735 + Súmula 187/STF).</li>
+          <li><strong>Transporte gratuito/cortesia (art. 736):</strong> não segue normas do contrato de transporte; só responde por <strong>dolo ou culpa grave</strong> (Súmula 145/STJ), salvo se houver <strong>vantagens indiretas</strong> (parágrafo único).</li>
+          <li><strong>Deveres do passageiro (art. 738):</strong> respeitar normas regulamentares; culpa concorrente reduz equitativamente a indenização.</li>
+          <li><strong>Desistência (art. 740):</strong> antes da viagem em tempo de renegociação → reembolso com multa de <strong>até 5%</strong>; não embarque → sem reembolso, salvo se provar que outra pessoa viajou no lugar.</li>
+          <li><strong>Interrupção (art. 741) e Retenção (art. 742):</strong> concluir em veículo da mesma categoria + estada/alimentação; retenção da bagagem pelo não pagamento.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Transporte de Coisas (Arts. 743–756)</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Partes:</strong> transportador e remetente/expedidor (o destinatário/consignatário não é contratante, mas tem direito de receber).</li>
+          <li><strong>Conhecimento de frete (art. 744):</strong> título representativo da carga (prova entrega, valor e condições; geralmente transferível por endosso).</li>
+          <li><strong>Recusa lícita (arts. 746–747):</strong> embalagem inadequada, carga perigosa, ilícita ou sem nota fiscal.</li>
+          <li><strong>Variação de consignação (art. 748):</strong> remetente pode desistir ou mudar o destino antes da entrega (<em>stoppage in transitu</em>), pagando acréscimos/perdas.</li>
+          <li><strong>Limites temporais e econômicos (art. 750):</strong> responsabilidade limitada ao valor do conhecimento, do <strong>recebimento até a entrega</strong> ao destinatário ou depósito judicial.</li>
+          <li><strong>Prazo de reclamação (art. 754, parágrafo único):</strong> <strong>10 dias</strong> da entrega para denunciar perda parcial ou avaria oculta (e 120 dias para o transportador cobrar prejuízo por informação falsa do remetente — art. 745).</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="lei-seca">
-      <span class="lei-title">Código Civil (Arts. 734–754) + Súmulas 161 e 187/STF e 145/STJ</span>
-      <strong>Art. 734 + Súmula 161/STF:</strong> Transportador responde objetivamente por danos a pessoas e bagagens, salvo força maior, sendo <strong>nula / inoperante</strong> qualquer cláusula de não indenizar.<br>
-      <strong>Art. 735 + Súmula 187/STF:</strong> Responsabilidade contratual por acidente com passageiro <strong>NÃO é elidida por culpa de terceiro</strong>, contra o qual cabe ação regressiva.<br>
-      <strong>Art. 736 + Súmula 145/STJ:</strong> Transporte gratuito/cortesia só gera responsabilidade por <strong>dolo ou culpa grave</strong>. <strong>Parágrafo único:</strong> NÃO é gratuito quando o transportador aufere <strong>vantagens indiretas</strong>.<br>
-      <strong>Art. 738, parágrafo único:</strong> Culpa concorrente do passageiro reduz equitativamente a indenização.<br>
-      <strong>Art. 740, caput e §§ 1º–3º:</strong> Desistência antes da viagem em tempo de renegociação → reembolso com retenção de <strong>até 5%</strong>; não embarque → sem reembolso, salvo se provar que <strong>outra pessoa viajou em seu lugar</strong> (também até 5%).<br>
-      <strong>Art. 741:</strong> Interrupção da viagem (mesmo imprevisível) → concluir transporte em outro veículo da mesma categoria + estada e alimentação.<br>
-      <strong>Art. 742:</strong> Direito de retenção da bagagem pelo não pagamento da passagem.<br>
-      <strong>Art. 750 (Transporte de coisas):</strong> Responsabilidade começa no <strong>recebimento</strong> e termina na <strong>entrega ao destinatário ou depósito judicial</strong> (limitada ao valor do conhecimento).<br>
-      <strong>Art. 754, parágrafo único:</strong> <strong>10 dias</strong> da entrega para denunciar perda parcial ou avaria oculta.
+      <span class="lei-title">Código Civil (Arts. 734–754) &amp; Súmulas 161/STF, 187/STF e 145/STJ</span>
+      <strong>Art. 734 + Súmula 161/STF:</strong> O transportador responde pelos danos causados às pessoas transportadas e suas bagagens, salvo motivo de força maior, sendo nula/inoperante qualquer cláusula excludente da responsabilidade.<br>
+      <strong>Art. 735 + Súmula 187/STF:</strong> A responsabilidade contratual do transportador por acidente com o passageiro não é elidida por culpa de terceiro, contra o qual tem ação regressiva.<br>
+      <strong>Art. 736 + Súmula 145/STJ:</strong> Não se subordina às normas do contrato de transporte o feito gratuitamente, por amizade ou cortesia (só responde por dolo ou culpa grave). <strong>Parágrafo único:</strong> Não se considera gratuito quando o transportador auferir vantagens indiretas.<br>
+      <strong>Art. 740, § 3º:</strong> Retenção de até 5% a título de multa compensatória na restituição.<br>
+      <strong>Art. 750:</strong> A responsabilidade do transportador, limitada ao valor constante do conhecimento, começa no momento em que ele ou seus prepostos recebem a coisa e termina quando é entregue ao destinatário, ou depositada em juízo, se aquele não for encontrado.<br>
+      <strong>Art. 754, parágrafo único:</strong> Prazo de 10 dias a contar da entrega para denunciar perda parcial ou avaria não perceptível à primeira vista.
+    </div>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">📌 Apontamento de Concursos — O que mais cai em Transporte (Análise das 120 Questões)</span>
+      <ul class="clean" style="margin:6px 0 0;">
+        <li><strong>Culpa de terceiro (FGV 2026 MPE GO):</strong> não afasta responsabilidade no transporte de pessoas (art. 735 + Súmula 187/STF); cabe apenas regresso.</li>
+        <li><strong>Desistência e não embarque (VUNESP 2025 TJ SP):</strong> comunicação em tempo de renegociação (não existe prazo fixo de "24h") + multa máxima de <strong>5%</strong> (não 10%!).</li>
+        <li><strong>Cortesia × Vantagem indireta (art. 736):</strong> carona pura = só dolo ou culpa grave (não culpa leve!); van gratuita de construtora/hotel = <strong>oneroso</strong> (vantagem indireta).</li>
+        <li><strong>Início e fim no transporte de coisas (VUNESP 2026):</strong> do recebimento até a entrega ou depósito judicial (art. 750).</li>
+      </ul>
     </div>
   </section>
 
-  <!-- MÓDULO 04: TRANSAÇÃO -->
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 04: FIANÇA                                                     -->
+  <!-- ===================================================================== -->
   <section class="section-card" id="m4">
-    <div class="section-header"><span class="section-num">04</span><h2>Contrato de Transação (Arts. 840–850 CC)</h2></div>
+    <div class="section-header"><span class="section-num">04</span><h2>Contrato de Fiança (Arts. 818 a 839 do CC e Súmulas 214, 332 e 549/STJ)</h2></div>
+
+    <p><strong>Definição:</strong> Garantia <strong>pessoal (fidejussória)</strong> — distinta das garantias reais (penhor, hipoteca, anticrese) — pela qual o <strong>fiador</strong> promete satisfazer ao <strong>credor</strong> uma obrigação assumida pelo devedor (<strong>afiançado</strong>), caso este não a cumpra (art. 818 CC). O contrato é firmado entre <strong>credor e fiador</strong> (o devedor é <em>res inter alios</em>, dispensando-se seu consentimento — art. 820).</p>
+
+    <h4>Características Doutrinárias, Requisitos &amp; Modalidades</h4>
+    <ul class="clean">
+      <li><strong>Características:</strong> (1) <em>Acessório</em> (segue a sorte do principal — nulidade do principal anula a fiança, mas nulidade da fiança não atinge o principal); (2) <em>Unilateral</em> (obriga apenas o fiador perante o credor); (3) <em>Gratuito por natureza</em> (mas não por essência — pode ser oneroso, como na fiança bancária); (4) <em>Subsidiário</em> (salvo solidariedade); (5) <em>Solene</em> (forma escrita <em>ad solemnitatem</em>, art. 819) e <em>intuitu personae</em>.</li>
+      <li><strong>Requisitos Subjetivos:</strong> capacidade civil + legitimação: pessoa casada exige <strong>outorga conjugal</strong> fora da separação absoluta (art. 1.647, III — o cônjuge que anui não vira fiador!); mandatário exige poderes expressos (art. 661, § 1º); o credor pode recusar fiador inidôneo ou não domiciliado no município (art. 825) e exigir substituição se o fiador tornar-se insolvente ou incapaz (art. 826).</li>
+      <li><strong>Requisitos Objetivos:</strong> pode garantir obrigação de dar, fazer ou não fazer, atual ou <strong>futura</strong> (art. 821 — só se demanda o fiador após certa e líquida a dívida); não pode exceder o valor/onerosidade da dívida principal (art. 823 — se exceder, reduz-se ao limite); dívidas nulas não admitem fiança, salvo nulidade por incapacidade pessoal do devedor, excetuado ainda o mútuo a menor (art. 824). Existe doutrinariamente a <em>subfiança</em> (fiador do fiador = <em>abonador</em>).</li>
+      <li><strong>Modalidades:</strong> quanto ao objeto (<em>civil</em> ou <em>comercial</em> — unificadas no CC); quanto à origem (<em>convencional</em>, <em>legal</em> ou <em>judicial</em>).</li>
+    </ul>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Efeitos Jurídicos (Credor × Fiador × Devedor)</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Benefício de Ordem (arts. 827–828):</strong> exceção dilatória arguível até a contestação (nomeando bens livres do devedor no mesmo município); afastado por renúncia, solidariedade/principal pagador ou insolvência/falência do devedor.</li>
+          <li><strong>Cofiança (arts. 829–830):</strong> solidariedade presumida entre cofiadores, salvo reserva do <strong>benefício de divisão</strong> (pro rata) ou fixação de cota no contrato (art. 830).</li>
+          <li><strong>Sub-rogação e Regresso (arts. 831–833):</strong> quem paga sub-roga-se nos direitos do credor, cobrando capital, juros do desembolso e perdas e danos do devedor (ou quota dos cofiadores).</li>
+          <li><strong>Impulso da execução (art. 834):</strong> fiador pode promover andamento se o credor retardar sem justa causa.</li>
+          <li><strong>Morte (art. 836) e Exoneração (art. 835):</strong> transmite-se aos herdeiros limitada até a morte e às forças da herança; sem prazo, exoneração por notificação (60 dias no CC; 120 dias na Lei 8.245/91).</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Causas de Extinção da Fiança</h4>
+        <ul class="clean" style="margin:0;">
+          <li><strong>Comuns:</strong> extinção da dívida principal (pagamento, compensação, confusão, novação sem anuência — art. 366 — e transação — art. 844, § 1º).</li>
+          <li><strong>Próprias:</strong> expiração do prazo ou exoneração (art. 835); exceções extintivas do devedor (art. 837); <strong>art. 838</strong> (moratória sem consentimento, impossibilidade de sub-rogação por fato do credor, dação em pagamento mesmo com evicção posterior); e <strong>retardamento na execução</strong> que leve à insolvência do devedor após invocado o benefício de ordem (art. 839).</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="lei-seca">
-      <span class="lei-title">Código Civil — Arts. 840 a 850</span>
-      <strong>Art. 840 e 841:</strong> Prevenir ou terminar litígio mediante <strong>concessões mútuas</strong>; somente <strong>direitos patrimoniais de caráter privado</strong>.<br>
-      <strong>Art. 842:</strong> Direitos contestados em juízo → <strong>escritura pública OU termo nos autos</strong> homologado pelo juiz.<br>
-      <strong>Art. 843:</strong> Interpreta-se <strong>restritivamente</strong> e <strong>não transmite, apenas declara ou reconhece direitos</strong>.<br>
-      <strong>Art. 844:</strong> Não aproveita nem prejudica terceiros, <strong>salvo</strong>: desobriga o fiador (§ 1º); extingue para outros credores solidários (§ 2º); extingue para codevedores solidários (§ 3º).<br>
-      <strong>Art. 845:</strong> Evicção <strong>NÃO revive a obrigação extinta</strong>; cabe apenas <strong>perdas e danos</strong>.<br>
-      <strong>Art. 846 e 847:</strong> Não extingue ação penal pública (art. 846); <strong>admite pena convencional</strong> (art. 847).<br>
-      <strong>Art. 848:</strong> <strong>Indivisível</strong> (nulidade de uma cláusula anula tudo, salvo direitos independentes).<br>
-      <strong>Art. 849:</strong> Só se anula por <strong>dolo, coação ou erro essencial</strong> (pessoa/coisa); <strong>NÃO se anula por erro de direito</strong> (parágrafo único).<br>
-      <strong>Art. 850:</strong> É <strong>NULA</strong> a transação sobre litígio já decidido por <strong>sentença transitada em julgado</strong> desconhecida de algum transator.
+      <span class="lei-title">Código Civil (Arts. 818–839) &amp; Súmulas 214, 332 e 549/STJ</span>
+      <strong>Art. 819:</strong> A fiança dar-se-á por escrito, e não admite interpretação extensiva. | <strong>Art. 820:</strong> Válida sem consentimento ou contra a vontade do devedor.<br>
+      <strong>Art. 822:</strong> Fiança ilimitada abrange acessórios e despesas judiciais <strong>desde a citação do fiador</strong>. | <strong>Art. 823:</strong> Excesso reduz-se ao limite da obrigação principal.<br>
+      <strong>Art. 827 e 828:</strong> Benefício de ordem (excluído por renúncia, principal pagador/solidário, ou insolvência/falência). | <strong>Art. 829:</strong> Cofiança gera solidariedade, salvo benefício de divisão.<br>
+      <strong>Art. 835:</strong> Exoneração sem prazo → obrigado por <strong>60 dias</strong> após notificação. | <strong>Art. 836:</strong> Herdeiros limitados ao tempo até a morte e às forças da herança.<br>
+      <strong>Art. 838:</strong> Desoneração (mesmo solidário): moratória sem anuência; perda da sub-rogação por fato do credor; dação em pagamento (ainda que haja evicção posterior).<br>
+      <strong>Súmula 214/STJ:</strong> Fiador não responde por aditamento sem anuência. | <strong>Súmula 332/STJ:</strong> Sem outorga conjugal = ineficácia total. | <strong>Súmula 549/STJ:</strong> Penhorável o bem de família do fiador na locação.
+    </div>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">📌 Apontamento de Concursos — O que mais cai em Fiança (Análise das 120 Questões)</span>
+      <ul class="clean" style="margin:6px 0 0;">
+        <li><strong>Exceções da Súmula 332/STJ (FGV 2025 / CESGRANRIO 2024):</strong> (1) <strong>não</strong> se aplica à união estável; (2) <strong>não</strong> gera ineficácia se o fiador declarou falsamente ser solteiro/divorciado; (3) <strong>EXIGE-SE outorga mesmo do fiador empresário</strong> (art. 978 CC não dispensa — REsp 1.525.638/SP).</li>
+        <li><strong>60 dias (CC, art. 835) × 120 dias (Lei 8.245/91, arts. 12, § 2º e 40, X):</strong> na locação urbana (inclusive após divórcio), a responsabilidade pós-notificação é de <strong>120 dias</strong>; prorrogação automática da fiança é válida (art. 39 Lei 8.245/91 — FCC 2024).</li>
+        <li><strong>Bem de família (Tema 1.127/STF):</strong> penhorável tanto na locação <strong>residencial</strong> quanto na <strong>comercial</strong>.</li>
+        <li><strong>Solidariedade na cofiança (art. 829 — FGV 2026 OAB):</strong> inverte a regra geral do art. 265 CC!</li>
+        <li><strong>Prescrição (art. 204, § 3º — FGV 2025 ENAM):</strong> interrupção contra o devedor prejudica o fiador; benefício de ordem existe <em>ope legis</em>.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- MÓDULO 05: DEPÓSITO -->
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 05: TRANSAÇÃO                                                  -->
+  <!-- ===================================================================== -->
   <section class="section-card" id="m5">
-    <div class="section-header"><span class="section-num">05</span><h2>Contrato de Depósito (Arts. 627–652 CC e SV 25/STF)</h2></div>
+    <div class="section-header"><span class="section-num">05</span><h2>Contrato de Transação (Arts. 840 a 850 do CC)</h2></div>
+
+    <p><strong>Definição &amp; Natureza Jurídica:</strong> Negócio jurídico bilateral <em>sui generis</em> (contrato na constituição e pagamento indireto nos efeitos extintivos) pelo qual os interessados, mediante <strong>concessões mútuas</strong>, previnem ou terminam um litígio ou dúvida (<em>res dubia</em> — art. 840 CC). O Código Civil de 2002 deslocou-a para o título dos contratos, mas ela conserva natureza declaratória e extintiva.</p>
+
+    <h4>Elementos Constitutivos, Caracteres &amp; Modalidades (Doutrina Completa)</h4>
+    <ul class="clean">
+      <li><strong>5 Elementos Constitutivos:</strong> (1) acordo de vontades com <strong>capacidade de disposição/alienação</strong> (pais, tutores, curadores e inventariante exigem autorização judicial; mandatário exige poderes expressos — art. 661, § 1º; casado exige outorga para imóveis fora da separação absoluta); (2) existência ou iminência de litígio ou <em>res dubia</em>; (3) intenção de eliminar a incerteza (<em>timor litis</em>); (4) <strong>reciprocidade de concessões</strong> (não exige equivalência matemática exata — STF —, mas sem sacrifício mútuo não é transação, e sim renúncia, reconhecimento ou remissão); (5) prevenção ou extinção da controvérsia.</li>
+      <li><strong>3 Caracteres Fundamentais:</strong> (1) <strong>Indivisível</strong> (art. 848 — nulidade de uma cláusula anula tudo, salvo se versar sobre direitos independentes); (2) <strong>Interpretação restritiva</strong> (art. 843); (3) <strong>Natureza declaratória</strong> (art. 843 — não transmite, apenas declara ou reconhece direitos preexistentes).</li>
+      <li><strong>Modalidades e Forma (art. 842):</strong> (a) <em>Judicial</em> — sobre direitos contestados em juízo, por <strong>termo nos autos</strong> ou <strong>escritura pública</strong>, homologada pelo juiz (produz coisa julgada material — <em>exceptio litis per transactionem finitae</em>); (b) <em>Extrajudicial</em> — preventiva, por escritura pública (quando lei exigir, ex.: imóveis &gt; 30 SM) ou instrumento particular.</li>
+      <li><strong>Objeto (arts. 841 e 846):</strong> <strong>somente direitos patrimoniais de caráter privado</strong>. <em>Vedado transigir</em> sobre direitos da personalidade, estado/capacidade das pessoas, poder familiar, filiação, alimentos futuros (salvo o <em>quantum</em>) e ação penal pública (a transação civil sobre delito não extingue a ação penal pública — art. 846).</li>
+      <li><strong>Nulidade Absoluta × Anulabilidade:</strong> <em>Nula</em> (arts. 848 e 850) se nula uma cláusula indivisível, se recair sobre litígio já decidido por <strong>sentença transitada em julgado</strong> desconhecida de algum transator, ou se título ulterior provar que nenhum deles tinha direito. <em>Anulável</em> (art. 849) apenas por <strong>dolo, coação ou erro essencial</strong> (erro de fato <em>caput non controversum</em>); <strong>NÃO se anula por erro de direito</strong> (<em>caput controversum</em>).</li>
+      <li><strong>Efeitos:</strong> aplicam-se exceção do contrato não cumprido (art. 476) e <strong>pena convencional</strong> (art. 847); vincula apenas os transigentes (art. 844), salvo desoneração do fiador (§ 1º) e extinção na solidariedade ativa (§ 2º) ou passiva (§ 3º); na <strong>evicção</strong> (art. 845), não revive a dívida extinta, cabendo perdas e danos (e direito novo adquirido depois sobre a coisa pode ser exercido — parágrafo único). <em>Enunciado 442/CJF:</em> transação sem o advogado é ineficaz quanto aos honorários sucumbenciais.</li>
+    </ul>
+
     <div class="lei-seca">
-      <span class="lei-title">Código Civil (Arts. 627–651) + Súmula Vinculante 25/STF</span>
-      <strong>Art. 627 e 628:</strong> Guarda de <strong>coisa móvel</strong> (contrato real); voluntário é <strong>gratuito</strong>, salvo convenção, atividade negocial ou profissão.<br>
-      <strong>Art. 631 e 640:</strong> Restituição no local da guarda com <strong>despesas por conta do depositante</strong> (art. 631); depositário <strong>não pode usar nem subdepositar</strong> sem licença expressa (art. 640).<br>
-      <strong>Art. 633:</strong> Restituição imediata quando exigida, salvo retenção (art. 644), embargo, execução notificada ou fundada suspeita de origem dolosa.<br>
-      <strong>Art. 637 (APS 16!):</strong> Herdeiro de boa-fé que vende a coisa deve <strong>assistir o depositante na reivindicação</strong> e <strong>restituir o preço ao comprador</strong>.<br>
-      <strong>Art. 642 (APS 16!):</strong> Não responde por força maior, <strong>mas tem de prová-la</strong>.<br>
-      <strong>Art. 645 e 646:</strong> Coisa fungível (depósito irregular) → regras do <strong>mútuo</strong> (art. 645); voluntário prova-se <strong>por escrito</strong> (art. 646).<br>
-      <strong>Art. 647, 649 e 651:</strong> Depósito necessário (legal, miserável e bagagens em hospedarias) <strong>não se presume gratuito</strong> (art. 651).<br>
-      <strong>Súmula Vinculante 25/STF:</strong> "É ilícita a prisão civil do depositário infiel, qualquer que seja a modalidade do depósito."
+      <span class="lei-title">Código Civil — Transação (Arts. 840 a 850)</span>
+      <strong>Art. 840:</strong> Prevenir ou terminar litígio mediante concessões mútuas. | <strong>Art. 841:</strong> Só direitos patrimoniais de caráter privado.<br>
+      <strong>Art. 842:</strong> Direitos contestados em juízo → escritura pública OU termo nos autos homologado pelo juiz.<br>
+      <strong>Art. 843:</strong> Interpreta-se restritivamente; não transmite, apenas declara ou reconhece direitos.<br>
+      <strong>Art. 844:</strong> Não aproveita nem prejudica terceiros, salvo: desobriga fiador (§ 1º); extingue na solidariedade ativa (§ 2º) ou passiva (§ 3º).<br>
+      <strong>Art. 845:</strong> Evicção não revive a obrigação extinta; cabe apenas perdas e danos (parágrafo único: direito novo posterior pode ser exercido).<br>
+      <strong>Art. 846 e 847:</strong> Não extingue ação penal pública (846); admite pena convencional (847).<br>
+      <strong>Art. 848:</strong> Indivisibilidade (nulidade de uma cláusula anula tudo, salvo direitos independentes).<br>
+      <strong>Art. 849:</strong> Só se anula por dolo, coação ou erro essencial quanto à pessoa/coisa; <strong>NÃO se anula por erro de direito</strong> (parágrafo único).<br>
+      <strong>Art. 850:</strong> Nula se sobre litígio decidido por sentença passada em julgado desconhecida de algum transator.
+    </div>
+
+    <div class="callout callout-rose">
+      <span class="callout-title">📌 Apontamento de Concursos — O que mais cai em Transação (Análise das 120 Questões)</span>
+      <ul class="clean" style="margin:6px 0 0;">
+        <li><strong>Coisa julgada desconhecida (FGV 2026 TJ MS):</strong> torna a transação <strong>nula</strong> (e não apenas anulável — art. 850).</li>
+        <li><strong>Natureza declaratória + interpretação restritiva (FCC):</strong> não transmite direitos (art. 843).</li>
+        <li><strong>Erro de direito (art. 849, parágrafo único):</strong> jamais anula a transação!</li>
+        <li><strong>Evicção (art. 845):</strong> não revive a obrigação extinta — apenas perdas e danos.</li>
+      </ul>
     </div>
   </section>
 
   <!-- MÓDULO 06: QUADRO & FLASHCARDS -->
   <section class="section-card" id="m6">
-    <div class="section-header"><span class="section-num">06</span><h2>Quadro Comparativo &amp; Flashcards Relâmpago</h2></div>
+    <div class="section-header"><span class="section-num">06</span><h2>Quadro Sinóptico Comparativo &amp; Flashcards de Revisão</h2></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Contrato</th><th>Artigos CC</th><th>Tipo / Forma</th><th>Prazos, Súmulas &amp; Pegadinhas de Banca</th></tr></thead>
+        <thead><tr><th>Contrato</th><th>Artigos CC</th><th>Classificação &amp; Forma</th><th>Pontos-Chave &amp; Apontamentos de Banca</th></tr></thead>
         <tbody>
-          <tr><td><strong>Fiança (35%)</strong></td><td>818–839</td><td>Acessório, escrito (819)</td><td>60d (CC) × 120d (Lei 8.245); STJ 214, 332 (c/ exceções), 549; Tema 1.127/STF; cofiança solidária (829)</td></tr>
-          <tr><td><strong>Comodato (22%)</strong></td><td>579–585</td><td>Real, gratuito, infungível</td><td>Culpa simples (392); salvar próprios bens (583); despesas urgentes OK; s/ outorga conjugal</td></tr>
-          <tr><td><strong>Mútuo (15%)</strong></td><td>586–592</td><td>Real, fungível, transf. domínio</td><td>30d dinheiro (592); 5 exceções menor (589); Lei 14.905/24 + Tema 1.368/STJ; STJ 530 e 539</td></tr>
-          <tr><td><strong>Transporte (11%)</strong></td><td>730–756</td><td>Consensual, adesão, obj.</td><td>Multa 5% (740); avaria 10d (754); entrega/depósito (750); STF 161/187; STJ 145</td></tr>
-          <tr><td><strong>Transação (9%)</strong></td><td>840–850</td><td>Declaratório, restritivo</td><td>Sem erro de direito (849); coisa julgada = nula (850); evicção não revive (845)</td></tr>
-          <tr><td><strong>Depósito (8%)</strong></td><td>627–652</td><td>Real, móvel, escrito (646)</td><td>SV 25/STF; herdeiro boa-fé (637); provar força maior (642); irregular = mútuo (645)</td></tr>
+          <tr><td><strong>Comodato</strong></td><td>579–585</td><td>Real, unilateral, gratuito, infungível, <em>intuitu personae</em>, forma livre</td><td>Art. 392 (culpa simples); art. 583 (caso fortuito se salvar seus bens); despesas urgentes reembolsáveis; s/ outorga conjugal; solidariedade (585)</td></tr>
+          <tr><td><strong>Mútuo</strong></td><td>586–592</td><td>Real, unilateral, fungível, transfere domínio e riscos, gratuito/oneroso</td><td>30d dinheiro (592); menor + 5 exceções (589, III limite); Lei 14.905/24 + Tema 1.368/STJ; STJ 530 e 539; art. 814, § 1º (jogo)</td></tr>
+          <tr><td><strong>Depósito</strong></td><td>627–652</td><td>Real, móvel corpóreo, custódia, escrito <em>ad probationem</em> (voluntário, 646)</td><td>SV 25/STF; herdeiro boa-fé (637 — APS 16); provar força maior (642 — APS 16); irregular = mútuo (645); necessário não presume gratuito (651)</td></tr>
+          <tr><td><strong>Transporte</strong></td><td>730–756</td><td>Consensual, bilateral, oneroso, comutativo, adesão, resp. objetiva</td><td>Multa 5% (740); avaria oculta 10d (754); entrega/depósito (750); STF 161/187; STJ 145; CDC + Convenção de Montreal</td></tr>
+          <tr><td><strong>Fiança</strong></td><td>818–839</td><td>Acessório, unilateral, pessoal, <strong>escrito solene (819)</strong>, gratuito/oneroso</td><td>60d (CC) × 120d (Lei 8.245); STJ 214, 332 (e exceções — empresário precisa!), 549; Tema 1.127/STF; cofiança solidária (829); dação/evicção (838, III)</td></tr>
+          <tr><td><strong>Transação</strong></td><td>840–850</td><td>Bilateral <em>sui generis</em>, declaratório, indivisível, restritivo</td><td>Concessões mútuas (840); s/ erro de direito (849); coisa julgada = nula (850); evicção não revive (845); termo nos autos ou escritura (842)</td></tr>
         </tbody>
       </table>
     </div>
-    <details class="flash"><summary>1. Qual a diferença de prazo na exoneração do fiador no CC vs. Lei de Locações?</summary><p>No <strong>CC (art. 835)</strong>: <strong>60 dias</strong> após notificação. Na <strong>Lei nº 8.245/91 (arts. 12, § 2º e 40, X)</strong>: <strong>120 dias</strong> após notificação!</p></details>
-    <details class="flash"><summary>2. O fiador empresário precisa de outorga conjugal?</summary><p><strong>SIM!</strong> O STJ (REsp 1.525.638/SP) decidiu que o art. 978 do CC não dispensa a outorga conjugal para fiança. Só se dispensa na separação absoluta ou na união estável.</p></details>
-    <details class="flash"><summary>3. No comodato, qual o grau de culpa pelo qual o comodatário responde?</summary><p>Por <strong>simples culpa</strong> (art. 392 do CC — contrato benéfico que lhe aproveita), além de responder por caso fortuito se antepuser a salvação dos seus bens (art. 583).</p></details>
-    <details class="flash"><summary>4. Qual a taxa legal de juros do art. 406 do CC após a Lei nº 14.905/2024?</summary><p><strong>SELIC deduzida do IPCA</strong> (se o resultado for negativo, considera-se <strong>zero</strong>). E o STJ (Tema 1.368) aplicou a SELIC inclusive ao período anterior à lei.</p></details>
+    <details class="flash"><summary>1. O que é <em>commodatum ad pompam vel ostentationem</em>?</summary><p>É o comodato excepcional sobre bem fungível/consumível (ex.: frutas raras ou garrafas de coleção) entregue apenas para exibição ou ornamentação, devendo ser devolvida exatamente a mesma coisa.</p></details>
+    <details class="flash"><summary>2. Qual a principal diferença entre depósito irregular (art. 645) e mútuo?</summary><p>Embora o depósito irregular (coisa fungível) siga as regras do mútuo, ele visa ao <strong>interesse do depositante</strong>, que pode exigir a restituição a qualquer momento (mesmo com prazo), ao passo que o mútuo atende ao interesse do mutuário e incorpora o bem ao patrimônio deste.</p></details>
+    <details class="flash"><summary>3. Na fiança, qual a diferença de prazo na exoneração entre o CC e a Lei nº 8.245/91?</summary><p>No <strong>CC (art. 835)</strong>: o fiador fica obrigado por <strong>60 dias</strong> após a notificação. Na <strong>Lei de Locações (arts. 12, § 2º e 40, X)</strong>: fica obrigado por <strong>120 dias</strong> após a notificação.</p></details>
+    <details class="flash"><summary>4. A transação exige equivalência exata entre as concessões das partes?</summary><p><strong>Não!</strong> Segundo a doutrina e o STF, exige-se <strong>reciprocidade</strong> de concessões (cada parte cede algo), mas não equivalência matemática ou proporcionalidade exata entre os sacrifícios.</p></details>
   </section>
 
   <!-- MÓDULO 07: SIMULADO 50 QUESTÕES -->
