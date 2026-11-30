@@ -881,7 +881,7 @@ function renderQuiz() {
         if (idx === q.gabarito) cls += ' correct';
         else if (idx === chosen) cls += ' wrong';
       }
-      optsHtml += <button class=" + cls + "  + dis +  onclick="answer( + q.n + ,  + idx + )"><strong> + letters[idx] + )</strong>  + alt + </button>;
+      optsHtml += '<button class="' + cls + '" ' + dis + ' onclick="answer(' + q.n + ', ' + idx + ')"><strong>' + letters[idx] + ')</strong> ' + alt + '</button>';
     });
 
     const fbCls = chosen !== undefined ? 'q-feedback show' : 'q-feedback';
