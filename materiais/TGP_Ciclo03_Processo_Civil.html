@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teoria Geral do Processo — Prova do 3º Ciclo (Litisconsórcio &amp; Intervenção de Terceiros)</title>
+<title>Teoria Geral do Processo — Guia Completo e Didático do 3º Ciclo (Litisconsórcio &amp; Intervenção de Terceiros)</title>
 <style>
   :root {
     --bg: #07070a; --surface: #111319; --surface-2: #171a23; --surface-3: #1e222e;
     --border: rgba(255,255,255,0.08); --border-gold: rgba(229,184,105,0.32);
     --text: #e8e9ef; --muted: #a1a6b8; --gold: #e5b869; --gold-soft: rgba(229,184,105,0.12);
     --blue: #6da8ff; --blue-soft: rgba(109,168,255,0.12);
-    --emerald: #4ade80; --emerald-soft: rgba(74,222,128,0.12);
+    --emerald: #4ade80; --emerald-soft: rgba(74,222,128,0.11);
     --rose: #fb7185; --rose-soft: rgba(251,113,133,0.12);
     --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    --violet: #c084fc; --violet-soft: rgba(192,132,252,0.11);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -20,7 +21,7 @@
     background: radial-gradient(circle at top center, #141724 0%, var(--bg) 52%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    line-height: 1.72; font-size: 16px; padding-bottom: 84px;
+    line-height: 1.76; font-size: 16px; padding-bottom: 84px;
   }
   #progressBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold), #f6d591, var(--blue)); z-index: 1000; transition: width 0.1s linear; }
   .topbar { position: sticky; top: 0; z-index: 900; background: rgba(7,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
@@ -47,21 +48,42 @@
   .toc-link { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--text); font-size: 0.9rem; padding: 8px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid transparent; transition: all 0.2s; }
   .toc-link span { color: var(--gold); font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
   .toc-link:hover { border-color: var(--border-gold); transform: translateY(-1px); }
-  .module { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 30px; margin-bottom: 26px; scroll-margin-top: 68px; }
+  .module { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 28px 32px; margin-bottom: 28px; scroll-margin-top: 68px; }
   .mod-head { margin-bottom: 12px; }
   .mod-num { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--border-gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
-  .module h2 { font-size: 1.48rem; line-height: 1.28; color: #fff; }
-  .mod-lead { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-  .module h3 { font-size: 1.12rem; color: var(--gold); margin: 24px 0 10px; padding-left: 11px; border-left: 3px solid var(--gold); }
-  .module p { margin-bottom: 12px; }
+  .module h2 { font-size: 1.5rem; line-height: 1.28; color: #fff; }
+  .mod-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .module h3 { font-size: 1.15rem; color: var(--gold); margin: 28px 0 12px; padding-left: 12px; border-left: 3px solid var(--gold); }
+  .module h4 { font-size: 1rem; color: #fff; margin: 18px 0 8px; font-weight: 700; }
+  .module p { margin-bottom: 13px; }
   .module ul, .module ol { margin: 8px 0 16px 22px; }
-  .module li { margin-bottom: 7px; }
+  .module li { margin-bottom: 8px; }
   .module li strong { color: #fff; }
-  .law-box { background: linear-gradient(180deg, rgba(229,184,105,0.06), rgba(17,19,25,0.95)); border: 1px solid var(--border-gold); border-left: 4px solid var(--gold); border-radius: 11px; padding: 16px 18px; margin: 16px 0; font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; line-height: 1.7; color: #f1ede4; }
+
+  /* Blocos Didáticos Novos */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+  .glossary-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .glossary-term { font-weight: 800; color: var(--gold); font-size: 0.93rem; margin-bottom: 5px; }
+  .glossary-card p { font-size: 0.9rem; color: var(--text); margin-bottom: 0; line-height: 1.58; }
+
+  .story-box { background: linear-gradient(180deg, rgba(74,222,128,0.08), rgba(17,19,25,0.96)); border: 1px solid rgba(74,222,128,0.32); border-left: 4px solid var(--emerald); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .story-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--emerald); margin-bottom: 6px; }
+  .story-box p:last-child, .story-box ul:last-child { margin-bottom: 0; }
+
+  .translate-box { background: rgba(192,132,252,0.07); border: 1px solid rgba(192,132,252,0.28); border-left: 4px solid var(--violet); border-radius: 12px; padding: 15px 18px; margin: 14px 0 18px; }
+  .translate-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--violet); margin-bottom: 7px; }
+  .translate-box p:last-child, .translate-box ul:last-child { margin-bottom: 0; }
+
+  .schema-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .schema-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .schema-card .sc-title { font-weight: 800; font-size: 0.92rem; color: var(--blue); margin-bottom: 6px; }
+  .schema-card p { font-size: 0.9rem; margin-bottom: 0; line-height: 1.55; }
+
+  .law-box { background: linear-gradient(180deg, rgba(229,184,105,0.06), rgba(17,19,25,0.95)); border: 1px solid var(--border-gold); border-left: 4px solid var(--gold); border-radius: 11px; padding: 16px 18px; margin: 16px 0; font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; line-height: 1.72; color: #f1ede4; }
   .law-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
   .law-box p { margin-bottom: 0; }
   .callout { border-radius: 12px; padding: 16px 18px; margin: 16px 0; border: 1px solid var(--border); background: var(--surface-2); }
-  .callout-title { font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .callout-title { font-weight: 800; font-size: 0.93rem; margin-bottom: 8px; letter-spacing: 0.02em; }
   .callout.trap { border-color: rgba(251,113,133,0.35); background: var(--rose-soft); }
   .callout.trap .callout-title { color: var(--rose); }
   .callout.info { border-color: rgba(109,168,255,0.35); background: var(--blue-soft); }
@@ -80,7 +102,7 @@
   .flash-card summary { cursor: pointer; font-weight: 700; color: var(--gold); }
   .flash-card p { margin-top: 10px; margin-bottom: 0; color: var(--text); }
   /* Baterias por Tópico */
-  .tq-box { margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--border-gold); }
+  .tq-box { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--border-gold); }
   .tq-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: var(--gold-soft); border: 1px solid var(--border-gold); border-radius: 12px; padding: 12px 16px; }
   .tq-title { font-weight: 800; color: var(--gold); font-size: 0.98rem; }
   .tq-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -121,7 +143,7 @@
   .q-exp.show { display: block; }
   .q-empty { text-align: center; color: var(--muted); padding: 28px; }
   @media (max-width: 640px) { .hero, .module { padding: 20px 16px; } .topbar-inner { padding: 8px 14px; } }
-  @media print { .topbar, #progressBar, .quiz-controls, .tq-reset { display: none !important; } body { background: #fff; color: #111; } .module, .hero, .law-box, .q-card, .tq-card { background: #fff; color: #111; border-color: #ccc; } }
+  @media print { .topbar, #progressBar, .quiz-controls, .tq-reset { display: none !important; } body { background: #fff; color: #111; } .module, .hero, .law-box, .story-box, .translate-box, .q-card, .tq-card { background: #fff; color: #111; border-color: #ccc; } }
 </style>
 </head>
 <body>
@@ -136,50 +158,155 @@
   </div>
 </header>
 <main class="container">
+
 <!-- HERO -->
 <header class="hero">
   <div class="hero-kicker">Teoria Geral do Processo · 4º Período · Prof. Marcus Coelho</div>
-  <h1>Prova do 3º Ciclo — <em>Litisconsórcio &amp; Intervenção de Terceiros</em></h1>
-  <p class="hero-sub">Material cirúrgico e completo nos <strong>3 Pilares</strong> (Aulas 06/11, 13/11 e 05/12 + Doutrina Elpídio Donizetti 2026 + Gran Concursos Gustavo Deitos), calibrado para o perfil <strong>100% Questão de Concurso</strong> (CESPE/CEBRASPE, FGV, FCC e VUNESP), com Lei Seca literal do CPC, <strong>45 exercícios de fixação ao final de cada módulo</strong> + <strong>Simulado Final de 50 Questões</strong> (todas em padrão <strong>A–E</strong> balanceado).</p>
+  <h1>Guia Didático do 3º Ciclo — <em>Litisconsórcio &amp; Intervenção de Terceiros</em></h1>
+  <p class="hero-sub">Material construído <strong>do zero</strong>, sem pressupor conhecimento prévio: primeiro você entende a lógica do processo e o vocabulário jurídico em português claro, depois vê exemplos do dia a dia, lê a <strong>Lei Seca comentada e traduzida</strong> e, por fim, domina as pegadinhas de concurso (CESPE/CEBRASPE, FGV, FCC e VUNESP) com <strong>95 questões interativas</strong>.</p>
   <div class="hero-meta">
-    <span class="meta-pill"><strong>Perfil:</strong> 100% Estilo Concurso</span>
-    <span class="meta-pill"><strong>Escopo Exato da Prova:</strong> Litisconsórcio (Arts. 113–118 + Prazos em Dobro) &amp; Intervenção (Arts. 119–132)</span>
-    <span class="meta-pill"><strong>Bateria Total:</strong> 95 Questões Comentadas (A–E)</span>
+    <span class="meta-pill"><strong>Abordagem:</strong> Didática Passo a Passo (do Zero à Prova)</span>
+    <span class="meta-pill"><strong>Fontes:</strong> Aulas 06/11, 13/11 e 05/12 · Elpídio Donizetti 2026 · Gran Concursos</span>
+    <span class="meta-pill"><strong>Bateria Total:</strong> 45 de Fixação + 50 do Simulado (A–E)</span>
   </div>
 </header>
 
 <div class="callout info" style="margin-top:0;">
   <div class="callout-title">Recorte Oficial Confirmado para a Prova do 3º Ciclo</div>
-  <p>Conforme confirmado em sala (áudio de 05/12/2026), a prova cobrará <strong>exclusivamente Litisconsórcio</strong> (incluindo Prazos em Dobro e JEFP da Aula 13/11) e <strong>Intervenção de Terceiros nas 3 modalidades: Assistência (Simples e Litisconsorcial), Denunciação da Lide e Chamamento ao Processo</strong>. <em>Atos Processuais, Comunicação, Procedimento Comum, IDPJ e Amicus Curiae não integram esta prova.</em></p>
+  <p>Conforme confirmado em sala pelo Prof. Marcus Coelho (aula de 05/12/2026), a prova cobrará <strong>exclusivamente dois grandes blocos</strong>:</p>
+  <ul>
+    <li><strong>Bloco 1 — Litisconsórcio:</strong> conceito, hipóteses, classificações, falta de citação (art. 115), autonomia (arts. 117–118) e <strong>Prazos em Dobro / Contagem</strong> (arts. 180, 183, 186, 229, 231 e JEFP).</li>
+    <li><strong>Bloco 2 — Intervenção de Terceiros (3 modalidades):</strong> <strong>Assistência</strong> (Simples e Litisconsorcial — arts. 119–124), <strong>Denunciação da Lide</strong> (arts. 125–129) e <strong>Chamamento ao Processo</strong> (arts. 130–132).</li>
+  </ul>
+  <p><em>O que NÃO cai nesta prova:</em> Atos Processuais em geral, Procedimento Comum, Incidente de Desconsideração da Personalidade Jurídica (IDPJ — arts. 133–137) e <em>Amicus Curiae</em> (art. 138).</p>
 </div>
 
 <!-- SUMÁRIO RÁPIDO -->
 <nav class="toc-card" aria-label="Sumário dos Módulos">
-  <div class="toc-title">Navegação Rápida — Módulos da Prova (3º Ciclo)</div>
+  <div class="toc-title">Roteiro de Leitura — Do Básico ao Avançado</div>
   <div class="toc-grid">
-    <a class="toc-link" href="#mod-01"><span>01</span> Litisconsórcio: Conceito, Hipóteses e Classificações (+10 Q)</a>
-    <a class="toc-link" href="#mod-02"><span>02</span> Litisconsórcio: Autonomia, Art. 115 e Prazos em Dobro (+10 Q)</a>
-    <a class="toc-link" href="#mod-03"><span>03</span> Intervenção I: Visão Geral e Assistência (Arts. 119–124) (+10 Q)</a>
-    <a class="toc-link" href="#mod-04"><span>04</span> Intervenção II: Denunciação e Chamamento (Arts. 125–132) (+15 Q)</a>
-    <a class="toc-link" href="#mod-05"><span>05</span> Quadro Sinóptico de Pegadinhas de Banca &amp; Flashcards</a>
+    <a class="toc-link" href="#mod-00"><span>00</span> Comece Aqui: Como Funciona um Processo &amp; Glossário</a>
+    <a class="toc-link" href="#mod-01"><span>01</span> Litisconsórcio: O Que É, Quando Cabe e Classificações (+10 Q)</a>
+    <a class="toc-link" href="#mod-02"><span>02</span> Litisconsórcio na Prática: Art. 115, Autonomia e Prazos em Dobro (+10 Q)</a>
+    <a class="toc-link" href="#mod-03"><span>03</span> Intervenção de Terceiros I: Visão Geral e Assistência (+10 Q)</a>
+    <a class="toc-link" href="#mod-04"><span>04</span> Intervenção de Terceiros II: Denunciação da Lide e Chamamento (+15 Q)</a>
+    <a class="toc-link" href="#mod-05"><span>05</span> Quadro Sinóptico de Pegadinhas &amp; Flashcards de Revisão</a>
     <a class="toc-link" href="#mod-06"><span>06</span> Simulado Final — 50 Questões 100% Estilo Concurso (A–E)</a>
   </div>
 </nav>
+
+<!-- ==================== MÓDULO 00 ==================== -->
+<section class="module" id="mod-00">
+  <div class="mod-head">
+    <span class="mod-num">Módulo 00 · Base Essencial</span>
+    <h2>Antes de Começar: Entendendo o Processo Judicial do Zero</h2>
+  </div>
+  <p class="mod-lead">Se você nunca estudou Processo Civil ou sente que os termos jurídicos atrapalham a leitura, leia este módulo em 3 minutos. Ele dá a fundação exata para que todos os módulos seguintes façam sentido imediato.</p>
+
+  <h3>0.1 Como nasce e quem participa de um processo?</h3>
+  <p>Um processo judicial começa quando existe um conflito de interesses (chamado de <strong>lide</strong>) que as pessoas não conseguiram resolver sozinhas e decidem levar a um <strong>Juiz</strong>. Na forma mais simples, um processo tem <strong>dois lados</strong> (que o Direito chama de <strong>polos</strong>):</p>
+  <div class="schema-row">
+    <div class="schema-card">
+      <div class="sc-title">Polo Ativo = AUTOR</div>
+      <p>É quem vai à Justiça pedir alguma coisa. Ele inicia o processo escrevendo um documento chamado <strong>petição inicial</strong>.</p>
+    </div>
+    <div class="schema-card">
+      <div class="sc-title">Polo Passivo = RÉU</div>
+      <p>É a pessoa contra quem o pedido é feito. Ele é avisado formalmente e se defende por meio da <strong>contestação</strong>.</p>
+    </div>
+    <div class="schema-card">
+      <div class="sc-title">TERCEIRO (Fora do Processo)</div>
+      <p>É qualquer pessoa que <strong>não é nem autor nem réu</strong>. Os dois grandes temas desta prova tratam justamente de <em>ter mais de uma pessoa em um polo</em> (Litisconsórcio) ou <em>alguém de fora entrar no processo</em> (Intervenção de Terceiros).</p>
+    </div>
+  </div>
+
+  <div class="story-box">
+    <div class="story-tag">Exemplo Simples · Pedido vs. Causa de Pedir</div>
+    <p>Imagine que Carlos bateu o carro na traseira do carro de Ana e se recusou a pagar o conserto. Ana entra na Justiça pedindo R$ 8.000 de indenização.</p>
+    <ul>
+      <li><strong>Lide:</strong> o conflito entre Ana (quer receber) e Carlos (não quer pagar).</li>
+      <li><strong>Causa de pedir:</strong> o <em>porquê</em> de Ana estar processando — ou seja, os fatos (a batida de carro) e o fundamento jurídico (quem causa dano tem o dever legal de indenizar).</li>
+      <li><strong>Pedido:</strong> o <em>que</em> Ana quer que o juiz determine — a condenação de Carlos a pagar R$ 8.000.</li>
+    </ul>
+  </div>
+
+  <h3>0.2 As 3 Fases de um Processo Civil</h3>
+  <p>Você vai ver o Código de Processo Civil (CPC) repetir as expressões <em>fase de conhecimento</em>, <em>liquidação</em> e <em>execução</em>. Elas são apenas as três etapas lógicas de uma ação judicial:</p>
+  <ol>
+    <li><strong>Fase de Conhecimento:</strong> é a fase em que o juiz "conhece" a história — ouve o autor, ouve o réu, analisa provas e decide quem tem razão por meio de uma <strong>sentença</strong>.</li>
+    <li><strong>Fase de Liquidação de Sentença:</strong> quando o juiz diz "o réu deve indenizar", mas ainda não está calculado o valor exato em reais, faz-se a liquidação para descobrir o valor certo.</li>
+    <li><strong>Fase de Execução (ou Cumprimento de Sentença):</strong> agora que já se sabe quem deve e quanto deve, é a fase de <strong>cobrar e forçar o pagamento</strong> (bloqueio de conta, penhora de bens etc.).</li>
+  </ol>
+
+  <h3>0.3 Glossário Rápido — 10 Termos que Você Vai Encontrar Neste Material</h3>
+  <div class="glossary-grid">
+    <div class="glossary-card">
+      <div class="glossary-term">Citação × Intimação</div>
+      <p><strong>Citação</strong> é o primeiro chamado oficial ao réu avisando que existe um processo contra ele, para que venha se defender. <strong>Intimação</strong> são todos os avisos posteriores durante o andamento do processo (ex.: aviso de audiência ou de sentença).</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Mérito × Extinção sem Mérito</div>
+      <p><strong>Sentença de mérito</strong> é quando o juiz resolve de verdade o problema (diz quem ganhou). <strong>Extinção sem resolução de mérito</strong> é quando o juiz encerra o processo por um defeito formal antes de analisar quem tinha razão.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Coisa Julgada</div>
+      <p>É quando a sentença se torna <strong>definitiva</strong> porque não cabe mais recurso (trânsito em julgado). Em regra, o assunto não pode mais ser rediscutido em outro processo.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Revelia</div>
+      <p>Acontece quando o réu é citado corretamente, mas <strong>não apresenta contestação</strong> no prazo. O principal efeito (efeito material) é presumir verdadeiros os fatos contados pelo autor.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Suspender × Interromper Prazo</div>
+      <p><strong>Suspender</strong> é dar "pause" no cronômetro: quando volta, continua de onde parou. <strong>Interromper</strong> é zerar o cronômetro: quando volta, o prazo recomeça inteiro do zero!</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Verbas de Sucumbência</div>
+      <p>São as despesas do processo (custas judiciais) e os honorários advocatícios que a parte <strong>derrotada (sucumbente)</strong> é condenada a pagar ao advogado da parte vencedora.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Agravo de Instrumento</div>
+      <p>É o recurso usado para reclamar ao Tribunal contra uma <strong>decisão interlocutória</strong> (uma decisão tomada pelo juiz no <em>meio</em> do processo, antes da sentença final) nas hipóteses listadas no art. 1.015 do CPC.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Direito / Ação de Regresso</div>
+      <p>É o direito de <strong>cobrar de volta</strong> de um terceiro o prejuízo que você teve que pagar. Ex.: você paga o conserto do carro da vítima, mas sua seguradora tinha obrigação contratual de reembolsar você.</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Obrigação Solidária</div>
+      <p>Quando várias pessoas devem a mesma dívida e o credor pode cobrar o <strong>valor inteiro de qualquer uma delas</strong>. Quem pagar tudo depois cobra de cada colega a sua parte (quota).</p>
+    </div>
+    <div class="glossary-card">
+      <div class="glossary-term">Título Executivo</div>
+      <p>É um documento (como uma sentença judicial) que já dá direito de ir direto para a <strong>execução/cobrança forçada</strong>, sem precisar abrir um novo processo de conhecimento para provar a dívida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MÓDULO 01 ==================== -->
 <section class="module" id="mod-01">
   <div class="mod-head">
     <span class="mod-num">Módulo 01</span>
-    <h2>Litisconsórcio: Conceito, Hipóteses e Classificações</h2>
+    <h2>Litisconsórcio: O Que É, Quando Cabe e Classificações</h2>
   </div>
-  <p class="mod-lead">Pluralidade de sujeitos no polo ativo, no polo passivo ou em ambos os polos de uma mesma relação processual (CPC, arts. 113 a 118). Base: Aulas 06/11 e 13/11/2026, Elpídio Donizetti (Cap. 04) e Gran Concursos.</p>
+  <p class="mod-lead">CPC, arts. 113, 114 e 116 · Base: Aulas de 06/11 e 13/11/2026 (Prof. Marcus Coelho), Elpídio Donizetti (Cap. 04) e Gran Concursos.</p>
 
-  <h3>1.1 Conceito e Distinção Prática de Sala de Aula (Litisconsórcio × Conexão)</h3>
-  <p>Na doutrina de <strong>Elpídio Donizetti</strong>, o litisconsórcio ocorre quando duas ou mais pessoas litigam, no mesmo processo, em conjunto, ativa ou passivamente. Em sala (<strong>Aula 06/11/2026</strong>), o Prof. Marcus destacou duas situações que não se confundem:</p>
-  <ul>
-    <li><strong>Litisconsórcio (um único processo):</strong> duas ou mais pessoas figuram no mesmo polo da mesma ação (ex.: um novo autor ingressa no processo em curso ao lado do autor originário → litisconsórcio ativo ulterior).</li>
-    <li><strong>Conexão sem litisconsórcio (processos distintos reunidos):</strong> múltiplos comerciantes propõem ações autônomas contra uma mesma empresa questionando uma cláusula abusiva comum. Há <em>conexão pela causa de pedir</em> (CPC, art. 55): os processos são reunidos para julgamento conjunto, mas continuam sendo processos separados, sem formar litisconsórcio dentro de uma única demanda.</li>
-  </ul>
+  <h3>1.1 O que é Litisconsórcio? (E por que não se confunde com Conexão)</h3>
+  <p>Normalmente, imaginamos um processo com <strong>1 autor contra 1 réu</strong>. Mas na vida real, muitos conflitos envolvem várias pessoas ao mesmo tempo: um ônibus bate e fere 5 passageiros; um banco cobra uma dívida assinada por 3 sócios; dois irmãos são donos da mesma casa invadida.</p>
+  <p>Quando <strong>duas ou mais pessoas atuam juntas no mesmo lado (polo) de um único processo</strong>, dá-se o nome de <strong>litisconsórcio</strong> (do latim: <em>litis</em> = lide/processo + <em>consortium</em> = caminhar junto, compartilhar a mesma sorte). Na doutrina de <strong>Elpídio Donizetti</strong>, trata-se de uma <em>cumulação subjetiva</em> (vários sujeitos no mesmo processo).</p>
 
-  <h3>1.2 Hipóteses de Formação e Litisconsórcio Multitudinário (Art. 113)</h3>
+  <div class="story-box">
+    <div class="story-tag">Atenção à Distinção de Sala (Aula 06/11) · Litisconsórcio × Conexão</div>
+    <p>O Prof. Marcus fez questão de separar duas situações que parecem iguais, mas são institutos diferentes no CPC:</p>
+    <ul>
+      <li><strong>Litisconsórcio = UM ÚNICO PROCESSO com várias pessoas:</strong> João entra com uma ação contra uma empresa. Mais tarde, Maria pede para entrar <em>dentro desse mesmo processo</em> ao lado de João como autora. Temos <strong>1 processo</strong> com 2 autores → <strong>litisconsórcio ativo</strong>.</li>
+      <li><strong>Conexão (Art. 55 CPC) = VÁRIOS PROCESSOS SEPARADOS que são reunidos:</strong> imagine 20 comerciantes que, cada um por conta própria, abrem <strong>20 processos individuais separados</strong> contra a mesma operadora de cartão reclamando da mesma cláusula abusiva. Como a <em>causa de pedir</em> é igual, o juiz pode reunir esses processos para julgá-los juntos e evitar decisões contraditórias. Mas eles <strong>continuam sendo processos distintos</strong> — isso é <strong>conexão</strong>, e não litisconsórcio dentro de uma única ação!</li>
+    </ul>
+  </div>
+
+  <h3>1.2 Quando várias pessoas PODEM litigar juntas? (Art. 113 do CPC)</h3>
+  <p>Ninguém pode juntar processos completamente aleatórios só para economizar tempo (por exemplo, você cobrando aluguel do seu inquilino e seu primo pedindo divórcio no mesmo processo). A lei exige um <strong>vínculo mínimo</strong> entre as pessoas. O art. 113 traz exatamente os <strong>3 vínculos</strong> que autorizam o litisconsórcio facultativo (do vínculo mais forte ao mais tênue):</p>
+
   <div class="law-box">
     <div class="law-tag">Lei Seca · CPC — Art. 113</div>
     <p><strong>Art. 113.</strong> Duas ou mais pessoas podem litigar, no mesmo processo, em conjunto, ativa ou passivamente, quando:<br>
@@ -190,44 +317,64 @@
     <strong>§ 2º</strong> O requerimento de limitação interrompe o prazo para manifestação ou resposta, que recomeçará da intimação da decisão que o solucionar.</p>
   </div>
 
-  <div class="callout trap">
-    <div class="callout-title">Pegadinhas Clássicas de Banca no Art. 113 (FGV / CESPE / FCC)</div>
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo o Art. 113 em Português Claro</div>
     <ul>
-      <li><strong>Apenas facultativo:</strong> o juiz <strong>SÓ pode limitar o litisconsórcio facultativo</strong> (multitudinário/recusável). Jamais pode limitar o litisconsórcio necessário, pois nele a presença de todos é indispensável à validade/eficácia da sentença.</li>
-      <li><strong>Fases cabíveis:</strong> a limitação cabe na <strong>fase de conhecimento, liquidação de sentença OU execução</strong> (as bancas tentam restringir apenas à fase de conhecimento).</li>
-      <li><strong>INTERROMPE, não suspende!</strong> O requerimento de limitação <strong>interrompe</strong> o prazo para manifestação ou resposta (§ 2º), que <em>recomeça integralmente</em> da intimação da decisão que o solucionar.</li>
-      <li><strong>Conexão ≠ Afinidade:</strong> inciso II exige <em>conexão pelo pedido ou causa de pedir</em> (mesmo contrato/acidente); inciso III basta <em>afinidade por ponto comum de fato ou de direito</em> (ex.: servidores públicos pleiteando o mesmo reajuste salarial — vínculo mais tênue).</li>
-      <li><strong>Desmembramento:</strong> da decisão que rejeita o pedido de limitação do litisconsórcio cabe <strong>agravo de instrumento</strong> (art. 1.015, VIII).</li>
+      <li><strong>Inciso I — Comunhão de direitos ou obrigações (vínculo mais forte):</strong> as pessoas dividem o <em>mesmo</em> direito ou a <em>mesma</em> dívida. <em>Exemplo:</em> dois irmãos coproprietários de uma fazenda processam juntos quem invadiu a terra; ou um banco processa juntos três devedores solidários do mesmo empréstimo.</li>
+      <li><strong>Inciso II — Conexão pelo pedido ou pela causa de pedir (vínculo médio):</strong> os direitos são individuais, mas nascem do <em>mesmo fato</em> (causa de pedir) ou buscam o <em>mesmo objeto</em> (pedido). <em>Exemplo:</em> três passageiros que se machucaram no mesmo acidente de ônibus processam juntos a empresa de transporte.</li>
+      <li><strong>Inciso III — Afinidade por ponto comum de fato ou de direito (vínculo mais tênue):</strong> não há nem direito comum nem exatamente a mesma causa de pedir, mas existe uma questão parecida de fato ou de lei. <em>Exemplo:</em> dez servidores públicos de secretarias diferentes que entram juntos pedindo o mesmo reajuste salarial previsto numa mesma lei; ou vizinhos cujos terrenos sofreram danos simultâneos pela invasão do gado de um fazendeiro.</li>
     </ul>
   </div>
 
-  <h3>1.3 Classificações Completas do Litisconsórcio</h3>
-  <p>Em provas de concurso, o erro mais frequente é misturar os quatro critérios independentes de classificação:</p>
+  <h3>1.3 Litisconsórcio Multitudinário — E se entrar gente demais no mesmo processo? (§§ 1º e 2º)</h3>
+  <p>Imagine que 300 servidores decidem entrar juntos em um único processo (com base na afinidade do inciso III). Em vez de agilizar, esse processo gigante vira um caos: cada pessoa tem documentos diferentes, contracheques diferentes e valores diferentes para calcular! Esse excesso de litigantes tem um nome famoso em prova: <strong>litisconsórcio multitudinário</strong> (ou <em>recusável</em>).</p>
+  <p>Para evitar que o processo trave, o <strong>§ 1º do art. 113</strong> autoriza o juiz a <strong>limitar o número de litigantes</strong> (desmembrando em processos menores, por exemplo, grupos de 10 pessoas) sempre que o excesso:</p>
+  <ul>
+    <li>Comprometer a <strong>rápida solução do litígio</strong>;</li>
+    <li>Dificultar a <strong>defesa</strong> do réu; ou</li>
+    <li>Dificultar o <strong>cumprimento da sentença</strong> (execução).</li>
+  </ul>
+  <p><strong>E o que acontece com o prazo de defesa do réu quando ele pede essa limitação?</strong> Pense na lógica: o réu não tem como escrever uma contestação para 300 autores sem saber antes se o juiz vai dividir o processo! Por isso, o <strong>§ 2º</strong> diz que o pedido de limitação <strong>INTERROMPE</strong> o prazo para manifestação ou resposta — ou seja, <strong>zera o relógio</strong>, e o prazo recomeça <em>inteiro do zero</em> quando o réu for intimado da decisão do juiz sobre a limitação.</p>
+
+  <div class="callout trap">
+    <div class="callout-title">Pegadinhas Clássicas de Banca no Art. 113 (FGV / CESPE / FCC)</div>
+    <ul>
+      <li><strong>Apenas no facultativo!</strong> O juiz <strong>SÓ pode limitar o litisconsórcio facultativo</strong>. Jamais pode limitar o litisconsórcio <em>necessário</em>, porque nele a lei ou a relação jurídica exige a presença de todos.</li>
+      <li><strong>Cabe em TODAS as 3 fases:</strong> a limitação pode acontecer na <strong>fase de conhecimento, na liquidação de sentença OU na execução</strong> (as bancas tentam restringir dizendo "apenas na fase de conhecimento" — ERRADO!).</li>
+      <li><strong>INTERROMPE, não suspende!</strong> A banca troca "interrompe" por "suspende". Lembre-se: interromper = zera e recomeça integralmente da intimação da decisão (§ 2º).</li>
+      <li><strong>Conexão ≠ Afinidade:</strong> não confunda inciso II (mesmo pedido ou causa de pedir) com inciso III (simples ponto comum de fato ou de direito).</li>
+      <li><strong>Recurso cabível:</strong> se o juiz <em>rejeitar</em> o pedido de limitação do litisconsórcio, cabe <strong>Agravo de Instrumento</strong> imediato (art. 1.015, VIII, do CPC).</li>
+    </ul>
+  </div>
+
+  <h3>1.4 As 4 Classificações do Litisconsórcio (Explicadas Sem Confusão)</h3>
+  <p>Todo litisconsórcio pode ser olhado por <strong>4 ângulos independentes</strong> — como se fossem 4 perguntas diferentes sobre o mesmo processo. Nunca misture uma pergunta com a outra!</p>
+
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Critério</th><th>Espécies</th><th>Explicação Dogmática e Exemplos</th></tr>
+        <tr><th>Pergunta (Critério)</th><th>Espécies</th><th>Explicação Simples + Exemplo</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>1. Posição Processual</strong></td>
-          <td>Ativo / Passivo / Misto (Recíproco)</td>
-          <td>Pluralidade de autores (ativo), de réus (passivo) ou em ambos os polos simultaneamente (misto).</td>
+          <td><strong>1. Em qual lado está a pluralidade?</strong><br><em>(Posição Processual)</em></td>
+          <td><strong>Ativo</strong><br><strong>Passivo</strong><br><strong>Misto</strong></td>
+          <td><strong>Ativo:</strong> vários autores contra 1 réu.<br><strong>Passivo:</strong> 1 autor contra vários réus.<br><strong>Misto (ou recíproco):</strong> vários autores contra vários réus ao mesmo tempo.</td>
         </tr>
         <tr>
-          <td><strong>2. Momento da Formação</strong></td>
-          <td>Inicial (Originário) / Ulterior (Superveniente)</td>
-          <td><strong>Originário:</strong> formado já na petição inicial. <strong>Ulterior:</strong> formado no curso do processo (ex.: sucessão de herdeiros pelo falecimento da parte, conexão, chamamento ao processo).</td>
+          <td><strong>2. Quando se formou?</strong><br><em>(Momento da Formação)</em></td>
+          <td><strong>Inicial (Originário)</strong><br><strong>Ulterior (Superveniente)</strong></td>
+          <td><strong>Inicial:</strong> já nasce na petição inicial (desde o primeiro dia do processo).<br><strong>Ulterior:</strong> o processo começa normal, mas durante o caminho entram mais pessoas — ex.: o réu morre e seus 3 herdeiros assumem o lugar dele; ou o réu faz um <em>chamamento ao processo</em>.</td>
         </tr>
         <tr>
-          <td><strong>3. Obrigatoriedade</strong></td>
-          <td>Facultativo / Necessário (Art. 114)</td>
-          <td><strong>Facultativo:</strong> formado por conveniência das partes (art. 113). <strong>Necessário:</strong> obrigatório por <em>disposição de lei</em> (ex.: ações reais imobiliárias envolvendo cônjuges, art. 73, § 1º) ou pela <em>natureza da relação jurídica</em> (eficácia da sentença depende da citação de todos).</td>
+          <td><strong>3. É obrigatório litigar junto?</strong><br><em>(Obrigatoriedade — Art. 114)</em></td>
+          <td><strong>Facultativo</strong><br><strong>Necessário</strong></td>
+          <td><strong>Facultativo:</strong> é uma <em>escolha</em> por conveniência (art. 113). Cada um poderia litigar sozinho.<br><strong>Necessário:</strong> é <em>obrigatório</em> que todos participem, seja porque a <strong>lei manda</strong>, seja porque a <strong>natureza da relação jurídica</strong> não permite resolver sem citar todos.</td>
         </tr>
         <tr>
-          <td><strong>4. Uniformidade do Mérito</strong></td>
-          <td>Simples (Comum) / Unitário (Art. 116)</td>
-          <td><strong>Simples:</strong> o juiz pode dar soluções distintas para cada litisconsorte (ex.: vítimas de acidente pedindo indenizações distintas). <strong>Unitário:</strong> pela natureza da relação jurídica, o juiz <em>tem de decidir o mérito de modo uniforme</em> para todos (ex.: anulação de casamento proposta pelo MP contra ambos os cônjuges).</td>
+          <td><strong>4. A decisão precisa ser igual para todos?</strong><br><em>(Uniformidade do Mérito — Art. 116)</em></td>
+          <td><strong>Simples (Comum)</strong><br><strong>Unitário</strong></td>
+          <td><strong>Simples:</strong> o juiz pode dar resultados diferentes para cada um (ex.: condenar a pagar R$ 10 mil ao Passageiro A e nada ao Passageiro B).<br><strong>Unitário:</strong> pela natureza da relação, é <em>impossível</em> dar decisões diferentes — tem que ser idêntica para todos (ex.: anular um casamento: não dá para ser casado para o marido e solteiro para a esposa!).</td>
         </tr>
       </tbody>
     </table>
@@ -240,18 +387,29 @@
   </div>
 
   <div class="callout info">
-    <div class="callout-title">Combinação Independente — Nem Todo Necessário é Unitário!</div>
-    <p>A banca adora afirmar que "todo litisconsórcio necessário é unitário e vice-versa". <strong>FALSO!</strong> São critérios autônomos que se combinam nas 4 formas:</p>
+    <div class="callout-title">A Regra de Ouro das Provas — Necessário ≠ Unitário! (As 4 Combinações)</div>
+    <p>As bancas adoram afirmar que <em>"todo litisconsórcio necessário é unitário e todo unitário é necessário"</em>. Isso é <strong>FALSO!</strong> O critério <strong>Necessário/Facultativo</strong> pergunta <em>"todos são obrigados a participar?"</em>; o critério <strong>Unitário/Simples</strong> pergunta <em>"a sentença precisa ser igual para todos?"</em>. Veja as 4 combinações possíveis na prática:</p>
     <ul>
-      <li><strong>Necessário + Unitário:</strong> ação do MP para anular casamento (tem de citar os dois cônjuges e a decisão só pode ser igual para ambos).</li>
-      <li><strong>Necessário + Simples:</strong> ação de usucapião (citação obrigatória dos confinantes por lei, mas a decisão pode variar quanto a cada confinante) ou ação demarcatória.</li>
-      <li><strong>Facultativo + Unitário:</strong> dois condôminos ajuízam ação reivindicatória de bem comum (um só poderia propor — facultativo —, mas, propondo juntos, a procedência/improcedência quanto ao domínio é idêntica para ambos).</li>
-      <li><strong>Facultativo + Simples:</strong> dois passageiros feridos no mesmo ônibus processam juntos a transportadora (não precisam litigar juntos e cada um pode ganhar valor distinto ou um ganhar e outro perder).</li>
+      <li><strong>1. Necessário + Unitário:</strong> o Ministério Público entra com ação para <strong>anular um casamento</strong>. <em>Por que necessário?</em> Tem que citar marido e mulher. <em>Por que unitário?</em> O juiz só pode anular ou manter o casamento para ambos igualmente.</li>
+      <li><strong>2. Necessário + Simples:</strong> ação de <strong>usucapião de um terreno</strong> em que a lei (art. 246, § 3º) manda citar todos os vizinhos confinantes (e o mesmo vale na ação demarcatória). <em>Por que necessário?</em> A lei exige a citação deles. <em>Por que simples?</em> O juiz pode decidir de forma diferente em relação à cerca de cada vizinho.</li>
+      <li><strong>3. Facultativo + Unitário:</strong> dois irmãos coproprietários (condôminos) de um imóvel entram juntos com ação reivindicatória contra um invasor. <em>Por que facultativo?</em> Porque a lei (CC, art. 1.314) permite que apenas 1 irmão sozinho reivindique o bem. <em>Por que unitário?</em> Se os dois entraram juntos, o juiz não pode dizer que o imóvel pertence ao invasor em relação ao Irmão A e não pertence em relação ao Irmão B — a decisão sobre o domínio tem de ser idêntica!</li>
+      <li><strong>4. Facultativo + Simples:</strong> dois passageiros feridos no mesmo acidente de ônibus processam juntos a empresa. <em>Por que facultativo?</em> Cada um podia processar sozinho. <em>Por que simples?</em> Um pode provar dano de R$ 20 mil e ganhar, enquanto o outro não prova nada e perde.</li>
     </ul>
   </div>
 
-  <h3>1.4 Litisconsórcio Ativo Necessário (Controvérsia Doutrinária e STJ)</h3>
-  <p>A doutrina majoritária (incluindo <strong>Elpídio Donizetti</strong>) rejeita, como regra, o <em>litisconsórcio ativo necessário</em>, pois ninguém pode ser obrigado a propor uma ação judicial contra sua vontade (garantia constitucional de inafastabilidade e liberdade de ação). Caso um colegitimado se recuse a integrar o polo ativo, a solução doutrinária é citá-lo para integrar a lide (ou incluí-lo no polo passivo) a fim de suportar os efeitos da coisa julgada. <strong>Atenção para concurso:</strong> o STJ já admitiu excepcionalmente a exigência em hipóteses específicas (ex.: composse/usucapião com discussão de AREsp 1.767.097/PR), mas em regra preserva o direito individual de ação (ex.: herdeiro que alega posse exclusiva para usucapir em nome próprio não precisa incluir os demais herdeiros no polo ativo).</p>
+  <h3>1.5 Complemento Doutrinário: Formas Especiais &amp; A Polêmica do Litisconsórcio Ativo Necessário</h3>
+  <p>Para completar sua base doutrinária (Elpídio Donizetti), guarde dois pontos rápidos:</p>
+  <ul>
+    <li><strong>Litisconsórcio Sucessivo, Alternativo e Eventual (formas de organizar pedidos no facultativo):</strong>
+      <ul>
+        <li><em>Sucessivo:</em> o segundo pedido só é analisado se o primeiro for aceito (ex.: filho pede reconhecimento de paternidade + mãe pede reembolso das despesas do parto).</li>
+        <li><em>Alternativo:</em> há dúvida sobre quem é o verdadeiro titular/devedor e o acolhimento de um exclui o outro (ex.: ação de consignação em pagamento quando o devedor não sabe qual de dois credores deve receber).</li>
+        <li><em>Eventual (subsidiário):</em> faz-se um pedido principal contra uma pessoa e, caso o juiz o rejeite, pede-se a condenação de outra pessoa (ex.: denunciação da lide feita pelo autor).</li>
+      </ul>
+    </li>
+    <li><strong>Existe "Litisconsórcio Ativo Necessário" (obrigar alguém a ser AUTOR)?</strong> Em <strong>regra, NÃO!</strong> A doutrina majoritária (Elpídio Donizetti) explica que ninguém pode ser obrigado a processar outra pessoa contra a sua vontade (isso violaria a liberdade constitucional de ação). Se uma pessoa não quiser entrar como autora junto com o colega, a solução é dar ciência a ela (ou incluí-la no polo passivo) apenas para que fique ciente e sujeita à coisa julgada. <em>Atenção para concurso:</em> o STJ já admitiu excepcionalmente a necessidade no polo ativo em caso muito específico de composse/usucapião (AREsp 1.767.097/PR), mas como regra preserva o direito individual de ação (por exemplo, um herdeiro que alega posse exclusiva para usucapir em nome próprio <em>não</em> precisa obrigar os outros herdeiros a figurarem como autores).</li>
+  </ul>
+
   <div class="tq-box" id="tq-m1">
     <div class="tq-header">
       <span class="tq-title">✍️ Exercícios de Fixação — Módulo 01: Litisconsórcio e Classificações (10 Questões)</span>
@@ -263,14 +421,19 @@
     <div id="tq-list-m1"></div>
   </div>
 </section>
+
+<!-- ==================== MÓDULO 02 ==================== -->
 <section class="module" id="mod-02">
   <div class="mod-head">
     <span class="mod-num">Módulo 02</span>
-    <h2>Litisconsórcio: Autonomia, Art. 115 e Prazos em Dobro</h2>
+    <h2>Litisconsórcio na Prática: Falta de Citação (Art. 115), Autonomia e Prazos em Dobro</h2>
   </div>
-  <p class="mod-lead">Efeitos da falta de citação do litisconsorte necessário, regime de autonomia dos litigantes e todas as hipóteses de prazo em dobro trabalhadas na Aula 13/11/2026 e cobradas em concursos.</p>
+  <p class="mod-lead">O que acontece se faltar um litisconsorte obrigatório, como o ato de um litigante afeta o outro e todas as regras de Prazos em Dobro e Contagem trabalhadas na Aula de 13/11/2026.</p>
 
-  <h3>2.1 Falta de Integração do Litisconsorte Necessário (Art. 115 — Nula × Ineficaz)</h3>
+  <h3>2.1 E se esquecerem de citar um Litisconsorte Necessário? (Art. 115 do CPC)</h3>
+  <p>Lembre-se do Módulo 01: no litisconsórcio <strong>necessário</strong>, todas as pessoas ligadas àquela situação <em>precisam</em> participar do processo. Mas o que acontece na prática se o autor "esquece" de incluir um dos réus obrigatórios?</p>
+  <p>Há dois momentos possíveis: <strong>(a)</strong> o juiz percebe o erro <em>antes</em> de dar a sentença; ou <strong>(b)</strong> ninguém percebe e o juiz acaba dando uma sentença de mérito sem aquela pessoa ter sido citada. O art. 115 resolve exatamente esses dois cenários:</p>
+
   <div class="law-box">
     <div class="law-tag">Lei Seca · CPC — Art. 115</div>
     <p><strong>Art. 115.</strong> A sentença de mérito, quando proferida sem a integração do contraditório, será:<br>
@@ -278,69 +441,101 @@
     <strong>II</strong> – <strong>ineficaz</strong>, nos outros casos, apenas para os que não foram citados.<br>
     <strong>Parágrafo único.</strong> Nos casos de litisconsórcio passivo necessário, o juiz determinará ao autor que requeira a citação de todos que devam ser litisconsortes, dentro do prazo que assinar, sob pena de extinção do processo.</p>
   </div>
-  <div class="callout trap">
-    <div class="callout-title">A Troca Mortal de Concurso — Nula vs. Ineficaz</div>
+
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo o Art. 115 — Entendendo a Lógica por Trás de "Nula" vs. "Ineficaz"</div>
     <ul>
-      <li>Faltou citar litisconsorte <strong>necessário + unitário</strong> (decisão deve ser uniforme) → sentença de mérito é <strong>NULA</strong> (vício grave, inclusive rescindível).</li>
-      <li>Faltou citar litisconsorte <strong>necessário + simples</strong> (outros casos) → sentença é <strong>INEFICAZ apenas para os não citados</strong> (permanece válida e eficaz para quem participou).</li>
-      <li><strong>Inércia do autor:</strong> o juiz <em>não</em> extingue o processo de imediato; primeiro ordena ao autor que requeira a citação no prazo assinado; só se o autor permanecer inerte é que ocorre a extinção sem resolução de mérito (art. 115, parágrafo único).</li>
+      <li><strong>Se o juiz percebe ANTES da sentença (Parágrafo único):</strong> ele <strong>não</strong> joga o processo no lixo de cara! Primeiro ele dá uma chance ao autor: <em>"Autor, você tem X dias para pedir a citação de quem faltou"</em>. Só se o autor cruzar os braços e não fizer nada é que o juiz extingue o processo (sem resolver o mérito).</li>
+      <li><strong>Se a sentença já foi dada e o caso era NECESSÁRIO + UNITÁRIO (Inciso I → NULA):</strong> pense na ação para anular um casamento em que só o marido foi citado e a esposa nem ficou sabendo. Como o casamento não pode ser anulado "só pela metade", a sentença inteira não presta — ela é <strong>NULA</strong> para todo mundo!</li>
+      <li><strong>Se a sentença já foi dada e o caso era NECESSÁRIO + SIMPLES (Inciso II → INEFICAZ só para o ausente):</strong> pense na usucapião em que 3 vizinhos confinantes foram citados, mas o 4º vizinho foi esquecido. Como a decisão não precisava ser igual para todos, ela continua valendo para os 3 vizinhos que participaram, mas é <strong>INEFICAZ apenas para o 4º vizinho que não foi citado</strong> (não produz efeito contra ele).</li>
     </ul>
   </div>
 
-  <h3>2.2 Autonomia dos Litisconsortes e Direitos Processuais (Arts. 117 e 118)</h3>
-  <div class="law-box">
-    <div class="law-tag">Lei Seca · CPC — Arts. 117 e 118</div>
-    <p><strong>Art. 117.</strong> Os litisconsortes serão considerados, em suas relações com a parte adversa, como litigantes distintos, exceto no litisconsórcio unitário, caso em que os atos e as omissões de um não prejudicarão os outros, mas os poderão beneficiar.<br>
-    <strong>Art. 118.</strong> Cada litisconsorte tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos.</p>
+  <div class="callout trap">
+    <div class="callout-title">Pegadinha Clássica de Banca no Art. 115</div>
+    <p>As bancas adoram inverter os incisos I e II, dizendo que no unitário a sentença é "ineficaz" e no simples é "nula", ou afirmando que o juiz "extingue imediatamente o processo" ao perceber a falta do réu necessário. Guarde o macete: <strong>U</strong>nitário = n<strong>U</strong>la; <strong>S</strong>imples = ineficaz <strong>S</strong>ó para os não citados.</p>
   </div>
-  <ul>
-    <li><strong>Regra (Litisconsórcio Simples):</strong> autonomia plena — cada litisconsorte é litigante distinto. Atos prejudiciais ou benéficos em regra só atingem quem os praticou (ressalvadas regras específicas sobre fatos comuns, como a contestação de um réu impedindo a revelia quanto a fatos comuns — art. 345, I — e o recurso com defesa comum — art. 1.005).</li>
-    <li><strong>Exceção (Litisconsórcio Unitário):</strong> os atos e omissões de um <strong>NÃO prejudicam</strong> os demais (ex.: confissão ou renúncia de um só não prejudica o outro), mas <strong>PODEM beneficiar</strong> todos (ex.: contestação, produção de prova ou recurso interposto por apenas um aproveita aos demais).</li>
-  </ul>
 
-  <h3>2.3 Quadro Completo dos Prazos em Dobro (Aula 13/11 + CPC Arts. 180, 183, 186 e 229)</h3>
-  <p>Na <strong>Aula 13/11/2026</strong>, o Prof. Marcus sistematizou todos os titulares de prazo em dobro no CPC e a grande exceção dos Juizados Especiais da Fazenda Pública:</p>
+  <h3>2.2 Cada Um por Si ou Um por Todos? Autonomia dos Litisconsortes (Arts. 117 e 118)</h3>
+  <p>Quando duas pessoas são réus juntas no mesmo processo, se uma delas fizer besteira (por exemplo, não apresentar defesa ou confessar um erro), isso derruba a outra? E se apenas uma delas apresentar um ótimo recurso, isso ajuda a outra? A resposta depende de o litisconsórcio ser <strong>Simples</strong> ou <strong>Unitário</strong>:</p>
 
   <div class="law-box">
-    <div class="law-tag">Lei Seca · CPC — Arts. 180, 183, 186 e 229 + Lei nº 12.153/2009 (JEFP), Art. 7º</div>
-    <p><strong>Art. 180 (MP).</strong> O Ministério Público gozará de prazo em dobro para manifestar-se nos autos, que terá início a partir de sua intimação pessoal, nos termos do art. 183, § 1º. <strong>§ 2º</strong> Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para o Ministério Público.<br><br>
+    <div class="law-tag">Lei Seca · CPC — Arts. 117, 118, 345 (inciso I) e 1.005</div>
+    <p><strong>Art. 117.</strong> Os litisconsortes serão considerados, em suas relações com a parte adversa, como litigantes distintos, exceto no litisconsórcio unitário, caso em que os atos e as omissões de um não prejudicarão os outros, mas os poderão beneficiar.<br><br>
+    <strong>Art. 118.</strong> Cada litisconsorte tem o direito de promover o andamento do processo, e todos devem ser intimados dos respectivos atos.<br><br>
+    <strong>Art. 345.</strong> A revelia não produz o efeito mencionado no art. 344 [presunção de veracidade] se: <strong>I</strong> – havendo pluralidade de réus, algum deles contestar a ação; (...)<br><br>
+    <strong>Art. 1.005.</strong> O recurso interposto por um dos litisconsortes a todos aproveita, salvo se distintos ou opostos os seus interesses. <strong>Parágrafo único.</strong> Havendo solidariedade passiva, o recurso interposto por um devedor aproveitará aos outros quando as defesas opostas ao credor lhes forem comuns.</p>
+  </div>
+
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo a Autonomia na Prática</div>
+    <ul>
+      <li><strong>Regra Geral (Litisconsórcio Simples):</strong> cada litisconsorte é um <strong>litigante independente</strong>. O que um faz só vale para ele. <em>Porém, existem 3 pontes importantes em que o ato de um ajuda o outro:</em>
+        <ol>
+          <li><strong>Provas:</strong> uma prova que entra no processo pertence ao processo e o juiz pode usá-la para todos.</li>
+          <li><strong>Revelia (Art. 345, I):</strong> se o Réu A contesta e nega um <em>fato comum</em> (ex.: prova que o acidente não aconteceu), o Réu B (que não contestou) não sofre a presunção de que o fato é verdadeiro.</li>
+          <li><strong>Recurso (Art. 1.005):</strong> se os interesses/defesas forem comuns (ex.: devedores solidários alegando que a dívida já foi paga), o recurso de um aproveita aos demais.</li>
+        </ol>
+      </li>
+      <li><strong>Exceção (Litisconsórcio Unitário — Art. 117):</strong> como a decisão final tem que ser igual para todos, vale a regra da proteção: <strong>atos ruins ou omissões de um NÃO prejudicam os outros</strong> (ex.: se o Réu A confessa ou desiste, isso não prejudica o Réu B), mas <strong>atos bons PODEM beneficiar todos</strong> (ex.: contestação ou recurso feito só pelo Réu A salva o Réu B).</li>
+      <li><strong>Direito de movimentar o processo (Art. 118):</strong> qualquer litisconsorte sozinho pode pedir o andamento do processo, mas <strong>todos</strong> têm que ser intimados dos atos.</li>
+    </ul>
+  </div>
+
+  <h3>2.3 Prazos em Dobro e Início da Contagem (Aula 13/11 + CPC Arts. 180, 183, 186, 229 e 231)</h3>
+  <p>Na <strong>Aula de 13/11/2026</strong>, o Prof. Marcus dedicou atenção especial a duas perguntas muito cobradas em concursos: <strong>(1) Quem tem direito a prazo em dobro no processo civil?</strong> e <strong>(2) Quando começa a correr o prazo quando há vários réus?</strong></p>
+  <p><strong>Por que a lei dá prazo em dobro?</strong> No caso do Poder Público, do Ministério Público e da Defensoria Pública, é pelo volume gigantesco de processos e pela necessidade de colher informações técnicas dentro da máquina pública. Já no caso de <strong>litisconsortes com advogados de escritórios diferentes (art. 229)</strong>, o motivo histórico era físico: quando o processo era uma pasta de <em>papel</em> no balcão do fórum, dois advogados de escritórios diferentes precisavam dividir o tempo para retirar a pasta e ler as folhas. Por isso, <strong>em processo eletrônico (digital), esse prazo em dobro dos litisconsortes NÃO existe!</strong></p>
+
+  <div class="law-box">
+    <div class="law-tag">Lei Seca · CPC — Arts. 180, 183, 186, 229 e 231 (§§ 1º e 2º) + Lei nº 12.153/2009 (Art. 7º) + Súmula 641/STF</div>
+    <p><strong>Art. 180 (Ministério Público).</strong> O Ministério Público gozará de prazo em dobro para manifestar-se nos autos, que terá início a partir de sua intimação pessoal, nos termos do art. 183, § 1º. <strong>§ 2º</strong> Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para o Ministério Público.<br><br>
     <strong>Art. 183 (Fazenda Pública).</strong> A União, os Estados, o Distrito Federal, os Municípios e suas respectivas autarquias e fundações de direito público gozarão de prazo em dobro para todas as suas manifestações processuais, cuja contagem terá início a partir da intimação pessoal. <strong>§ 1º</strong> A intimação pessoal far-se-á por carga, remessa ou meio eletrônico. <strong>§ 2º</strong> Não se aplica o benefício da contagem em dobro quando a lei estabelecer, de forma expressa, prazo próprio para o ente público.<br><br>
     <strong>Art. 186 (Defensoria Pública e NPJ).</strong> A Defensoria Pública gozará de prazo em dobro para todas as suas manifestações processuais. <strong>§ 3º</strong> O disposto no caput aplica-se aos escritórios de prática jurídica das faculdades de Direito reconhecidas na forma da lei e às entidades que prestam assistência jurídica gratuita em razão de convênios firmados com a Defensoria Pública.<br><br>
     <strong>Art. 229 (Litisconsortes).</strong> Os litisconsortes que tiverem diferentes procuradores, de escritórios de advocacia distintos, terão prazos contados em dobro para todas as suas manifestações, em qualquer juízo ou tribunal, independentemente de requerimento.<br>
     <strong>§ 1º</strong> Cessa a contagem do prazo em dobro se, havendo apenas 2 (dois) réus, é oferecida defesa por apenas um deles.<br>
     <strong>§ 2º</strong> Não se aplica o disposto no caput aos processos em autos eletrônicos.<br><br>
-    <strong>Lei nº 12.153/2009 (JEFP), Art. 7º.</strong> Não haverá prazo diferenciado para a prática de qualquer ato processual pelas pessoas jurídicas de direito público, inclusive a interposição de recursos, devendo a citação para a audiência de conciliação ser efetuada com antecedência mínima de 30 (trinta) dias.</p>
+    <strong>Art. 231, § 1º (Início do prazo com vários réus).</strong> Quando houver mais de um réu, o dia do começo do prazo para contestar corresponderá à última das datas a que se referem os incisos I a VI do caput [juntada da última citação cumprida].<br>
+    <strong>Art. 231, § 2º (Intimações).</strong> Havendo mais de um intimado, o prazo para cada um é contado individualmente.<br><br>
+    <strong>Lei nº 12.153/2009 (Juizado Especial da Fazenda Pública — JEFP), Art. 7º.</strong> Não haverá prazo diferenciado para a prática de qualquer ato processual pelas pessoas jurídicas de direito público, inclusive a interposição de recursos, devendo a citação para a audiência de conciliação ser efetuada com antecedência mínima de 30 (trinta) dias.<br><br>
+    <strong>Súmula 641 do STF:</strong> Não se conta em dobro o prazo para recorrer, quando só um dos litisconsortes haja sucumbido.</p>
+  </div>
+
+  <div class="story-box">
+    <div class="story-tag">Entendendo a Carta Precatória e a Regra da Última Juntada (Aula 13/11)</div>
+    <p>Imagine uma ação contra 3 réus: o Réu 1 mora na mesma cidade (é citado pelos Correios), o Réu 2 também, mas o Réu 3 mora em outro Estado. Como o juiz daqui não tem jurisdição lá, ele envia uma <strong>Carta Precatória</strong> — que é um pedido formal de colaboração para o juiz da cidade do Réu 3 fazer a citação por lá e depois devolver a confirmação.</p>
+    <p><strong>Quando começa a correr o prazo de 15 dias para os 3 réus apresentarem contestação?</strong> Pelo <strong>art. 231, § 1º</strong>, espera-se a juntada aos autos da <strong>última citação cumprida</strong> (no caso, a devolução/comunicado da carta precatória do Réu 3)! Só aí começa o prazo para todos contestarem. <em>Cuidado:</em> isso vale para a <strong>contestação</strong> (citação). Nas <strong>intimações comuns</strong> durante o processo (§ 2º), o prazo corre <strong>individualmente</strong> para cada parte!</p>
   </div>
 
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Beneficiário</th><th>Abrangência do Prazo em Dobro</th><th>Pegadinha de Prova</th></tr>
+        <tr><th>Quem tem Prazo em Dobro?</th><th>O que precisa saber (Regra)</th><th>Pegadinha Clássica de Prova</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Fazenda Pública</strong> (Art. 183)</td>
-          <td>União, Estados, DF, Municípios, autarquias e fundações de direito público — <em>todas as manifestações</em> (acabou o quádruplo para contestar do CPC/73!).</td>
-          <td><strong>NÃO abrange</strong> empresas públicas nem sociedades de economia mista. <strong>NÃO se aplica no JEFP</strong> (Lei 12.153/09, art. 7º) nem quando houver prazo próprio em lei.</td>
+          <td>União, Estados, DF, Municípios, autarquias e fundações públicas. Vale para <em>todas</em> as manifestações (no CPC/2015 <strong>não existe mais</strong> prazo em quádruplo para contestar!). Conta da intimação pessoal.</td>
+          <td><strong>NÃO vale</strong> para empresas públicas (ex.: Caixa, Correios) nem sociedades de economia mista (ex.: Banco do Brasil, Petrobras). <strong>NÃO vale no JEFP</strong> (Lei 12.153/09, art. 7º), nem quando a lei fixar prazo próprio.</td>
         </tr>
         <tr>
           <td><strong>Ministério Público</strong> (Art. 180)</td>
-          <td>Todas as manifestações (como parte ou fiscal da ordem jurídica), a partir da intimação pessoal.</td>
-          <td>Não se aplica se a lei fixar prazo próprio para o MP. Findo o prazo sem parecer, o juiz requisita os autos (§ 1º).</td>
+          <td>Todas as manifestações (como parte ou fiscal da ordem jurídica), contando da intimação pessoal.</td>
+          <td>Não se aplica quando a lei estabelecer prazo próprio expresso para o MP (§ 2º).</td>
         </tr>
         <tr>
           <td><strong>Defensoria Pública e NPJ</strong> (Art. 186)</td>
-          <td>Todas as manifestações. Estende-se aos <strong>escritórios de prática jurídica das faculdades de Direito</strong> reconhecidas e entidades conveniadas com a DP (§ 3º).</td>
-          <td>A intimação pessoal da parte patrocinada só ocorre a requerimento da DP quando o ato depender de providência pessoal da parte (§ 2º).</td>
+          <td>Todas as manifestações. Estende-se aos <strong>Núcleos de Prática Jurídica (NPJ)</strong> das faculdades de Direito reconhecidas e entidades conveniadas com a DP (§ 3º).</td>
+          <td>A banca tenta dizer que é exclusivo de defensores públicos concursados — <strong>ERRADO</strong> (abrange NPJs!).</td>
         </tr>
         <tr>
           <td><strong>Litisconsortes</strong> (Art. 229)</td>
-          <td>Procuradores diferentes + <strong>escritórios de advocacia distintos</strong> + <strong>AUTOS FÍSICOS</strong> (independe de requerimento).</td>
-          <td><strong>NÃO vale em autos eletrônicos (§ 2º)!</strong> Cessa se houver 2 réus e só 1 contestar (§ 1º). <strong>Súmula 641 do STF:</strong> não se conta em dobro o prazo para recorrer quando só um dos litisconsortes sucumbiu.</td>
+          <td>3 requisitos juntos: <strong>(1)</strong> advogados diferentes + <strong>(2)</strong> escritórios distintos + <strong>(3)</strong> <strong>AUTOS FÍSICOS</strong> (independe de pedido ao juiz).</td>
+          <td><strong>NÃO vale em processo eletrônico (§ 2º)!</strong> Cessa se há 2 réus e só 1 contesta (§ 1º). <strong>Súmula 641/STF:</strong> se só 1 litisconsorte perdeu na sentença, o prazo dele para recorrer é <strong>simples</strong>!</td>
         </tr>
       </tbody>
     </table>
   </div>
+
   <div class="tq-box" id="tq-m2">
     <div class="tq-header">
       <span class="tq-title">✍️ Exercícios de Fixação — Módulo 02: Art. 115, Autonomia e Prazos em Dobro (10 Questões)</span>
@@ -352,66 +547,101 @@
     <div id="tq-list-m2"></div>
   </div>
 </section>
-<!-- ==================== MÓDULO 08 ==================== -->
+
+<!-- ==================== MÓDULO 03 ==================== -->
 <section class="module" id="mod-03">
   <div class="mod-head">
     <span class="mod-num">Módulo 03</span>
     <h2>Intervenção de Terceiros I: Visão Geral e Assistência (Arts. 119–124)</h2>
   </div>
-  <p class="mod-lead">CPC, arts. 119 a 132 (Foco da Prova conforme Aula de 05/12/2026 do Prof. Marcus Coelho + Elpídio Donizetti Cap. 05 + Gran Concursos). Inclui quadro panorâmico do CPC/2015 com aviso de que IDPJ (arts. 133–137) e Amicus Curiae (art. 138) não serão cobrados nesta avaliação.</p>
+  <p class="mod-lead">CPC, arts. 119 a 124 · Base: Aula de 05/12/2026 (Prof. Marcus Coelho), Elpídio Donizetti (Cap. 05) e Gran Concursos.</p>
+
+  <h3>3.1 O que é Intervenção de Terceiros? (Entendendo do Zero)</h3>
+  <p>Imagine um processo já em andamento entre <strong>Autor</strong> e <strong>Réu</strong>. Todo mundo que está fora desse processo é chamado de <strong>terceiro</strong>. Acontece que, muitas vezes, a decisão desse processo vai atingir de alguma forma alguém que estava do lado de fora — ou uma das partes precisa trazer alguém de fora para dividir a conta ou assumir um reembolso.</p>
+  <p>A <strong>intervenção de terceiros</strong> é justamente a <strong>porta legal</strong> pela qual uma pessoa que não fazia parte do processo entra nele enquanto ele está correndo. Essa entrada pode acontecer de duas formas:</p>
+  <div class="schema-row">
+    <div class="schema-card">
+      <div class="sc-title">Intervenção VOLUNTÁRIA (Espontânea)</div>
+      <p>O terceiro bate na porta do processo <strong>por iniciativa própria</strong> porque tem interesse em participar. <em>Exemplo da prova:</em> <strong>Assistência</strong> (e <em>Amicus curiae</em> quando espontâneo).</p>
+    </div>
+    <div class="schema-card">
+      <div class="sc-title">Intervenção PROVOCADA (Coercitiva)</div>
+      <p>O terceiro não pediu para entrar — ele é <strong>puxado para dentro do processo</strong> a pedido do autor ou do réu. <em>Exemplos da prova:</em> <strong>Denunciação da Lide</strong> e <strong>Chamamento ao Processo</strong> (além do IDPJ).</p>
+    </div>
+  </div>
+
+  <h3>3.2 O Mapa do CPC/2015 (Mnemônico ADICA) e o Recorte da Prova</h3>
+  <p>No CPC antigo (de 1973), existiam institutos chamados <em>Nomeação à Autoria</em> e <em>Oposição</em> dentro das intervenções de terceiros. O <strong>CPC/2015 mudou isso</strong>! Hoje existem exatamente <strong>5 modalidades</strong> de intervenção de terceiros, fáceis de decorar pelo mnemônico <strong>ADICA</strong>:</p>
+  <ol>
+    <li><strong>A</strong>ssistência (arts. 119–124) — <strong>CAI NA PROVA</strong></li>
+    <li><strong>D</strong>enunciação da lide (arts. 125–129) — <strong>CAI NA PROVA</strong></li>
+    <li><strong>I</strong>ncidente de Desconsideração da Personalidade Jurídica — IDPJ (arts. 133–137) — <em>não cai nesta prova</em></li>
+    <li><strong>C</strong>hamamento ao processo (arts. 130–132) — <strong>CAI NA PROVA</strong></li>
+    <li><strong>A</strong>micus curiae (art. 138) — <em>não cai nesta prova</em></li>
+  </ol>
 
   <div class="callout warn">
-    <div class="callout-title">Direcionamento Direto da Aula de 05/12/2026 (Prof. Marcus Coelho)</div>
-    <ul>
-      <li><strong>CAEM NA PROVA (3 modalidades):</strong> <strong>Assistência</strong> (Simples e Litisconsorcial — arts. 119–124), <strong>Denunciação da Lide</strong> (arts. 125–129) e <strong>Chamamento ao Processo</strong> (arts. 130–132).</li>
-      <li><strong>NÃO CAEM NESTA PROVA:</strong> <em>Incidente de Desconsideração da Personalidade Jurídica (IDPJ — arts. 133–137)</em> e <em>Amicus Curiae (art. 138)</em> — o professor afirmou expressamente em sala que não colocou esses dois temas na prova.</li>
-      <li><strong>Pegadinha de reforma legislativa (CPC/73 → CPC/2015):</strong> <strong>Nomeação à autoria</strong> e <strong>Oposição</strong> deixaram de ser modalidades de intervenção de terceiros! No CPC/2015 existem apenas <strong>5 modalidades</strong> (mnemônico <strong>ADICA</strong>: Assistência, Denunciação da lide, IDPJ, Chamamento ao processo e Amicus curiae). A oposição virou <em>procedimento especial</em> (arts. 682–686) e a nomeação à autoria foi substituída pela correção do polo passivo (arts. 338–339).</li>
-    </ul>
+    <div class="callout-title">Pegadinha Clássica de Reforma Legislativa (CPC/73 → CPC/2015)</div>
+    <p>Se a questão disser que <strong>Oposição</strong> ou <strong>Nomeação à autoria</strong> são modalidades de intervenção de terceiros no CPC atual, marque <strong>ERRADO</strong>! A <em>Oposição</em> virou procedimento especial (arts. 682–686) e a <em>Nomeação à autoria</em> foi substituída pela simples correção do polo passivo na contestação (arts. 338–339).</p>
   </div>
 
-  <h3>3.1 Conceito, Classificação e Quem NÃO É Terceiro Interveniente</h3>
-  <p>Na doutrina de <strong>Elpídio Donizetti</strong>, terceiro é todo aquele que <em>não</em> figura como parte originária da relação processual. A intervenção de terceiros é o ingresso desse sujeito em processo já pendente, podendo ser:</p>
-  <ul>
-    <li><strong>Voluntária (espontânea):</strong> o terceiro pede para entrar por iniciativa própria — <strong>Assistência</strong> (e <em>Amicus curiae</em> quando espontâneo).</li>
-    <li><strong>Provocada (coercitiva / não voluntária):</strong> o terceiro é trazido ao processo por provocação de uma das partes — <strong>Denunciação da lide</strong>, <strong>Chamamento ao processo</strong> (e IDPJ).</li>
-  </ul>
-
+  <h3>3.3 Quem NÃO É Terceiro Interveniente? (Alertas Expressos da Aula de 05/12)</h3>
+  <p>Na aula de revisão, o Prof. Marcus revelou exatamente as pegadinhas que costuma colocar em prova para confundir quem não prestou atenção aos conceitos básicos:</p>
   <div class="callout trap">
-    <div class="callout-title">Pegadinhas Expressas Citadas pelo Prof. Marcus para a Prova!</div>
+    <div class="callout-title">3 Alertas Diretos do Prof. Marcus Coelho para a Prova!</div>
     <ul>
-      <li><strong>Perito, agrimensor, psicóloga (equipe psicossocial):</strong> <strong>NÃO</strong> são assistentes nem terceiros intervenientes — são <strong>auxiliares/colaboradores da justiça</strong>!</li>
-      <li><strong>Ministério Público atuando como fiscal da ordem jurídica (<em>custos legis</em> — art. 178):</strong> <strong>NÃO</strong> é intervenção de terceiros; sua intervenção é obrigatória por força da Constituição e do CPC (ex.: interesse de incapaz, ação popular), gerando nulidade se não intimado.</li>
-      <li><strong>Atenção à possível questão subjetiva de sala:</strong> se alguém compra bem usando nota fiscal em nome de terceiro e ajuíza ação em nome próprio sem transferência/cessão prévia, a preliminar de defesa da loja é <strong>ilegitimidade ativa</strong> (condição da ação).</li>
+      <li><strong>1. Perito, agrimensor, psicóloga (equipe psicossocial):</strong> apesar de ajudarem o juiz a entender fatos técnicos, eles <strong>NÃO</strong> são assistentes nem terceiros intervenientes — eles são <strong>auxiliares da justiça</strong> (colaboradores do juízo).</li>
+      <li><strong>2. Ministério Público como fiscal da ordem jurídica (<em>custos legis</em> — art. 178):</strong> quando o MP atua fiscalizando a lei (ex.: em processos com interesse de criança/incapaz ou ação popular), isso <strong>NÃO</strong> é intervenção de terceiros! É uma atuação obrigatória imposta pela Constituição e pelo CPC (tanto que, se o MP não for intimado, o processo pode ser anulado).</li>
+      <li><strong>3. Possível questão subjetiva (Nota fiscal em nome de terceiro):</strong> imagine que João compra uma peça de carro ou um celular, mas a nota fiscal sai no nome de Pedro (e não houve venda nem cessão posterior). Se João entra na Justiça em nome próprio contra a loja, qual é a primeira defesa da loja? <strong>Ilegitimidade ativa <em>ad causam</em></strong>! <em>Por quê?</em> Porque "legitimidade" é a condição da ação que exige que quem processa seja o verdadeiro titular do direito discutido (ninguém pode cobrar em nome próprio um direito que, pelo documento, pertence a outra pessoa sem autorização legal).</li>
     </ul>
   </div>
 
-  <h3>3.2 Assistência — Simples vs. Litisconsorcial (Arts. 119 a 124)</h3>
+  <h3>3.4 Assistência — Quando o Terceiro Entra Voluntariamente para Ajudar (Arts. 119–124)</h3>
+  <p><strong>A ideia em português claro:</strong> um processo está rolando entre A e B. Uma terceira pessoa (C) olha para aquele processo e pensa: <em>"Se o B perder essa ação, isso vai respingar na minha relação jurídica e me prejudicar! Quero entrar voluntariamente para ajudar o B a vencer."</em> Isso é a <strong>Assistência</strong>.</p>
+  <p><strong>O requisito indispensável — Interesse JURÍDICO:</strong> não basta torcer por alguém por amizade (interesse afetivo) ou porque você espera que a pessoa ganhe dinheiro para pagar uma dívida solta que tem com você (mero interesse econômico). É preciso <strong>interesse jurídico</strong> — isto é, a sentença precisa ter capacidade de atingir uma <strong>relação jurídica</strong> da qual o terceiro faz parte!</p>
+
   <div class="law-box">
     <div class="law-tag">Lei Seca · CPC — Arts. 119 a 124</div>
-    <p><strong>Art. 119.</strong> Pendendo causa entre 2 (duas) ou mais pessoas, o terceiro juridicamente interessado em que a sentença seja favorável a uma delas poderá intervir no processo para assisti-la. <strong>Parágrafo único.</strong> A assistência será admitida em qualquer procedimento e em todos os graus de jurisdição, recebendo o assistente o processo no estado em que se encontre.<br>
-    <strong>Art. 120.</strong> Não havendo impugnação no prazo de 15 (quinze) dias, o pedido do assistente será deferido, salvo se for caso de rejeição liminar. <strong>Parágrafo único.</strong> Se qualquer parte alegar que falta ao requerente interesse jurídico para intervir, o juiz decidirá o incidente, sem suspensão do processo.<br>
-    <strong>Art. 121.</strong> O assistente simples atuará como auxiliar da parte principal, exercerá os mesmos poderes e sujeitar-se-á aos mesmos ônus processuais que o assistido. <strong>Parágrafo único.</strong> Sendo revel ou, de qualquer outro modo, omisso o assistido, o assistente será considerado seu substituto processual.<br>
-    <strong>Art. 122.</strong> A assistência simples não obsta a que a parte principal reconheça a procedência do pedido, desista da ação, renuncie ao direito sobre o que se funda a ação ou transija sobre direitos controvertidos.<br>
-    <strong>Art. 123.</strong> Transitada em julgado a sentença no processo em que interveio o assistente, este não poderá, em processo posterior, discutir a justiça da decisão, salvo se alegar e provar que: <strong>I</strong> – pelo estado em que recebeu o processo ou pelas declarações e pelos atos do assistido, foi impedido de produzir provas suscetíveis de influir na sentença; <strong>II</strong> – desconhecia a existência de alegações ou de provas das quais o assistido, por dolo ou culpa, não se valeu.<br>
+    <p><strong>Art. 119.</strong> Pendendo causa entre 2 (duas) ou mais pessoas, o terceiro juridicamente interessado em que a sentença seja favorável a uma delas poderá intervir no processo para assisti-la. <strong>Parágrafo único.</strong> A assistência será admitida em qualquer procedimento e em todos os graus de jurisdição, recebendo o assistente o processo no estado em que se encontre.<br><br>
+    <strong>Art. 120.</strong> Não havendo impugnação no prazo de 15 (quinze) dias, o pedido do assistente será deferido, salvo se for caso de rejeição liminar. <strong>Parágrafo único.</strong> Se qualquer parte alegar que falta ao requerente interesse jurídico para intervir, o juiz decidirá o incidente, sem suspensão do processo.<br><br>
+    <strong>Art. 121.</strong> O assistente simples atuará como auxiliar da parte principal, exercerá os mesmos poderes e sujeitar-se-á aos mesmos ônus processuais que o assistido. <strong>Parágrafo único.</strong> Sendo revel ou, de qualquer outro modo, omisso o assistido, o assistente será considerado seu substituto processual.<br><br>
+    <strong>Art. 122.</strong> A assistência simples não obsta a que a parte principal reconheça a procedência do pedido, desista da ação, renuncie ao direito sobre o que se funda a ação ou transija sobre direitos controvertidos.<br><br>
+    <strong>Art. 123.</strong> Transitada em julgado a sentença no processo em que interveio o assistente, este não poderá, em processo posterior, discutir a justiça da decisão, salvo se alegar e provar que: <strong>I</strong> – pelo estado em que recebeu o processo ou pelas declarações e pelos atos do assistido, foi impedido de produzir provas suscetíveis de influir na sentença; <strong>II</strong> – desconhecia a existência de alegações ou de provas das quais o assistido, por dolo ou culpa, não se valeu.<br><br>
     <strong>Art. 124.</strong> Considera-se litisconsorte da parte principal o assistente sempre que a sentença influir na relação jurídica entre ele e o adversário do assistido.</p>
+  </div>
+
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo o Procedimento da Assistência (Arts. 119 e 120)</div>
+    <ul>
+      <li><strong>Quando pode entrar?</strong> Em <strong>qualquer procedimento</strong> (ressalvadas vedações de leis especiais, como Juizados Especiais — art. 10 da Lei 9.099/95 — e controle concentrado ADI/ADC) e em <strong>todos os graus de jurisdição</strong> (1º grau, Tribunal, STJ/STF).</li>
+      <li><strong>O processo volta ao começo?</strong> <strong>NÃO!</strong> O assistente recebe o processo <strong>no estado em que se encontra</strong> (o que já passou, passou).</li>
+      <li><strong>Como funciona o pedido?</strong> O terceiro pede para entrar; as partes têm <strong>15 dias</strong> para impugnar (reclamar). Se ninguém reclamar, o juiz defere (salvo se for claramente descabido). Se alguém reclamar dizendo que não há interesse jurídico, o juiz decide esse incidente <strong>SEM suspender o processo</strong>!</li>
+    </ul>
+  </div>
+
+  <h3>3.5 As Duas Espécies: Assistência Simples × Assistência Litisconsorcial</h3>
+  <p>Aqui está o ponto mais importante da Assistência. Leia os dois exemplos de sala abaixo e você nunca mais vai confundir as duas:</p>
+
+  <div class="story-box">
+    <div class="story-tag">Exemplos Reais de Sala (Aula 05/12) — Simples vs. Litisconsorcial</div>
+    <ul>
+      <li><strong>Assistência SIMPLES (Interesse Jurídico Reflexo/Indireto):</strong> o dono do apartamento (locador) entra com ação de despejo contra o inquilino (locatário). Acontece que o inquilino havia sublocado um quarto para um <strong>sublocatário</strong>. Note: o sublocatário <em>não tem contrato direto com o dono do imóvel</em> — ele tem contrato só com o inquilino. Mas, se o inquilino for despejado, o sublocatário cai junto por reflexo! Ele entra como <strong>assistente simples</strong> para ajudar o inquilino.</li>
+      <li><strong>Assistência LITISCONSORCIAL (Interesse Jurídico Direto):</strong> dois irmãos são <strong>coproprietários</strong> de um terreno, mas alguém entra com ação de usucapião apenas contra o Irmão A. O Irmão B entra voluntariamente no processo. Note: o terreno também é do Irmão B — a sentença vai decidir <em>diretamente</em> a relação dele com o adversário! Por isso ele entra como <strong>assistente litisconsorcial</strong>, com os mesmos poderes de uma parte (litisconsorte).</li>
+    </ul>
   </div>
 
   <div class="table-wrap">
     <table>
       <thead><tr><th>Critério</th><th>Assistência Simples (Arts. 121–123)</th><th>Assistência Litisconsorcial (Art. 124)</th></tr></thead>
       <tbody>
-        <tr><td><strong>Relação jurídica</strong></td><td>Interesse jurídico <strong>reflexo/indireto</strong> (o assistente tem relação com o assistido, não com o adversário).</td><td>Interesse jurídico <strong>direto</strong> — a sentença influi diretamente na relação entre o assistente e o adversário do assistido.</td></tr>
-        <tr><td><strong>Exemplo de Sala (05/12)</strong></td><td><strong>Sublocatário</strong> ingressando na ação de despejo do locador contra o locatário.</td><td><strong>Coproprietário</strong> ingressando voluntariamente na ação de usucapião proposta só contra o outro coproprietário.</td></tr>
-        <tr><td><strong>Posição e Poderes</strong></td><td>Auxiliar da parte principal (subordinado). Se o assistido desistir, renunciar, transigir ou reconhecer o pedido, a assistência cessa (art. 122). Se revel/omisso o assistido → atua como <strong>substituto processual</strong> (art. 121, p. único).</td><td>Considerado <strong>litisconsorte (parte)</strong> — tem autonomia plena; ato de disposição do assistido não o prejudica (regime do litisconsórcio unitário, art. 117).</td></tr>
-        <tr><td><strong>Estabilidade</strong></td><td>Fica vinculado à <strong>justiça da decisão</strong> (<em>exceptio male gesti processus</em> — art. 123, I e II), não à coisa julgada direta.</td><td>Submete-se diretamente à <strong>coisa julgada material</strong> e aos ônus sucumbenciais da relação principal.</td></tr>
+        <tr><td><strong>Tipo de interesse</strong></td><td><strong>Indireto / reflexo:</strong> o assistente tem vínculo com o <em>assistido</em>, mas não com o adversário.</td><td><strong>Direto:</strong> a sentença atinge diretamente a relação jurídica entre o assistente e o <em>adversário</em> do assistido.</td></tr>
+        <tr><td><strong>Posição e Poderes</strong></td><td>É um <strong>auxiliar subordinado</strong>. Se o assistido quiser desistir, fazer acordo (transigir), renunciar ou reconhecer o pedido, o assistente simples <strong>não pode impedir</strong> (art. 122) e a assistência acaba.</td><td>É tratado como <strong>litisconsorte (parte)</strong>. Tem autonomia plena (regime do litisconsórcio unitário, art. 117): um acordo ou renúncia do assistido não prejudica o assistente litisconsorcial.</td></tr>
+        <tr><td><strong>E se o assistido sumir (revel/omisso)?</strong></td><td>O assistente simples vira <strong>substituto processual</strong> (art. 121, p. único) — ou seja, passa a defender o direito do assistido em juízo no lugar dele (ex.: pode contestar e recorrer).</td><td>Já atua com autonomia própria de litisconsorte desde o início.</td></tr>
+        <tr><td><strong>Efeito após a sentença</strong></td><td>Não sofre coisa julgada direta, mas fica vinculado à <strong>justiça da decisão</strong> (art. 123): não pode rediscutir os fundamentos em outra ação, <em>salvo</em> se provar má gestão (<em>exceptio male gesti processus</em> — incisos I e II: foi impedido de provar ou o assistido escondeu provas por dolo/culpa).</td><td>Submete-se diretamente à <strong>coisa julgada material</strong> e aos ônus de sucumbência (custas e honorários) da relação principal.</td></tr>
       </tbody>
     </table>
   </div>
-  <ul>
-    <li><strong>Pegadinhas de concurso na Assistência:</strong> exige interesse <strong>jurídico</strong> (mero interesse econômico, moral ou afetivo não basta!); impugnação em <strong>15 dias</strong>; o incidente <strong>NÃO suspende</strong> o processo (art. 120, p. único); cabe em <strong>qualquer procedimento e grau de jurisdição</strong> (recebe o processo no estado em que se encontra); não cabe em controle concentrado de constitucionalidade (ADI/ADC) nem nos Juizados Especiais (art. 10 da Lei 9.099/95).</li>
-  </ul>
 
-  
   <div class="tq-box" id="tq-m3">
     <div class="tq-header">
       <span class="tq-title">✍️ Exercícios de Fixação — Módulo 03: Intervenção de Terceiros e Assistência (10 Questões)</span>
@@ -423,58 +653,108 @@
     <div id="tq-list-m3"></div>
   </div>
 </section>
+
 <!-- ==================== MÓDULO 04 ==================== -->
 <section class="module" id="mod-04">
   <div class="mod-head">
     <span class="mod-num">Módulo 04</span>
     <h2>Intervenção de Terceiros II: Denunciação da Lide e Chamamento ao Processo (Arts. 125–132)</h2>
   </div>
-  <p class="mod-lead">Modalidades provocadas (não voluntárias) cobradas na prova conforme Aula de 05/12/2026 do Prof. Marcus Coelho + Elpídio Donizetti Cap. 05 + Gran Concursos, além de quadro informativo sobre IDPJ e Amicus Curiae (não cobrados nesta prova).</p>
-<h3>4.1 Denunciação da Lide (Arts. 125 a 129)</h3>
-  <div class="law-box">
-    <div class="law-tag">Lei Seca · CPC — Arts. 125 a 129</div>
-    <p><strong>Art. 125.</strong> É admissível a denunciação da lide, promovida por qualquer das partes: <strong>I</strong> – ao <strong>alienante imediato</strong>, no processo relativo à coisa cujo domínio foi transferido ao denunciante, a fim de que possa exercer os direitos que da <strong>evicção</strong> lhe resultam; <strong>II</strong> – àquele que estiver obrigado, por <strong>lei ou pelo contrato</strong>, a indenizar, em <strong>ação regressiva</strong>, o prejuízo de quem for vencido no processo.<br>
-    <strong>§ 1º</strong> O direito regressivo será exercido por ação autônoma quando a denunciação da lide for indeferida, deixar de ser promovida ou não for permitida.<br>
-    <strong>§ 2º</strong> Admite-se <strong>uma única denunciação sucessiva</strong>, promovida pelo denunciado, contra seu antecessor imediato na cadeia dominial ou quem seja responsável por indenizá-lo, não podendo o denunciado sucessivo promover nova denunciação, hipótese em que eventual direito de regresso será exercido por ação autônoma.<br>
-    <strong>Art. 126.</strong> A citação do denunciado será requerida na petição inicial, se o denunciante for autor, ou na contestação, se o denunciante for réu, devendo ser realizada na forma e nos prazos previstos no art. 131.<br>
-    <strong>Art. 128, parágrafo único.</strong> Procedente o pedido da ação principal, pode o autor, se for o caso, requerer o cumprimento da sentença <strong>também contra o denunciado</strong>, nos limites da condenação deste na ação regressiva.<br>
-    <strong>Art. 129.</strong> Se o denunciante for vencido na ação principal, o juiz passará ao julgamento da denunciação da lide. <strong>Parágrafo único.</strong> Se o denunciante for vencedor, a ação de denunciação não terá o seu pedido examinado, sem prejuízo da condenação do denunciante ao pagamento das verbas de sucumbência em favor do denunciado.</p>
-  </div>
-  <div class="callout trap">
-    <div class="callout-title">As 6 Maiores Pegadinhas de Banca na Denunciação da Lide</div>
-    <ol>
-      <li><strong>Facultativa (NÃO obrigatória!):</strong> no CPC/2015, deixar de denunciar <strong>NÃO faz perder o direito de regresso</strong> — pode ser exercido em ação autônoma (art. 125, § 1º).</li>
-      <li><strong>Quem pode requerer:</strong> <strong>QUALQUER DAS PARTES</strong> — autor (na petição inicial) ou réu (na contestação — art. 126).</li>
-      <li><strong>Evicção — só alienante IMEDIATO:</strong> não cabe denunciação "por salto" (<em>per saltum</em>) contra alienantes remotos (art. 125, I).</li>
-      <li><strong>Denunciação sucessiva limitada a UMA ÚNICA VEZ (§ 2º):</strong> o denunciado pode fazer uma denunciação sucessiva; o denunciado sucessivo <strong>não pode</strong> fazer nova denunciação no mesmo processo (deverá usar ação autônoma).</li>
-      <li><strong>Cumprimento direto pelo autor (Art. 128, p. único + Súmula 537/STJ):</strong> procedente a ação principal e a denunciação, o autor pode executar a sentença <strong>diretamente contra o denunciado</strong> (ex.: seguradora), nos limites da apólice/condenação regressiva!</li>
-      <li><strong>Denunciante vencedor (Art. 129, p. único):</strong> a denunciação fica prejudicada (não examinada), mas o denunciante paga <strong>verbas de sucumbência ao denunciado</strong>!</li>
-    </ol>
+  <p class="mod-lead">As duas modalidades <strong>provocadas</strong> cobradas na prova (Aula de 05/12/2026 + Elpídio Donizetti Cap. 05 + Gran Concursos). Aqui o terceiro não pede para entrar: ele é trazido ao processo por uma das partes.</p>
+
+  <h3>4.1 Denunciação da Lide — Trazendo Quem Deve Reembolsar Você (Arts. 125–129)</h3>
+  <p><strong>A ideia em português claro:</strong> imagine que alguém processa você pedindo indenização. Você pensa: <em>"Eu vou me defender para ganhar essa ação; mas, SE por acaso eu perder, existe uma outra pessoa que é obrigada por lei ou por contrato a me ressarcir esse prejuízo!"</em> Em vez de esperar perder o primeiro processo para só depois abrir um segundo processo cobrando o reembolso (ação regressiva), a lei permite que você <strong>"denuncie a lide"</strong> a esse terceiro e resolva tudo dentro do mesmo processo!</p>
+  <p>Ou seja: a denunciação da lide cria <strong>uma segunda ação (ação regressiva eventual) pegando carona dentro da ação principal</strong>.</p>
+
+  <div class="story-box">
+    <div class="story-tag">As 2 Únicas Hipóteses na Prática — Evicção e Obrigação de Indenizar</div>
+    <ul>
+      <li><strong>Hipótese 1 — Evicção (Art. 125, I):</strong> o que é <em>evicção</em>? É quando você compra um bem (um carro ou um terreno) de boa-fé e, depois, aparece um terceiro na Justiça provando que o verdadeiro dono era ele — e você perde o bem por ordem judicial. Quem te vendeu o bem (o <strong>alienante imediato</strong>) tem que te devolver o dinheiro e indenizar. Então você denuncia a lide a quem te vendeu!</li>
+      <li><strong>Hipótese 2 — Regresso por Lei ou Contrato (Art. 125, II):</strong> é o exemplo clássico da sala de aula! Você bate no carro de João e João processa você. Como você paga seguro de carro, a <strong>seguradora</strong> é obrigada por contrato a cobrir esse prejuízo. Você denuncia a lide à sua seguradora na contestação.</li>
+    </ul>
   </div>
 
-  <h3>4.2 Chamamento ao Processo (Arts. 130 a 132)</h3>
+  <div class="law-box">
+    <div class="law-tag">Lei Seca · CPC — Arts. 125 a 129 + Súmula 537 do STJ</div>
+    <p><strong>Art. 125.</strong> É admissível a denunciação da lide, promovida por qualquer das partes:<br>
+    <strong>I</strong> – ao <strong>alienante imediato</strong>, no processo relativo à coisa cujo domínio foi transferido ao denunciante, a fim de que possa exercer os direitos que da <strong>evicção</strong> lhe resultam;<br>
+    <strong>II</strong> – àquele que estiver obrigado, por <strong>lei ou pelo contrato</strong>, a indenizar, em <strong>ação regressiva</strong>, o prejuízo de quem for vencido no processo.<br>
+    <strong>§ 1º</strong> O direito regressivo será exercido por ação autônoma quando a denunciação da lide for indeferida, deixar de ser promovida ou não for permitida.<br>
+    <strong>§ 2º</strong> Admite-se <strong>uma única denunciação sucessiva</strong>, promovida pelo denunciado, contra seu antecessor imediato na cadeia dominial ou quem seja responsável por indenizá-lo, não podendo o denunciado sucessivo promover nova denunciação, hipótese em que eventual direito de regresso será exercido por ação autônoma.<br><br>
+    <strong>Art. 126.</strong> A citação do denunciado será requerida na petição inicial, se o denunciante for autor, ou na contestação, se o denunciante for réu, devendo ser realizada na forma e nos prazos previstos no art. 131.<br><br>
+    <strong>Art. 127.</strong> Feita a denunciação pelo autor, o denunciado poderá assumir a posição de litisconsorte do denunciante e acrescentar novos argumentos à petição inicial, procedendo-se em seguida à citação do réu.<br><br>
+    <strong>Art. 128.</strong> Feita a denunciação pelo réu:<br>
+    <strong>I</strong> – se o denunciado contestar o pedido formulado pelo autor, o processo prosseguirá tendo, na ação principal, em litisconsórcio, denunciante e denunciado;<br>
+    <strong>II</strong> – se o denunciado for revel, o denunciante pode deixar de prosseguir com sua defesa, eventualmente oferecida, e abster-se de recorrer, restringindo sua atuação à ação regressiva;<br>
+    <strong>III</strong> – se o denunciado confessar os fatos alegados pelo autor na ação principal, o denunciante poderá prosseguir com sua defesa ou, aderindo a tal reconhecimento, pedir apenas a procedência da ação de regresso.<br>
+    <strong>Parágrafo único.</strong> Procedente o pedido da ação principal, pode o autor, se for o caso, requerer o cumprimento da sentença <strong>também contra o denunciado</strong>, nos limites da condenação deste na ação regressiva.<br><br>
+    <strong>Art. 129.</strong> Se o denunciante for vencido na ação principal, o juiz passará ao julgamento da denunciação da lide.<br>
+    <strong>Parágrafo único.</strong> Se o denunciante for vencedor, a ação de denunciação não terá o seu pedido examinado, sem prejuízo da condenação do denunciante ao pagamento das verbas de sucumbência em favor do denunciado.<br><br>
+    <strong>Súmula 537 do STJ:</strong> Em ação de reparação de danos, a seguradora denunciada, se aceitar a denunciação ou contestar o pedido do autor, pode ser condenada, direta e solidariamente junto com o segurado, ao pagamento da indenização devida à vítima, nos limites contratados na apólice.</p>
+  </div>
+
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo os Arts. 125 a 129 — Passo a Passo Sem Dúvidas</div>
+    <ul>
+      <li><strong>É obrigatória?</strong> <strong>NÃO!</strong> No CPC/2015 a denunciação é <strong>facultativa</strong> (§ 1º). Se você não quiser denunciar a seguradora agora, ou se o juiz indeferir, você <em>não perde</em> seu direito — pode cobrar depois em uma ação autônoma separada.</li>
+      <li><strong>Quem pode pedir e quando?</strong> <strong>Qualquer das partes!</strong> O <strong>autor</strong> pede na <em>petição inicial</em> (ex.: o comprador que entra com ação contra quem invadiu o terreno já denuncia o vendedor que lhe vendeu o imóvel); o <strong>réu</strong> pede na <em>contestação</em> (art. 126).</li>
+      <li><strong>Cuidado com a cadeia de vendas (Evicção e Denunciação Sucessiva):</strong> imagine que A vendeu o carro para B, que vendeu para C, que vendeu para D. D é processado. D só pode denunciar o seu <strong>alienante imediato (C)</strong> — não pode "pular" direto para A (é vedada a denunciação <em>per saltum</em>). Por sua vez, C pode fazer <strong>UMA ÚNICA denunciação sucessiva</strong> contra B (§ 2º). E B? B <strong>não pode</strong> denunciar A neste mesmo processo (para não virar uma bola de neve infinita) — B terá de cobrar A depois em ação autônoma!</li>
+      <li><strong>O que acontece na hora da sentença (Art. 129)?</strong>
+        <ul>
+          <li><em>Se o denunciante PERDER a ação principal:</em> aí o juiz passa a julgar a denunciação da lide (para ver se a seguradora/vendedor deve reembolsar). E, se ambas forem procedentes, o autor pode <strong>executar direto contra a seguradora denunciada</strong>, até o limite da apólice (art. 128, p. único + Súmula 537/STJ)!</li>
+          <li><em>Se o denunciante GANHAR a ação principal:</em> ótimo, ele não teve prejuízo! Logo, a denunciação fica <strong>prejudicada</strong> (o juiz nem examina). <strong>PORÉM:</strong> como o denunciante arrastou o denunciado para o processo à toa, o <strong>denunciante é condenado a pagar verbas de sucumbência (honorários/custas) ao denunciado</strong> (art. 129, p. único)!</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>4.2 Chamamento ao Processo — Dividindo a Dívida com Quem Já Deve Junto (Arts. 130–132)</h3>
+  <p><strong>A ideia em português claro:</strong> imagine que você foi <strong>fiador</strong> de um amigo (o <em>afiançado</em>) no aluguel, ou assinou um contrato como <strong>devedor solidário</strong> junto com outros dois sócios. O credor tem o direito de processar <strong>só você</strong> cobrando a dívida inteira! É claro que você não quer carregar o piano sozinho. O <strong>Chamamento ao Processo</strong> é a ferramenta que o CPC dá <strong>exclusivamente ao RÉU</strong> para puxar o devedor principal ou os demais codevedores para sentarem <strong>ao lado dele no polo passivo</strong> e dividirem a responsabilidade na mesma sentença!</p>
+
   <div class="law-box">
     <div class="law-tag">Lei Seca · CPC — Arts. 130 a 132</div>
     <p><strong>Art. 130.</strong> É admissível o chamamento ao processo, <strong>requerido pelo réu</strong>:<br>
     <strong>I</strong> – do <strong>afiançado</strong>, na ação em que o fiador for réu;<br>
     <strong>II</strong> – dos <strong>demais fiadores</strong>, na ação proposta contra um ou alguns deles;<br>
-    <strong>III</strong> – dos <strong>demais devedores solidários</strong>, quando o credor exigir de um ou de alguns o pagamento da dívida comum.<br>
-    <strong>Art. 131.</strong> A citação daqueles que devam figurar em litisconsórcio passivo será requerida pelo réu na contestação e deve ser promovida no prazo de <strong>30 (trinta) dias</strong>, sob pena de ficar sem efeito o chamamento. <strong>Parágrafo único.</strong> Se o chamado residir em outra comarca, seção ou subseção judiciárias, ou em lugar incerto, o prazo será de <strong>2 (dois) meses</strong>.<br>
+    <strong>III</strong> – dos <strong>demais devedores solidários</strong>, quando o credor exigir de um ou de alguns o pagamento da dívida comum.<br><br>
+    <strong>Art. 131.</strong> A citação daqueles que devam figurar em litisconsórcio passivo será requerida pelo réu na contestação e deve ser promovida no prazo de <strong>30 (trinta) dias</strong>, sob pena de ficar sem efeito o chamamento.<br>
+    <strong>Parágrafo único.</strong> Se o chamado residir em outra comarca, seção ou subseção judiciárias, ou em lugar incerto, o prazo será de <strong>2 (dois) meses</strong>.<br><br>
     <strong>Art. 132.</strong> A sentença de procedência valerá como <strong>título executivo</strong> em favor do réu que satisfizer a dívida, a fim de que possa exigi-la, por inteiro, do devedor principal, ou, de cada um dos codevedores, a sua quota, na proporção que lhes tocar.</p>
   </div>
 
-  <div class="callout info">
-    <div class="callout-title">Denunciação da Lide × Chamamento ao Processo (Quadro Decisivo + Nota de Sala)</div>
+  <div class="translate-box">
+    <div class="translate-tag">Traduzindo o Chamamento ao Processo (Arts. 130 a 132)</div>
     <ul>
-      <li><strong>Quem pode pedir:</strong> Denunciação = <strong>autor ou réu</strong> · Chamamento = <strong>EXCLUSIVAMENTE o RÉU</strong> (na contestação)!</li>
-      <li><strong>Relação com o autor:</strong> na Denunciação, o terceiro (ex.: seguradora, alienante) <strong>não</strong> é devedor originário do autor (há lide regressiva secundária); no Chamamento, o terceiro (afiançado, cofiador, codevedor solidário) <strong>já é coobrigado na mesma dívida</strong> (amplia o polo passivo).</li>
-      <li><strong>Prazos de citação (idênticos para ambos — Art. 131):</strong> <strong>30 dias</strong> (mesma comarca) ou <strong>2 meses</strong> (outra comarca/seção/subseção ou local incerto), sob pena de ficar sem efeito.</li>
-      <li><strong>Atenção aos exemplos da Aula 05/12:</strong> o Prof. Marcus destacou <strong>fiador/afiançado</strong> e <strong>alimentos avoengos</strong> (chamamento dos avós como coobrigados complementares — CC, art. 1.698) no Chamamento ao Processo, e <strong>seguradora em acidente de trânsito</strong> na Denunciação da Lide. <em>Dica de concurso:</em> nas questões literais do CPC (CESPE/FGV/FCC), o <strong>devedor solidário</strong> (art. 130, III) pertence ao <strong>Chamamento ao Processo</strong>!</li>
+      <li><strong>Quem pode pedir?</strong> <strong>EXCLUSIVAMENTE o RÉU</strong>, na sua <strong>contestação</strong>! O autor nunca faz chamamento ao processo (se o autor quisesse processar todo mundo, já teria colocado todos na petição inicial), e o juiz não pode determinar de ofício.</li>
+      <li><strong>As 3 hipóteses taxativas do art. 130:</strong> (I) fiador processado chama o <strong>afiançado</strong> (devedor principal); (II) um fiador processado chama os <strong>demais cofiadores</strong>; (III) um devedor solidário processado chama os <strong>demais devedores solidários</strong>. <em>Exemplo adicional de sala (Prof. Marcus):</em> nos <strong>alimentos avoengos</strong> (CC, art. 1.698), quando os avós paternos são processados sozinhos, podem chamar ao processo os avós maternos como coobrigados complementares.</li>
+      <li><strong>Prazo para promover a citação (Art. 131 — vale também para a Denunciação!):</strong> o réu tem <strong>30 dias</strong> (se o chamado morar na mesma comarca) ou <strong>2 meses</strong> (se morar em outra comarca/seção/subseção ou em lugar incerto). Se perder esse prazo, o chamamento <strong>fica sem efeito</strong>!</li>
+      <li><strong>A grande vantagem prática (Art. 132):</strong> ao final, se o réu pagar a dívida inteira ao credor, a própria sentença já funciona como <strong>título executivo</strong> para ele cobrar direto (sem abrir novo processo de conhecimento): o valor <em>inteiro</em> do devedor principal (afiançado) ou a <em>quota-parte</em> de cada codevedor/cofiador!</li>
     </ul>
   </div>
 
-  <h3>4.3 Visão Geral Rápida — Modalidades NÃO Cobradas nesta Prova (Arts. 133–138)</h3>
-  <p><em>Registro meramente informativo para completude do CPC (o Prof. Marcus confirmou na aula de 05/12 que <strong>não cairão</strong> nesta prova):</em> <strong>IDPJ (arts. 133–137):</strong> depende de requerimento da parte ou MP (nunca de ofício), suspende o processo salvo se pedido na inicial, citação em 15 dias, decisão interlocutória agravável (art. 1.015, IV) e cabível nos Juizados Especiais (art. 1.062). <strong>Amicus Curiae (art. 138):</strong> admitido de ofício ou a requerimento por relevância/especificidade/repercussão social, decisão irrecorrível, só recorre de embargos de declaração e julgamento de IRDR.</p>
+  <h3>4.3 Comparativo Definitivo: Denunciação da Lide × Chamamento ao Processo</h3>
+  <p>Esta é a comparação mais cobrada em provas de TGP e concursos públicos. Estude esta tabela com atenção:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ponto de Comparação</th><th>Denunciação da Lide (Arts. 125–129)</th><th>Chamamento ao Processo (Arts. 130–132)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Quem pode pedir?</strong></td><td><strong>Qualquer das partes</strong> (Autor na inicial OU Réu na contestação).</td><td><strong>EXCLUSIVAMENTE o RÉU</strong> (na contestação).</td></tr>
+        <tr><td><strong>O terceiro já tinha dívida com o Autor?</strong></td><td><strong>NÃO!</strong> O terceiro (ex.: seguradora, vendedor anterior) só tem relação de reembolso/evicção com o denunciante.</td><td><strong>SIM!</strong> O terceiro (afiançado, cofiador, devedor solidário) já é coobrigado na mesma dívida perante o autor.</td></tr>
+        <tr><td><strong>O que ela faz no processo?</strong></td><td>Cria uma <strong>segunda ação (regressiva)</strong> dentro do mesmo processo.</td><td><strong>Amplia o polo passivo</strong>, formando um litisconsórcio passivo ulterior.</td></tr>
+        <tr><td><strong>Exemplos clássicos</strong></td><td>Seguradora em acidente de trânsito; vendedor imediato na evicção.</td><td>Fiador chamando afiançado/cofiador; devedor solidário chamando codevedores; alimentos avoengos.</td></tr>
+        <tr><td><strong>Prazo para citação (Art. 131)</strong></td><td><strong>30 dias</strong> (mesma comarca) ou <strong>2 meses</strong> (outra comarca/local incerto).</td><td><strong>30 dias</strong> (mesma comarca) ou <strong>2 meses</strong> (outra comarca/local incerto).</td></tr>
+        <tr><td><strong>Se não usar, perde o direito?</strong></td><td>Não — pode usar ação regressiva autônoma (art. 125, § 1º).</td><td>Não — quem pagar a dívida continua podendo cobrar dos demais depois em ação autônoma (só perde a facilidade do título executivo imediato do art. 132).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.4 Nota Informativa Rápida — Modalidades NÃO Cobradas nesta Prova (Arts. 133–138)</h3>
+  <p><em>Apenas para que você conheça o mapa completo do CPC (o Prof. Marcus confirmou expressamente na aula de 05/12 que <strong>não cairão</strong> nesta prova):</em></p>
+  <ul>
+    <li><strong>IDPJ — Incidente de Desconsideração da Personalidade Jurídica (Arts. 133–137):</strong> serve para atingir o patrimônio pessoal dos sócios quando há abuso da empresa (desvio de finalidade ou confusão patrimonial — CC, art. 50). Depende de pedido da parte ou do MP (nunca de ofício), suspende o processo (salvo se pedido na petição inicial), cita o sócio em 15 dias, é decidido por decisão interlocutória agravável (art. 1.015, IV) e cabe nos Juizados Especiais (art. 1.062).</li>
+    <li><strong><em>Amicus Curiae</em> — "Amigo da Corte" (Art. 138):</strong> pessoa ou entidade especializada que entra para dar informações técnicas em causas relevantes/de repercussão social. Pode entrar de ofício ou a pedido; a decisão de admissão é irrecorrível; em regra não pode recorrer, salvo embargos de declaração e julgamento de IRDR.</li>
+  </ul>
+
   <div class="tq-box" id="tq-m4">
     <div class="tq-header">
       <span class="tq-title">✍️ Exercícios de Fixação — Módulo 04: Denunciação da Lide e Chamamento ao Processo (15 Questões)</span>
@@ -486,40 +766,45 @@
     <div id="tq-list-m4"></div>
   </div>
 </section>
+
 <!-- ==================== MÓDULO 05 ==================== -->
 <section class="module" id="mod-05">
   <div class="mod-head">
     <span class="mod-num">Módulo 05</span>
-    <h2>Quadro Sinóptico de Pegadinhas de Banca &amp; Flashcards</h2>
+    <h2>Quadro Sinóptico de Pegadinhas de Banca &amp; Flashcards de Revisão</h2>
   </div>
-  <p class="mod-lead">Revisão de alta velocidade com todas as trocas clássicas das bancas (CESPE/CEBRASPE, FGV, FCC e VUNESP) e os alertas expressos do Prof. Marcus Coelho sobre Litisconsórcio e Intervenção de Terceiros.</p>
+  <p class="mod-lead">Agora que você já dominou os conceitos, os exemplos e a lei seca, use este painel de alta velocidade para blindar sua memória contra as trocas clássicas de CESPE/CEBRASPE, FGV, FCC, VUNESP e do Prof. Marcus Coelho.</p>
 
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Instituto / Regra</th><th>Texto Real do CPC / Aula</th><th>Troca Típica de Banca (ERRADO)</th></tr></thead>
+      <thead><tr><th>Instituto / Regra</th><th>O que a Lei / Aula Realmente Diz</th><th>Troca Típica de Banca (ERRADO)</th></tr></thead>
       <tbody>
-        <tr><td>Limitação multitudinário (Art. 113, § 2º)</td><td>Só no <strong>facultativo</strong> (conhecimento/liquidação/execução) · <strong>INTERROMPE</strong> o prazo.</td><td>"Suspende o prazo" / "Cabe no necessário".</td></tr>
-        <tr><td>Falta de citação no necessário (Art. 115)</td><td>Unitário → <strong>NULA</strong> (I) · Simples → <strong>INEFICAZ</strong> aos não citados (II).</td><td>Inverter nula com ineficaz.</td></tr>
-        <tr><td>Prazo em dobro litisconsortes (Art. 229)</td><td>Só em <strong>AUTOS FÍSICOS</strong>, procuradores diferentes e <strong>escritórios distintos</strong>.</td><td>"Aplica-se a processos eletrônicos" / "mesmo escritório".</td></tr>
+        <tr><td>Limitação multitudinário (Art. 113, §§ 1º–2º)</td><td>Só no <strong>facultativo</strong> (conhecimento, liquidação ou execução) · <strong>INTERROMPE</strong> o prazo (zera).</td><td>"Suspende o prazo" / "Cabe no necessário" / "Só na fase de conhecimento".</td></tr>
+        <tr><td>Falta de citação no necessário (Art. 115)</td><td>Unitário → <strong>NULA</strong> (I) · Simples → <strong>INEFICAZ</strong> só aos não citados (II).</td><td>Inverter nula com ineficaz / "Juiz extingue sem dar prazo ao autor".</td></tr>
+        <tr><td>Prazo em dobro litisconsortes (Art. 229)</td><td>Só em <strong>AUTOS FÍSICOS</strong>, advogados diferentes e <strong>escritórios distintos</strong>.</td><td>"Aplica-se a processos eletrônicos" / "Advogados do mesmo escritório".</td></tr>
         <tr><td>Fazenda Pública no JEFP (Lei 12.153/09, art. 7º)</td><td><strong>SEM prazo diferenciado</strong> (inclusive para recorrer).</td><td>"Município tem prazo em dobro no JEFP".</td></tr>
-        <tr><td>Defensoria / NPJ (Art. 186, § 3º)</td><td>Prazo em dobro <strong>estende-se aos NPJs</strong> de faculdades reconhecidas e conveniadas.</td><td>"Exclusivo de defensores concursados".</td></tr>
-        <tr><td>Último litisconsorte (Art. 231, § 1º vs. § 2º)</td><td>Contestar → <strong>última juntada</strong> (§ 1º) · Intimação → <strong>individual</strong> (§ 2º).</td><td>"Contestar é individual" / "Intimação espera o último".</td></tr>
-        <tr><td>Modalidades no CPC/2015 (ADICA)</td><td><strong>5 modalidades</strong> (Nomeação à autoria e Oposição saíram do rol).</td><td>"Oposição e nomeação ainda são intervenção de terceiros".</td></tr>
+        <tr><td>Defensoria / NPJ (Art. 186, § 3º)</td><td>Prazo em dobro <strong>estende-se aos NPJs</strong> de faculdades reconhecidas e entidades conveniadas.</td><td>"Exclusivo de defensores públicos concursados".</td></tr>
+        <tr><td>Início do prazo com vários réus (Art. 231, §§ 1º–2º)</td><td>Contestar → <strong>última juntada</strong> (§ 1º) · Intimação comum → <strong>individual</strong> (§ 2º).</td><td>"Contestar corre individualmente" / "Intimação espera o último".</td></tr>
+        <tr><td>Modalidades no CPC/2015 (ADICA)</td><td><strong>5 modalidades</strong> (Nomeação à autoria e Oposição saíram do rol).</td><td>"Oposição e nomeação à autoria ainda são intervenção de terceiros".</td></tr>
         <tr><td>Perito, Psicóloga e MP <em>custos legis</em></td><td><strong>NÃO</strong> são assistentes nem intervenção de terceiros (Aula 05/12).</td><td>"Perito e MP fiscal da lei entram como assistentes simples".</td></tr>
-        <tr><td>Assistência (Arts. 119–124)</td><td>Interesse <strong>JURÍDICO</strong> · Impugnação em <strong>15d</strong> · <strong>SEM suspensão</strong> · Revelia do assistido → substituto processual.</td><td>"Basta interesse econômico" / "Suspende o processo".</td></tr>
+        <tr><td>Assistência (Arts. 119–124)</td><td>Interesse <strong>JURÍDICO</strong> · Impugnação em <strong>15 dias</strong> · <strong>SEM suspensão</strong> · Assistido revel → substituto processual.</td><td>"Basta interesse econômico" / "Suspende o processo" / "Cabe no JEC".</td></tr>
         <tr><td>Denunciação da Lide (Arts. 125–129)</td><td><strong>Facultativa</strong> · Autor ou réu · Evicção só <strong>alienante imediato</strong> · Máx. <strong>1 sucessiva</strong> (§ 2º).</td><td>"Obrigatória sob pena de perder o regresso" / "Sucessiva ilimitada".</td></tr>
-        <tr><td>Denunciante vencedor (Art. 129, p. único)</td><td>Denunciação prejudicada, mas <strong>denunciante paga sucumbência ao denunciado</strong>.</td><td>"Não há honorários" / "Autor paga tudo".</td></tr>
+        <tr><td>Denunciante vencedor (Art. 129, p. único)</td><td>Denunciação prejudicada, mas <strong>denunciante paga sucumbência ao denunciado</strong>.</td><td>"Não há condenação em honorários" / "Autor paga tudo".</td></tr>
         <tr><td>Chamamento ao Processo (Arts. 130–132)</td><td>Exclusivo do <strong>RÉU</strong> na contestação (afiançado, cofiadores, devedores solidários) · Citação em <strong>30d / 2m</strong>.</td><td>"Autor pode chamar ao processo" / "Prazo de 15 dias".</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Flashcards Rápidos de Memorização (Clique para revelar)</h3>
+  <h3>Flashcards Rápidos de Revisão Ativa (Tente responder mentalmente antes de clicar)</h3>
   <div class="flash-grid">
-    <details class="flash-card"><summary>Qual a diferença entre Litisconsórcio e Conexão trabalhada na Aula 06/11?</summary><p>No <strong>litisconsórcio</strong> há pluralidade de partes dentro de <strong>um único processo</strong> (art. 113). Na <strong>conexão</strong> (ex.: 20 comerciantes propondo ações individuais contra a mesma cláusula abusiva), há <strong>processos distintos</strong> que são reunidos para julgamento conjunto (art. 55).</p></details>
-    <details class="flash-card"><summary>Qual a diferença prática entre Assistência Simples e Litisconsorcial (Aula 05/12)?</summary><p><strong>Simples (arts. 121–123):</strong> interesse jurídico reflexo — ex.: <em>sublocatário</em> na ação de despejo contra o locatário (não impede desistência/transação do assistido; vinculado à justiça da decisão). <strong>Litisconsorcial (art. 124):</strong> a sentença influi diretamente na relação entre o assistente e o adversário — ex.: <em>coproprietário</em> ingressando em ação de usucapião (tratado como litisconsorte/parte).</p></details>
-    <details class="flash-card"><summary>Como diferenciar Denunciação da Lide (Art. 125) de Chamamento ao Processo (Art. 130)?</summary><p><strong>Denunciação:</strong> autor ou réu; terceiro <em>não</em> é devedor originário do autor (evicção ao alienante imediato ou ação regressiva contratual/legal, ex.: <em>seguradora</em>); máx. 1 sucessiva; autor pode executar diretamente o denunciado nos limites do regresso (art. 128, p. único). <strong>Chamamento:</strong> exclusivo do <em>réu</em>; traz coobrigados da mesma dívida (afiançado, cofiadores, devedores solidários — e em sala, alimentos avoengos); sentença vale como título executivo (art. 132).</p></details>
-    <details class="flash-card"><summary>Possível questão subjetiva citada pelo Prof. Marcus (05/12): compra com nota fiscal em nome de terceiro</summary><p>Se alguém compra produto usando nota fiscal em nome de terceiro (sem cessão/venda posterior) e ajuíza ação em nome próprio contra a loja, a preliminar de defesa da loja é <strong>ilegitimidade ativa <em>ad causam</em></strong> (condição da ação).</p></details>
+    <details class="flash-card"><summary>1. Qual a diferença entre Litisconsórcio e Conexão (Aula 06/11)?</summary><p>No <strong>litisconsórcio</strong> (art. 113) há várias pessoas juntas dentro de <strong>um único processo</strong>. Na <strong>conexão</strong> (art. 55 — ex.: 20 comerciantes propondo ações individuais separadas contra a mesma cláusula abusiva), há <strong>vários processos distintos</strong> que são reunidos para julgamento conjunto.</p></details>
+    <details class="flash-card"><summary>2. Por que "Necessário" e "Unitário" não são sinônimos?</summary><p><strong>Necessário (art. 114)</strong> responde se todos são <em>obrigados</em> a participar do processo. <strong>Unitário (art. 116)</strong> responde se a sentença precisa ser <em>igual</em> para todos. Existem casos de Necessário + Simples (usucapião com confinantes) e Facultativo + Unitário (dois condôminos reivindicando imóvel comum).</p></details>
+    <details class="flash-card"><summary>3. Qual a consequência se faltar citar um litisconsorte necessário (Art. 115)?</summary><p>Se a decisão precisava ser igual para todos (<strong>necessário-unitário</strong>), a sentença é <strong>NULA</strong> (inciso I). Nos demais casos (<strong>necessário-simples</strong>), a sentença é <strong>INEFICAZ apenas para os não citados</strong> (inciso II). Antes da sentença, o juiz dá prazo para o autor pedir a citação, sob pena de extinção (parágrafo único).</p></details>
+    <details class="flash-card"><summary>4. Quando os litisconsortes têm prazo em dobro (Art. 229) e o que diz a Súmula 641/STF?</summary><p>Só quando tiverem <strong>advogados diferentes</strong>, de <strong>escritórios distintos</strong>, em <strong>autos físicos</strong> (não vale em processo eletrônico — § 2º). Cessa se houver 2 réus e só 1 contestar (§ 1º). Pela <strong>Súmula 641/STF</strong>, não há prazo em dobro para recorrer se apenas um dos litisconsortes sucumbiu (perdeu).</p></details>
+    <details class="flash-card"><summary>5. Qual a diferença prática entre Assistência Simples e Litisconsorcial (Aula 05/12)?</summary><p><strong>Simples (arts. 121–123):</strong> interesse jurídico <em>reflexo</em> — ex.: <em>sublocatário</em> na ação de despejo contra o locatário (é auxiliar subordinado; não impede desistência/acordo do assistido; fica vinculado à justiça da decisão). <strong>Litisconsorcial (art. 124):</strong> interesse jurídico <em>direto</em> — ex.: <em>coproprietário</em> entrando na usucapião (tratado como litisconsorte/parte, sujeito à coisa julgada).</p></details>
+    <details class="flash-card"><summary>6. Como diferenciar Denunciação da Lide (Art. 125) de Chamamento ao Processo (Art. 130)?</summary><p><strong>Denunciação:</strong> autor ou réu; traz quem <em>não</em> era devedor do autor, mas tem dever de reembolso/evicção (ex.: <em>seguradora</em> ou <em>alienante imediato</em>); máx. 1 sucessiva; autor pode executar diretamente o denunciado nos limites da condenação regressiva (art. 128, p. único + Súmula 537/STJ). <strong>Chamamento:</strong> exclusivo do <em>réu</em>; traz coobrigados da <em>mesma dívida</em> (afiançado, cofiadores, devedores solidários — e em sala, alimentos avoengos); sentença vale como título executivo (art. 132).</p></details>
+    <details class="flash-card"><summary>7. O que acontece se o denunciante GANHAR a ação principal (Art. 129, parágrafo único)?</summary><p>A ação de denunciação da lide fica <strong>prejudicada</strong> (não tem o pedido examinado), mas o <strong>denunciante é condenado a pagar as verbas de sucumbência</strong> (custas e honorários) em favor do denunciado.</p></details>
+    <details class="flash-card"><summary>8. Possível questão subjetiva da Aula 05/12: compra com nota fiscal em nome de terceiro</summary><p>Se alguém compra produto usando nota fiscal em nome de terceiro (sem cessão/venda posterior) e processa a loja em nome próprio, a preliminar de defesa da loja é <strong>ilegitimidade ativa <em>ad causam</em></strong> (condição da ação), por pleitear em nome próprio direito que documentalmente pertence a terceiro.</p></details>
   </div>
 </section>
 
@@ -529,7 +814,7 @@
     <span class="mod-num">Módulo 06</span>
     <h2>Simulado Final — 50 Questões 100% Estilo Concurso (Padrão A–E)</h2>
   </div>
-  <p class="mod-lead">50 questões objetivas inéditas no padrão <strong>CESPE/CEBRASPE, FGV, FCC e VUNESP</strong> (perfil integral da prova do Prof. Marcus Coelho), sendo <strong>25 de Litisconsórcio &amp; Prazos em Dobro</strong> e <strong>25 de Intervenção de Terceiros</strong> (Assistência, Denunciação da Lide e Chamamento ao Processo), todas com <strong>5 alternativas (A–E)</strong> e gabarito perfeitamente balanceado.</p>
+  <p class="mod-lead">50 questões objetivas inéditas no padrão <strong>CESPE/CEBRASPE, FGV, FCC e VUNESP</strong> (perfil integral da prova do Prof. Marcus Coelho), sendo <strong>25 de Litisconsórcio &amp; Prazos em Dobro</strong> e <strong>25 de Intervenção de Terceiros</strong> (Assistência, Denunciação da Lide e Chamamento ao Processo), todas com <strong>5 alternativas (A–E)</strong> e gabarito comentado.</p>
 
   <div class="quiz-controls">
     <div class="filter-row" id="quizFilters">
