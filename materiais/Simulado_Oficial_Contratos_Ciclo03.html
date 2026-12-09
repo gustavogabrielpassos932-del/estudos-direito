@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado Oficial de Prova — Direito Civil: Contratos (3ª VA)</title>
+<style>
+  :root {
+    --bg: #07070a; --surface: #111319; --surface-2: #171a23; --surface-3: #1e222e;
+    --border: rgba(255,255,255,0.08); --border-gold: rgba(229,184,105,0.34);
+    --text: #e8e9ef; --muted: #a1a6b8; --gold: #e5b869; --gold-soft: rgba(229,184,105,0.12);
+    --blue: #6da8ff; --blue-soft: rgba(109,168,255,0.12);
+    --emerald: #4ade80; --emerald-soft: rgba(74,222,128,0.12);
+    --rose: #fb7185; --rose-soft: rgba(251,113,133,0.12);
+    --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    --violet: #c084fc; --violet-soft: rgba(192,132,252,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at top center, #141724 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.7; font-size: 16px; padding-bottom: 84px;
+  }
+  #progressBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold), #f6d591, var(--emerald)); z-index: 1000; transition: width 0.1s linear; }
+  .topbar { position: sticky; top: 0; z-index: 900; background: rgba(7,7,10,0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 940px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .back-link { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.86rem; padding: 5px 11px; border-radius: 8px; background: var(--gold-soft); border: 1px solid var(--border-gold); transition: all 0.2s; }
+  .back-link:hover { background: rgba(229,184,105,0.22); }
+  .guide-link { color: var(--blue); text-decoration: none; font-weight: 600; font-size: 0.86rem; padding: 5px 11px; border-radius: 8px; background: var(--blue-soft); border: 1px solid rgba(109,168,255,0.32); transition: all 0.2s; }
+  .guide-link:hover { background: rgba(109,168,255,0.22); }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .top-pill { font-size: 0.82rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+  .top-pill strong { color: var(--gold); }
+  .btn-print { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; }
+  .btn-print:hover { border-color: var(--gold); color: var(--gold); }
+
+  .container { max-width: 940px; margin: 0 auto; padding: 26px 20px 0; }
+  .hero { background: linear-gradient(145deg, rgba(229,184,105,0.12), rgba(23,26,35,0.95) 55%); border: 1px solid var(--border-gold); border-radius: 18px; padding: 30px 28px; margin-bottom: 22px; }
+  .hero-kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.76rem; color: var(--gold); font-weight: 800; margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(1.65rem, 3.4vw, 2.3rem); line-height: 1.2; margin-bottom: 12px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-pill { font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; color: var(--muted); }
+  .meta-pill strong { color: var(--text); }
+
+  .toc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; }
+  .toc-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+  .toc-link { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--text); font-size: 0.88rem; padding: 8px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid transparent; transition: all 0.2s; }
+  .toc-link span { color: var(--gold); font-weight: 800; font-size: 0.78rem; flex-shrink: 0; }
+  .toc-link:hover { border-color: var(--border-gold); transform: translateY(-1px); }
+
+  .module { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 24px 28px; margin-bottom: 26px; scroll-margin-top: 68px; }
+  .mod-num { display: inline-block; font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--border-gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .module h2 { font-size: 1.42rem; line-height: 1.28; color: #fff; margin-bottom: 6px; }
+  .mod-lead { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+
+  /* Controls & Filters */
+  .quiz-controls { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 600; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold-soft); color: var(--gold); border-color: var(--border-gold); }
+  .quiz-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .quiz-stat { font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+  .btn-reset { background: transparent; color: var(--rose); border: 1px solid rgba(251,113,133,0.4); padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+  .btn-reset:hover { background: var(--rose-soft); }
+  .btn-primary { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-gold); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 700; transition: all 0.18s; }
+  .btn-primary:hover { background: rgba(229,184,105,0.22); }
+
+  /* Objective Cards */
+  .q-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 18px; margin-bottom: 14px; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+  .q-num { font-weight: 800; color: var(--gold); font-size: 0.86rem; }
+  .q-badge { font-size: 0.74rem; color: var(--blue); background: var(--blue-soft); border: 1px solid rgba(109,168,255,0.28); padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+  .q-text { font-size: 0.96rem; color: #fff; margin-bottom: 12px; font-weight: 500; }
+  .q-opts { display: grid; gap: 7px; }
+  .q-opt { text-align: left; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; cursor: pointer; font-size: 0.92rem; line-height: 1.46; transition: all 0.15s; }
+  .q-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(229,184,105,0.08); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #dcfce7; }
+  .q-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+  .q-exp { margin-top: 11px; padding: 11px 13px; border-radius: 9px; background: rgba(229,184,105,0.09); border-left: 3px solid var(--gold); font-size: 0.89rem; color: var(--text); display: none; }
+  .q-exp.show { display: block; }
+
+  /* V ou F */
+  .vf-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; margin-bottom: 11px; }
+  .vf-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .vf-stmt { flex: 1; min-width: 240px; font-size: 0.94rem; color: #fff; }
+  .vf-btns { display: flex; gap: 7px; flex-shrink: 0; }
+  .vf-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: all 0.15s; }
+  .vf-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .vf-btn.ok { background: var(--emerald-soft); border-color: var(--emerald); color: #dcfce7; }
+  .vf-btn.err { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+
+  /* Associe as colunas */
+  .match-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; margin-bottom: 9px; }
+  .match-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.88rem; font-weight: 600; width: 100%; }
+  .match-row.ok { border-color: var(--emerald); background: var(--emerald-soft); }
+  .match-row.err { border-color: var(--rose); background: var(--rose-soft); }
+  .match-text { font-size: 0.92rem; color: var(--text); }
+  .match-hint { grid-column: 1 / -1; font-size: 0.84rem; color: var(--gold); display: none; padding-top: 4px; }
+  .match-row.show-hint .match-hint { display: block; }
+
+  /* Tabela Exoneração */
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; border-radius: 11px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th { background: var(--surface-3); color: var(--gold); text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border-gold); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .blur-cell { filter: blur(6px); cursor: pointer; transition: filter 0.2s; user-select: none; }
+  .blur-cell.revealed { filter: none; cursor: default; user-select: text; }
+
+  /* Discursivas & Casos Práticos */
+  .disc-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 18px; margin-bottom: 15px; }
+  .disc-title { font-weight: 800; color: var(--gold); font-size: 0.95rem; margin-bottom: 6px; }
+  .disc-q { font-size: 0.95rem; color: #fff; margin-bottom: 11px; }
+  .disc-q ul { margin: 8px 0 0 20px; }
+  .disc-q li { margin-bottom: 5px; }
+  .disc-input { width: 100%; min-height: 74px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-family: inherit; font-size: 0.91rem; resize: vertical; margin-bottom: 10px; }
+  .disc-input:focus { outline: none; border-color: var(--gold); }
+  .disc-ans { display: none; margin-top: 11px; padding: 13px 15px; border-radius: 10px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.3); border-left: 4px solid var(--emerald); font-size: 0.91rem; color: var(--text); }
+  .disc-ans.show { display: block; }
+  .disc-ans p { margin-bottom: 7px; }
+  .disc-ans p:last-child { margin-bottom: 0; }
+  .q-empty { text-align: center; color: var(--muted); padding: 24px; }
+
+  @media (max-width: 640px) {
+    .hero, .module { padding: 18px 14px; }
+    .match-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, #progressBar, .quiz-controls, .btn-reset, .btn-primary, .disc-input { display: none !important; }
+    .q-exp, .disc-ans { display: block !important; }
+    .blur-cell { filter: none !important; }
+    body { background: #fff; color: #111; }
+    .module, .hero, .q-card, .vf-card, .disc-card { background: #fff; color: #111; border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-links">
+      <a class="back-link" href="../index.html">← Portal de Estudos</a>
+      <a class="guide-link" href="Contratos_Ciclo03_Direito_Civil.html">📖 Guia dos 5 Contratos</a>
+    </div>
+    <div class="topbar-right">
+      <span class="top-pill">Objetivas: <strong id="topScore">0/32</strong></span>
+      <span class="top-pill">V/F: <strong id="vfTopScore">0/10</strong></span>
+      <button class="btn-print" type="button" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <header class="hero">
+    <div class="hero-kicker">Direito Civil: Contratos · 4º Período · Profª. Larissa Oliveira de Souza Mendes</div>
+    <h1>Simulado Oficial de Prova — <em>Questões dos Slides &amp; Atividades (3ª VA)</em></h1>
+    <p class="hero-sub">Treino intensivo com <strong>100% das questões oficiais</strong> presentes nos 6 PDFs da disciplina (Empréstimo, Depósito, Fiança, Transação e Transporte + Atividade de Fixação de Fiança + Revisão Oficial da 3ª VA). Pratique todas para ir blindado para a prova!</p>
+    <div class="hero-meta">
+      <span class="meta-pill"><strong>32</strong> Questões Objetivas Oficiais</span>
+      <span class="meta-pill"><strong>10</strong> V ou F (Fiança)</span>
+      <span class="meta-pill"><strong>10</strong> Associe Artigos (Fiança)</span>
+      <span class="meta-pill"><strong>17</strong> Discursivas &amp; Casos Práticos com Espelho</span>
+    </div>
+  </header>
+
+  <nav class="toc-card" aria-label="Navegação do Simulado">
+    <div class="toc-title">Blocos de Prática — Clique para ir direto</div>
+    <div class="toc-grid">
+      <a class="toc-link" href="#bloco-01"><span>01</span> 32 Questões Objetivas Oficiais (Todos os 5 Contratos)</a>
+      <a class="toc-link" href="#bloco-02"><span>02</span> 10 Assertivas de Verdadeiro ou Falso (Fiança)</a>
+      <a class="toc-link" href="#bloco-03"><span>03</span> Associe as Colunas — 10 Artigos do CC (Fiança)</a>
+      <a class="toc-link" href="#bloco-04"><span>04</span> Quadro de Exoneração &amp; Bem de Família (Fiança)</a>
+      <a class="toc-link" href="#bloco-05"><span>05</span> 10 Questões Discursivas Oficiais — Revisão 3ª VA</a>
+      <a class="toc-link" href="#bloco-06"><span>06</span> 7 Casos Práticos &amp; OAB 2ª Fase (Fiança e Transporte)</a>
+    </div>
+  </nav>
+
+  <!-- BLOCO 01: 32 OBJETIVAS -->
+  <section class="module" id="bloco-01">
+    <span class="mod-num">Bloco 01 · Prática Objetiva</span>
+    <h2>32 Questões Objetivas Oficiais (Slides + Atividade de Fiança)</h2>
+    <p class="mod-lead">Todas as questões de múltipla escolha aplicadas nos slides de aula e na atividade de fixação, com filtros por contrato e filtro "Somente Erradas".</p>
+
+    <div class="quiz-controls">
+      <div class="filter-row" id="objFilters">
+        <button class="filter-btn active" data-filter="all">Todas (32)</button>
+        <button class="filter-btn" data-filter="Empréstimo">Empréstimo (5)</button>
+        <button class="filter-btn" data-filter="Depósito">Depósito (4)</button>
+        <button class="filter-btn" data-filter="Fiança">Fiança (10)</button>
+        <button class="filter-btn" data-filter="Transação">Transação (8)</button>
+        <button class="filter-btn" data-filter="Transporte">Transporte (5)</button>
+        <button class="filter-btn" data-filter="wrong">Somente Erradas</button>
+      </div>
+      <div class="quiz-actions">
+        <span id="objStats" class="quiz-stat">Respondidas: 0/32 · Acertos: 0 (0%)</span>
+        <button class="btn-reset" id="btnResetObj" type="button">Reiniciar Objetivas</button>
+      </div>
+    </div>
+    <div id="objContainer"></div>
+  </section>
+
+  <!-- BLOCO 02: 10 V OU F -->
+  <section class="module" id="bloco-02">
+    <span class="mod-num">Bloco 02 · Atividade de Fiança (Parte I)</span>
+    <h2>Verdadeiro ou Falso — 10 Assertivas de Fiança</h2>
+    <p class="mod-lead">Marque V ou F para cada afirmação e confira imediatamente a justificativa e o artigo/súmula correspondente.</p>
+    <div class="quiz-controls">
+      <div class="quiz-actions">
+        <span id="vfStats" class="quiz-stat">Respondidas: 0/10 · Acertos: 0</span>
+        <button class="btn-reset" id="btnResetVF" type="button">Reiniciar V/F</button>
+      </div>
+    </div>
+    <div id="vfContainer"></div>
+  </section>
+
+  <!-- BLOCO 03: ASSOCIE AS COLUNAS -->
+  <section class="module" id="bloco-03">
+    <span class="mod-num">Bloco 03 · Atividade de Fiança (Parte II)</span>
+    <h2>Associe as Colunas — Artigos 821 a 839 do Código Civil</h2>
+    <p class="mod-lead">Relacione cada regra ao artigo exato do Código Civil e clique em "Corrigir Associação".</p>
+    <div id="matchContainer"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center;">
+      <button type="button" class="btn-primary" onclick="checkMatches()">✓ Corrigir Associação</button>
+      <button type="button" class="btn-reset" onclick="resetMatches()">Limpar Respostas</button>
+      <span id="matchStats" class="quiz-stat"></span>
+    </div>
+  </section>
+
+  <!-- BLOCO 04: QUADRO DE EXONERAÇÃO -->
+  <section class="module" id="bloco-04">
+    <span class="mod-num">Bloco 04 · Atividade de Fiança (Parte III)</span>
+    <h2>Quadro de Exoneração &amp; Bem de Família do Fiador</h2>
+    <p class="mod-lead">Clique sobre qualquer célula borrada para conferir a resposta (ou clique no botão abaixo para revelar/ocultar tudo).</p>
+    <div style="margin-bottom:12px;">
+      <button type="button" class="btn-primary" onclick="toggleExonTable()">👁 Revelar / Ocultar Quadro Completo</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situação</th><th>Fundamento Legal</th><th>Quem o fiador notifica</th><th>Prazo de responsabilidade após a notificação</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fiança sem prazo determinado (regra do Código Civil)</strong></td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">Art. 835 do Código Civil</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">O credor</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')"><strong>60 dias</strong> após a notificação</td>
+          </tr>
+          <tr>
+            <td><strong>Locação prorrogada por prazo indeterminado</strong></td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">Art. 40, inciso X, da Lei nº 8.245/91 (Lei do Inquilinato)</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">O locador</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')"><strong>120 dias</strong> após a notificação</td>
+          </tr>
+          <tr>
+            <td><strong>Separação do casal locatário, com sub-rogação de quem fica no imóvel</strong></td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">Art. 12, § 2º, da Lei nº 8.245/91</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')">O locador (no prazo de <strong>30 dias</strong> a partir da comunicação da sub-rogação)</td>
+            <td class="blur-cell" onclick="this.classList.toggle('revealed')"><strong>120 dias</strong> após notificar o locador</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="exonDiscContainer"></div>
+  </section>
+
+  <!-- BLOCO 05: 10 DISCURSIVAS REVISÃO 3ª VA -->
+  <section class="module" id="bloco-05">
+    <span class="mod-num">Bloco 05 · Revisão Oficial 3ª VA</span>
+    <h2>10 Questões Discursivas Oficiais — Revisão da 3ª VA</h2>
+    <p class="mod-lead">Escreva seu rascunho de cabeça para fixar de verdade e clique em "Revelar Espelho Oficial" para comparar com a resposta completa e fundamentada.</p>
+    <div id="revDiscContainer"></div>
+  </section>
+
+  <!-- BLOCO 06: 7 CASOS PRÁTICOS & OAB 2ª FASE -->
+  <section class="module" id="bloco-06">
+    <span class="mod-num">Bloco 06 · Casos Práticos (Fiança + OAB 2ª Fase)</span>
+    <h2>7 Casos Práticos Completos (Atividade de Fiança Parte IV + Slides OAB)</h2>
+    <p class="mod-lead">Os 5 casos práticos da atividade de fiança + as 2 questões discursivas da OAB 2ª Fase que estão nos slides de Fiança e Transporte.</p>
+    <div id="casosContainer"></div>
+  </section>
+</main>
+
+<script>
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+const OBJ_QUESTIONS = [
+  // EMPRÉSTIMO (5)
+  { id: 1, topic: "Empréstimo", src: "Slide Empréstimo · Art. 579", q: "De acordo com o Código Civil (Art. 579), o comodato é:", opts: ["O empréstimo gratuito de coisas fungíveis. Perfaz-se com a tradição do objeto.", "O empréstimo oneroso de coisas não fungíveis. Perfaz-se com a tradição do objeto.", "O empréstimo gratuito de coisas não fungíveis. Perfaz-se com registro em cartório.", "O empréstimo gratuito de coisas não fungíveis. Perfaz-se com a tradição do objeto."], ans: 3, exp: "Art. 579 do CC: o comodato é o empréstimo gratuito de coisas não fungíveis; sendo contrato real, perfaz-se com a tradição (entrega) do objeto." },
+  { id: 2, topic: "Empréstimo", src: "FGV · OAB 2018 (Slide)", q: "Lúcio (comodante) emprestou seu carro a Pedro (comodatário) em 1º/10/2016, pelo prazo de dois meses. Pedro não devolveu o veículo na data combinada (1º/12/2016). Em 1º/1/2017, um temporal destruiu o carro, que ainda estava com Pedro. Sobre a situação de Lúcio, assinale a afirmativa correta.", opts: ["Lúcio tem direito a perdas e danos, pois Pedro estava em mora quando o carro se perdeu.", "Lúcio nada pode exigir, porque a perda decorreu de caso fortuito ou força maior.", "Lúcio não tem direito a perdas e danos, pois cedeu voluntariamente o uso do bem.", "Lúcio só pode receber metade do valor do carro, já que a perda não foi causada por Pedro."], ans: 0, exp: "Arts. 582 e 399 do CC: o comodatário constituído em mora responde pela impossibilidade da prestação (perda da coisa) mesmo decorrente de caso fortuito ou força maior, além de aluguel arbitrado pelo comodante até a restituição." },
+  { id: 3, topic: "Empréstimo", src: "FGV · OAB 2017 (Slide)", q: "Cássio emprestou gratuitamente R$ 5.000,00 a Felipe, para devolução em seis meses. Logo depois de receber o dinheiro, Felipe foi furtado. No vencimento, Cássio cobrou a dívida, e Felipe alegou que perdeu o valor por fato alheio à sua vontade. Assinale a afirmativa correta.", opts: ["Cássio tem direito à devolução do valor, ainda que a perda não tenha decorrido de culpa de Felipe.", "Cássio tem direito à devolução do valor acrescido de juros, ainda que sem culpa de Felipe.", "Cássio tem direito apenas à metade do valor, pois não houve culpa de Felipe.", "Cássio não tem direito à devolução, pois a perda não decorreu de culpa de Felipe."], ans: 0, exp: "Art. 587 do CC: o mútuo transfere o domínio (propriedade) da coisa emprestada ao mutuário, por cuja conta correm todos os riscos dela desde a tradição (res perit domino). Como foi empréstimo gratuito, não incidem juros remuneratórios." },
+  { id: 4, topic: "Empréstimo", src: "Slide Mútuo · Art. 589", q: "Artur possui 17 anos de idade e trabalha como jovem aprendiz em um supermercado da cidade onde reside, auferindo renda mensal de um salário mínimo. No dia 15/06/2022, Artur contratou, por meio de aplicativo virtual, um empréstimo pessoal no valor de R$ 3.500,00. A respeito do que o Código Civil disciplina sobre o mútuo feito a pessoa menor, assinale a afirmativa INCORRETA.", opts: ["O mútuo feito a pessoa menor poderá ser reavido se este obteve o empréstimo maliciosamente.", "O mútuo feito a pessoa menor poderá ser reavido se o empréstimo foi revertido em seu benefício.", "Regra geral, o mútuo feito a pessoa menor, sem prévia autorização de seu responsável, não pode ser reavido do menor, nem de seus fiadores.", "O mútuo feito a pessoa menor poderá ser reavido se o menor tiver bens ganhos com o seu trabalho, mesmo que a execução do credor lhe ultrapasse as forças."], ans: 3, exp: "Art. 589, III, do CC: se o menor tiver bens ganhos com o seu trabalho, o mútuo pode ser reavido, MAS 'a execução do credor não lhes poderá ultrapassar as forças'. Por isso a D é INCORRETA." },
+  { id: 5, topic: "Empréstimo", src: "FGV · OAB 2011 (Slide)", q: "Um menor de 16 anos, sem bens e sem atividade remunerada, tomou emprestados R$ 5.000,00 de uma vizinha para custear a campanha do seu time de futebol, sem prazo e sem juros; dois amigos maiores assinaram como fiadores. Os pais, ao saberem, recusaram-se a ratificar a dívida. Assinale a afirmativa correta.", opts: ["O mútuo não pode ser reavido nem do mutuário nem dos fiadores.", "Presumem-se devidos juros, tanto pelo mutuário quanto pelos fiadores.", "A obrigação vincula apenas o menor, sendo ineficaz em relação aos fiadores.", "A recusa dos pais é inválida, e eles podem ser cobrados, mas sem juros."], ans: 0, exp: "Art. 588 do CC (o mútuo feito a menor sem prévia autorização não pode ser reavido nem do mutuário nem de seus fiadores, não se aplicando nenhuma exceção do art. 589) combinado com art. 824, parágrafo único, do CC." },
+
+  // DEPÓSITO (4)
+  { id: 6, topic: "Depósito", src: "Gran Cursos (Slide Depósito)", q: "O depósito necessário que se efetua por ocasião de alguma calamidade, como o incêndio, a inundação, o naufrágio ou o saque, corresponde ao:", opts: ["depósito miserável.", "depósito do hospedeiro.", "depósito legal.", "depósito irregular."], ans: 0, exp: "Art. 647, II, do CC: o depósito necessário efetuado por ocasião de alguma calamidade (incêndio, inundação, naufrágio ou saque) denomina-se depósito miserável." },
+  { id: 7, topic: "Depósito", src: "FGV · OAB XIII Exame (Slide)", q: "A Súmula Vinculante 25 do STF dispõe que é ilícita a prisão civil de depositário infiel, qualquer que seja a modalidade do depósito. Os debates que levaram à edição da súmula reconheceram a prevalência do Pacto de São José da Costa Rica (art. 7º, item 7). Qual tese majoritária fundamentou a decisão?", opts: ["A natureza supraconstitucional dos tratados de direitos humanos, por serem universais e vinculantes.", "A natureza constitucional dos tratados de direitos humanos, com base no art. 5º, § 2º, da CF/88.", "A natureza supralegal dos tratados de direitos humanos, que os coloca acima do Código Civil e do CPC.", "A natureza de lei ordinária dos tratados, aplicando-se o critério de que lei posterior revoga a anterior."], ans: 2, exp: "STF, RE 466.343/SP (2008): tratados internacionais de direitos humanos não aprovados pelo rito qualificado do art. 5º, § 3º, da CF têm status SUPRALEGAL (abaixo da Constituição, mas acima das leis ordinárias como o CC e o CPC)." },
+  { id: 8, topic: "Depósito", src: "Gran Cursos (Slide Depósito)", q: "Pelo contrato de depósito recebe o depositário um objeto móvel, para guardar, até que o depositante o reclame. Sobre o tema, de acordo com o Código Civil é correto afirmar que:", opts: ["O contrato de depósito é oneroso, exceto se houver convenção em contrário, se resultante de atividade negocial ou se o depositário o praticar por profissão.", "Se o depositário se tornar incapaz, a pessoa que lhe assumir a administração dos bens diligenciará imediatamente restituir a coisa depositada e, não querendo ou não podendo o depositante recebê-la, consignará em pagamento.", "O depósito de coisas fungíveis, em que o depositário se obrigue a restituir objetos do mesmo gênero, qualidade e quantidade, regular-se-á pelo disposto acerca do mútuo.", "É depósito facultativo o que se efetua por ocasião de alguma calamidade, como o incêndio, a inundação, o naufrágio ou o saque."], ans: 2, exp: "Art. 645 do CC (depósito irregular): o depósito de coisas fungíveis regula-se pelo disposto acerca do mútuo. Erros: A (art. 628 — é gratuito em regra); B (art. 641 — recolhe ao Depósito Público ou nomeia outro depositário); D (art. 647, II — é depósito necessário)." },
+  { id: 9, topic: "Depósito", src: "Gran Cursos (Slide Depósito)", q: "Sobre o contrato de depósito, assinale a alternativa INCORRETA.", opts: ["Se o depósito se entregou fechado, colado, selado ou lacrado, nesse mesmo estado se manterá.", "O depósito voluntário pode ser provado por escrito.", "O depósito necessário se presume gratuito.", "É ilícita a prisão civil de depositário infiel, qualquer que seja a modalidade de depósito.", "Consideram-se depósito necessário as bagagens dos viajantes ou hóspedes nas hospedarias onde estiverem."], ans: 2, exp: "Art. 651 do CC: 'O depósito necessário NÃO se presume gratuito.' As demais estão corretas (arts. 630, 646, SV 25/STF e art. 649)." },
+
+  // FIANÇA (10: 5 dos slides + 5 da Atividade de Fixação)
+  { id: 10, topic: "Fiança", src: "FGV · 41º Exame (Slide Fiança)", q: "Aluísio emprestou dinheiro a Fábio. Como garantia, Letícia prestou fiança a Aluísio, renunciando expressamente ao benefício de ordem. Assinale a afirmativa correta.", opts: ["Letícia só poderia prestar a fiança com o consentimento de Fábio.", "Se as partes pactuarem expressamente, a fiança de Letícia pode superar o valor da dívida.", "Se o empréstimo foi verbal, a fiança também pode ser verbal, pois segue a forma do contrato principal.", "Tendo renunciado ao benefício de ordem, Letícia não pode exigir que primeiro se executem os bens de Fábio."], ans: 3, exp: "Art. 828, I, do CC: o benefício de ordem não aproveita ao fiador que o renunciou expressamente. Erros: A (art. 820 dispensa consentimento do devedor); B (art. 823 proíbe exceder a dívida); C (art. 819 exige forma escrita)." },
+  { id: 11, topic: "Fiança", src: "FGV · 38º Exame (Slide Fiança)", q: "Renata alugou um imóvel a Tadeu. Luzia e Humberto prestaram fiança, sem qualquer limitação. Tadeu deixou de pagar os aluguéis. Assinale a afirmativa correta.", opts: ["Renata pode cobrar só de Luzia todos os acessórios da dívida, inclusive as despesas judiciais, desde a citação da fiadora.", "Demandados, Luzia e Humberto não podem exigir a execução prévia dos bens de Tadeu: sem cláusula expressa, não há benefício de ordem.", "Luzia e Humberto só respondem solidariamente se houver previsão expressa no contrato.", "A fiança é contrato informal, pode ser dada contra a vontade de Tadeu e não admite interpretação extensiva."], ans: 0, exp: "Art. 822 do CC (fiança ilimitada abrange todos os acessórios, inclusive despesas judiciais desde a citação do fiador) c/c art. 829 (cofiadores respondem solidariamente salvo benefício de divisão). Erros: B (benefício de ordem é a regra — art. 827); C (solidariedade é a regra — art. 829); D (fiança exige forma escrita — art. 819)." },
+  { id: 12, topic: "Fiança", src: "FGV · IV Exame (Slide Fiança)", q: "Gustavo é fiador de Henrique num empréstimo com o Banco Pechincha. Sem o consentimento de Gustavo, Henrique e o banco aditaram o contrato e o banco concedeu moratória a Henrique. Assinale a afirmativa correta.", opts: ["Por ser acessória, a fiança deve ter sempre valor igual ao da dívida principal.", "A moratória não desobriga Gustavo, pois a fiança acompanha a obrigação principal em tudo.", "Gustavo fica desobrigado, porque a moratória foi concedida sem o seu consentimento.", "Gustavo só ficaria desobrigado se não tivesse renunciado ao benefício de ordem."], ans: 2, exp: "Art. 838, I, do CC: o fiador, AINDA QUE SOLIDÁRIO, ficará desobrigado se, sem consentimento seu, o credor conceder moratória ao devedor." },
+  { id: 13, topic: "Fiança", src: "FGV · XXX Exame (Slide Fiança)", q: "Daniel é fiador de Joana num contrato de locação, com cláusula de benefício de ordem. O locador ajuizou a cobrança apenas contra Daniel. Para trazer Joana ao processo, Daniel deve usar:", opts: ["a assistência.", "a denunciação da lide.", "o chamamento ao processo.", "o incidente de desconsideração da personalidade jurídica."], ans: 2, exp: "CPC, art. 130, I: é admissível o chamamento ao processo, requerido pelo réu, do afiançado, na ação em que o fiador for réu (liga-se ao benefício de ordem — CC, art. 827; CPC, art. 794)." },
+  { id: 14, topic: "Fiança", src: "Inédita FGV (Slide Fiança)", q: "Carla é fiadora, sem prazo determinado, de um mútuo civil celebrado entre particulares. Querendo encerrar a garantia, notificou o credor em 1º de março. Assinale a afirmativa correta.", opts: ["Carla fica exonerada na data da notificação.", "Carla continua obrigada por todos os efeitos da fiança durante 60 dias após a notificação.", "Carla continua obrigada por 120 dias após a notificação, como em toda fiança.", "Carla não pode se exonerar antes de o devedor quitar integralmente a dívida."], ans: 1, exp: "Art. 835 do CC: na fiança sem limitação de tempo, o fiador poderá exonerar-se, ficando obrigado por todos os efeitos da fiança durante 60 dias após a notificação do credor. (Os 120 dias são da Lei do Inquilinato, art. 40, X)." },
+  { id: 15, topic: "Fiança", src: "Atividade Fiança · Parte V Q1", q: "Rodolfo era fiador de Sabrina num contrato de prestação de serviços. Rodolfo faleceu em junho; em setembro, Sabrina deixou de pagar as parcelas. O credor quer cobrar dos herdeiros de Rodolfo. Assinale a correta.", opts: ["Os herdeiros respondem por todas as parcelas, pois a fiança se transmite integralmente.", "A fiança se extingue com a morte do fiador, e os herdeiros nada devem em nenhuma hipótese.", "Os herdeiros respondem só pelo que se venceu até a morte de Rodolfo, e nos limites das forças da herança.", "Os herdeiros respondem pelas parcelas de setembro, limitadas ao quinhão de cada um."], ans: 2, exp: "Art. 836 do CC: a obrigação do fiador passa aos herdeiros, mas a responsabilidade da fiança se limita ao tempo decorrido até a morte do fiador, e não pode ultrapassar as forças da herança. Logo, nada devem pelas parcelas vencidas em setembro." },
+  { id: 16, topic: "Fiança", src: "Atividade Fiança · Parte V Q2", q: "Bruno, de 16 anos, sem autorização do seu representante legal, tomou dinheiro emprestado de Celso. Diana prestou fiança. Bruno não pagou, e Celso cobra Diana. Assinale a correta.", opts: ["Diana responde, pois a incapacidade pessoal do devedor não impede a fiança.", "Diana não responde: no mútuo feito a menor, a exceção da incapacidade pessoal não se aplica, e o fiador pode opô-la ao credor.", "Diana responde, mas só depois que Bruno completar 18 anos.", "Diana responde solidariamente com Bruno, que também pode ser cobrado."], ans: 1, exp: "Art. 824, parágrafo único, c/c arts. 588 e 837 do CC: embora em regra obrigações nulas por incapacidade pessoal admitam fiança, essa exceção NÃO abrange o mútuo feito a menor sem autorização." },
+  { id: 17, topic: "Fiança", src: "Atividade Fiança · Parte V Q3", q: "Num contrato de locação de 30 meses, há cláusula prevendo que a fiança se estende até a entrega das chaves. Findo o prazo, a locação se prorroga por tempo indeterminado, e o fiador Jorge quer deixar a garantia. Assinale a correta.", opts: ["A cláusula é nula, pois a fiança não admite interpretação extensiva.", "A cláusula é válida, e Jorge pode se exonerar notificando o locador, respondendo por 120 dias após a notificação.", "A cláusula é válida, e Jorge não pode se exonerar antes da entrega das chaves.", "Jorge fica exonerado automaticamente ao fim dos 30 meses."], ans: 1, exp: "Lei nº 8.245/91, art. 39 e art. 40, X + Súmula 656 do STJ: a cláusula de extensão até a entrega das chaves / prorrogação automática é válida, mas o fiador pode se exonerar notificando o locador, ficando obrigado por 120 dias após a notificação." },
+  { id: 18, topic: "Fiança", src: "Atividade Fiança · Parte V Q4", q: "Paula afiançou as dívidas futuras de uma empresa numa linha de crédito rotativo. Antes de apurado o saldo devedor, o banco ajuizou cobrança contra Paula. Assinale a correta.", opts: ["A fiança é nula, pois só se admite fiança de dívida já existente.", "A fiança é válida, e Paula pode ser cobrada desde logo, por ser garantidora.", "A fiança é válida, mas Paula só pode ser demandada depois que a obrigação da empresa se tornar certa e líquida.", "A fiança é válida apenas se Paula tiver renunciado ao benefício de ordem."], ans: 2, exp: "Art. 821 do CC: as dívidas futuras podem ser objeto de fiança; mas o fiador, neste caso, não será demandado senão depois que se fizer certa e líquida a obrigação do principal devedor." },
+  { id: 19, topic: "Fiança", src: "Atividade Fiança · Parte V Q5", q: "Sobre a natureza jurídica da fiança, assinale a INCORRETA.", opts: ["É garantia pessoal (fidejussória): o fiador responde com o seu patrimônio.", "É contrato acessório: extinta a obrigação principal, extingue-se a fiança.", "Em regra é gratuita, mas pode ser onerosa, como na fiança bancária.", "Por ser acessória, deve ter sempre o mesmo valor e as mesmas condições da dívida principal."], ans: 3, exp: "Art. 823 do CC: a fiança pode ser de valor INFERIOR ao da obrigação principal e contraída em condições MENOS onerosas (o que não pode é exceder o valor ou ser mais onerosa). Por isso a D é INCORRETA." },
+
+  // TRANSAÇÃO (8)
+  { id: 20, topic: "Transação", src: "Slide Transação · Art. 840", q: "De acordo com o Código Civil (art. 840), a transação é:", opts: ["O negócio jurídico unilateral pelo qual o credor renuncia ao crédito para encerrar o litígio.", "O contrato pelo qual os interessados previnem ou terminam o litígio mediante concessões mútuas.", "O meio indireto de pagamento em que o credor aceita receber prestação diversa da devida.", "O contrato pelo qual as partes submetem o litígio à decisão de um árbitro."], ans: 1, exp: "Art. 840 do CC: 'É lícito aos interessados prevenirem ou terminarem o litígio mediante concessões mútuas.' (A = remissão/renúncia; C = dação em pagamento; D = compromisso arbitral)." },
+  { id: 21, topic: "Transação", src: "Slide Transação · Elementos", q: "Paulo cobra R$ 10.000,00 de Rita. Ela reconhece a dívida por inteiro, sem nenhuma controvérsia, e Paulo, por generosidade, aceita receber só R$ 6.000,00, sem que Rita abra mão de nada. Assinale a afirmativa correta.", opts: ["Há transação, pois o litígio foi encerrado por acordo.", "Há transação extrajudicial, válida somente se feita por escritura pública.", "Não há propriamente transação, pois faltam a controvérsia e as concessões recíprocas: houve renúncia parcial do credor.", "Não há transação, porque ela só pode ocorrer dentro de processo judicial."], ans: 2, exp: "Art. 840 do CC: sem relação jurídica controvertida (res dubia) e sem concessões recíprocas, não há transação, mas renúncia parcial (remissão), desistência ou doação." },
+  { id: 22, topic: "Transação", src: "Slide Transação · Art. 848", q: "Sobre as características da transação no Código Civil, assinale a afirmativa correta.", opts: ["A transação interpreta-se extensivamente, admitindo analogia para alcançar direitos conexos.", "Pela transação transmitem-se direitos; por isso ela é sempre translativa da propriedade.", "Sendo nula qualquer das cláusulas da transação, nula será esta; mas, versando sobre direitos contestados independentes entre si, a invalidade de um não prejudica os demais.", "A transação admite retratação unilateral até a sua homologação judicial."], ans: 2, exp: "Art. 848, caput e parágrafo único, do CC (regra da indivisibilidade e sua exceção). Erros: A e B (art. 843: interpreta-se restritivamente e não transmite, apenas declara ou reconhece direitos); D (não admite retratação unilateral)." },
+  { id: 23, topic: "Transação", src: "Slide Transação · Art. 841", q: "“Só quanto a direitos patrimoniais de caráter privado se permite a transação” (art. 841 do CC). Assinale a hipótese em que a transação é ADMITIDA.", opts: ["Acordo em que o filho renuncia de forma definitiva ao direito a alimentos, em troca de um imóvel.", "Acordo sobre o valor da indenização por dano moral decorrente de um acidente de trânsito.", "Acordo que declara que uma pessoa não é filha de outra, encerrando ação de investigação de paternidade.", "Acordo pelo qual alguém cede a outra pessoa, de forma definitiva, o direito ao próprio nome."], ans: 1, exp: "Art. 841 do CC: a compensação pecuniária (em dinheiro) por dano moral já sofrido tem caráter patrimonial disponível e admite transação; o direito a alimentos, estado da pessoa (filiação) e direitos da personalidade (nome) são indisponíveis." },
+  { id: 24, topic: "Transação", src: "Slide Transação · Art. 842", q: "Em ação de cobrança já ajuizada, as partes chegam a um acordo no escritório de um dos advogados. Segundo o art. 842 do CC, essa transação deve ser feita:", opts: ["obrigatoriamente por instrumento particular, assinado por duas testemunhas.", "por escritura pública, ou por termo nos autos, assinado pelos transigentes e homologado pelo juiz.", "verbalmente, bastando a comunicação do acordo ao juiz.", "por qualquer forma, pois a transação é sempre contrato não solene."], ans: 1, exp: "Art. 842, parte final, do CC: se a transação recair sobre direitos contestados em juízo (transação judicial, mesmo negociada no escritório), será feita por escritura pública, ou por termo nos autos, assinado pelos transigentes e homologado pelo juiz." },
+  { id: 25, topic: "Transação", src: "Slide Transação · Art. 844", q: "Marta deve R$ 20.000,00 a Bruno, dívida garantida pela fiança de Carlos. Marta e Bruno celebram transação sobre a dívida, sem a participação de Carlos. Nos termos do art. 844 do CC:", opts: ["Carlos continua obrigado pelo valor original da dívida.", "Carlos passa a responder apenas pelo valor fixado na transação.", "Carlos fica desobrigado, pois a transação concluída entre credor e devedor desobriga o fiador.", "A transação é nula, pois dependia da anuência expressa de Carlos."], ans: 2, exp: "Art. 844, § 1º, do CC: 'Concluída entre o credor e o devedor, a transação desobriga o fiador.'" },
+  { id: 26, topic: "Transação", src: "Slide Transação · Art. 845", q: "Em transação firmada no divórcio, João transferiu um imóvel a Ana em troca da redução do valor da pensão. Meses depois, Ana perdeu o imóvel para um terceiro, em ação reivindicatória (evicção). Assinale a afirmativa correta.", opts: ["Revive a obrigação original de pensão, no valor anterior à transação.", "A transação é anulada automaticamente, voltando as partes ao estado anterior.", "A obrigação extinta não revive, mas Ana pode reclamar perdas e danos de João.", "Ana nada pode reclamar, pois assumiu todos os riscos ao transigir."], ans: 2, exp: "Art. 845 do CC: dada a evicção da coisa renunciada por um dos transigentes, ou por ele transferida à outra parte, NÃO revive a obrigação extinta pela transação; mas ao evicto cabe o direito de reclamar perdas e danos." },
+  { id: 27, topic: "Transação", src: "Slide Transação · Art. 849", q: "Sobre a invalidade e os efeitos da transação, assinale a afirmativa correta.", opts: ["A transação anula-se por erro de direito a respeito das questões que foram objeto de controvérsia.", "A transação só se anula por dolo, coação ou erro essencial quanto à pessoa ou coisa controversa.", "A transação sobre obrigações resultantes de delito extingue a ação penal pública.", "É válida a transação sobre litígio já decidido por sentença transitada em julgado, ainda que um dos transatores dela não tivesse ciência."], ans: 1, exp: "Art. 849, caput, do CC. Erros: A (art. 849, p. único — NÃO se anula por erro de direito sobre as questões controvertidas); C (art. 846 — não extingue ação penal pública); D (art. 850 — é NULA a transação sobre litígio já decidido por sentença transitada em julgado se um dos transatores não sabia)." },
+
+  // TRANSPORTE (5)
+  { id: 28, topic: "Transporte", src: "FGV · 45º Exame (Slide Transporte)", q: "Após um jogo de futebol, Ariano deu carona gratuita ao amigo João. Dirigindo muito acima do limite de velocidade, bateu num poste; João teve uma perna amputada. Assinale a afirmativa correta.", opts: ["É possível cumular a indenização por dano estético com a indenização por dano moral.", "Só João pode pedir dano moral; sua esposa não tem legitimidade para pleitear reparação.", "Por ser transporte de cortesia, Ariano responde objetivamente, como qualquer transportador (art. 734).", "Os juros moratórios contam do trânsito em julgado, por se tratar de responsabilidade extracontratual."], ans: 0, exp: "Súmula 387 do STJ: 'É lícita a cumulação das indenizações de dano estético e dano moral.' Erros: C (art. 736 — carona não se submete às regras do contrato de transporte; pela Súmula 145/STJ, responde só por dolo ou culpa grave); B (cabe dano moral reflexo); D (Súmula 54/STJ: juros desde o evento danoso)." },
+  { id: 29, topic: "Transporte", src: "OAB CESPE/VUNESP (Slide Transporte)", q: "A respeito do contrato de transporte de pessoas, segundo o Código Civil, assinale a afirmativa correta.", opts: ["O transportador só responde pelo extravio da bagagem se o passageiro tiver declarado o seu valor.", "É nula a cláusula excludente de responsabilidade, e a força maior também não exclui o dever de indenizar.", "O transportador não pode reter a bagagem do passageiro para garantir o pagamento da passagem.", "É lícito ao transportador exigir a declaração do valor da bagagem a fim de fixar o limite da indenização."], ans: 3, exp: "Art. 734, parágrafo único, do CC. Erros: A (responde mesmo sem declaração; a declaração apenas fixa o limite); B (a força maior EXCLUI — art. 734 caput); C (o art. 742 assegura o direito de retenção)." },
+  { id: 30, topic: "Transporte", src: "FGV · XXII Exame (Slide Transporte)", q: "André, motorista da transportadora Via Rápida Ltda., conduzia um ônibus da empresa quando causou um acidente que feriu Olívia. Olívia quer ser indenizada. Assinale a afirmativa correta.", opts: ["Olívia deve acionar primeiro a transportadora; André só responde de forma subsidiária.", "Olívia pode acionar a transportadora e André, simultânea ou alternativamente, pois são solidários.", "Olívia só pode acionar a transportadora, que terá direito de regresso contra André.", "Olívia só pode acionar André, pois a culpa pelo acidente foi exclusivamente dele."], ans: 1, exp: "Arts. 932, III, 933 e 942, parágrafo único, do CC: o empregador responde objetivamente pelos atos do empregado, havendo responsabilidade solidária entre eles (além do art. 734 se Olívia era passageira)." },
+  { id: 31, topic: "Transporte", src: "Inédita FGV · 39º Exame (Slide)", q: "Joana teve a mala extraviada num voo internacional Paris–São Paulo e pediu indenização por danos materiais e morais, com base apenas no CDC. Assinale a afirmativa correta.", opts: ["Aplica-se apenas o CDC, que afasta qualquer tratado internacional sobre o tema.", "A Convenção de Montreal rege todo o pedido, inclusive o dano moral, que fica sujeito ao limite tarifado.", "O dano material segue os limites da Convenção de Montreal; o dano moral não se submete a esses limites.", "O transportador não responde pelo extravio, pois Joana não declarou o valor da bagagem."], ans: 2, exp: "STF, Tema 210 (danos materiais em voo internacional seguem os limites e prazo de 2 anos das Convenções de Varsóvia e Montreal) + STF, Tema 1.240 (as Convenções NÃO se aplicam aos danos morais/extrapatrimoniais, que seguem o CDC e o CC)." },
+  { id: 32, topic: "Transporte", src: "Inédita FGV (Slide Transporte)", q: "Pedro viajava de ônibus de Ceres a Goiânia quando a viagem foi interrompida por um bloqueio inesperado da rodovia, fato alheio à vontade da empresa. Assinale a afirmativa correta.", opts: ["Por ser fato imprevisível, a empresa fica liberada e só devolve o valor do trecho não percorrido.", "A empresa deve concluir o transporte em outro veículo da mesma categoria e custear estada e alimentação de Pedro na espera.", "A empresa pode concluir o trajeto por qualquer modalidade, mesmo sem a concordância de Pedro, à custa dele.", "Pedro deve pagar a diferença de tarifa se o novo veículo for de categoria superior."], ans: 1, exp: "Art. 741 do CC: interrompida a viagem por qualquer motivo alheio à vontade do transportador, ainda que por evento imprevisível, fica obrigado a concluir o transporte em outro veículo da mesma categoria (ou, com anuência do passageiro, por modalidade diferente, à sua custa), arcando também com despesas de estada e alimentação durante a espera." }
+];
+
+const VF_ITEMS = [
+  { n: 1, stmt: "A fiança pode ser estipulada sem o consentimento do devedor, ou até contra a sua vontade.", ans: true, exp: "VERDADEIRO — Art. 820 do CC: 'Pode-se estipular a fiança, ainda que sem consentimento do devedor ou contra a sua vontade.' (É contrato celebrado entre credor e fiador)." },
+  { n: 2, stmt: "Por ser contrato consensual, a fiança pode ser prestada verbalmente, desde que haja testemunhas.", ans: false, exp: "FALSO — Art. 819 do CC: 'A fiança dar-se-á por escrito, e não admite interpretação extensiva.' É contrato solene/formal — nunca pode ser verbal." },
+  { n: 3, stmt: "As obrigações nulas não admitem fiança, nem mesmo quando a nulidade decorre apenas da incapacidade pessoal do devedor.", ans: false, exp: "FALSO — Art. 824 do CC: em regra obrigações nulas não admitem fiança, EXCETO se a nulidade resultar apenas de incapacidade pessoal do devedor (ressalvado o mútuo feito a menor sem autorização — art. 824, p. único)." },
+  { n: 4, stmt: "O fiador demandado pode invocar o benefício de ordem a qualquer tempo, até a sentença.", ans: false, exp: "FALSO — Art. 827 do CC: o benefício de ordem deve ser exigido pelo fiador demandado ATÉ A CONTESTAÇÃO DA LIDE (sob pena de preclusão), nomeando bens livres e desembargados do devedor no mesmo município." },
+  { n: 5, stmt: "Dois fiadores que garantem a mesma dívida, sem nada estipularem em contrário, respondem solidariamente.", ans: true, exp: "VERDADEIRO — Art. 829 do CC: a fiança conjuntamente prestada a um só débito por mais de uma pessoa importa o compromisso de solidariedade entre elas, se declaradamente não se reservarem o benefício de divisão." },
+  { n: 6, stmt: "A fiança prestada por pessoa casada no regime da comunhão parcial, sem autorização do cônjuge, é totalmente ineficaz.", ans: true, exp: "VERDADEIRO — Art. 1.647, III, do CC + Súmula 332 do STJ: 'A fiança prestada sem autorização de um dos cônjuges implica a ineficácia total da garantia.' (A única exceção é o regime da separação absoluta de bens)." },
+  { n: 7, stmt: "A fiança prestada por companheiro em união estável, sem a anuência do outro companheiro, é inválida.", ans: false, exp: "FALSO — STJ (REsp 1.299.866): não se exige outorga convivencial na união estável (por falta de publicidade registral equivalente ao casamento); a fiança prestada sem anuência do companheiro é VÁLIDA (resguardada eventual meação)." },
+  { n: 8, stmt: "Morto o fiador, seus herdeiros respondem por todas as dívidas do afiançado, inclusive as que vencerem depois da morte.", ans: false, exp: "FALSO — Art. 836 do CC: a obrigação passa aos herdeiros, mas a responsabilidade limita-se ao tempo decorrido ATÉ A MORTE DO FIADOR e não pode ultrapassar as forças da herança." },
+  { n: 9, stmt: "O fiador que paga a dívida inteira se sub-roga nos direitos do credor, mas só pode cobrar de cada cofiador a respectiva quota.", ans: true, exp: "VERDADEIRO — Art. 831 do CC: o fiador que pagar integralmente a dívida fica sub-rogado nos direitos do credor; mas só poderá demandar a cada um dos outros fiadores pela respectiva quota." },
+  { n: 10, stmt: "Se locador e locatário aumentam o aluguel por aditamento sem a anuência do fiador, este passa a garantir o novo valor.", ans: false, exp: "FALSO — Art. 819 do CC + Súmula 214 do STJ: 'O fiador na locação não responde por obrigações resultantes de aditamento ao qual não anuiu.' Continua garantindo apenas o valor original." }
+];
+
+const MATCH_OPTIONS = [
+  { val: "1", label: "(1) Art. 821" },
+  { val: "2", label: "(2) Art. 822" },
+  { val: "3", label: "(3) Art. 825" },
+  { val: "4", label: "(4) Art. 826" },
+  { val: "5", label: "(5) Art. 828" },
+  { val: "6", label: "(6) Art. 830" },
+  { val: "7", label: "(7) Art. 832" },
+  { val: "8", label: "(8) Art. 834" },
+  { val: "9", label: "(9) Art. 837" },
+  { val: "10", label: "(10) Art. 839" }
+];
+
+const MATCH_ITEMS = [
+  { text: "O credor pode exigir a substituição do fiador que se tornar insolvente ou incapaz.", ans: "4", label: "(4) Art. 826" },
+  { text: "Se o credor, sem justa causa, demorar a execução contra o devedor, o fiador pode promover o seu andamento.", ans: "8", label: "(8) Art. 834" },
+  { text: "Dívidas futuras podem ser afiançadas, mas o fiador só será demandado depois que a obrigação do devedor se tornar certa e líquida.", ans: "1", label: "(1) Art. 821" },
+  { text: "O fiador pode opor ao credor as exceções que lhe forem pessoais e as extintivas da obrigação.", ans: "9", label: "(9) Art. 837" },
+  { text: "O credor não é obrigado a aceitar fiador que não seja idôneo, não resida no município ou não tenha bens suficientes.", ans: "3", label: "(3) Art. 825" },
+  { text: "Cada fiador pode fixar, no contrato, a parte da dívida que toma sob sua responsabilidade.", ans: "6", label: "(6) Art. 830" },
+  { text: "O benefício de ordem não aproveita a quem o renunciou, a quem se obrigou como principal pagador ou devedor solidário, nem quando o devedor é insolvente ou falido.", ans: "5", label: "(5) Art. 828" },
+  { text: "A fiança não limitada abrange todos os acessórios da dívida, inclusive as despesas judiciais desde a citação do fiador.", ans: "2", label: "(2) Art. 822" },
+  { text: "O devedor responde ao fiador pelas perdas e danos que este pagar e pelos que sofrer em razão da fiança.", ans: "7", label: "(7) Art. 832" },
+  { text: "O fiador que invocou o benefício de ordem fica exonerado se, retardada a execução, o devedor cair em insolvência, provando que os bens indicados bastavam ao tempo da penhora.", ans: "10", label: "(10) Art. 839" }
+];
+
+const EXON_DISCS = [
+  { title: "Pergunta 1 — Bem de Família do Fiador (Atividade Fiança Parte III)", q: "O único imóvel do fiador de um contrato de locação, que serve de moradia à sua família, pode ser penhorado? Vale também para locação comercial? Fundamente.", ans: "<p><strong>Sim, pode ser penhorado — tanto na locação residencial quanto na locação comercial!</strong></p><p><strong>Fundamento legal e jurisprudencial:</strong> Art. 3º, inciso VII, da Lei nº 8.009/90 (exclui da impenhorabilidade do bem de família a obrigação decorrente de fiança concedida em contrato de locação); <strong>Súmula 549 do STJ</strong> ('É válida a penhora de bem de família pertencente a fiador de contrato de locação'); e <strong>STF, Tema 1.127</strong> (é constitucional a penhora de bem de família pertencente a fiador de contrato de locação, seja residencial, seja comercial).</p>" },
+  { title: "Pergunta 2 — Extensão da Garantia na Locação (Atividade Fiança Parte III)", q: "Salvo disposição em contrário, até quando se estende a garantia na locação?", ans: "<p><strong>Até a efetiva devolução do imóvel</strong> (entrega das chaves), ainda que prorrogada a locação por prazo indeterminado.</p><p><strong>Fundamento:</strong> Art. 39 da Lei nº 8.245/91 (Lei do Inquilinato) e Súmula 656 do STJ (resguardado o direito de exoneração do fiador mediante notificação, respondendo por 120 dias — art. 40, X).</p>" }
+];
+
+const REV_DISCS = [
+  { title: "1. Contrato de comodato", q: "Conceitue o contrato de comodato e explique por que ele é considerado um contrato real e gratuito. O que acontece se o comodatário, constituído em mora, não restituir a coisa emprestada?", ans: "<p><strong>Conceito (Art. 579 CC):</strong> Comodato é o empréstimo gratuito de coisas não fungíveis (empréstimo de uso), devendo o comodatário devolver exatamente a mesma coisa.</p><p><strong>Real e Gratuito:</strong> É <em>real</em> porque só se perfaz com a tradição (entrega efetiva) da coisa; é <em>gratuito</em> (benéfico) porque apenas o comodatário aufere vantagem patrimonial — se houvesse pagamento, descaracterizaria o comodato e viraria locação.</p><p><strong>Comodatário em mora (Art. 582 CC):</strong> Além de continuar respondendo pela coisa (inclusive por caso fortuito ou força maior — art. 399 CC), pagará <strong>aluguel da coisa</strong> durante o tempo do atraso, arbitrado pelo comodante, até restituí-la.</p>" },
+  { title: "2. Comodato e mútuo", q: "Diferencie o comodato do mútuo quanto ao objeto (coisas fungíveis ou infungíveis). Não havendo prazo convencionado, qual será o prazo do mútuo de dinheiro e do mútuo de produtos agrícolas?", ans: "<p><strong>Objeto:</strong> O <strong>comodato</strong> (art. 579) recai sobre coisas <strong>infungíveis</strong> (não substituíveis — devolve-se a mesma coisa, sem transferir propriedade). O <strong>mútuo</strong> (art. 586) recai sobre coisas <strong>fungíveis</strong> (substituíveis, como dinheiro ou grãos — transfere a propriedade ao mutuário, que devolve outro bem do mesmo gênero, qualidade e quantidade).</p><p><strong>Prazos legais na falta de convenção (Art. 592 CC):</strong><br>• <strong>Produtos agrícolas</strong> (consumo ou semeadura): <strong>até a próxima colheita</strong> (inciso I).<br>• <strong>Dinheiro:</strong> <strong>30 (trinta) dias, pelo menos</strong> (inciso II).</p>" },
+  { title: "3. Mútuo feito a menor", q: "Pedro, de 16 anos, tomou emprestados R$ 3.000,00 de um vizinho, sem autorização de seus pais, e um amigo maior de idade assinou como fiador. Os pais não ratificaram o empréstimo. Explique se o valor pode ser cobrado de Pedro ou do fiador e indique a regra do Código Civil aplicável.", ans: "<p><strong>Não pode ser cobrado nem de Pedro nem do fiador!</strong></p><p><strong>Fundamento (Art. 588 e Art. 824, parágrafo único, do CC):</strong> Pelo art. 588, o mútuo feito a pessoa menor, sem prévia autorização daquele sob cuja guarda estiver, <em>não pode ser reavido nem do mutuário, nem de seus fiadores</em>. Além disso, o art. 824, p. único, esclarece que a exceção relativa à incapacidade pessoal do devedor não abrange o mútuo feito a menor. Só seria possível cobrar se estivesse presente alguma das 5 exceções do art. 589 (ratificação posterior, alimentos habituais na ausência do responsável, bens ganhos com trabalho — até as forças destes, reversão em benefício do menor, ou obtenção maliciosa).</p>" },
+  { title: "4. Depósito voluntário e depósito necessário", q: "Conceitue o contrato de depósito e diferencie o depósito voluntário do depósito necessário, indicando como cada um pode ser provado e se ele se presume gratuito ou oneroso.", ans: "<p><strong>Conceito (Art. 627 CC):</strong> Contrato pelo qual o depositário recebe um objeto móvel para guardar, até que o depositante o reclame.</p><p><strong>Voluntário (arts. 627–646):</strong> resulta da livre vontade das partes. <strong>Prova:</strong> prova-se <strong>por escrito</strong> (art. 646 — forma <em>ad probationem</em>). <strong>Remuneração:</strong> presume-se <strong>gratuito</strong>, salvo convenção em contrário, atividade negocial ou profissão do depositário (art. 628).</p><p><strong>Necessário (arts. 647–652):</strong> independe da vontade livre — decorre de obrigação legal (<em>depósito legal</em>, art. 647, I), calamidade como incêndio, inundação, naufrágio ou saque (<em>depósito miserável</em>, art. 647, II) ou bagagens de hóspedes em hospedarias (art. 649). <strong>Prova:</strong> admite <strong>qualquer meio de prova</strong> (art. 648). <strong>Remuneração:</strong> <strong>NÃO se presume gratuito</strong> (presume-se oneroso — art. 651).</p>" },
+  { title: "5. Responsabilidade do depositário", q: "O depositário responde pela perda da coisa em caso de força maior? Explique também se, atualmente, é possível a prisão civil do depositário infiel, considerando a Súmula Vinculante 25 do STF.", ans: "<p><strong>Força maior (Art. 642 CC):</strong> Em regra, o depositário <strong>não responde</strong> pelos casos de força maior; porém, para que lhe valha a escusa, <strong>terá de prová-los</strong> (salvo se já estivesse em mora).</p><p><strong>Prisão civil do depositário infiel (SV 25/STF):</strong> Atualmente <strong>NÃO é possível</strong>. Embora o art. 5º, LXVII, da CF/88 mencione o depositário infiel, o STF (RE 466.343/SP) reconheceu o <strong>status supralegal</strong> do Pacto de São José da Costa Rica e editou a <strong>Súmula Vinculante 25</strong>: <em>'É ilícita a prisão civil de depositário infiel, qualquer que seja a modalidade do depósito.'</em> A restituição deve ser buscada apenas pelas vias cíveis próprias.</p>" },
+  { title: "6. Contrato de fiança", q: "Conceitue a fiança e explique por que ela é um contrato acessório e de garantia pessoal. Ela pode ser prestada sem o consentimento do devedor? Qual é a forma exigida e como deve ser interpretada?", ans: "<p><strong>Conceito (Art. 818 CC):</strong> Contrato pelo qual uma pessoa (fiador) garante satisfazer ao credor uma obrigação assumida pelo devedor, caso este não a cumpra.</p><p><strong>Acessório e Garantia Pessoal:</strong> É <em>acessório</em> porque sua existência depende de uma obrigação principal válida (extinta a principal, extingue-se a fiança); é <em>garantia pessoal (fidejussória)</em> porque o fiador responde com todo o seu patrimônio pessoal, sem vincular um bem específico (diferente da garantia real, como hipoteca/penhor).</p><p><strong>Consentimento do devedor (Art. 820 CC):</strong> <strong>Sim</strong>, pode ser estipulada sem o consentimento do devedor ou até contra a sua vontade.</p><p><strong>Forma e Interpretação (Art. 819 CC):</strong> Exige <strong>forma escrita</strong> (contrato solene/formal) e <strong>interpretação restritiva</strong> (não admite interpretação extensiva — ex.: Súmula 214/STJ).</p>" },
+  { title: "7. Benefício de ordem", q: "Carla prestou fiança em um empréstimo feito por Bruno. Diante do inadimplemento, o credor cobrou a dívida diretamente de Carla. Explique o que é o benefício de ordem e em quais situações o fiador não poderá invocá-lo.", ans: "<p><strong>Conceito (Art. 827 CC):</strong> É o direito do fiador demandado (também chamado de <em>benefício de excussão</em>) de exigir, <strong>até a contestação da lide</strong>, que sejam executados primeiro os bens do devedor principal, devendo nomear bens deste situados no mesmo município, livres e desembargados, quantos bastem para solver o débito (parágrafo único).</p><p><strong>Quando NÃO se aplica (Art. 828 CC):</strong><br>I — se o fiador o <strong>renunciou expressamente</strong>;<br>II — se se obrigou como <strong>principal pagador, ou devedor solidário</strong>;<br>III — se o devedor for <strong>insolvente, ou falido</strong>.</p>" },
+  { title: "8. Contrato de transação", q: "Conceitue a transação e explique como ela deve ser interpretada. Ela pode versar sobre quaisquer direitos? A transação celebrada entre credor e devedor produz algum efeito em relação ao fiador?", ans: "<p><strong>Conceito (Art. 840 CC):</strong> Contrato pelo qual os interessados previnem (extrajudicial) ou terminam (judicial) o litígio mediante <strong>concessões mútuas</strong>.</p><p><strong>Interpretação (Art. 843 CC):</strong> Interpreta-se <strong>restritivamente</strong> (não admite analogia nem interpretação extensiva), e por ela não se transmitem, apenas se declaram ou reconhecem direitos.</p><p><strong>Objeto (Art. 841 CC):</strong> <strong>Não</strong> pode versar sobre quaisquer direitos — apenas sobre <strong>direitos patrimoniais de caráter privado</strong> (disponíveis). Excluem-se direitos indisponíveis, estado da pessoa, filiação, direitos personalíssimos e o próprio direito a alimentos.</p><p><strong>Efeito sobre o fiador (Art. 844, § 1º, CC):</strong> <strong>Sim!</strong> Concluída entre credor e devedor, a transação <strong>desobriga o fiador</strong>.</p>" },
+  { title: "9. Contrato de transporte", q: "Conceitue o contrato de transporte e explique a responsabilidade do transportador pelos danos causados às pessoas transportadas. O transporte feito gratuitamente, por amizade ou cortesia, segue as mesmas regras?", ans: "<p><strong>Conceito (Art. 730 CC):</strong> Contrato pelo qual alguém se obriga, mediante retribuição, a transportar, de um lugar para outro, pessoas ou coisas.</p><p><strong>Responsabilidade (Art. 734 e Art. 735 CC):</strong> É <strong>obrigação de resultado</strong> com <strong>responsabilidade objetiva</strong> (independe de culpa) pelos danos causados às pessoas transportadas e suas bagagens, <strong>salvo motivo de força maior</strong> (e culpa exclusiva da vítima), sendo <strong>nula qualquer cláusula excludente</strong> (Súmula 161/STF). A culpa de terceiro não elide a responsabilidade do transportador, que tem ação regressiva contra o terceiro (art. 735; Súmula 187/STF).</p><p><strong>Transporte gratuito / cortesia (Art. 736 CC + Súmula 145/STJ):</strong> <strong>NÃO</strong> segue as regras do contrato de transporte (salvo se o transportador auferir <em>vantagem indireta</em> — art. 736, p. único). Na carona por simples amizade/cortesia, o transportador só é civilmente responsável quando incorrer em <strong>dolo ou culpa grave</strong> (Súmula 145/STJ).</p>" },
+  { title: "10. Transporte de bagagem", q: "Durante uma viagem de ônibus, a mala de Paula foi extraviada. A empresa alegou que o bilhete continha cláusula que excluía sua responsabilidade pela bagagem. Essa cláusula é válida? É lícito ao transportador exigir a declaração do valor da bagagem? Explique.", ans: "<p><strong>Validade da cláusula:</strong> <strong>NÃO é válida — é NULA de pleno direito!</strong> Pelo art. 734, caput, do CC (e Súmula 161 do STF), o transportador responde objetivamente pelos danos às pessoas e às suas bagagens, sendo <em>nula qualquer cláusula excludente da responsabilidade</em>.</p><p><strong>Declaração do valor da bagagem (Art. 734, parágrafo único, CC):</strong> <strong>SIM, é lícito</strong> ao transportador exigir a declaração do valor da bagagem a fim de <strong>fixar o limite da indenização</strong> (mas a ausência de declaração não elimina a responsabilidade pelo extravio).</p>" }
+];
+
+const CASOS_PRATICOS = [
+  { title: "Caso 1 (Fiança) — A carência", q: "Sônia é fiadora de Henrique num empréstimo com o Banco Alfa. No contrato, declarou-se devedora solidária e renunciou ao benefício de ordem. Sem consultar Sônia, o banco concedeu a Henrique seis meses de carência. Vencida a carência, Henrique não pagou, e o banco cobrou Sônia.<ul><li><strong>1.</strong> Sônia deve pagar? Fundamente.</li><li><strong>2.</strong> A solidariedade e a renúncia ao benefício de ordem mudam a resposta?</li></ul>", ans: "<p><strong>1. NÃO! Sônia está desobrigada.</strong> A concessão de carência (prorrogação do prazo de pagamento) equivale a <strong>moratória</strong> concedida pelo credor ao devedor sem o consentimento da fiadora, o que extingue a fiança nos termos do <strong>art. 838, inciso I, do CC</strong>.</p><p><strong>2. NÃO mudam a resposta!</strong> O próprio caput do art. 838 do CC diz expressamente: <em>'O fiador, <strong>ainda que solidário</strong>, ficará desobrigado...'</em>.</p>" },
+  { title: "Caso 2 (Fiança) — O benefício esquecido", q: "Marcos é fiador de um contrato, sem renúncia ao benefício de ordem. Cobrado judicialmente, contestou alegando apenas excesso de cobrança. Meses depois, na fase de execução, pediu que primeiro fossem executados os bens do devedor.<ul><li><strong>1.</strong> O pedido de Marcos deve ser acolhido? Por quê?</li><li><strong>2.</strong> Se tivesse alegado o benefício no momento certo, o que mais Marcos precisaria fazer?</li><li><strong>3.</strong> Qual instrumento processual permitiria trazer o devedor ao processo?</li></ul>", ans: "<p><strong>1. NÃO deve ser acolhido.</strong> Pelo <strong>art. 827, caput, do CC</strong>, o benefício de ordem deve ser invocado <strong>até a contestação da lide</strong>. Como Marcos contestou sem alegá-lo, houve preclusão.</p><p><strong>2. Nomear bens do devedor (Art. 827, parágrafo único, CC):</strong> precisaria indicar bens do devedor situados no <strong>mesmo município</strong>, <strong>livres e desembargados</strong>, quantos bastem para solver o débito.</p><p><strong>3. Chamamento ao processo (CPC, art. 130, I):</strong> o fiador réu pode requerer na contestação o chamamento ao processo do afiançado.</p>" },
+  { title: "Caso 3 (Fiança) — A outorga", q: "Pedro, casado com Ana no regime da comunhão parcial, prestou fiança num contrato de locação sem a autorização dela. O locador agora executa a fiança.<ul><li><strong>1.</strong> Qual é a consequência da falta de autorização de Ana?</li><li><strong>2.</strong> Quem pode alegar o vício, e até quando? Pedro pode alegá-lo?</li><li><strong>3.</strong> A resposta seria a mesma se Pedro e Ana vivessem em união estável?</li></ul>", ans: "<p><strong>1. Ineficácia total da garantia (anulabilidade):</strong> Art. 1.647, III, do CC + <strong>Súmula 332 do STJ</strong> ('A fiança prestada sem autorização de um dos cônjuges implica a ineficácia total da garantia').</p><p><strong>2. Legitimidade e prazo (Arts. 1.649 e 1.650 CC):</strong> Apenas o cônjuge que não consentiu (<strong>Ana</strong>) ou seus herdeiros, no prazo decadencial de <strong>até 2 anos depois de terminada a sociedade conjugal</strong>. <strong>Pedro NÃO pode alegá-lo</strong> (ninguém pode se beneficiar da própria torpeza).</p><p><strong>3. NÃO seria a mesma!</strong> Na <strong>união estável</strong> (STJ, REsp 1.299.866), não se exige outorga do companheiro: a fiança prestada sem anuência é <strong>válida</strong> (resguardada apenas eventual meação do companheiro não anuente).</p>" },
+  { title: "Caso 4 (Fiança) — Três fiadores", q: "Lucas, Rita e Tiago afiançaram, juntos, uma dívida de R$ 90.000,00 de Vanessa. Todos renunciaram ao benefício de ordem e nada estipularam sobre divisão. Vanessa não pagou, e o credor cobrou o valor integral apenas de Lucas, que pagou.<ul><li><strong>1.</strong> O credor podia cobrar tudo só de Lucas?</li><li><strong>2.</strong> Quanto Lucas pode cobrar de Rita e de Tiago?</li><li><strong>3.</strong> O que Lucas pode exigir de Vanessa, além do valor pago?</li><li><strong>4.</strong> O que mudaria se os fiadores tivessem reservado o benefício de divisão?</li></ul>", ans: "<p><strong>1. SIM!</strong> Pelo <strong>art. 829 do CC</strong>, a fiança prestada conjuntamente por mais de uma pessoa implica <strong>solidariedade</strong> entre os cofiadores (salvo reserva expressa do benefício de divisão). Como também renunciaram ao benefício de ordem (art. 828, I), o credor podia cobrar os R$ 90.000,00 integralmente de Lucas.</p><p><strong>2. R$ 30.000,00 de Rita e R$ 30.000,00 de Tiago (quota-parte de cada um — Art. 831 CC):</strong> quem paga tudo se sub-roga nos direitos do credor, mas só pode cobrar de cada cofiador a respectiva quota (1/3).</p><p><strong>3. Juros do desembolso + Perdas e danos (Arts. 832 e 833 CC):</strong> de Vanessa (devedora principal), Lucas pode exigir os R$ 90.000,00 + <strong>juros</strong> do desembolso (taxa da obrigação principal ou taxa legal — art. 833) + <strong>perdas e danos</strong> que pagou e os que sofreu em razão da fiança (art. 832).</p><p><strong>4. Com benefício de divisão (Art. 829, p. único, e Art. 830 CC):</strong> cada fiador responderia unicamente pela parte que lhe coubesse na proporção ajustada (R$ 30.000,00 cada), não podendo o credor cobrar os R$ 90.000,00 só de Lucas.</p>" },
+  { title: "Caso 5 (Fiança) — O carro em pagamento", q: "Para quitar a dívida de Otávio, o credor aceitou receber um carro no lugar do dinheiro. Meses depois, perdeu o carro por evicção e passou a cobrar Carla, fiadora da dívida original.<ul><li><strong>1.</strong> Carla continua obrigada? Fundamente.</li></ul>", ans: "<p><strong>NÃO! Carla fica definitivamente desobrigada.</strong></p><p><strong>Fundamento (Art. 838, inciso III, do CC):</strong> O fiador, ainda que solidário, ficará desobrigado <em>'se o credor, em pagamento da dívida, aceitar amigavelmente do devedor objeto diverso do que este era obrigado a lhe dar, <strong>ainda que depois venha a perdê-lo por evicção</strong>'</em> (dação em pagamento extingue a fiança definitivamente).</p>" },
+  { title: "Caso 6 (OAB XVII · 2ª Fase Civil — Slide Fiança)", q: "Eduardo alugou um apartamento de José por 30 meses; seu pai, Rodrigo, foi fiador, renunciando ao benefício de ordem e declarando-se solidário. Ana, namorada de Eduardo, passou a viver com ele no imóvel, em união estável. Depois, o casal se separou: Eduardo deixou o imóvel e Ana permaneceu.<br><strong>Rodrigo pode deixar de garantir a locação? Como, e por quanto tempo continua responsável?</strong>", ans: "<p><strong>SIM!</strong> Dissolvida a união estável, a locação prossegue automaticamente com o companheiro que permanecer no imóvel — Ana se sub-roga na posição de locatária (<strong>art. 12 da Lei nº 8.245/91</strong>).</p><p><strong>Como e por quanto tempo (Art. 12, § 2º, da Lei nº 8.245/91):</strong> Comunicada a sub-rogação, Rodrigo tem o prazo de <strong>30 dias</strong> (a partir do recebimento da comunicação) para notificar o locador exonerando-se da fiança, e continuará responsável pelos efeitos da fiança durante <strong>120 dias após a notificação ao locador</strong>.</p>" },
+  { title: "Caso 7 (OAB XXVII · 2ª Fase Empresarial — Slide Transporte)", q: "Uma importadora contratou transportadora para levar carga até o destinatário. A carga chegou com avaria visível, mas o destinatário a recebeu sem ressalvas e só protestou dias depois. Na ação, a transportadora alegou decadência e, no mérito, limitação da responsabilidade ao valor do conhecimento de transporte.<ul><li><strong>a)</strong> Houve decadência do direito à reparação?</li><li><strong>b)</strong> Procede a limitação da responsabilidade?</li></ul>", ans: "<p><strong>a) SIM, houve decadência!</strong> Pelo <strong>art. 754, caput, do CC</strong>, o destinatário deve conferir a mercadoria e apresentar suas reclamações no <strong>ato da entrega</strong> quando a avaria for visível/aparente, sob pena de decadência. O prazo de <strong>10 dias</strong> do parágrafo único só se aplica à perda parcial ou avaria <em>não perceptível à primeira vista</em>.</p><p><strong>b) SIM, procede a limitação!</strong> Pelo <strong>art. 750 do CC</strong>, a responsabilidade do transportador é <strong>limitada ao valor constante do conhecimento de transporte</strong>.</p>" }
+];
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// --- BLOCO 01: OBJETIVAS ---
+let objFilter = 'all';
+let objAns = {};
+try { objAns = JSON.parse(localStorage.getItem('sim_oficial_contratos_obj') || '{}'); } catch (e) {}
+
+function updateObjStats() {
+  let ans = 0, ok = 0;
+  OBJ_QUESTIONS.forEach(q => {
+    if (Object.prototype.hasOwnProperty.call(objAns, q.id)) {
+      ans++;
+      if (objAns[q.id] === q.ans) ok++;
+    }
+  });
+  const pct = ans ? Math.round((ok / ans) * 100) : 0;
+  document.getElementById('objStats').textContent = `Respondidas: ${ans}/${OBJ_QUESTIONS.length} · Acertos: ${ok} (${pct}%)`;
+  document.getElementById('topScore').textContent = `${ok}/${OBJ_QUESTIONS.length}`;
+}
+
+function renderObj() {
+  const box = document.getElementById('objContainer');
+  const list = OBJ_QUESTIONS.filter(q => {
+    if (objFilter === 'all') return true;
+    if (objFilter === 'wrong') return Object.prototype.hasOwnProperty.call(objAns, q.id) && objAns[q.id] !== q.ans;
+    return q.topic === objFilter;
+  });
+  if (!list.length) {
+    box.innerHTML = '<div class="q-empty">Nenhuma questão corresponde a este filtro.</div>';
+    updateObjStats();
+    return;
+  }
+  box.innerHTML = list.map(q => {
+    const has = Object.prototype.hasOwnProperty.call(objAns, q.id);
+    const chosen = objAns[q.id];
+    const opts = q.opts.map((o, i) => {
+      let cls = 'q-opt';
+      if (has) { if (i === q.ans) cls += ' correct'; else if (i === chosen) cls += ' wrong'; }
+      return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${i}" ${has ? 'disabled' : ''}><strong>${LETTERS[i]})</strong> ${esc(o)}</button>`;
+    }).join('');
+    return `<article class="q-card"><div class="q-meta"><span class="q-num">Questão ${String(q.id).padStart(2,'0')}</span><span class="q-badge">${esc(q.topic)} · ${esc(q.src)}</span></div><div class="q-text">${esc(q.q)}</div><div class="q-opts">${opts}</div><div class="q-exp ${has ? 'show' : ''}"><strong>Gabarito (${LETTERS[q.ans]}):</strong> ${esc(q.exp)}</div></article>`;
+  }).join('');
+  updateObjStats();
+}
+
+// --- BLOCO 02: V OU F ---
+let vfAns = {};
+try { vfAns = JSON.parse(localStorage.getItem('sim_oficial_contratos_vf') || '{}'); } catch (e) {}
+
+function renderVF() {
+  const box = document.getElementById('vfContainer');
+  let ans = 0, ok = 0;
+  box.innerHTML = VF_ITEMS.map(item => {
+    const has = Object.prototype.hasOwnProperty.call(vfAns, item.n);
+    const chosen = vfAns[item.n];
+    if (has) { ans++; if (chosen === item.ans) ok++; }
+    let vCls = 'vf-btn', fCls = 'vf-btn';
+    if (has) {
+      if (item.ans === true) vCls += ' ok'; else if (chosen === true) vCls += ' err';
+      if (item.ans === false) fCls += ' ok'; else if (chosen === false) fCls += ' err';
+    }
+    return `<div class="vf-card"><div class="vf-top"><div class="vf-stmt"><strong>${String(item.n).padStart(2,'0')}.</strong> ${esc(item.stmt)}</div><div class="vf-btns"><button type="button" class="${vCls}" onclick="answerVF(${item.n}, true)" ${has ? 'disabled' : ''}>V</button><button type="button" class="${fCls}" onclick="answerVF(${item.n}, false)" ${has ? 'disabled' : ''}>F</button></div></div><div class="q-exp ${has ? 'show' : ''}">${esc(item.exp)}</div></div>`;
+  }).join('');
+  document.getElementById('vfStats').textContent = `Respondidas: ${ans}/${VF_ITEMS.length} · Acertos: ${ok}`;
+  document.getElementById('vfTopScore').textContent = `${ok}/${VF_ITEMS.length}`;
+}
+
+function answerVF(n, val) {
+  vfAns[n] = val;
+  try { localStorage.setItem('sim_oficial_contratos_vf', JSON.stringify(vfAns)); } catch (e) {}
+  renderVF();
+}
+
+// --- BLOCO 03: ASSOCIE AS COLUNAS ---
+function renderMatch() {
+  const box = document.getElementById('matchContainer');
+  const optsHtml = '<option value="">Selecione...</option>' + MATCH_OPTIONS.map(o => `<option value="${o.val}">${o.label}</option>`).join('');
+  box.innerHTML = MATCH_ITEMS.map((item, idx) => `
+    <div class="match-row" id="mrow-${idx}">
+      <select class="match-select" id="msel-${idx}">${optsHtml}</select>
+      <div class="match-text">${esc(item.text)}</div>
+      <div class="match-hint">Gabarito correto: <strong>${item.label}</strong></div>
+    </div>
+  `).join('');
+}
+function checkMatches() {
+  let ok = 0;
+  MATCH_ITEMS.forEach((item, idx) => {
+    const row = document.getElementById('mrow-' + idx);
+    const val = document.getElementById('msel-' + idx).value;
+    row.classList.remove('ok', 'err', 'show-hint');
+    row.classList.add('show-hint');
+    if (val === item.ans) { row.classList.add('ok'); ok++; } else { row.classList.add('err'); }
+  });
+  document.getElementById('matchStats').textContent = `Acertos: ${ok}/${MATCH_ITEMS.length}`;
+}
+function resetMatches() {
+  MATCH_ITEMS.forEach((_, idx) => {
+    const row = document.getElementById('mrow-' + idx);
+    document.getElementById('msel-' + idx).value = '';
+    row.classList.remove('ok', 'err', 'show-hint');
+  });
+  document.getElementById('matchStats').textContent = '';
+}
+
+// --- BLOCO 04: QUADRO EXONERAÇÃO ---
+function toggleExonTable() {
+  const cells = document.querySelectorAll('.blur-cell');
+  const anyHidden = Array.from(cells).some(c => !c.classList.contains('revealed'));
+  cells.forEach(c => c.classList.toggle('revealed', anyHidden));
+}
+
+// --- DISCURSIVAS & CASOS ---
+function renderDiscs(list, containerId, prefix) {
+  document.getElementById(containerId).innerHTML = list.map((item, i) => `
+    <div class="disc-card">
+      <div class="disc-title">${item.title}</div>
+      <div class="disc-q">${item.q}</div>
+      <textarea class="disc-input" placeholder="Rascunhe sua resposta aqui antes de ver o espelho oficial..."></textarea>
+      <div><button type="button" class="btn-primary" onclick="document.getElementById('${prefix}-${i}').classList.toggle('show')">👁 Revelar / Ocultar Espelho Oficial</button></div>
+      <div class="disc-ans" id="${prefix}-${i}">${item.ans}</div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('click', function(e) {
+  const opt = e.target.closest('.q-opt');
+  if (opt && !opt.disabled) {
+    objAns[Number(opt.getAttribute('data-qid'))] = Number(opt.getAttribute('data-idx'));
+    try { localStorage.setItem('sim_oficial_contratos_obj', JSON.stringify(objAns)); } catch (err) {}
+    renderObj();
+    return;
+  }
+  const fBtn = e.target.closest('.filter-btn');
+  if (fBtn) {
+    objFilter = fBtn.getAttribute('data-filter');
+    document.querySelectorAll('#objFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    fBtn.classList.add('active');
+    renderObj();
+    return;
+  }
+  if (e.target.id === 'btnResetObj') {
+    objAns = {};
+    try { localStorage.setItem('sim_oficial_contratos_obj', '{}'); } catch (err) {}
+    renderObj();
+  }
+  if (e.target.id === 'btnResetVF') {
+    vfAns = {};
+    try { localStorage.setItem('sim_oficial_contratos_vf', '{}'); } catch (err) {}
+    renderVF();
+  }
+});
+
+window.addEventListener('scroll', function() {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progressBar').style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+});
+
+renderObj();
+renderVF();
+renderMatch();
+renderDiscs(EXON_DISCS, 'exonDiscContainer', 'exd');
+renderDiscs(REV_DISCS, 'revDiscContainer', 'revd');
+renderDiscs(CASOS_PRATICOS, 'casosContainer', 'caso');
+</script>
+</body>
+</html>
