@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciências Sociais Aplicadas ao Direito — Guia Completo 3º Ciclo (IA, Ética e Regulação Digital)</title>
+<style>
+  :root {
+    --bg: #07070a; --surface: #111319; --surface-2: #171a23; --surface-3: #1e222e;
+    --border: rgba(255,255,255,0.08); --border-gold: rgba(229,184,105,0.32);
+    --text: #e8e9ef; --muted: #a1a6b8; --gold: #e5b869; --gold-soft: rgba(229,184,105,0.12);
+    --blue: #6da8ff; --blue-soft: rgba(109,168,255,0.12);
+    --emerald: #4ade80; --emerald-soft: rgba(74,222,128,0.11);
+    --rose: #fb7185; --rose-soft: rgba(251,113,133,0.12);
+    --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
+    --violet: #c084fc; --violet-soft: rgba(192,132,252,0.11);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at top center, #141724 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.76; font-size: 16px; padding-bottom: 84px;
+  }
+  #progressBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold), #f6d591, var(--blue)); z-index: 1000; transition: width 0.1s linear; }
+  .topbar { position: sticky; top: 0; z-index: 900; background: rgba(7,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .back-link { color: var(--gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 5px 11px; border-radius: 8px; background: var(--gold-soft); border: 1px solid var(--border-gold); transition: all 0.2s; }
+  .back-link:hover { background: rgba(229,184,105,0.22); }
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .top-pill { font-size: 0.82rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+  .top-pill strong { color: var(--gold); }
+  .btn-print { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; }
+  .btn-print:hover { border-color: var(--gold); color: var(--gold); }
+  .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 0; }
+  .hero { background: linear-gradient(145deg, rgba(229,184,105,0.10), rgba(23,26,35,0.94) 55%); border: 1px solid var(--border-gold); border-radius: 18px; padding: 34px 30px; margin-bottom: 24px; }
+  .hero-kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.42rem); line-height: 1.2; margin-bottom: 14px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-sub { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .meta-pill { font-size: 0.82rem; background: var(--surface); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; color: var(--muted); }
+  .meta-pill strong { color: var(--text); }
+  .toc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 28px; }
+  .toc-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+  .toc-link { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--text); font-size: 0.9rem; padding: 8px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid transparent; transition: all 0.2s; }
+  .toc-link span { color: var(--gold); font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
+  .toc-link:hover { border-color: var(--border-gold); transform: translateY(-1px); }
+  .module { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px 28px 32px; margin-bottom: 28px; scroll-margin-top: 68px; }
+  .mod-head { margin-bottom: 12px; }
+  .mod-num { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--border-gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .module h2 { font-size: 1.5rem; line-height: 1.28; color: #fff; }
+  .mod-lead { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .module h3 { font-size: 1.15rem; color: var(--gold); margin: 28px 0 12px; padding-left: 12px; border-left: 3px solid var(--gold); }
+  .module p { margin-bottom: 13px; }
+  .module ul, .module ol { margin: 8px 0 16px 22px; }
+  .module li { margin-bottom: 8px; }
+  .module li strong { color: #fff; }
+
+  /* Design System v2.0 — Blocos Didáticos */
+  .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+  .glossary-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .glossary-term { font-weight: 800; color: var(--gold); font-size: 0.93rem; margin-bottom: 5px; }
+  .glossary-card p { font-size: 0.9rem; color: var(--text); margin-bottom: 0; line-height: 1.58; }
+
+  .story-box { background: linear-gradient(180deg, rgba(74,222,128,0.08), rgba(17,19,25,0.96)); border: 1px solid rgba(74,222,128,0.32); border-left: 4px solid var(--emerald); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .story-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--emerald); margin-bottom: 6px; }
+  .story-box p:last-child, .story-box ul:last-child { margin-bottom: 0; }
+
+  .translate-box { background: rgba(192,132,252,0.07); border: 1px solid rgba(192,132,252,0.28); border-left: 4px solid var(--violet); border-radius: 12px; padding: 15px 18px; margin: 14px 0 18px; }
+  .translate-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--violet); margin-bottom: 7px; }
+  .translate-box p:last-child, .translate-box ul:last-child { margin-bottom: 0; }
+
+  .schema-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .schema-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .schema-card .sc-title { font-weight: 800; font-size: 0.92rem; color: var(--blue); margin-bottom: 6px; }
+  .schema-card p { font-size: 0.9rem; margin-bottom: 0; line-height: 1.55; }
+
+  .law-box { background: linear-gradient(180deg, rgba(229,184,105,0.06), rgba(17,19,25,0.95)); border: 1px solid var(--border-gold); border-left: 4px solid var(--gold); border-radius: 11px; padding: 16px 18px; margin: 16px 0; font-family: Georgia, "Times New Roman", serif; font-size: 0.96rem; line-height: 1.72; color: #f1ede4; }
+  .law-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+  .law-box p { margin-bottom: 0; }
+
+  .callout { border-radius: 12px; padding: 16px 18px; margin: 16px 0; border: 1px solid var(--border); background: var(--surface-2); }
+  .callout-title { font-weight: 800; font-size: 0.93rem; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .callout.trap { border-color: rgba(251,113,133,0.35); background: var(--rose-soft); }
+  .callout.trap .callout-title { color: var(--rose); }
+  .callout.info { border-color: rgba(109,168,255,0.35); background: var(--blue-soft); }
+  .callout.info .callout-title { color: var(--blue); }
+  .callout.warn { border-color: rgba(251,191,36,0.38); background: var(--amber-soft); }
+  .callout.warn .callout-title { color: var(--amber); }
+  .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 11px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+  th { background: var(--surface-3); color: var(--gold); text-align: left; padding: 11px 13px; font-weight: 700; border-bottom: 1px solid var(--border-gold); }
+  td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+  /* Oficina Discursiva */
+  .disc-card { background: var(--surface-2); border: 1px solid var(--border-gold); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .disc-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(251,191,36,0.35); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .disc-q { font-size: 0.98rem; color: #fff; font-weight: 500; margin-bottom: 14px; line-height: 1.68; }
+  .disc-checklist { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-bottom: 12px; font-size: 0.89rem; }
+  .disc-checklist strong { color: var(--blue); }
+  .disc-input { width: 100%; min-height: 110px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: inherit; font-size: 0.93rem; resize: vertical; margin-bottom: 12px; }
+  .disc-input:focus { outline: none; border-color: var(--gold); }
+  .btn-reveal { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-gold); padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 700; transition: all 0.18s; }
+  .btn-reveal:hover { background: rgba(229,184,105,0.22); }
+  .disc-ans { display: none; margin-top: 14px; padding: 16px 18px; border-radius: 11px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.32); border-left: 4px solid var(--emerald); font-size: 0.94rem; color: var(--text); }
+  .disc-ans.show { display: block; }
+  .disc-ans p { margin-bottom: 10px; }
+  .disc-ans p:last-child { margin-bottom: 0; }
+
+  .flash-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 22px 0 10px; }
+  .btn-anki { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(109,168,255,0.35); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+  .btn-anki:hover { background: rgba(109,168,255,0.22); }
+  .flash-grid { display: grid; gap: 10px; }
+  .flash-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 13px 16px; }
+  .flash-card summary { cursor: pointer; font-weight: 700; color: var(--gold); }
+  .flash-card p { margin-top: 10px; margin-bottom: 0; color: var(--text); }
+
+  /* Baterias por Tópico */
+  .tq-box { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--border-gold); }
+  .tq-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; background: var(--gold-soft); border: 1px solid var(--border-gold); border-radius: 12px; padding: 12px 16px; }
+  .tq-title { font-weight: 800; color: var(--gold); font-size: 0.98rem; }
+  .tq-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tq-score { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+  .tq-reset { background: transparent; color: var(--rose); border: 1px solid rgba(251,113,133,0.4); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+  .tq-reset:hover { background: var(--rose-soft); }
+  .tq-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .tq-q { font-size: 0.95rem; color: #fff; font-weight: 500; margin-bottom: 10px; }
+  .tq-opts { display: grid; gap: 7px; }
+  .tq-opt { text-align: left; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 0.9rem; line-height: 1.45; transition: all 0.15s; }
+  .tq-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(229,184,105,0.08); }
+  .tq-opt:disabled { cursor: default; }
+  .tq-opt.ok { background: var(--emerald-soft); border-color: var(--emerald); color: #dcfce7; }
+  .tq-opt.err { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+  .tq-exp { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(229,184,105,0.09); border-left: 3px solid var(--gold); font-size: 0.88rem; color: var(--text); }
+  .tq-exp.show { display: block; }
+
+  /* Simulado Final */
+  .quiz-controls { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filter-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.83rem; font-weight: 600; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold-soft); color: var(--gold); border-color: var(--border-gold); }
+  .quiz-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .quiz-stat { font-size: 0.9rem; font-weight: 700; color: var(--gold); }
+  .btn-reset { background: transparent; color: var(--rose); border: 1px solid rgba(251,113,133,0.4); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 600; }
+  .btn-reset:hover { background: var(--rose-soft); }
+  .q-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .q-num { font-weight: 800; color: var(--gold); font-size: 0.88rem; }
+  .q-badge { font-size: 0.75rem; color: var(--blue); background: var(--blue-soft); border: 1px solid rgba(109,168,255,0.28); padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+  .q-text { font-size: 0.98rem; color: #fff; margin-bottom: 14px; font-weight: 500; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt { text-align: left; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; cursor: pointer; font-size: 0.93rem; line-height: 1.48; transition: all 0.16s; }
+  .q-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(229,184,105,0.07); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: #dcfce7; }
+  .q-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: #ffe4e6; }
+  .q-exp { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(229,184,105,0.08); border-left: 3px solid var(--gold); font-size: 0.9rem; color: var(--text); display: none; }
+  .q-exp.show { display: block; }
+  .q-empty { text-align: center; color: var(--muted); padding: 28px; }
+  @media (max-width: 640px) { .hero, .module { padding: 20px 16px; } .topbar-inner { padding: 8px 14px; } }
+  @media print { .topbar, #progressBar, .quiz-controls, .tq-reset, .btn-anki, .disc-input, .btn-reveal { display: none !important; } .disc-ans { display: block !important; } body { background: #fff; color: #111; } .module, .hero, .law-box, .story-box, .translate-box, .q-card, .tq-card, .disc-card { background: #fff; color: #111; border-color: #ccc; } }
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Voltar ao Portal de Estudos</a>
+    <div class="topbar-right">
+      <span class="top-pill">Simulado: <strong id="topScore">0/50</strong></span>
+      <button class="btn-print" type="button" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-kicker">Ciências Sociais Aplicadas ao Direito · 4º Período · Prof. Leonardo Paulo Arantes</div>
+    <h1>Guia Didático do 3º Ciclo — <em>Tecnologia, IA na Advocacia, Ética &amp; Regulação</em></h1>
+    <p class="hero-sub">Material construído <strong>do zero</strong> no Padrão v2.0 com base nos slides do AVA (Semanas 15, 16 e 17), no Guia da OAB/RS (Gustavo Rocha), na Revista Inova Jur (UEMG), nas atividades de sala (Cambridge Analytica e IA na Advocacia) e nas <strong>2 questões oficiais projetadas no quadro pelo professor para a prova</strong>.</p>
+    <div class="hero-meta">
+      <span class="meta-pill"><strong>Foco da Prova:</strong> 2 Questões Discursivas do Quadro + Base Conceitual</span>
+      <span class="meta-pill"><strong>Fontes AVA:</strong> Slides Aula 15 · Guia OAB/RS Aula 16 · Revista Inova Jur Aula 17</span>
+      <span class="meta-pill"><strong>Prática Total:</strong> 2 Espelhos Discursivos + 80 Questões (A–E)</span>
+    </div>
+  </header>
+
+  <div class="callout warn" style="margin-top:0;">
+    <div class="callout-title">Mapa Oficial da Prova (Quadro Projetado em Sala)</div>
+    <p>O professor destacou <strong>dois grandes eixos discursivos</strong> para a avaliação (ambos com espelho completo de resposta no <strong>Módulo 04</strong>):</p>
+    <ol>
+      <li><strong>Eixo 1 — IA na Prática Jurídica e Ética da Advocacia:</strong> como o advogado deve utilizar a IA como instrumento de apoio (<em>copiloto</em>), respeitando os princípios éticos da OAB e a LGPD, sem substituir a análise crítica, a interpretação e a responsabilidade profissional humana.</li>
+      <li><strong>Eixo 2 — Inovações Tecnológicas, Ética e Regulamentação Jurídica:</strong> por que princípios éticos e normas jurídicas (Marco Civil da Internet, LGPD, EBIA, responsabilidade civil) são indispensáveis para orientar o uso das plataformas digitais e da IA — com <strong>dois exemplos concretos comentados</strong> de ameaças/problemas reais (ex.: <em>Caso Cambridge Analytica</em>, <em>alucinações de IA / vieses algorítmicos</em>, <em>acidente de carro autônomo Tesla</em>, <em>vazamento de dados e fake news</em>).</li>
+    </ol>
+  </div>
+
+  <!-- SUMÁRIO -->
+  <nav class="toc-card" aria-label="Sumário dos Módulos">
+    <div class="toc-title">Roteiro de Estudo — Do Zero à Nota Máxima</div>
+    <div class="toc-grid">
+      <a class="toc-link" href="#mod-00"><span>00</span> Comece Aqui: Base Essencial &amp; Glossário Tecnológico</a>
+      <a class="toc-link" href="#mod-01"><span>01</span> Tecnologia, Redes Sociais, Cambridge Analytica &amp; LGPD (+10 Q)</a>
+      <a class="toc-link" href="#mod-02"><span>02</span> IA na Advocacia, Ética da OAB &amp; Modelo Copiloto (+10 Q)</a>
+      <a class="toc-link" href="#mod-03"><span>03</span> Responsabilidade Civil das IAs, Europa &amp; EBIA (+10 Q)</a>
+      <a class="toc-link" href="#mod-04"><span>★</span> Oficina da Prova: As 2 Questões do Quadro (Espelhos Nota 10)</a>
+      <a class="toc-link" href="#mod-05"><span>⚡</span> Quadro Sinóptico &amp; Flashcards (Exportar Anki)</a>
+      <a class="toc-link" href="#mod-06"><span>✓</span> Simulado Final — 50 Questões Acadêmicas (A–E)</a>
+    </div>
+  </nav>
+
+  <!-- ==================== MÓDULO 00 ==================== -->
+  <section class="module" id="mod-00">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 00 · Base Essencial</span>
+      <h2>Antes de Começar: Entendendo Tecnologia, Ética e Direito do Zero</h2>
+    </div>
+    <p class="mod-lead">Para escrever respostas discursivas excelentes — sem ficar enrolando com frases vagas — você precisa dominar os conceitos-chave com clareza. Leia este glossário rápido em 3 minutos antes de entrar nos módulos.</p>
+
+    <h3>0.1 Por que uma disciplina de Ciências Sociais estuda Inteligência Artificial e Redes Sociais?</h3>
+    <p>A tecnologia nunca é "apenas técnica": toda vez que a humanidade cria uma nova ferramenta (como a máquina a vapor na Revolução Industrial, a internet nos anos 1990 ou a Inteligência Artificial hoje), ela transforma a maneira como as pessoas <strong>se comunicam, trabalham, votam e exercem seus direitos</strong>. Quando a sociedade muda rápido demais, surgem conflitos novos (vazamento de dados, golpes virtuais, discriminação por robôs) — e o <strong>Direito</strong> precisa criar regras éticas e jurídicas para proteger a <strong>dignidade humana</strong>.</p>
+
+    <h3>0.2 Glossário Essencial — 10 Termos que Você Vai Usar na Prova</h3>
+    <div class="glossary-grid">
+      <div class="glossary-card">
+        <div class="glossary-term">Algoritmo</div>
+        <p>É uma sequência lógica de regras ou cálculos que um computador segue para resolver um problema ou recomendar algo (ex.: decidir qual vídeo aparece primeiro no seu feed do Instagram ou TikTok).</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Machine Learning (Aprendizado de Máquina)</div>
+        <p>Subárea da IA em que o sistema <strong>aprende padrões sozinho a partir de grandes volumes de dados</strong>, sem que um humano precise programar cada regra manualmente.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">IA Tradicional × IA Generativa</div>
+        <p><strong>Tradicional (analítica):</strong> classifica dados e prevê padrões (ex.: calcular a chance de um recurso ser aceito). <strong>Generativa:</strong> cria conteúdo novo — textos, imagens, rascunhos de petições (ex.: ChatGPT, Claude, Gemini).</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">LLM (Large Language Model) &amp; NLP</div>
+        <p><strong>NLP</strong> é a área que ensina máquinas a entender linguagem humana. <strong>LLM</strong> (Modelo de Linguagem Grande) é a IA treinada com bilhões de textos para conversar e redigir textos coerentes.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Alucinação de IA</div>
+        <p>Quando uma IA generativa <strong>inventa informações falsas</strong> (como um artigo de lei que não existe ou um julgado fictício do STJ) apresentando-as com total aparência de verdade e confiança.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Viés Algorítmico (Discriminação)</div>
+        <p>A máquina não tem "maldade" própria, mas se ela for treinada com dados históricos que contêm preconceitos humanos (raciais, de gênero, sociais), ela <strong>reproduz e amplifica</strong> essa discriminação automaticamente.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Bolhas Digitais</div>
+        <p>Fenômeno em que algoritmos de redes sociais mostram às pessoas apenas conteúdos que confirmam o que elas já pensam, reduzindo o contato com opiniões diferentes e alimentando a polarização.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Jurimetria</div>
+        <p>Uso de estatística e análise de dados (hoje potencializado pela IA) sobre milhares de decisões judiciais para identificar padrões de julgamento, valores médios de indenização e chances de êxito.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Autodeterminação Informativa &amp; LGPD</div>
+        <p>É o direito de cada cidadão <strong>controlar seus próprios dados pessoais</strong> (saber quem coletou, para quê e poder pedir exclusão). No Brasil, é garantido pela <strong>LGPD (Lei nº 13.709/2018)</strong>.</p>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-term">Accountability (Prestação de Contas)</div>
+        <p>O dever de quem cria ou usa sistemas de IA de <strong>prestar contas, demonstrar conformidade com a lei e assumir responsabilidade</strong> pelos danos ou erros causados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 01 ==================== -->
+  <section class="module" id="mod-01">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 01 · Aula 15 + Atividade Cambridge Analytica</span>
+      <h2>Tecnologia, Redes Sociais, Privacidade &amp; Regulação Digital</h2>
+    </div>
+    <p class="mod-lead">Base direta para a <strong>Questão 2 da Prova</strong>: como a evolução tecnológica transformou a sociedade, quais ameaças surgiram nas plataformas digitais e por que a Ética e o Direito (Marco Civil + LGPD) são indispensáveis.</p>
+
+    <h3>1.1 Evolução Tecnológica e Impactos Ambivalentes na Vida Social</h3>
+    <p>Os slides da Aula 15 mostram uma linha do tempo clara da adaptação contínua da sociedade: <strong>Revolução Industrial</strong> (máquinas a vapor e produção em massa) → <strong>Internet</strong> (conexão global sem fronteiras) → <strong>Era Digital</strong> (smartphones, redes sociais e nuvem) → <strong>Inteligência Artificial</strong> (sistemas inteligentes e automação de decisões).</p>
+    <p>Essa transformação traz <strong>dois lados simultâneos</strong> (ambivalência tecnológica):</p>
+    <div class="schema-row">
+      <div class="schema-card">
+        <div class="sc-title" style="color:var(--emerald);">Impactos Positivos</div>
+        <p>• Agilidade na comunicação;<br>• Amplo acesso à informação;<br>• Inclusão digital;<br>• Novas oportunidades profissionais e produtividade.</p>
+      </div>
+      <div class="schema-card">
+        <div class="sc-title" style="color:var(--rose);">Impactos Negativos e Riscos</div>
+        <p>• Dependência tecnológica e isolamento social;<br>• <strong>Fake news</strong> (desinformação) e polarização em <em>bolhas digitais</em>;<br>• <strong>Violação de privacidade</strong> e vazamento de dados;<br>• Crimes virtuais, cyberbullying e discurso de ódio.</p>
+      </div>
+    </div>
+
+    <h3>1.2 Redes Sociais, Comportamento Humano e Consequências Jurídicas</h3>
+    <p>As redes sociais deixaram de ser meras ferramentas neutras de conversa: elas moldam opiniões, incentivam a <strong>busca por validação social</strong> (curtidas), estimulam a <strong>exposição da vida privada</strong> e agrupam usuários em <strong>bolhas digitais</strong>. Como consequência, o ambiente digital passou a ser palco de ilícitos reais — <em>crimes virtuais, cyberbullying, discurso de ódio, vazamento de dados e fake news</em> — mostrando que <strong>liberdade de expressão e inovação caminham sempre junto com responsabilidade e respeito aos direitos fundamentais</strong>.</p>
+
+    <div class="story-box">
+      <div class="story-tag">Exemplo Real de Ouro para a Questão 2 · Caso Cambridge Analytica e Facebook (2014–2018)</div>
+      <p><strong>O que aconteceu?</strong> Em 2014, um pesquisador criou um aplicativo de teste de personalidade no Facebook (<em>thisisyourdigitallife</em>). Cerca de <strong>270 mil pessoas</strong> instalaram o app voluntariamente, mas as permissões da plataforma deixavam o app coletar também os dados dos <strong>amigos</strong> dessas pessoas sem consentimento direto — extraindo informações de cerca de <strong>87 milhões de perfis</strong> (incluindo mais de <strong>443 mil brasileiros</strong>).</p>
+      <p><strong>Qual foi o uso indevido?</strong> Os dados foram repassados à consultoria política britânica <strong>Cambridge Analytica</strong>, que traçou perfis psicológicos detalhados para disparar propagandas políticas altamente segmentadas (microdirecionamento) nas eleições presidenciais dos EUA (2016) e no referendo do Brexit (Reino Unido).</p>
+      <p><strong>Consequências jurídicas:</strong> Violou a privacidade e a <em>autodeterminação informativa</em>. Nos EUA, a FTC aplicou multa histórica de <strong>US$ 5 bilhões</strong> ao Facebook (2019); no Brasil, a Senacon aplicou multa de <strong>R$ 6,6 milhões</strong> (2019). Hoje, sob a vigência plena da <strong>LGPD</strong>, conduta semelhante gera responsabilidade civil e sanções da <strong>ANPD</strong> de até <strong>2% do faturamento (limitadas a R$ 50 milhões por infração)</strong>.</p>
+    </div>
+
+    <h3>1.3 Por que Ética + Normas Jurídicas são Indispensáveis? (Marco Civil e LGPD)</h3>
+    <p>Se a tecnologia evoluir sem freios, o lucro e a velocidade passam por cima dos direitos humanos. Por isso, o controle precisa de <strong>dois pilares complementares</strong>:</p>
+    <ul>
+      <li><strong>Princípios Éticos:</strong> orientam a conduta de empresas, programadores e usuários antes mesmo de a lei prever cada tecnologia nova (ex.: transparência, respeito à dignidade humana, não discriminação e boa-fé).</li>
+      <li><strong>Normas Jurídicas:</strong> transformam esses valores em <strong>deveres obrigatórios com sanção estatal</strong>, garantindo segurança jurídica e reparação de danos às vítimas.</li>
+    </ul>
+
+    <div class="law-box">
+      <div class="law-tag">Base Legal Brasileira · Marco Civil da Internet (Lei nº 12.965/2014) &amp; LGPD (Lei nº 13.709/2018)</div>
+      <p><strong>Marco Civil da Internet:</strong> estabelece princípios, garantias, direitos e deveres para o uso da internet no Brasil, equilibrando liberdade de expressão, privacidade, neutralidade da rede e responsabilidade civil nas plataformas.<br><br>
+      <strong>LGPD — Art. 6º (Princípios do tratamento de dados):</strong><br>
+      <strong>I – Finalidade:</strong> realização do tratamento para propósitos legítimos, específicos, explícitos e informados ao titular;<br>
+      <strong>II – Adequação:</strong> compatibilidade do tratamento com as finalidades informadas ao titular;<br>
+      <strong>III – Necessidade:</strong> limitação do tratamento ao mínimo necessário para a realização de suas finalidades.<br><br>
+      <strong>LGPD — Art. 7º e Art. 11 (Bases Legais):</strong> todo uso de dados pessoais exige base legal válida (ex.: consentimento, execução de contrato ou legítimo interesse); para <strong>dados sensíveis</strong> (origem racial, saúde, orientação sexual, convicção política/religiosa — art. 11), as regras são ainda mais restritivas.<br><br>
+      <strong>LGPD — Art. 20 (Decisões Automatizadas):</strong> o titular dos dados tem direito a solicitar a <strong>revisão de decisões tomadas unicamente com base em tratamento automatizado</strong> de dados pessoais que afetem seus interesses (incluindo perfis pessoais, profissionais, de consumo e de crédito).<br><br>
+      <strong>LGPD — Arts. 33 a 36 (Transferência Internacional):</strong> enviar dados para servidores de IA fora do Brasil exige garantias de proteção adequada ou cláusulas contratuais específicas reconhecidas pela ANPD.</p>
+    </div>
+
+    <div class="translate-box">
+      <div class="translate-tag">Traduzindo a LGPD para a Prova</div>
+      <ul>
+        <li><strong>Finalidade + Adequação + Necessidade (Art. 6º, I–III):</strong> uma empresa ou escritório só pode coletar o <em>mínimo</em> de dados necessários, para um objetivo <em>claro e legítimo</em>, e não pode desviá-los para outra coisa (como vender para campanha política ou treinar IA pública).</li>
+        <li><strong>Direito à Revisão Humana (Art. 20):</strong> se um banco negar crédito ou um sistema prejudicar alguém usando <em>apenas</em> um algoritmo automático, a pessoa tem o direito legal de exigir explicação e revisão dessa decisão!</li>
+      </ul>
+    </div>
+
+    <div class="tq-box" id="tq-m1">
+      <div class="tq-header">
+        <span class="tq-title">✍️ Exercícios de Fixação — Módulo 01: Tecnologia, Redes Sociais e LGPD (10 Questões)</span>
+        <div class="tq-meta">
+          <span class="tq-score" id="tq-score-m1">Respondidas: 0/10 · Acertos: 0</span>
+          <button type="button" class="tq-reset" onclick="resetTopicQuiz('m1')">Reiniciar Bloco</button>
+        </div>
+      </div>
+      <div id="tq-list-m1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 02 ==================== -->
+  <section class="module" id="mod-02">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 02 · Aula 16 — Guia Prático OAB/RS (Gustavo Rocha)</span>
+      <h2>Inteligência Artificial na Advocacia, Ética da OAB e o Modelo Copiloto</h2>
+    </div>
+    <p class="mod-lead">Base direta para a <strong>Questão 1 da Prova</strong>: como a IA atua na rotina jurídica, seus limites técnicos (alucinações e vieses), o Código de Ética da OAB, as Recomendações do CFOAB (Nov/2024) e por que a IA é <em>copiloto</em>, nunca <em>piloto</em>.</p>
+
+    <h3>2.1 Por que a IA se tornou indispensável na Advocacia Moderna?</h3>
+    <p>Segundo dados do <strong>Conselho Nacional de Justiça (CNJ)</strong> citados no guia da OAB/RS, apenas em 2023 foram proferidas mais de <strong>28 milhões de decisões judiciais no Brasil</strong>. Nenhum ser humano consegue ler e acompanhar manualmente esse oceano de decisões, leis e contratos.</p>
+    <p>É aí que entram as aplicações práticas da IA no Direito:</p>
+    <ul>
+      <li><strong>Triagem inicial de casos:</strong> analisa relatos de clientes e estima viabilidade jurídica e econômica em minutos;</li>
+      <li><strong>Pesquisa jurisprudencial semântica e Jurimetria:</strong> entende o <em>contexto</em> (não apenas palavras exatas), analisa milhares de acórdãos e identifica padrões decisórios e valores médios de indenização (ex.: <em>JUIT Rimor</em>, <em>Turivius</em>, <em>Jurídico AI</em>), reduzindo o tempo de pesquisa em até 70%–90%;</li>
+      <li><strong>Análise contratual e automação documental:</strong> identifica cláusulas de risco e gera rascunhos estruturados de petições iniciais, contestações e recursos;</li>
+      <li><strong>Acesso à justiça:</strong> barateia custos operacionais em pequenos escritórios, defensorias públicas e núcleos de prática jurídica, ajudando a traduzir o "juridiquês" para cidadãos leigos.</li>
+    </ul>
+
+    <h3>2.2 O que a IA NÃO É — Alucinações, Vieses e Limites Humanos</h3>
+    <p>O guia da OAB/RS deixa 4 verdades fundamentais sobre o que a IA atual <strong>não é</strong>:</p>
+    <ol>
+      <li><strong>Não tem consciência nem sentimentos:</strong> ela não "entende" o Direito; apenas calcula padrões estatísticos em grandes volumes de texto. Toda IA atual é <strong>IA estreita</strong> (a <em>AGI — Inteligência Artificial Geral</em> ainda não existe).</li>
+      <li><strong>Não é infalível — o risco das "Alucinações":</strong> sistemas generativos podem inventar precedentes judiciais fictícios, artigos revogados ou fatos inexistentes com aparência convincente.</li>
+      <li><strong>Pode reproduzir vieses algorítmicos:</strong> se treinada em dados históricos enviesados, perpetua preconceitos sociais, raciais ou de gênero.</li>
+      <li><strong>Não substitui o julgamento humano:</strong> estratégia processual, aconselhamento ético, negociação sensível (empatia e leitura não verbal) e sustentação oral em tribunal permanecem domínios <strong>exclusivamente humanos</strong>.</li>
+    </ol>
+
+    <div class="story-box">
+      <div class="story-tag">Exemplo Real · Sanção a Advogados nos EUA por Alucinação do ChatGPT (2023)</div>
+      <p>Em 2023, nos Estados Unidos, advogados utilizaram o ChatGPT para redigir uma petição judicial e <strong>não verificaram</strong> os precedentes gerados pela ferramenta. O sistema "alucinou" e inventou casos judiciais inteiros que nunca existiram. Ao descobrir a fraude/negligência, o tribunal aplicou <strong>sanções disciplinares e multas aos advogados</strong>, causando grave dano à sua reputação profissional. A lição é direta: <em>a máquina erra, mas quem responde é sempre o advogado humano</em>.</p>
+    </div>
+
+    <h3>2.3 Código de Ética da OAB, Estatuto e Recomendações do CFOAB (Nov/2024)</h3>
+    <div class="law-box">
+      <div class="law-tag">Normas Éticas e Profissionais · OAB (Guia CDTI OAB/RS)</div>
+      <p><strong>Código de Ética e Disciplina (CED) — Art. 1º (Competência Profissional):</strong> o advogado deve atuar com desembaraço e independência — o que hoje inclui capacitar-se para compreender o funcionamento, os riscos e os limites da IA.<br>
+      <strong>CED — Art. 5º (Independência):</strong> o advogado deve manter independência em suas posições e opiniões — jamais permitindo que um algoritmo substitua seu julgamento profissional.<br>
+      <strong>CED — Art. 7º (Informação e Transparência):</strong> dever de informar o cliente sobre riscos e ser honesto sobre o serviço prestado.<br>
+      <strong>CED — Art. 25 e parágrafo único (Sigilo Profissional):</strong> guardar sigilo é direito e dever inerente à profissão e <strong>intransferível</strong>. Inserir dados confidenciais de clientes em IAs públicas que treinam modelos com esses dados viola o sigilo!<br>
+      <strong>Estatuto da Advocacia (Lei nº 8.906/1994) — Art. 32 (Responsabilidade Integral):</strong> o advogado responde integralmente pelos atos praticados com dolo ou culpa no exercício profissional — a responsabilidade <strong>não pode ser transferida à máquina</strong>.<br><br>
+      <strong>Recomendações Oficiais do Conselho Federal da OAB (Novembro de 2024):</strong><br>
+      1. <em>"O uso de IA generativa não substitui o julgamento profissional nem realiza atividades privativas da advocacia."</em><br>
+      2. <em>"O uso de IA para levantamento de doutrina e jurisprudência deve ser feito com cautela, garantindo a veracidade das informações."</em><br>
+      3. <em>"A comunicação com o cliente não deve ser feita exclusivamente por conteúdo gerado por IA."</em><br>
+      4. Exigência de <strong>supervisão humana substantiva</strong>, <strong>proteção de dados / anonimização</strong> e desativação de histórico/treinamento em nuvem pública.</p>
+    </div>
+
+    <h3>2.4 Como o Advogado Deve Usar a IA na Prática? (Modelo Copiloto + Checklist Humano)</h3>
+    <p>A metáfora central do guia da OAB/RS — excelente para citar na <strong>Questão 1 da prova</strong> — é a do <strong>Modelo Copiloto (e não Piloto Automático)</strong>: assim como um copiloto auxilia o comandante da aeronave com dados, leituras e alertas sem assumir o comando final, a IA amplifica a produtividade do advogado, mas o <strong>controle estratégico, a revisão crítica e a assinatura final</strong> pertencem sempre ao ser humano.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Etapa do Uso Responsável</th><th>O que o Advogado DEVE Fazer na Prática</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Seleção e Privacidade</strong></td><td>Escolher ferramentas seguras (preferir contas corporativas ou IAs jurídicas especializadas), desativar opção de treinamento com dados do usuário e <strong>anonimizar</strong> nomes/CPFs sensíveis antes de enviar à nuvem.</td></tr>
+          <tr><td><strong>2. Bons Comandos (Prompts)</strong></td><td>Usar estrutura clara (contexto, tarefa, formato, restrições) e tratar o resultado da IA apenas como <strong>rascunho inicial</strong> (ponto de partida), nunca como produto acabado.</td></tr>
+          <tr><td><strong>3. Checklist de Validação Humana</strong></td><td>Conferir <strong>fatos e valores</strong> (datas, cálculos); validar <strong>leis e precedentes na fonte oficial</strong> (para eliminar alucinações); ajustar a <strong>estratégia processual</strong> ao perfil do caso e do juízo; checar conformidade ética.</td></tr>
+          <tr><td><strong>4. Transparência e Relação Humana</strong></td><td>Manter comunicação genuinamente humana com o cliente, ser transparente quando questionado e investir em <strong>capacitação contínua</strong> (evitando dependência excessiva que atrofie o raciocínio jurídico).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tq-box" id="tq-m2">
+      <div class="tq-header">
+        <span class="tq-title">✍️ Exercícios de Fixação — Módulo 02: IA na Advocacia e Ética da OAB (10 Questões)</span>
+        <div class="tq-meta">
+          <span class="tq-score" id="tq-score-m2">Respondidas: 0/10 · Acertos: 0</span>
+          <button type="button" class="tq-reset" onclick="resetTopicQuiz('m2')">Reiniciar Bloco</button>
+        </div>
+      </div>
+      <div id="tq-list-m2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 03 ==================== -->
+  <section class="module" id="mod-03">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 03 · Semana 17 — Revista Jurídica Inova Jur (UEMG)</span>
+      <h2>Responsabilidade Civil das IAs, Modelos Europeus e Estratégia Brasileira (EBIA)</h2>
+    </div>
+    <p class="mod-lead">Aprofundamento jurídico sobre <strong>quem responde pelos danos causados por sistemas autônomos</strong> e como o Brasil e a Europa vêm regulando a Inteligência Artificial (ótimo repertório para enriquecer a Questão 2 da prova).</p>
+
+    <h3>3.1 O Dilema Central: Quem responde quando uma IA autônoma causa dano?</h3>
+    <p>No texto da Revista <em>Inova Jur</em> (Paulo Eduardo Faria Barretto), vemos que algoritmos modernos baseados em <em>deep learning</em> aprendem sozinhos e agem de maneira cada vez mais imprevisível — gerando a chamada "lacuna de responsabilidade" (<em>responsibility gap</em>): se um carro autônomo mata passageiros, ou se um detector de fumaça inteligente numa <em>smart home</em> falha e o prédio incendeia, quem paga a indenização?</p>
+
+    <div class="story-box">
+      <div class="story-tag">Mais 2 Exemplos Reais Citados no Material da Semana 17 (Ótimos para a Questão 2!)</div>
+      <ul>
+        <li><strong>Acidente fatal com carro autônomo Tesla (Texas, abril/2021):</strong> duas pessoas morreram após um veículo autônomo colidir e pegar fogo sem nenhum motorista ao volante. Mostra como falhas em sistemas autônomos colocam em risco direto a <strong>vida e a segurança física</strong>, exigindo regras claras de responsabilidade civil.</li>
+        <li><strong>Viés racial e de gênero em IA de linguagem (estudo divulgado pelo <em>The Guardian</em>, 2017):</strong> um sistema autônomo treinado em linguagem humana cotidiana passou a reproduzir preconceitos raciais e de gênero presentes nos textos históricos. Mostra que algoritmos "neutros" podem gerar <strong>discriminação injusta</strong> se não houver auditoria e regulação ética.</li>
+      </ul>
+    </div>
+
+    <h3>3.2 Regimes de Responsabilidade Civil e Personalidade Jurídica da IA</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Teoria / Regime</th><th>Como Funciona na Prática</th><th>Posição na Doutrina</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Responsabilidade Subjetiva</strong></td><td>Exige provar <strong>culpa</strong> (negligência, imprudência ou imperícia) do programador, fabricante ou usuário no grau de intervenção sobre o sistema.</td><td><strong>Minoritária</strong> para IAs autônomas (difícil provar culpa interna em algoritmos "caixa-preta").</td></tr>
+          <tr><td><strong>Responsabilidade Objetiva</strong><br><em>(CC art. 927, p. único + CDC art. 12)</em></td><td>Independe de culpa! Baseia-se na <strong>atividade de risco</strong> (CC, art. 927, p. único) ou no <strong>defeito do produto/serviço</strong> nas relações de consumo (CDC, art. 12). Liga-se à teoria do <strong><em>deep pocket</em> ("bolso profundo")</strong>: quem lucra com uma atividade arriscada deve arcar com os danos.</td><td><strong>Majoritária</strong> — oferece maior proteção às vítimas (excludente discutida: <em>risco do desenvolvimento / "estado da arte"</em> ou culpa exclusiva do usuário).</td></tr>
+          <tr><td><strong>Personalidade Jurídica da IA?</strong></td><td>Na Alemanha, Jan-Erik Schirmer discute uma capacidade jurídica parcial/paulatina (<em>Teilrechtsfähigkeit</em>), e Gunther Teubner propõe a responsabilidade do assistente digital. No Brasil (Eduardo Tomasevicius Filho) e na UNCITRAL, rejeita-se personificar robôs.</td><td><strong>No Brasil, IA NÃO tem personalidade jurídica:</strong> ela é ferramenta/instrumento; a responsabilidade recai sempre sobre pessoas físicas ou jurídicas humanas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 Regulação na União Europeia e a Estratégia Brasileira de IA (EBIA)</h3>
+    <ul>
+      <li><strong>União Europeia:</strong> a Resolução do Parlamento Europeu de <strong>2017</strong> (Direito Civil sobre Robótica) propôs <strong>seguros obrigatórios</strong> e <strong>fundos de compensação</strong> para coletivizar o risco de danos causados por robôs. Em 2018, o Conselho Europeu lançou a <em>Carta Ética Europeia para IA em Sistemas Judiciais (CEPEJ)</em>; e em 2019, a Comissão Europeia publicou as diretrizes para uma <strong>IA Confiável (<em>Trustworthy AI</em>)</strong>, baseada em 3 pilares: <strong>lícita (confiável), ética e robusta</strong>.</li>
+      <li><strong>Estratégia Brasileira de Inteligência Artificial — EBIA (Portaria MCTI nº 4.617/2021):</strong> baseada nos princípios da <strong>OCDE</strong> — <em>crescimento inclusivo, desenvolvimento sustentável, valores centrados no ser humano e equidade, transparência e explicabilidade, robustez/segurança e responsabilização/prestação de contas (accountability)</em>. Alinha-se expressamente à <strong>LGPD</strong>, combate vieses discriminatórios (raça, gênero, renda, orientação sexual, religião) e busca segurança jurídica em toda a cadeia de valor da IA, com uma meta central: <strong>que a pessoa humana seja amparada pela tecnologia, e não vitimizada por ela</strong>.</li>
+    </ul>
+
+    <div class="tq-box" id="tq-m3">
+      <div class="tq-header">
+        <span class="tq-title">✍️ Exercícios de Fixação — Módulo 03: Responsabilidade Civil e EBIA (10 Questões)</span>
+        <div class="tq-meta">
+          <span class="tq-score" id="tq-score-m3">Respondidas: 0/10 · Acertos: 0</span>
+          <button type="button" class="tq-reset" onclick="resetTopicQuiz('m3')">Reiniciar Bloco</button>
+        </div>
+      </div>
+      <div id="tq-list-m3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 04: OFICINA DAS 2 QUESTÕES DO QUADRO ==================== -->
+  <section class="module" id="mod-04">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 04 · Foco Total na Prova</span>
+      <h2>Oficina Discursiva — As 2 Questões Exatas do Quadro (Espelhos Nota 10)</h2>
+    </div>
+    <p class="mod-lead">Abaixo estão as <strong>2 questões literais projetadas em sala pelo professor</strong>. Use o checklist para estruturar seu raciocínio, escreva seu rascunho na caixa de treino e depois revele o <strong>Espelho Modelo Nota 10</strong> para comparar e lapidar sua argumentação.</p>
+
+    <!-- QUESTÃO 1 DO QUADRO -->
+    <div class="disc-card">
+      <span class="disc-badge">Questão 1 da Prova · Transcrição Literal do Quadro</span>
+      <div class="disc-q">1. A utilização da Inteligência Artificial (IA) no campo jurídico vem modificando a atuação dos profissionais do Direito, possibilitando a automatização de atividades como análise de processos, levantamento de decisões judiciais e elaboração de documentos jurídicos. Apesar das facilidades proporcionadas por essas ferramentas, sua utilização também apresenta desafios relacionados à confiabilidade das informações, aos possíveis preconceitos reproduzidos pelos algoritmos e à responsabilidade profissional. Considerando os impactos da Inteligência Artificial na prática jurídica, os princípios éticos da advocacia e a importância da participação humana na tomada de decisões: <strong>Explique como o advogado deve utilizar os recursos de IA em sua atuação profissional e justifique por que essas tecnologias devem servir como instrumentos de apoio, sem substituir a análise crítica, a interpretação e a responsabilidade do profissional do Direito.</strong></div>
+
+      <div class="disc-checklist">
+        <strong>Checklist de Pontos que Garantem Nota Máxima na Questão 1:</strong><br>
+        ✓ Dizer <em>como</em> usar a IA: como ferramenta de apoio / <strong>modelo copiloto</strong> (triagem, pesquisa jurisprudencial/jurimetria, rascunhos), com <strong>verificação rigorosa de fontes</strong>, <strong>sigilo/anonimização de dados</strong> (LGPD e Art. 25 CED/OAB) e <strong>transparência</strong> com o cliente.<br>
+        ✓ Apontar os <em>riscos</em>: <strong>alucinações</strong> (precedentes/leis fictícias, ex.: caso EUA 2023) e <strong>vieses algorítmicos</strong> (reprodução de preconceitos dos dados de treinamento).<br>
+        ✓ Justificar <em>por que não substitui o humano</em>: IA opera por padrões estatísticos (sem consciência ética, empatia ou criatividade jurídica); o Direito exige <strong>interpretação valorativa, ponderação de princípios, estratégia processual e negociação humana</strong>.<br>
+        ✓ Fundamentar na ética/lei: <strong>Código de Ética da OAB</strong> (arts. 1º, 5º, 7º e 25), <strong>Art. 32 do Estatuto da Advocacia</strong> (responsabilidade integral do advogado) e <strong>Recomendações do CFOAB (nov/2024)</strong>.
+      </div>
+
+      <textarea class="disc-input" placeholder="Treine aqui sua resposta discursiva para a Questão 1 antes de abrir o espelho..."></textarea>
+      <button type="button" class="btn-reveal" onclick="document.getElementById('espelho-q1').classList.toggle('show')">👁 Revelar / Ocultar Espelho Modelo Nota 10 (Questão 1)</button>
+
+      <div class="disc-ans" id="espelho-q1">
+        <p><strong>Espelho Modelo de Resposta (Questão 1):</strong></p>
+        <p>Na advocacia contemporânea, marcada por um volume massivo de decisões judiciais e demandas, o advogado deve utilizar a Inteligência Artificial (IA) de maneira <strong>estratégica, ética e supervisionada</strong>, adotando o chamado <strong>modelo copiloto</strong> — e jamais o de piloto automático. Na prática, isso significa empregar a IA para automatizar tarefas operacionais e repetitivas, como triagem de documentos, pesquisa jurisprudencial semântica, jurimetria e elaboração de rascunhos iniciais de peças e contratos, sempre aplicando um <strong>checklist rigoroso de validação humana</strong> (conferência de fatos, vigência de leis e autenticidade de precedentes) e resguardando o <strong>sigilo profissional</strong> (art. 25 do Código de Ética e Disciplina da OAB) e a proteção de dados pessoais (LGPD, Lei nº 13.709/2018), evitando inserir informações confidenciais de clientes em plataformas abertas sem garantias de segurança ou anonimização.</p>
+        <p>A justificativa para que a IA permaneça estritamente como instrumento de apoio — sem substituir a análise crítica, a interpretação e a responsabilidade do profissional — repousa em fundamentos técnicos, jurídicos e éticos. Tecnicamente, os sistemas de IA operam por reconhecimento de padrões estatísticos e não possuem consciência, senso de justiça ou compreensão contextual profunda; por isso, estão sujeitos a <strong>"alucinações"</strong> (invenção de precedentes ou normas inexistentes, como já gerou sanções a advogados) e à reprodução de <strong>vieses algorítmicos</strong> presentes nas bases de dados de treinamento, capazes de gerar resultados discriminatórios.</p>
+        <p>Sob o prisma jurídico e deontológico, o Direito é uma ciência humana e valorativa que exige interpretação crítica das normas, ponderação de princípios constitucionais diante de casos concretos únicos, empatia na escuta do cliente, criatividade argumentativa e condução estratégica em audiências e negociações — atributos exclusivamente humanos. Ademais, a máquina não possui personalidade jurídica nem responde pelos próprios erros: conforme o <strong>art. 5º do Código de Ética da OAB</strong> (independência profissional), o <strong>art. 32 do Estatuto da Advocacia (Lei nº 8.906/1994)</strong> e as <strong>Recomendações do Conselho Federal da OAB (nov/2024)</strong>, a IA não substitui o julgamento profissional nem realiza atividades privativas da advocacia, permanecendo a decisão final e a <strong>responsabilidade civil, ética e disciplinar</strong> integralmente vinculadas ao advogado humano.</p>
+      </div>
+    </div>
+
+    <!-- QUESTÃO 2 DO QUADRO -->
+    <div class="disc-card">
+      <span class="disc-badge">Questão 2 da Prova · Transcrição Literal do Quadro</span>
+      <div class="disc-q">2. As inovações tecnológicas, especialmente a expansão das plataformas digitais e o uso crescente da Inteligência Artificial (IA), têm provocado mudanças significativas nas relações sociais e no acesso à informação. Embora essas ferramentas ofereçam inúmeras possibilidades, também podem favorecer situações que comprometem a segurança, a privacidade e os direitos dos indivíduos. <strong>Diante desse cenário, explique a importância da aplicação de princípios éticos e da criação de normas jurídicas para orientar o uso das tecnologias digitais. Apresente e comente dois exemplos de problemas ou ameaças decorrentes do desenvolvimento tecnológico que demonstram a necessidade dessa regulamentação.</strong></div>
+
+      <div class="disc-checklist">
+        <strong>Checklist de Pontos que Garantem Nota Máxima na Questão 2:</strong><br>
+        ✓ Explicar a <strong>dupla necessidade</strong>: <em>princípios éticos</em> (transparência, dignidade humana, não discriminação, accountability — guiam a conduta antes mesmo de cada nova tecnologia) + <em>normas jurídicas</em> (transformam valores em deveres vinculantes com fiscalização e sanção, equilibrando inovação e direitos fundamentais).<br>
+        ✓ Citar marcos normativos estudados: <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>, <strong>LGPD (Lei nº 13.709/2018 — art. 6º e art. 20)</strong>, <strong>EBIA (Portaria MCTI nº 4.617/2021)</strong> e <strong>Responsabilidade Civil (CC art. 927, p. único / CDC art. 12)</strong>.<br>
+        ✓ <strong>Apresentar E COMENTAR dois exemplos concretos</strong> (diga qual é o problema, qual direito ele viola e por que exige regulação — ex.: <strong>1) Caso Cambridge Analytica / violação de privacidade e manipulação eleitoral</strong>; <strong>2) Discriminação algorítmica (vieses raciais/de gênero)</strong> OU <strong>Fake news / bolhas digitais</strong> OU <strong>Acidente de veículo autônomo Tesla 2021</strong>).
+      </div>
+
+      <textarea class="disc-input" placeholder="Treine aqui sua resposta discursiva para a Questão 2 antes de abrir o espelho..."></textarea>
+      <button type="button" class="btn-reveal" onclick="document.getElementById('espelho-q2').classList.toggle('show')">👁 Revelar / Ocultar Espelho Modelo Nota 10 (Questão 2)</button>
+
+      <div class="disc-ans" id="espelho-q2">
+        <p><strong>Espelho Modelo de Resposta (Questão 2):</strong></p>
+        <p>A expansão das plataformas digitais e da Inteligência Artificial trouxe ganhos expressivos de agilidade, comunicação e acesso à informação, mas também gerou riscos concretos à privacidade, à igualdade, à segurança e à própria democracia. Nesse contexto, a aplicação de <strong>princípios éticos</strong> — como dignidade humana, transparência, equidade, não discriminação e prestação de contas (<em>accountability</em>) — é indispensável para orientar o desenvolvimento responsável das tecnologias desde a sua concepção, impedindo que interesses puramente econômicos se sobreponham aos direitos fundamentais. Contudo, a ética isolada não possui força coercitiva: por isso, é essencial a criação e aplicação de <strong>normas jurídicas</strong> (como o <strong>Marco Civil da Internet</strong>, a <strong>LGPD — Lei nº 13.709/2018</strong>, as regras de responsabilidade civil do CC/CDC e diretrizes como a <strong>EBIA</strong>), que estabelecem limites claros, garantem o controle dos dados pelos cidadãos, asseguram o direito à revisão humana de decisões automatizadas (art. 20 da LGPD) e impõem sanções e dever de indenizar em caso de abusos.</p>
+        <p><strong>Exemplo 1 — Coleta indevida de dados pessoais e manipulação algorítmica (Caso Cambridge Analytica e Facebook):</strong> nesse episódio emblemático, dados de cerca de 87 milhões de perfis (incluindo mais de 443 mil brasileiros) foram coletados sem consentimento direto por meio de um aplicativo de teste de personalidade e usados para traçar perfis psicológicos e direcionar campanhas políticas de forma opaca. O caso escancara como a ausência de limites efetivos compromete a privacidade, a autodeterminação informativa e a lisura do debate democrático, evidenciando a necessidade de normas rigorosas de consentimento, finalidade e fiscalização — como as previstas na LGPD e fiscalizadas pela ANPD.</p>
+        <p><strong>Exemplo 2 — Discriminação algorítmica (vieses em sistemas de IA) e disseminação de <em>fake news</em> em bolhas digitais:</strong> algoritmos de IA treinados com dados históricos enviesados podem reproduzir e amplificar preconceitos raciais, sociais e de gênero em decisões automatizadas (como concessão de crédito, seleção de empregos ou triagem judicial), violando o princípio constitucional da igualdade. Da mesma forma, nas redes sociais, algoritmos voltados ao engajamento reforçam "bolhas digitais" e aceleram a disseminação de desinformação (<em>fake news</em>) e discursos de ódio, gerando danos à honra e à segurança coletiva. <em>(Alternativa igualmente válida: citar falhas de sistemas autônomos que colocam vidas em risco, como o acidente fatal de carro autônomo Tesla em 2021, demonstrando a urgência de definir a cadeia de responsabilidade civil objetiva pelos danos causados pela tecnologia.)</em></p>
+        <p>Conclui-se, portanto, que ética e regulamentação jurídica não existem para frear o progresso científico, mas para garantir que a inovação tecnológica caminhe sempre a serviço da <strong>proteção da pessoa humana</strong>, e nunca à custa de seus direitos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 05: QUADRO SINÓPTICO & FLASHCARDS ==================== -->
+  <section class="module" id="mod-05">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 05 · Revisão Ativa</span>
+      <h2>Quadro Sinóptico &amp; Flashcards de Memorização</h2>
+    </div>
+    <p class="mod-lead">Resumo visual de última hora para revisar os principais conceitos, normas e exemplos antes de entrar na sala de prova.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Eixo Temático</th><th>Conceito / Regra Central</th><th>Norma / Exemplo-Chave para Citar</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IA na Advocacia</strong></td><td>Modelo <strong>Copiloto</strong> (apoio operacional, nunca substituição do julgamento humano).</td><td>CNJ (+28 milhões decisões/2023); Guia CDTI OAB/RS (Gustavo Rocha).</td></tr>
+          <tr><td><strong>Ética da OAB</strong></td><td>Competência, independência, transparência, <strong>sigilo intransferível</strong> e <strong>responsabilidade integral</strong>.</td><td>CED/OAB arts. 1º, 5º, 7º e 25; Estatuto art. 32; Recomendações CFOAB (nov/2024).</td></tr>
+          <tr><td><strong>Riscos da IA</strong></td><td><strong>Alucinações</strong> (invenção de fatos/precedentes), <strong>vieses algorítmicos</strong>, vazamento e dependência excessiva.</td><td>Sanção a advogados nos EUA (ChatGPT, 2023); viés racial/gênero (2017).</td></tr>
+          <tr><td><strong>Privacidade &amp; Dados</strong></td><td>Autodeterminação informativa; finalidade, adequação e necessidade; revisão de decisão automatizada.</td><td><strong>LGPD</strong> (Lei nº 13.709/2018, arts. 6º, 7º, 11, 20, 33–36); <strong>Caso Cambridge Analytica</strong> (87 mi perfis).</td></tr>
+          <tr><td><strong>Redes Sociais</strong></td><td>Bolhas digitais, fake news, cyberbullying, discurso de ódio e crimes virtuais.</td><td><strong>Marco Civil da Internet</strong> (Lei nº 12.965/2014) + Responsabilidade Civil.</td></tr>
+          <tr><td><strong>Responsabilidade da IA</strong></td><td>IA não tem personalidade jurídica no Brasil; predomina a <strong>responsabilidade objetiva</strong> (risco / consumo / <em>deep pocket</em>).</td><td>CC art. 927, p. único; CDC art. 12; Tesla (2021); <em>smart homes</em>; <strong>EBIA</strong> (Portaria MCTI 4.617/2021).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flash-head">
+      <h3 style="margin:0;">Flashcards Rápidos (Clique para revelar)</h3>
+      <button type="button" class="btn-anki" onclick="exportAnkiCSV()">⬇ Exportar Flashcards para Anki (.csv)</button>
+    </div>
+    <div class="flash-grid" id="flashGrid">
+      <details class="flash-card"><summary>1. O que significa o "Modelo Copiloto" na advocacia com IA?</summary><p>A IA atua como ferramenta auxiliar (processando dados, pesquisando precedentes e gerando rascunhos), enquanto o <strong>advogado humano</strong> permanece como piloto: mantém a estratégia jurídica, a revisão crítica, o julgamento ético e a responsabilidade integral pelo resultado final.</p></details>
+      <details class="flash-card"><summary>2. Qual a diferença entre IA Tradicional e IA Generativa no Direito?</summary><p><strong>IA Tradicional (analítica/discriminativa):</strong> analisa dados existentes para classificar documentos ou prever resultados (ex.: jurimetria). <strong>IA Generativa:</strong> cria conteúdo novo (ex.: redigir minutas de petições, contratos e resumos), mas traz o risco de <em>alucinações</em>.</p></details>
+      <details class="flash-card"><summary>3. Quais são as 3 grandes recomendações do CFOAB (nov/2024) sobre IA na advocacia?</summary><p>1) A IA não substitui o julgamento profissional nem realiza atividades privativas da advocacia; 2) O levantamento de doutrina e jurisprudência deve ser feito com cautela, garantindo a veracidade das informações; 3) A comunicação com o cliente não deve ser feita exclusivamente por conteúdo gerado por IA (além da proteção rigorosa de sigilo e dados).</p></details>
+      <details class="flash-card"><summary>4. O que é "alucinação" de IA e qual caso real ilustra esse perigo?</summary><p>É quando uma IA generativa inventa informações falsas (como artigos revogados ou precedentes judiciais fictícios) com aparência convincente. Exemplo: em 2023, nos EUA, advogados foram sancionados por um tribunal após protocolarem petição com precedentes fictícios gerados pelo ChatGPT sem verificação humana.</p></details>
+      <details class="flash-card"><summary>5. Quais são os 3 princípios do art. 6º da LGPD essenciais no uso de IA, e o que garante o art. 20?</summary><p>Art. 6º: <strong>Finalidade</strong> (propósito legítimo e específico), <strong>Adequação</strong> (compatibilidade com o informado) e <strong>Necessidade</strong> (mínimo de dados necessário). Art. 20: direito do titular de solicitar <strong>revisão de decisões tomadas unicamente por tratamento automatizado</strong>.</p></details>
+      <details class="flash-card"><summary>6. Resuma o Caso Cambridge Analytica e sua relação com a regulação digital.</summary><p>Um app de teste de personalidade no Facebook coletou dados de ~87 milhões de perfis (443 mil brasileiros) sem consentimento direto dos amigos, usados para perfilamento psicológico e manipulação eleitoral (EUA 2016 e Brexit). Gerou multas bilionárias (FTC US$ 5 bi; Senacon R$ 6,6 mi) e provou a urgência de leis como a LGPD e fiscalização ativa (ANPD).</p></details>
+      <details class="flash-card"><summary>7. No Brasil, a IA tem personalidade jurídica? Qual regime de responsabilidade civil predomina?</summary><p><strong>Não tem personalidade jurídica</strong> (é instrumento/ferramenta; a responsabilidade recai sempre sobre humanos/empresas). Predomina a <strong>responsabilidade civil objetiva</strong> (independe de culpa), baseada na atividade de risco (CC art. 927, p. único), no defeito do produto/serviço (CDC art. 12) e na teoria do <em>deep pocket</em>.</p></details>
+      <details class="flash-card"><summary>8. O que é a EBIA (Portaria MCTI nº 4.617/2021) e quais são seus princípios?</summary><p>É a <strong>Estratégia Brasileira de Inteligência Artificial</strong>, baseada nos princípios da OCDE: crescimento inclusivo, desenvolvimento sustentável, valores centrados no ser humano e equidade, transparência e explicabilidade, robustez/segurança e responsabilização/prestação de contas (<em>accountability</em>), alinhada à LGPD e ao combate a vieses discriminatórios.</p></details>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 06: SIMULADO FINAL (50 QUESTÕES) ==================== -->
+  <section class="module" id="mod-06">
+    <div class="mod-head">
+      <span class="mod-num">Módulo 06 · Simulado Consolidado</span>
+      <h2>Simulado Final — 50 Questões Acadêmicas &amp; Conceituais (Padrão A–E)</h2>
+    </div>
+    <p class="mod-lead">50 questões inéditas cobrindo 100% do 3º Ciclo de Ciências Sociais Aplicadas ao Direito (Tecnologia/Redes/LGPD, IA na Advocacia/OAB e Responsabilidade Civil/EBIA), com 5 alternativas (A–E) e gabarito perfeitamente balanceado.</p>
+
+    <div class="quiz-controls">
+      <div class="filter-row" id="quizFilters">
+        <button class="filter-btn active" data-filter="all">Todas (50)</button>
+        <button class="filter-btn" data-filter="Tecnologia e LGPD">Tecnologia, Redes e LGPD (17)</button>
+        <button class="filter-btn" data-filter="IA na Advocacia">IA na Advocacia e OAB (18)</button>
+        <button class="filter-btn" data-filter="Responsabilidade e EBIA">Responsabilidade e EBIA (15)</button>
+        <button class="filter-btn" data-filter="wrong">Somente Erradas</button>
+      </div>
+      <div class="quiz-actions">
+        <span id="quizStats" class="quiz-stat">Respondidas: 0/50 · Acertos: 0 (0%)</span>
+        <button class="btn-reset" id="btnResetQuiz" type="button">Reiniciar Simulado</button>
+      </div>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+</main>
+<script>
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const SLUG = 'csad_ciclo03_2026';
+const SIM_STORAGE_KEY = 'sim_' + SLUG;
+
+const TOPIC_QUIZZES = {
+  m1: [
+    { n: 1, enunciado: "Sobre a relação entre evolução tecnológica e sociedade (Aula 15), assinale a alternativa CORRETA:", alternativas: ["A tecnologia transforma apenas processos industriais, sem alterar a convivência ou o Direito.", "A evolução tecnológica (da Revolução Industrial à Internet, Era Digital e IA) modifica comunicação, trabalho e convivência, exigindo adaptação contínua da sociedade e do Direito.", "O avanço digital trouxe exclusivamente benefícios, eliminando riscos à privacidade.", "A sociedade parou de se adaptar às inovações após a chegada da internet comercial.", "O Direito não precisa acompanhar mudanças tecnológicas porque normas antigas resolvem tudo sozinhas."], gabarito: 1, comentario: "Aula 15: a tecnologia altera comunicação, trabalho e convivência, trazendo impactos positivos e negativos que exigem resposta ética e jurídica." },
+    { n: 2, enunciado: "No contexto das redes sociais e do comportamento humano, o fenômeno das 'bolhas digitais' ocorre quando:", alternativas: ["Algoritmos filtram e recomendam conteúdos que reforçam opiniões pré-existentes do usuário, reduzindo o contato com visões divergentes e alimentando a polarização.", "Usuários excluem suas contas para proteger sua privacidade.", "Empresas de tecnologia bloqueiam o acesso à internet em regiões remotas.", "Tribunais publicam decisões apenas em formato impresso.", "O Estado proíbe o compartilhamento de notícias verdadeiras."], gabarito: 0, comentario: "As bolhas digitais resultam da filtragem algorítmica voltada ao engajamento, reforçando visões semelhantes e dificultando o diálogo democrático." },
+    { n: 3, enunciado: "No escândalo Cambridge Analytica e Facebook (2014–2018), qual foi a principal falha jurídica e ética evidenciada?", alternativas: ["Uso de servidores lentos que atrasaram a entrega de mensagens.", "Cobrança abusiva de mensalidade para acesso à rede social.", "Coleta massiva de dados de cerca de 87 milhões de perfis (inclusive amigos sem consentimento direto) via app de teste de personalidade para perfilamento psicológico e manipulação eleitoral.", "Falta de tradução do aplicativo para o idioma português.", "Exclusão acidental de fotos antigas dos usuários."], gabarito: 2, comentario: "Atividade Aula 15: o app 'thisisyourdigitallife' extraiu dados de ~87 milhões de perfis (443 mil brasileiros) sem consentimento direto, violando privacidade e autodeterminação informativa." },
+    { n: 4, enunciado: "De acordo com o art. 6º da LGPD (Lei nº 13.709/2018), o princípio que exige que o tratamento de dados seja limitado ao mínimo necessário para alcançar seus objetivos é o princípio da:", alternativas: ["Publicidade irrestrita.", "Lucratividade digital.", "Autonomia algorítmica.", "Necessidade.", "Perpetuidade dos dados."], gabarito: 3, comentario: "Art. 6º, III, da LGPD: necessidade = limitação do tratamento ao mínimo necessário para a realização de suas finalidades." },
+    { n: 5, enunciado: "O direito do cidadão de controlar seus próprios dados pessoais, sabendo quem os coletou, para qual objetivo e podendo contestar usos abusivos, denomina-se:", alternativas: ["Neutralidade absoluta.", "Censura prévia.", "Imunidade digital.", "Monopólio informacional.", "Autodeterminação informativa."], gabarito: 4, comentario: "A autodeterminação informativa é o núcleo da proteção de dados pessoais na era digital (LGPD)." },
+    { n: 6, enunciado: "Segundo o art. 20 da LGPD, quando uma decisão que afeta interesses do titular (como análise de crédito ou perfil profissional) é tomada UNICAMENTE por tratamento automatizado, o titular tem direito a:", alternativas: ["Solicitar a revisão dessa decisão automatizada.", "Exigir que a empresa encerre imediatamente suas atividades no país.", "Receber o código-fonte secreto da empresa sem sigilo comercial.", "Proibir o uso de computadores em qualquer empresa privada.", "Não possui nenhum direito, pois decisões de algoritmos são definitivas."], gabarito: 0, comentario: "Art. 20 da LGPD: assegura ao titular o direito de solicitar revisão de decisões tomadas unicamente com base em tratamento automatizado." },
+    { n: 7, enunciado: "Sobre as sanções administrativas previstas na LGPD (aplicáveis pela ANPD em casos graves como vazamentos ou uso indevido massivo de dados), a multa simples pode chegar a:", alternativas: ["Até 0,1% do faturamento, limitada a R$ 10 mil.", "Até 2% do faturamento da pessoa jurídica no Brasil, limitada a R$ 50 milhões por infração.", "Valor fixo de R$ 1.000 por empresa, independentemente do porte.", "Apenas advertência verbal sem qualquer multa pecuniária.", "Confisco imediato de 100% do patrimônio dos sócios."], gabarito: 1, comentario: "A LGPD prevê sanções pela ANPD que incluem multa de até 2% do faturamento, limitada a R$ 50 milhões por infração." },
+    { n: 8, enunciado: "No Brasil, além da LGPD, qual diploma legal estabelece princípios, garantias, direitos e deveres gerais para o uso da internet (equilibrando liberdade de expressão, privacidade e responsabilidade civil nas redes)?", alternativas: ["Código Comercial de 1850.", "Estatuto do Desarmamento.", "Marco Civil da Internet (Lei nº 12.965/2014).", "Lei do Inquilinato.", "Consolidação das Leis do Trabalho."], gabarito: 2, comentario: "Aula 15: o Marco Civil da Internet e a LGPD formam os pilares centrais da regulação digital brasileira." },
+    { n: 9, enunciado: "Sobre a relação entre princípios éticos e normas jurídicas no ambiente digital, assinale a alternativa CORRETA:", alternativas: ["A ética substitui completamente as leis, dispensando fiscalização estatal.", "Normas jurídicas tornam desnecessária qualquer reflexão ética.", "A liberdade de expressão na internet é absoluta e afasta qualquer responsabilidade civil.", "Princípios éticos orientam condutas responsáveis mesmo diante de inovações inéditas, enquanto normas jurídicas conferem força vinculante, segurança jurídica e sanções contra abusos.", "Plataformas digitais não se submetem às leis brasileiras por operarem na nuvem."], gabarito: 3, comentario: "Ética e Direito atuam em conjunto: a ética norteia o desenvolvimento responsável e o Direito garante obrigatoriedade, proteção e reparação." },
+    { n: 10, enunciado: "Segundo a LGPD, o envio de dados pessoais de clientes para servidores de ferramentas de IA localizados fora do Brasil (transferência internacional de dados):", alternativas: ["É totalmente livre e sem qualquer requisito legal.", "É absolutamente proibido em qualquer hipótese.", "Depende apenas da autorização verbal de um estagiário.", "Dispensa proteção se a ferramenta for gratuita.", "Exige conformidade com os arts. 33 a 36 da LGPD (país com proteção adequada ou garantias contratuais específicas)."], gabarito: 4, comentario: "Guia OAB/RS (Cap. 6): a transferência internacional de dados deve respeitar os arts. 33 a 36 da LGPD." }
+  ],
+  m2: [
+    { n: 1, enunciado: "De acordo com o Guia da OAB/RS (Gustavo Rocha), o que melhor define a diferença entre IA Tradicional e IA Generativa na prática jurídica?", alternativas: ["A IA tradicional analisa, classifica e prevê padrões em dados existentes; a IA generativa cria conteúdo novo (como textos, resumos e rascunhos de peças).", "A IA tradicional só funciona sem eletricidade; a generativa usa internet.", "A IA tradicional cria petições inéditas; a generativa apenas lê arquivos PDF.", "Não existe diferença técnica entre elas.", "A IA generativa nunca comete erros factuais, ao contrário da tradicional."], gabarito: 0, comentario: "Cap. 1 do Guia OAB/RS: IA tradicional = discriminativa/analítica (classifica e prevê); IA generativa = cria conteúdo novo, mas sujeita a alucinações." },
+    { n: 2, enunciado: "Na advocacia com Inteligência Artificial, o que significa o fenômeno das 'alucinações'?", alternativas: ["Falha física no monitor do computador do advogado.", "Geração pela IA de informações falsas (como precedentes fictícios ou artigos revogados) apresentadas com aparente confiança e plausibilidade.", "Excesso de decisões reais nos tribunais brasileiros.", "Recusa da IA em responder perguntas sobre Direito Penal.", "Atualização automática da legislação pelo Congresso Nacional."], gabarito: 1, comentario: "Alucinações são conteúdos inventados pela IA com aparência convincente — motivo pelo qual a validação humana das fontes é obrigatória." },
+    { n: 3, enunciado: "Segundo as Recomendações Oficiais do Conselho Federal da OAB (novembro de 2024), assinale a alternativa CORRETA:", alternativas: ["A IA generativa pode assinar petições e substituir plenamente o advogado em atos privativos.", "O advogado fica isento de responsabilidade se o erro na petição tiver sido produzido pelo ChatGPT.", "O uso de IA generativa não substitui o julgamento profissional nem realiza atividades privativas da advocacia, devendo haver cautela e verificação na pesquisa de doutrina e jurisprudência.", "A comunicação com o cliente deve ser feita exclusivamente por robôs para ganhar velocidade.", "A OAB proibiu totalmente o uso de qualquer ferramenta de IA em escritórios brasileiros."], gabarito: 2, comentario: "Recomendações CFOAB (nov/2024): a IA é ferramenta de apoio, não substitui julgamento humano, exige cautela/verificação e não pode monopolizar a comunicação com o cliente." },
+    { n: 4, enunciado: "Qual metáfora resume o papel adequado da Inteligência Artificial na atuação do advogado segundo o Guia da OAB/RS?", alternativas: ["IA como juiz supremo.", "IA como piloto automático integral.", "IA como substituta da OAB.", "IA como copiloto (amplifica capacidades humanas sem assumir o comando nem a responsabilidade final).", "IA como testemunha processual."], gabarito: 3, comentario: "Cap. 10 do Guia OAB/RS: 'IA como copiloto, não como piloto' — o advogado mantém estratégia, ética e responsabilidade final." },
+    { n: 5, enunciado: "À luz do Código de Ética e Disciplina da OAB (art. 25) e do Estatuto da Advocacia (art. 32), ao utilizar ferramentas de IA em nuvem, o advogado:", alternativas: ["Transfere integralmente o dever de sigilo para o provedor de tecnologia.", "Pode inserir livremente dados sigilosos de clientes em plataformas públicas abertas de treinamento.", "Fica isento de sanções disciplinares caso a IA invente precedentes em sua petição.", "Não precisa revisar peças geradas por ferramentas pagas.", "Mantém o dever intransferível de sigilo profissional e a responsabilidade integral por todos os atos praticados no exercício profissional."], gabarito: 4, comentario: "Art. 25 CED/OAB (sigilo inerente e intransferível) + Art. 32 do Estatuto (responsabilidade integral do advogado por dolo ou culpa)." },
+    { n: 6, enunciado: "Qual das atividades abaixo permanece domínio EXCLUSIVAMENTE humano, não devendo ser delegada à IA?", alternativas: ["Julgamento ético, estratégia processual complexa, negociação sensível (empatia) e sustentação oral em tribunal.", "Busca rápida de palavras em milhares de arquivos PDF.", "Organização cronológica básica de datas de documentos.", "Geração de um primeiro rascunho de estrutura de e-mail.", "Classificação inicial de pastas digitais por área."], gabarito: 0, comentario: "Cap. 3 do Guia OAB/RS: estratégia jurídica, aconselhamento ético, negociação complexa e representação oral exigem discernimento humano." },
+    { n: 7, enunciado: "No estudo da IA jurídica, a diferença essencial entre um 'bot' simples e um 'agente autônomo' é que:", alternativas: ["O bot possui consciência humana e o agente não.", "O bot segue regras fixas pré-programadas para tarefas repetitivas, enquanto o agente autônomo combina IA com autonomia e capacidade de planejar e adaptar estratégias para atingir objetivos.", "O agente autônomo não precisa de supervisão ética humana.", "O bot só funciona em tribunais criminais.", "Ambos são exatamente sinônimos sem qualquer distinção técnica."], gabarito: 1, comentario: "Cap. 2 do Guia OAB/RS: bots seguem regras fixas; assistentes são reativos com NLP; agentes autônomos planejam e atuam proativamente em direção a objetivos." },
+    { n: 8, enunciado: "O caso real de 2023 nos Estados Unidos em que advogados foram sancionados por um tribunal após usarem o ChatGPT ilustra diretamente o risco de:", alternativas: ["Falta de acesso à internet nos escritórios.", "Excesso de uso de livros impressos.", "Protocolar petição com precedentes fictícios ('alucinações' da IA) sem validação humana independente.", "Desativar o histórico de conversas na ferramenta.", "Utilizar jurimetria em tribunais superiores."], gabarito: 2, comentario: "Cap. 6 do Guia OAB/RS: confiar cegamente em citações geradas por IA sem conferência na fonte oficial gera sanções disciplinares e danos graves ao cliente." },
+    { n: 9, enunciado: "Para proteger o sigilo do cliente ao usar ferramentas como ChatGPT na rotina jurídica, qual prática é recomendada pelo Guia da OAB/RS?", alternativas: ["Publicar os dados completos do cliente em fóruns abertos.", "Compartilhar a senha da conta com todos os clientes.", "Nunca ler a política de privacidade da ferramenta.", "Desabilitar opções de uso de dados para treinamento ('Chat history & training'), preferir ambientes corporativos seguros e anonimizar dados sensíveis.", "Substituir toda comunicação humana com o cliente por respostas automáticas."], gabarito: 3, comentario: "Cap. 3 e Cap. 6: desativar treinamento de modelos, avaliar políticas de privacidade e anonimizar dados confidenciais." },
+    { n: 10, enunciado: "Em termos de impacto social da IA na advocacia (Atividade Aula 16), qual risco estrutural merece atenção das Ciências Sociais Aplicadas ao Direito?", alternativas: ["Redução da velocidade de pesquisa jurisprudencial.", "Fim completo das leis escritas no Brasil.", "Impossibilidade de pequenos escritórios usarem ferramentas em nuvem.", "Extinção dos tribunais estaduais.", "Ampliação da desigualdade de armas entre grandes bancas com softwares avançados e advogados autônomos/cidadãos vulneráveis caso não haja democratização e inclusão digital."], gabarito: 4, comentario: "Atividade Aula 16 (Q5): sem democratização e inclusão digital, a IA pode aprofundar assimetrias; com acesso amplo, pode democratizar a justiça." }
+  ],
+  m3: [
+    { n: 1, enunciado: "Na análise da Revista Inova Jur (Semana 17) sobre danos causados por sistemas de IA autônomos, qual regime de responsabilidade civil predomina na doutrina para melhor proteger as vítimas?", alternativas: ["Responsabilidade civil objetiva (independente de culpa), fundamentada na atividade de risco (art. 927, parágrafo único, do CC) e no defeito do produto/serviço (art. 12 do CDC).", "Irresponsabilidade absoluta de fabricantes e desenvolvedores.", "Responsabilidade exclusiva da vítima em todos os acidentes.", "Responsabilidade penal privativa de liberdade aplicada diretamente ao robô.", "Responsabilidade subjetiva pura, exigindo confissão escrita do algoritmo."], gabarito: 0, comentario: "Revista Inova Jur (p. A9–A10): a responsabilidade objetiva (CC art. 927 p. único + CDC art. 12) prevalece na doutrina para garantir reparação efetiva às vítimas." },
+    { n: 2, enunciado: "Segundo a teoria estadunidense do 'deep pocket' (bolso profundo), mencionada na Revista Inova Jur:", alternativas: ["Apenas o usuário final sem recursos deve pagar pelos danos da IA.", "Quem explora e aufere lucros com uma atividade de risco (desenvolvedor, fabricante ou explorador econômico) deve arcar com a compensação dos danos dela decorrentes.", "A IA deve abrir uma conta bancária própria para pagar indenizações.", "O Estado deve indenizar todos os danos privados causados por empresas de tecnologia.", "Empresas lucrativas são isentas de responsabilidade por inovação."], gabarito: 1, comentario: "Teoria do deep pocket (p. A10–A11): quem aufere vantagem econômica de atividade tecnológica de risco tem melhores condições de absorver e reparar os danos." },
+    { n: 3, enunciado: "No Brasil (como defende Eduardo Tomasevicius Filho e a nota da UNCITRAL), qual é o entendimento predominante sobre atribuir personalidade jurídica própria às Inteligências Artificiais?", alternativas: ["A IA já possui CPF e personalidade jurídica plena no Código Civil brasileiro.", "A IA responde pessoalmente com seu próprio patrimônio por danos morais.", "Não faz sentido personificar máquinas: a IA atua como ferramenta/instrumento, e a responsabilidade civil deve recair sempre sobre pessoas físicas ou jurídicas humanas.", "Apenas robôs humanoides têm personalidade jurídica no Brasil.", "A personalidade jurídica da IA foi aprovada pela LGPD em 2018."], gabarito: 2, comentario: "Revista Inova Jur (p. A11 e A14): a posição brasileira majoritária e da UNCITRAL rejeita personificar a IA — quem responde é a pessoa física ou jurídica responsável pelo sistema." },
+    { n: 4, enunciado: "Na doutrina alemã citada na Revista Inova Jur, o pesquisador Jan-Erik Schirmer discute um meio-termo para sistemas autônomos inspirado no conceito de 'Teilrechtsfähigkeit', que significa:", alternativas: ["Proibição total de algoritmos na Europa.", "Isenção tributária para empresas de robótica.", "Extinção do Direito Civil tradicional.", "Capacidade jurídica parcial e paulatina (semelhante à discutida para o nascituro), permitindo análise caso a caso de direitos e deveres.", "Substituição de juízes humanos por robôs no Tribunal Constitucional."], gabarito: 3, comentario: "Revista Inova Jur (p. A11): Teilrechtsfähigkeit = capacidade jurídica parcial/progressiva discutida na doutrina alemã." },
+    { n: 5, enunciado: "O que significa o chamado 'risco do desenvolvimento' ('estado da arte') no debate sobre responsabilidade civil de desenvolvedores de IA?", alternativas: ["A obrigação de cobrar mais caro por softwares novos.", "O risco de um concorrente copiar o design visual de um aplicativo.", "A proibição de atualizar sistemas já vendidos.", "O dever de manter softwares antigos sem correção.", "A possibilidade de o avanço científico futuro revelar falhas ou tecnologias mais seguras que não podiam ser conhecidas no momento em que o produto foi colocado em circulação."], gabarito: 4, comentario: "Revista Inova Jur (p. A9 e A15): risco do desenvolvimento ('estado da arte') é discutido como possível excludente na Europa (Diretiva 85/374/CEE), embora no CDC brasileiro (art. 12) a proteção ao consumidor seja mais rigorosa." },
+    { n: 6, enunciado: "Quais mecanismos práticos a Resolução do Parlamento Europeu de 2017 sobre Direito Civil e Robótica propôs para garantir a reparação de danos causados por robôs autônomos?", alternativas: ["Regime de seguros obrigatórios e fundos obrigatórios de compensação (coletivização do risco).", "Prisão perpétua para todos os programadores de software.", "Proibição definitiva de carros elétricos e drones.", "Extinção das indenizações por danos materiais.", "Transferência da conta de reparação para as próprias vítimas."], gabarito: 0, comentario: "Diretriz 59 da Resolução de 2017 (p. A13): seguros obrigatórios e fundos de compensação para assegurar reparação efetiva." },
+    { n: 7, enunciado: "Segundo as diretrizes europeias 'Ethics Guidelines for Trustworthy AI' (2019), uma Inteligência Artificial confiável deve reunir três características centrais:", alternativas: ["Barata, rápida e secreta.", "Confiável/lícita (respeitar leis), ética (respeitar valores e princípios éticos) e robusta (tanto técnica quanto socialmente).", "Autônoma, sigilosa e sem auditoria.", "Exclusiva do setor privado, lucrativa e desregulada.", "Invisível, irreversível e imune a recursos."], gabarito: 1, comentario: "Revista Inova Jur (p. A15): Trustworthy AI = confiável (lícita), ética e robusta." },
+    { n: 8, enunciado: "Sobre a Estratégia Brasileira de Inteligência Artificial — EBIA (Portaria MCTI nº 4.617/2021), assinale a alternativa CORRETA:", alternativas: ["Foi criada para proibir o uso de IA em universidades brasileiras.", "Ignora completamente a proteção de dados pessoais e a LGPD.", "Baseia-se nos princípios da OCDE (como valores centrados no ser humano, transparência, explicabilidade, robustez e accountability), alinha-se à LGPD e busca evitar vieses discriminatórios.", "Concede personalidade jurídica plena a todos os algoritmos de redes sociais.", "Substitui o Código Civil e o Código de Defesa do Consumidor."], gabarito: 2, comentario: "Revista Inova Jur (p. A16–A17): a EBIA adota os princípios da OCDE, integra-se à LGPD e combate preconceitos algorítmicos." },
+    { n: 9, enunciado: "O estudo citado na Revista Inova Jur (The Guardian, 2017) sobre programas de IA que exibiram vieses raciais e de gênero demonstra que:", alternativas: ["As máquinas nascem com sentimentos próprios de preconceito.", "Apenas sistemas médicos sofrem com erros de programação.", "O problema se resolve deixando a IA aprender sozinha sem qualquer supervisão.", "A IA aprende e reproduz preconceitos humanos presentes nos dados históricos usados no seu treinamento, exigindo transparência e auditoria.", "Vieses algorítmicos não têm qualquer impacto jurídico ou social."], gabarito: 3, comentario: "Revista Inova Jur (p. A6–A7): não é o sistema que 'tem preconceitos', mas os humanos — e a IA aprende e amplifica esses padrões dos dados." },
+    { n: 10, enunciado: "Qual conclusão central encerra o artigo da Revista Inova Jur sobre o papel do Direito diante da Inteligência Artificial?", alternativas: ["O Direito Civil deve ser abandonado e substituído por códigos de programação.", "As vítimas de danos causados por IA devem suportar o prejuízo em nome do progresso.", "Somente países europeus conseguem regular sistemas inteligentes.", "A IA deve operar acima das leis para não atrapalhar investimentos.", "O ordenamento jurídico vigente é apto a regular o novo cenário gerindo riscos e reparando danos, tendo como meta maior que a pessoa humana seja amparada pela tecnologia, e não vitimizada por ela."], gabarito: 4, comentario: "Considerações finais da Revista Inova Jur (p. A18–A19): o Direito protege a pessoa humana para que seja amparada pela IA, e não vitimizada." }
+  ]
+};
+
+const QUESTIONS = [
+  // TECNOLOGIA E LGPD (17: Q1 a Q17)
+  { id: 1, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Na linha do tempo da evolução tecnológica trabalhada na Aula 15, qual sequência representa corretamente as grandes ondas que transformaram a sociedade e o Direito?", opts: ["Revolução Industrial → Internet → Era Digital (móvel/redes sociais/nuvem) → Inteligência Artificial.", "Inteligência Artificial → Revolução Industrial → Telégrafo → Era Digital.", "Era Digital → Revolução Industrial → Internet → Imprensa de Gutenberg.", "Internet → Idade Média → Inteligência Artificial → Revolução Industrial.", "Redes Sociais → Revolução Industrial → Inteligência Artificial → Internet."], ans: 0, exp: "Slide 2 da Aula 15: Revolução Industrial → Internet → Era Digital → Inteligência Artificial, com adaptação contínua da sociedade." },
+  { id: 2, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Entre os impactos NEGATIVOS da tecnologia na vida social destacados nos slides da Aula 15, encontram-se:", opts: ["Inclusão digital e novas oportunidades profissionais.", "Dependência tecnológica, isolamento social, fake news e violação de privacidade.", "Agilidade na comunicação e acesso democrático ao conhecimento.", "Aumento da produtividade e automação de tarefas repetitivas.", "Redução de barreiras geográficas no ensino superior."], ans: 1, exp: "Slide 3 da Aula 15: impactos negativos = dependência tecnológica, isolamento social, fake news e violação de privacidade." },
+  { id: 3, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Sobre o comportamento humano nas redes sociais (Aula 15), é CORRETO afirmar que:", opts: ["As redes sociais não exercem influência sobre opiniões políticas ou escolhas pessoais.", "A cultura digital eliminou a exposição da vida privada.", "As redes sociais influenciam opiniões e comportamentos, estimulam a busca por validação social, ampliam a exposição da vida privada e favorecem a formação de bolhas digitais.", "As bolhas digitais garantem contato equilibrado com todos os pontos de vista divergentes.", "A interação online não gera qualquer repercussão jurídica."], ans: 2, exp: "Slide 4 da Aula 15: redes sociais moldam opiniões, validação social, cultura do compartilhamento, exposição da vida privada e bolhas digitais." },
+  { id: 4, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Qual conjunto de problemas jurídicos típicos das redes sociais foi destacado na Aula 15?", opts: ["Apenas atraso na entrega de encomendas físicas.", "Somente conflitos trabalhistas em fábricas têxteis.", "Exclusivamente questões de direito agrário e usucapião.", "Crimes virtuais, cyberbullying, discurso de ódio, vazamento de dados e fake news.", "Apenas falhas na rede elétrica urbana."], ans: 3, exp: "Slide 5 da Aula 15: crimes virtuais, cyberbullying, discurso de ódio, vazamento de dados e fake news." },
+  { id: 5, topic: "Tecnologia e LGPD", banca: "Acadêmica · Caso Prático", q: "No caso Cambridge Analytica e Facebook, como ocorreu a extração de dados de aproximadamente 87 milhões de usuários?", opts: ["Por meio de invasão física armada à sede do Facebook na Califórnia.", "Pelo roubo de cadernos manuscritos em cartórios eleitorais.", "Por venda voluntária expressa assinada em cartório por cada um dos 87 milhões de usuários.", "Apenas por falha na rede de telefonia fixa do Reino Unido.", "Por meio de um aplicativo de teste de personalidade ('thisisyourdigitallife') que coletou dados dos ~270 mil instaladores e também de seus amigos sem consentimento direto."], ans: 4, exp: "Atividade Aula 15: ~270 mil instalaram o app, mas permissões da plataforma permitiram extrair dados de ~87 milhões de perfis (443 mil brasileiros)." },
+  { id: 6, topic: "Tecnologia e LGPD", banca: "Acadêmica · Caso Prático", q: "Qual foi a penalidade aplicada pela Federal Trade Commission (FTC) nos EUA ao Facebook em 2019 em decorrência do caso Cambridge Analytica?", opts: ["Multa histórica de 5 bilhões de dólares por violação de privacidade e descumprimento de acordo anterior, além de mudanças na governança de dados.", "Apenas uma nota de repúdio sem impacto financeiro.", "Multa simbólica de 5 mil dólares.", "Absolvição integral sob argumento de liberdade comercial.", "Encerramento permanente da rede social nos Estados Unidos."], ans: 0, exp: "Atividade Aula 15: FTC aplicou multa de US$ 5 bilhões (2019); no Brasil, a Senacon aplicou multa de R$ 6,6 milhões." },
+  { id: 7, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "Pelo princípio da FINALIDADE (art. 6º, I, da LGPD), o tratamento de dados pessoais deve:", opts: ["Ocorrer para qualquer finalidade lucrativa descoberta após a coleta.", "Ser realizado para propósitos legítimos, específicos, explícitos e informados ao titular, sem possibilidade de tratamento posterior incompatível.", "Manter sigilo sobre o objetivo da coleta para surpreender o usuário.", "Autorizar o compartilhamento automático de dados com campanhas eleitorais.", "Dispensar qualquer base legal quando feito por inteligência artificial."], ans: 1, exp: "Art. 6º, I, da LGPD: propósitos legítimos, específicos, explícitos e informados ao titular." },
+  { id: 8, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "Se um escritório de advocacia coleta dados pessoais de um cliente para propor uma ação trabalhista, mas utiliza esses mesmos dados para treinar um modelo público de IA alheio ao contrato, viola diretamente os princípios da LGPD de:", opts: ["Livre iniciativa e concorrência.", "Presunção de inocência e devido processo penal.", "Finalidade e adequação (art. 6º, I e II), além do sigilo profissional.", "Irretroatividade tributária e anterioridade.", "Separação de poderes e federalismo."], ans: 2, exp: "Guia OAB/RS (p. 54): usar dados de clientes em IA para finalidades não relacionadas aos serviços contratados viola finalidade e adequação." },
+  { id: 9, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "No contexto da LGPD, quais são as bases legais (art. 7º) mais comuns para o tratamento de dados de clientes na prestação de serviços advocatícios?", opts: ["Interesse meramente recreativo e curiosidade estatística.", "Fato do príncipe e estado de sítio.", "Silêncio tácito e presunção de renúncia.", "Execução de contrato (inciso V) ou legítimo interesse (inciso IX), além do exercício regular de direitos.", "Apenas autorização judicial prévia do STF."], ans: 3, exp: "Guia OAB/RS (p. 55): art. 7º da LGPD — execução de contrato (V) e legítimo interesse (IX) são as bases mais comuns para dados comuns de clientes." },
+  { id: 10, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "Sobre o tratamento de DADOS PESSOAIS SENSÍVEIS (como saúde, origem racial, convicção religiosa ou opinião política — art. 11 da LGPD) em sistemas de IA:", opts: ["Possuem regras mais frouxas do que dados cadastrais comuns.", "Podem ser enviados livremente a qualquer chatbot gratuito.", "Não são protegidos pela LGPD.", "São tratados exclusivamente pelo Código de Trânsito Brasileiro.", "Possuem bases legais mais restritivas, exigindo proteções reforçadas e frequentemente consentimento específico do titular."], ans: 4, exp: "Guia OAB/RS (p. 55): dados sensíveis (art. 11 da LGPD) exigem bases mais restritivas e cuidados adicionais de proteção." },
+  { id: 11, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "O documento técnico utilizado para mapear e mitigar riscos de alto impacto quando um escritório ou empresa adota IA com dados pessoais chama-se:", opts: ["Avaliação de Impacto à Proteção de Dados (AIPD).", "Certidão de Nascimento Digital.", "Alvará de Funcionamento Algorítmico.", "Boletim de Ocorrência Cibernético.", "Carta Precatória Eletrônica."], ans: 0, exp: "Guia OAB/RS (p. 55): realizar Avaliações de Impacto à Proteção de Dados (AIPD) para usos de IA de alto risco." },
+  { id: 12, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "A frase-síntese da Aula 15 — 'Liberdade de expressão e inovação caminham junto com responsabilidade e respeito aos direitos' — significa juridicamente que:", opts: ["Qualquer inovação tecnológica está acima da Constituição Federal.", "A liberdade de expressão e o desenvolvimento tecnológico não são direitos absolutos, encontrando limite na dignidade humana, na privacidade e na responsabilização por ilícitos.", "Toda nova tecnologia deve ser banida antes de ser testada.", "A internet é um território livre onde não incide responsabilidade civil.", "Apenas o Estado pode expressar opiniões nas redes sociais."], ans: 1, exp: "Slide 5 e Slide 8 da Aula 15: o avanço tecnológico deve caminhar junto com a proteção da dignidade humana e o respeito aos direitos fundamentais." },
+  { id: 13, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Entre os 5 pontos de atenção ético-jurídicos para a IA destacados no Slide 8 da Aula 15, estão:", opts: ["Sigilo absoluto dos algoritmos, impunidade, monopólio, censura e opacidade.", "Velocidade máxima, lucro ilimitado, ausência de leis, anonimato total e automação irrestrita.", "Transparência, responsabilidade, não discriminação, fiscalização e regulamentação.", "Substituição de juízes, fim dos advogados, ausência de revisão humana, coleta irrestrita e venda de dados.", "Apenas redução de custos operacionais sem controle externo."], ans: 2, exp: "Slide 8 da Aula 15: transparência, responsabilidade, não discriminação, fiscalização e regulamentação." },
+  { id: 14, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "No Brasil, qual é o órgão responsável por zelar pela proteção de dados pessoais, fiscalizar o cumprimento da LGPD e aplicar sanções administrativas?", opts: ["Banco Central do Brasil (BACEN).", "Instituto Brasileiro de Geografia e Estatística (IBGE).", "Conselho Federal de Medicina (CFM).", "Autoridade Nacional de Proteção de Dados (ANPD).", "Departamento Nacional de Trânsito (DENATRAN)."], ans: 3, exp: "A ANPD é o órgão regulador e fiscalizador da LGPD no Brasil (citada na Atividade 15 e no Guia OAB/RS)." },
+  { id: 15, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "Qual problema social e democrático é diretamente agravado pela combinação de perfilamento algorítmico opaco, bolhas digitais e fake news?", opts: ["Aumento da confiança irrestrita nas instituições.", "Eliminação definitiva dos conflitos políticos.", "Fortalecimento do diálogo plural e sereno.", "Redução do uso de smartphones pela população.", "Polarização extrema, erosão da confiança pública e manipulação indevida de processos eleitorais."], ans: 4, exp: "Atividade Aula 15: segmentação extrema + fake news acentuam a polarização e comprometem a credibilidade democrática." },
+  { id: 16, topic: "Tecnologia e LGPD", banca: "Acadêmica · Aula 15", q: "No contexto da IA presente no dia a dia (Slide 6 da Aula 15), os três grandes riscos sociais destacados ao lado dos benefícios de rapidez, produtividade e automação são:", opts: ["Desemprego (substituição de postos), discriminação algorítmica e falta de transparência.", "Falta de energia solar, excesso de livros físicos e lentidão da internet.", "Redução do comércio eletrônico, fim dos bancos digitais e queda de produtividade.", "Excesso de transparência, excesso de fiscalização e aumento de empregos manuais.", "Apenas o custo de compra de computadores pessoais."], ans: 0, exp: "Slide 6 da Aula 15: riscos = desemprego, discriminação algorítmica e falta de transparência." },
+  { id: 17, topic: "Tecnologia e LGPD", banca: "Acadêmica · LGPD", q: "O princípio da responsabilização e prestação de contas (accountability) na LGPD exige que quem trata dados com IA:", opts: ["Apenas declare verbalmente que segue a lei, sem guardar registros.", "Demonstre efetivamente a conformidade com a lei por meio de registros, políticas de proteção, medidas de segurança e procedimentos de atendimento aos titulares.", "Oculte dos clientes o uso de sistemas automatizados.", "Exclua a possibilidade de auditoria interna.", "Transfira todos os riscos para o titular dos dados."], ans: 1, exp: "Guia OAB/RS (p. 55): responsabilidade e prestação de contas exigem comprovação documental de conformidade." },
+
+  // IA NA ADVOCACIA E OAB (18: Q18 a Q35)
+  { id: 18, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Qual dado do Conselho Nacional de Justiça (CNJ) citado no Guia da OAB/RS demonstra a 'explosão informacional' que torna a IA central na advocacia moderna?", opts: ["Em 2023 foram proferidas apenas 100 mil decisões judiciais no Brasil.", "O Brasil eliminou todos os processos físicos e reduziu litígios a zero.", "Apenas em 2023 foram proferidas mais de 28 milhões de decisões judiciais no Brasil, volume impossível de acompanhar manualmente.", "Cada juiz brasileiro julga no máximo 5 processos por ano.", "Não existem bases de dados de jurisprudência no país."], ans: 2, exp: "Guia OAB/RS (p. 6): segundo o CNJ (Justiça em Números 2024), em 2023 foram proferidas mais de 28 milhões de decisões judiciais no Brasil." },
+  { id: 19, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Sobre a história da Inteligência Artificial apresentada no Guia da OAB/RS, quando o termo 'inteligência artificial' foi cunhado formalmente e qual marco de 2017 revolucionou o NLP?", opts: ["Em 1997 (Deep Blue) e o marco de 2017 foi o telégrafo.", "Em 2022 (ChatGPT) e o marco de 2017 foi a criação da internet.", "Em 1850 (Revolução Industrial) e o marco de 2017 foi a LGPD.", "Em 1956 (Conferência de Dartmouth) e o marco de 2017 foi a arquitetura Transformer (que viabilizou os LLMs).", "Em 2010 (smartphones) e o marco de 2017 foi o Excel."], ans: 3, exp: "Guia OAB/RS (p. 9–10): Conferência de Dartmouth (1956) cunhou o termo; arquitetura Transformer (2017) viabilizou os LLMs modernos." },
+  { id: 20, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "O que significa a sigla AGI (Artificial General Intelligence) e qual é o seu estágio atual segundo o Guia da OAB/RS?", opts: ["É o nome comercial do software usado pelo STF desde 2010.", "É um tipo de chatbot simples já presente em todos os escritórios.", "É a sigla da Autoridade Geral de Internet no Brasil.", "É um sistema que já substituiu completamente os juízes humanos.", "Refere-se a sistemas com capacidades cognitivas gerais comparáveis às humanas em qualquer domínio — e ainda NÃO existe (toda IA atual é IA estreita)."], ans: 4, exp: "Guia OAB/RS (p. 12): AGI ainda não existe; mesmo os LLMs mais avançados são IA estreita (especializada)." },
+  { id: 21, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Na pesquisa jurisprudencial assistida por IA (como JUIT Rimor ou Jurídico AI), qual é a grande vantagem da 'busca semântica' em relação à busca tradicional por palavras-chave?", opts: ["A IA compreende o significado e o contexto da consulta em linguagem natural, encontrando precedentes relevantes mesmo quando usam sinônimos ou terminologia diferente.", "A busca semântica dispensa a leitura dos acórdãos pelo advogado.", "A busca semântica só funciona se o advogado digitar o número exato do processo.", "A busca semântica inventa precedentes novos quando não encontra resultados.", "A busca semântica ignora tribunais superiores como STF e STJ."], ans: 0, exp: "Guia OAB/RS (p. 29 e 32): busca semântica entende contexto e intenção, superando a limitação das palavras-chave exatas." },
+  { id: 22, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "O que é JURIMETRIA aplicada à advocacia com IA?", opts: ["Medição do tamanho físico dos processos de papel nos fóruns.", "Aplicação de métodos estatísticos e quantitativos sobre grandes volumes de decisões judiciais para identificar padrões decisórios, probabilidades de êxito e valores médios de condenação.", "Substituição do Código de Processo Civil por fórmulas matemáticas obrigatórias.", "Cálculo automático dos honorários da OAB sem participação das partes.", "Regra que obriga todos os juízes a decidirem sempre da mesma forma."], ans: 1, exp: "Guia OAB/RS (Anexo A e Cap. 4): jurimetria aplica estatística ao Direito para extrair insights estratégicos de padrões decisórios." },
+  { id: 23, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Quais são os 4 elementos essenciais de um bom comando (prompt) jurídico segundo o Guia da OAB/RS?", opts: ["Apenas uma palavra isolada e um ponto de interrogação.", "Somente nome do cliente, CPF e senha bancária.", "Contexto, tarefa específica, formato desejado e restrições/considerações especiais.", "Apenas citações em latim sem explicação dos fatos.", "Somente a frase 'faça uma petição vencedora'."], ans: 2, exp: "Guia OAB/RS (p. 23): prompt eficaz = contexto + tarefa específica + formato desejado + restrições/considerações especiais." },
+  { id: 24, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Na engenharia de prompts para o Direito, em que consiste a técnica de 'Role-Playing' (técnica do papel) e a 'Cadeia de Raciocínio'?", opts: ["Pedir à IA para inventar fatos e esconder o raciocínio.", "Usar a IA apenas para jogos de entretenimento no escritório.", "Substituir o advogado por um ator em audiências presenciais.", "Instruir a IA a assumir um papel jurídico específico ('Atue como advogado trabalhista...') e a explicar passo a passo como chegou à conclusão.", "Desativar o corretor ortográfico do computador."], ans: 3, exp: "Guia OAB/RS (p. 25–26): Role-Playing ativa o tom/domínio adequado; Cadeia de Raciocínio permite auditar a lógica da resposta." },
+  { id: 25, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Ao utilizar IA generativa para elaborar uma petição inicial ou contestação, o 'Checklist de Validação Humana' exige que o advogado:", opts: ["Confie integralmente nos artigos citados pela IA, pois LLMs não erram legislação.", "Protocolize o rascunho imediatamente para economizar tempo.", "Evite ler a narrativa dos fatos para não perder produtividade.", "Deixe a estratégia processual inteiramente a cargo do algoritmo.", "Verifique fatos/datas/valores, valide leis e precedentes na fonte original, avalie a estratégia processual, cheque a conformidade ética e revise a apresentação final."], ans: 4, exp: "Guia OAB/RS (p. 42–43): checklist obrigatório cobre verificação factual, validação normativa/jurisprudencial, estratégia, ética e qualidade." },
+  { id: 26, topic: "IA na Advocacia", banca: "Acadêmica · Ética OAB", q: "Qual artigo do Código de Ética e Disciplina da OAB estabelece que o advogado deve manter independência em suas posições e opiniões — impedindo que algoritmos substituam seu julgamento profissional?", opts: ["Artigo 5º do Código de Ética e Disciplina da OAB.", "Artigo 999 do Código Penal.", "Artigo 1º da Lei de Falências.", "Artigo 200 do Código de Trânsito.", "Artigo 50 da Lei do Inquilinato."], ans: 0, exp: "Guia OAB/RS (p. 46): art. 5º do CED/OAB assegura a independência do advogado em suas posições e opiniões." },
+  { id: 27, topic: "IA na Advocacia", banca: "Acadêmica · Ética OAB", q: "De acordo com o artigo 7º do Código de Ética da OAB e as recomendações do CFOAB (nov/2024), qual postura o advogado deve adotar quanto à transparência e comunicação com o cliente?", opts: ["Esconder do cliente qualquer uso de tecnologia, mesmo quando questionado diretamente.", "Ser honesto e transparente quando questionado sobre o uso de IA e garantir que a comunicação com o cliente não seja feita exclusivamente por conteúdo gerado por IA.", "Delegar 100% do atendimento humano a chatbots automáticos.", "Prometer resultado garantido ao cliente com base em jurimetria.", "Cobrar honorários extras apenas por usar corretor de texto."], ans: 1, exp: "Guia OAB/RS (p. 47 e 49): dever de informação (art. 7º CED) + recomendação CFOAB de manter interação humana genuína na comunicação." },
+  { id: 28, topic: "IA na Advocacia", banca: "Acadêmica · Ética OAB", q: "Sobre o risco de 'dependência excessiva' da IA na advocacia (Cap. 6 do Guia OAB/RS), qual é o principal prejuízo a longo prazo?", opts: ["Aumento excessivo da criatividade jurídica dos advogados.", "Fortalecimento automático da oratória nos tribunais.", "Erosão de habilidades jurídicas fundamentais (pesquisa, análise e redação independente) e homogeneização das peças e estratégias jurídicas.", "Impossibilidade de usar a internet no escritório.", "Redução do número de leis no país."], ans: 2, exp: "Guia OAB/RS (p. 50): dependência excessiva atrofia capacidades essenciais e leva à homogeneização da prática jurídica." },
+  { id: 29, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Como a IA pode beneficiar especificamente os escritórios de PEQUENO porte (1 a 10 advogados) segundo o Guia da OAB/RS?", opts: ["Exigindo investimentos milionários em servidores próprios.", "Impedindo que concorram com grandes bancas.", "Substituindo todos os advogados do escritório por um único robô.", "Democratizando capacidades analíticas e operacionais avançadas a custo acessível (via nuvem), ampliando significativamente a capacidade de atendimento.", "Eliminando a necessidade de inscrição na OAB."], ans: 3, exp: "Guia OAB/RS (p. 67): democratização tecnológica permite a pequenos escritórios aumentar eficiência e competitividade com investimento acessível." },
+  { id: 30, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "O que é a 'Advocacia Preditiva' (Cap. 10 do Guia OAB/RS) e qual cuidado ético ela exige?", opts: ["Prática esotérica de adivinhar sentenças sem dados.", "Proibição de recorrer de sentenças desfavoráveis.", "Sistema que obriga o juiz a decidir conforme a previsão da IA.", "Substituição do processo judicial por sorteio eletrônico.", "Uso de dados históricos e machine learning para estimar probabilidades de êxito e otimizar estratégias — exigindo cuidado para não perpetuar vieses históricos nem desencorajar teses inovadoras."], ans: 4, exp: "Guia OAB/RS (p. 69–70): advocacia preditiva ajuda na gestão de riscos, mas pode reforçar vieses e homogeneizar teses se usada sem senso crítico." },
+  { id: 31, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Nos fluxos de automação jurídica inteligente, qual é a diferença entre a automação tradicional e a automação potencializada por IA?", opts: ["A tradicional segue regras fixas ('se isso, então aquilo'); a inteligente analisa contexto, reconhece padrões e adapta ações (ex.: triagem inteligente de e-mails e preparação de audiências).", "A tradicional é mais autônoma que a IA.", "A automação inteligente dispensa qualquer teste prévio ou supervisão humana.", "A tradicional só existe em direito penal.", "Não há diferença operacional entre elas."], ans: 0, exp: "Guia OAB/RS (p. 63–64): automação tradicional = regras fixas (if-this-then-that); automação inteligente = análise contextual e aprendizado." },
+  { id: 32, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Qual é o papel dos 'Custom GPTs' ou agentes jurídicos personalizados (Cap. 7 do Guia OAB/RS) e qual uma de suas limitações importantes?", opts: ["São robôs físicos que comparecem às audiências no lugar do advogado.", "São versões configuradas com instruções e base de conhecimento específica de uma área, mas não possuem acesso automático a mudanças legislativas posteriores fora de sua base/configuração.", "São sistemas imunes a qualquer erro ou problema de confidencialidade.", "Substituem completamente a necessidade de atualização jurídica do advogado.", "Só podem ser programados por engenheiros de software com doutorado."], ans: 1, exp: "Guia OAB/RS (p. 57–58): Custom GPTs facilitam a personalização, mas exigem curadoria contínua da base, cuidado com confidencialidade e atualização." },
+  { id: 33, topic: "IA na Advocacia", banca: "Acadêmica · Atividade 16", q: "Por que a Inteligência Artificial NÃO substituirá os profissionais do Direito, embora transforme profundamente a profissão?", opts: ["Porque os computadores nunca conseguirão ler textos jurídicos.", "Porque a lei proíbe computadores em escritórios de advocacia.", "Porque o Direito é ciência humana e valorativa que exige interpretação crítica, ponderação de princípios, empatia, negociação e responsabilidade moral/legal intransferível — enquanto a IA substitui tarefas repetitivas.", "Porque a IA é mais lenta que um humano para buscar jurisprudência.", "Porque os clientes não se importam com rapidez no atendimento."], ans: 2, exp: "Atividade Aula 16 (Q4): o que se substitui são tarefas mecânicas e repetitivas; o núcleo valorativo, estratégico e ético do Direito permanece humano." },
+  { id: 34, topic: "IA na Advocacia", banca: "Acadêmica · Guia OAB/RS", q: "Segundo o Guia da OAB/RS, o que garante a 'segurança jurídica' na implantação da IA em um escritório de advocacia?", opts: ["Usar ferramentas gratuitas sem política de privacidade e sem revisão.", "Deixar estagiários protocolarem petições da IA sem supervisão.", "Proibir o treinamento da equipe sobre limitações da IA.", "Implementar protocolos documentados de verificação, revisão por pares em casos complexos, auditoria interna, seleção segura de ferramentas e capacitação contínua.", "Substituir o Código de Ética da OAB por termos de uso de startups."], ans: 3, exp: "Guia OAB/RS (p. 52–53): protocolos de verificação, revisão por pares, auditoria, seleção cuidadosa de ferramentas e educação contínua." },
+  { id: 35, topic: "IA na Advocacia", banca: "Acadêmica · Ética OAB", q: "O princípio da competência profissional (art. 1º do Código de Ética da OAB), relido na era da Inteligência Artificial, implica que o advogado:", opts: ["Pode ignorar totalmente os riscos da tecnologia que utiliza.", "Está proibido de usar qualquer ferramenta digital.", "Deve delegar toda decisão estratégica para a IA.", "Não precisa conhecer o funcionamento básico das ferramentas que adota.", "Deve manter-se atualizado e compreender não apenas como usar a IA, mas também suas limitações, riscos e implicações éticas."], ans: 4, exp: "Guia OAB/RS (p. 46): usar IA sem compreender suas limitações e riscos pode violar o dever de competência profissional." },
+
+  // RESPONSABILIDADE CIVIL E EBIA (15: Q36 a Q50)
+  { id: 36, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Na Revista Inova Jur (Semana 17), o que caracteriza o 'deep learning' (aprendizado profundo) e por que ele aumenta a complexidade jurídica?", opts: ["Algoritmos inspirados em redes neurais que constroem autonomamente o caminho para resolver problemas, chegando a resultados cujos passos internos muitas vezes nem os criadores conseguem explicar totalmente.", "Planilhas manuais criadas em papel por contadores.", "Sistemas simples que só obedecem a comandos fixos de ligar e desligar.", "Programas que nunca interagem com o ambiente externo.", "Softwares que possuem personalidade civil idêntica à de seres humanos."], ans: 0, exp: "Revista Inova Jur (p. A7): no deep learning, o algoritmo constrói soluções de forma autônoma, dificultando a previsibilidade e a explicabilidade." },
+  { id: 37, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "O exemplo das 'smart homes' (casas/estabelecimentos automatizados com detector de fumaça inteligente integrado) discutido na Revista Inova Jur ilustra qual desafio jurídico?", opts: ["A impossibilidade de existir seguro residencial no Brasil.", "A dificuldade de delimitar a cadeia de responsabilidade civil quando múltiplos sistemas autônomos e fornecedores interligados falham e causam um dano (como um incêndio sem alerta).", "A proibição de instalar alarmes de incêndio em lojas.", "A isenção total dos fabricantes de equipamentos eletrônicos.", "O dever do corpo de bombeiros de programar softwares privados."], ans: 1, exp: "Revista Inova Jur (p. A8): quanto mais sistemas autônomos interligados, mais complexa é a delimitação da cadeia de causalidade e responsabilidade." },
+  { id: 38, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "No Código Civil brasileiro, qual dispositivo fundamenta a responsabilidade civil OBJETIVA baseada na teoria da atividade de risco aplicada aos sistemas de IA?", opts: ["Artigo 1º do Código Civil.", "Artigo 579 do Código Civil (comodato).", "Artigo 927, parágrafo único, do Código Civil (atividade normalmente desenvolvida que implica, por sua natureza, risco para os direitos de outrem).", "Artigo 818 do Código Civil (fiança).", "Artigo 1.647 do Código Civil (outorga conjugal)."], ans: 2, exp: "Revista Inova Jur (p. A10): art. 927, parágrafo único, do CC prevê reparação independente de culpa na atividade de risco." },
+  { id: 39, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Nas relações de consumo envolvendo produtos ou serviços dotados de Inteligência Artificial, qual dispositivo do Código de Defesa do Consumidor (CDC) fundamenta a responsabilidade objetiva do fabricante/fornecedor por defeito?", opts: ["Artigo 100 do CDC.", "Artigo 2º do Código Penal.", "Artigo 840 do Código Civil.", "Artigo 12 do CDC (responsabilidade independente de culpa por fato do produto).", "Artigo 113 do CPC."], ans: 3, exp: "Revista Inova Jur (p. A10): art. 12 do CDC estabelece responsabilidade objetiva do fabricante/desenvolvedor por danos decorrentes de defeito do produto." },
+  { id: 40, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "O acidente fatal com um veículo autônomo da Tesla no Texas (abril de 2021), sem motorista ao volante, é citado na Revista Inova Jur para demonstrar que:", opts: ["Carros autônomos nunca sofrem acidentes.", "Apenas passageiros devem responder por falhas de software.", "Veículos sem condutor eliminam a necessidade de leis de trânsito.", "O Direito Penal deve condenar o motor elétrico do carro.", "A complexidade dos sistemas autônomos é diretamente proporcional ao risco social que apresentam, exigindo análise rigorosa de aprendizagem, tomada de decisão e responsabilização civil."], ans: 4, exp: "Revista Inova Jur (p. A6): sistemas autônomos complexos geram riscos reais à vida humana e exigem regime claro de responsabilidade." },
+  { id: 41, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Qual excludente de causalidade, citada na Revista Inova Jur a partir da Resolução Europeia de 2017, pode afastar a responsabilidade dos fabricantes de um sistema de IA?", opts: ["Culpa exclusiva do usuário (quando a causa direta do dano é o uso inadequado ou mau uso da IA pelo próprio usuário).", "O simples fato de o fabricante ter sede em outro país.", "O fato de o sistema ter sido vendido com desconto promocional.", "A alegação genérica de que o software era moderno.", "O fato de a vítima ser pessoa física."], ans: 0, exp: "Revista Inova Jur (p. A14): havendo culpa exclusiva do usuário (mau uso direto da IA), rompe-se o nexo causal quanto ao fabricante." },
+  { id: 42, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Na discussão sobre a teoria 'servo e mestre' citada por Jan-Erik Schirmer (Revista Inova Jur), por que a IA é comparada a um 'servo'?", opts: ["Porque a IA recebe salário mensal dos tribunais.", "Porque a IA não age em interesse próprio, mas atua autonomamente em nome e no interesse de pessoas físicas ou jurídicas (o 'mestre') que a implantam.", "Porque a IA pode votar em eleições municipais.", "Porque a IA possui direitos trabalhistas previstos na CLT.", "Porque a IA nunca comete falhas operacionais."], ans: 1, exp: "Revista Inova Jur (p. A7 e A11): a IA atua em interesse alheio (do criador/usuário/explorador), convergindo para a responsabilização do 'mestre'." },
+  { id: 43, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Qual proposta de Gunther Teubner (citada na Revista Inova Jur) diferencia a responsabilidade do assistente digital ('digitale Assistenzhaftung') da teoria do risco?", opts: ["Propõe extinguir a internet na Alemanha.", "Defende a irresponsabilidade total de plataformas digitais.", "Baseia-se na participação dos algoritmos em interações sociais e no 'perigo da autonomia das decisões digitais' (antijuridicidade), e não apenas no risco inerente da atividade.", "Equipara robôs a bens imóveis rurais.", "Aplica apenas o Código de Defesa do Consumidor brasileiro."], ans: 2, exp: "Revista Inova Jur (p. A11–A12): Teubner foca na interação social e no perigo da autonomia decisória digital (embora de aplicação complexa no Brasil)." },
+  { id: 44, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Em dezembro de 2018, qual documento europeu específico foi divulgado pela CEPEJ (Comissão Europeia para a Eficiência da Justiça) tratando do uso de IA nos tribunais?", opts: ["Tratado de Versalhes.", "Diretiva de Comércio Marítimo.", "Código Napoleônico Digital.", "Carta Ética Europeia sobre o Uso da Inteligência Artificial em Sistemas Judiciais e seu Ambiente.", "Convenção de Montreal sobre Aviação."], ans: 3, exp: "Revista Inova Jur (p. A15): European Ethical Charter on the Use of AI in Judicial Systems (CEPEJ, 2018)." },
+  { id: 45, topic: "Responsabilidade e EBIA", banca: "Acadêmica · EBIA", q: "A Estratégia Brasileira de Inteligência Artificial (EBIA — Portaria MCTI nº 4.617/2021) tomou como base os princípios de gestão responsável de IA definidos por qual organização internacional?", opts: ["FIFA.", "OPEP.", "OTAN.", "FMI.", "OCDE (Organização para a Cooperação e Desenvolvimento Econômico)."], ans: 4, exp: "Revista Inova Jur (p. A16): a EBIA adota os princípios da OCDE para gestão responsável de sistemas de IA." },
+  { id: 46, topic: "Responsabilidade e EBIA", banca: "Acadêmica · EBIA", q: "Na EBIA (2021), qual preocupação específica aparece em relação à PROPRIEDADE INTELECTUAL no treinamento de sistemas de Inteligência Artificial?", opts: ["Como os dados de treinamento e modelagem de IA costumam envolver cópia e edição de códigos e obras, é necessária clareza regulatória sobre direitos autorais.", "A proibição de registrar patentes de software no Brasil.", "O fim dos direitos autorais de livros jurídicos.", "A obrigatoriedade de publicar gratuitamente todos os segredos industriais.", "A concessão de direitos autorais exclusivamente a robôs."], ans: 0, exp: "Revista Inova Jur (p. A17): a EBIA destaca a necessidade de clareza nas regulações de direitos autorais sobre dados de treinamento e modelagem." },
+  { id: 47, topic: "Responsabilidade e EBIA", banca: "Acadêmica · EBIA", q: "Sobre o combate a preconceitos na EBIA (Portaria MCTI nº 4.617/2021), o texto orienta que sejam adotadas medidas para:", opts: ["Impedir que cidadãos saibam quando uma decisão foi automatizada.", "Compreender processos de decisão automatizada, identificar vieses e permitir desafiar decisões injustas que impactem características sensíveis (raça, gênero, renda, orientação sexual, religião etc.).", "Permitir discriminação algorítmica em processos de seleção de emprego.", "Afastar a aplicação da LGPD nos sistemas públicos de IA.", "Restringir o debate sobre reconhecimento facial apenas a fabricantes privados."], ans: 1, exp: "Revista Inova Jur (p. A16): a EBIA exige explicabilidade, identificação de vieses e combate a preconceitos sobre características sensíveis." },
+  { id: 48, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "Na visão da União Europeia destacada nas considerações finais da Revista Inova Jur, qual mudança de enfoque vem marcando a responsabilidade civil moderna diante das novas tecnologias?", opts: ["O foco passa a ser exclusivamente punir o erro moral do programador, ignorando a vítima.", "Ninguém mais deve ser indenizado por danos digitais.", "O enfoque desloca-se do ato ilícito de quem causa o dano para o dano suportado injustamente pela vítima, priorizando a reparação e a gestão coletiva de riscos (como seguros obrigatórios).", "A responsabilidade civil passa a exigir prova de dolo intencional em todos os casos.", "Os fabricantes ficam isentos de qualquer dever de cuidado e vigilância."], ans: 2, exp: "Revista Inova Jur (p. A18): o foco moderno é a reparação do dano injusto suportado pela vítima e a absorção/gestão eficiente dos riscos." },
+  { id: 49, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Inova Jur", q: "De acordo com a nota explicativa da UNCITRAL sobre comunicações eletrônicas em contratos internacionais (citada na Revista Inova Jur), quando um sistema de IA realiza uma negociação eletrônica:", opts: ["O contrato é sempre nulo por falta de assinatura em papel.", "A própria máquina torna-se parte contratante com personalidade jurídica própria.", "O contrato só vale se o programador assinar presencialmente em cartório.", "A manifestação de vontade gerada pela máquina é válida, permanecendo a responsabilidade pelos atos com a pessoa física ou jurídica em cujo nome o sistema foi programado.", "Nenhuma obrigação decorre de sistemas automatizados."], ans: 3, exp: "Revista Inova Jur (p. A14): a UNCITRAL valida as manifestações eletrônicas sem atribuir personalidade jurídica à IA — a responsabilidade é de quem a programou/empregou." },
+  { id: 50, topic: "Responsabilidade e EBIA", banca: "Acadêmica · Síntese Geral", q: "Integrando as aulas 15, 16 e 17 de Ciências Sociais Aplicadas ao Direito, qual síntese expressa corretamente o equilíbrio entre Tecnologia, Ética e Direito?", opts: ["A tecnologia deve ser proibida sempre que alterar profissões tradicionais.", "A IA deve operar sem limites éticos ou jurídicos para acelerar a economia.", "O Direito não tem instrumentos para lidar com a era digital.", "Apenas engenheiros devem decidir os limites éticos das plataformas digitais.", "A inovação tecnológica deve ser abraçada com responsabilidade, transparência, supervisão humana e regulamentação jurídica efetiva (Marco Civil, LGPD, Ética da OAB e EBIA) para servir à dignidade humana e à justiça social."], ans: 4, exp: "Síntese das Aulas 15, 16 e 17: inovação com responsabilidade, supervisão humana, ética e regulação jurídica a serviço da dignidade humana." }
+];
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getTopicAnswers(key) {
+  try { return JSON.parse(localStorage.getItem('tq_' + SLUG + '_' + key) || '{}'); } catch (e) { return {}; }
+}
+function saveTopicAnswers(key, obj) {
+  try { localStorage.setItem('tq_' + SLUG + '_' + key, JSON.stringify(obj)); } catch (e) {}
+}
+function renderTopicQuiz(key) {
+  const list = TOPIC_QUIZZES[key] || [];
+  const box = document.getElementById('tq-list-' + key);
+  const scoreEl = document.getElementById('tq-score-' + key);
+  if (!box) return;
+  const ansMap = getTopicAnswers(key);
+  let answered = 0, correct = 0, html = '';
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
+    const has = Object.prototype.hasOwnProperty.call(ansMap, item.n);
+    const chosen = ansMap[item.n];
+    if (has) { answered++; if (chosen === item.gabarito) correct++; }
+    let optsHtml = '';
+    for (let j = 0; j < item.alternativas.length; j++) {
+      let cls = 'tq-opt';
+      if (has) {
+        if (j === item.gabarito) cls += ' ok';
+        else if (j === chosen) cls += ' err';
+      }
+      optsHtml += '<button type="button" class="' + cls + '" onclick="answerTopicQuiz(\'' + key + '\',' + item.n + ',' + j + ')"' + (has ? ' disabled' : '') + '><strong>' + LETTERS[j] + ')</strong> ' + esc(item.alternativas[j]) + '</button>';
+    }
+    html += '<div class="tq-card"><div class="tq-q"><strong>' + String(item.n).padStart(2,'0') + '.</strong> ' + esc(item.enunciado) + '</div><div class="tq-opts">' + optsHtml + '</div><div class="tq-exp' + (has ? ' show' : '') + '"><strong>Gabarito (' + LETTERS[item.gabarito] + '):</strong> ' + esc(item.comentario) + '</div></div>';
+  }
+  box.innerHTML = html;
+  if (scoreEl) scoreEl.textContent = 'Respondidas: ' + answered + '/' + list.length + ' · Acertos: ' + correct;
+}
+function answerTopicQuiz(key, qn, idx) {
+  const map = getTopicAnswers(key);
+  if (Object.prototype.hasOwnProperty.call(map, qn)) return;
+  map[qn] = idx;
+  saveTopicAnswers(key, map);
+  renderTopicQuiz(key);
+}
+function resetTopicQuiz(key) {
+  saveTopicAnswers(key, {});
+  renderTopicQuiz(key);
+}
+
+let currentFilter = 'all';
+let userAnswers = {};
+try { userAnswers = JSON.parse(localStorage.getItem(SIM_STORAGE_KEY) || '{}'); } catch (e) { userAnswers = {}; }
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  let answered = 0, correct = 0;
+  for (let i = 0; i < total; i++) {
+    const q = QUESTIONS[i];
+    if (Object.prototype.hasOwnProperty.call(userAnswers, q.id)) {
+      answered++;
+      if (userAnswers[q.id] === q.ans) correct++;
+    }
+  }
+  const pct = answered ? Math.round((correct / answered) * 100) : 0;
+  const st = document.getElementById('quizStats');
+  if (st) st.textContent = 'Respondidas: ' + answered + '/' + total + ' · Acertos: ' + correct + ' (' + pct + '%)';
+  const top = document.getElementById('topScore');
+  if (top) top.textContent = correct + '/' + total;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!container) return;
+  const filtered = QUESTIONS.filter(function(q) {
+    if (currentFilter === 'all') return true;
+    if (currentFilter === 'wrong') return Object.prototype.hasOwnProperty.call(userAnswers, q.id) && userAnswers[q.id] !== q.ans;
+    return q.topic === currentFilter;
+  });
+  if (!filtered.length) {
+    container.innerHTML = '<div class="q-empty">Nenhuma questão corresponde ao filtro selecionado.</div>';
+    updateStats();
+    return;
+  }
+  let html = '';
+  for (let i = 0; i < filtered.length; i++) {
+    const q = filtered[i];
+    const has = Object.prototype.hasOwnProperty.call(userAnswers, q.id);
+    const chosen = userAnswers[q.id];
+    let optsHtml = '';
+    for (let idx = 0; idx < q.opts.length; idx++) {
+      let cls = 'q-opt';
+      if (has) {
+        if (idx === q.ans) cls += ' correct';
+        else if (idx === chosen) cls += ' wrong';
+      }
+      optsHtml += '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-idx="' + idx + '"' + (has ? ' disabled' : '') + '><strong>' + LETTERS[idx] + ')</strong> ' + esc(q.opts[idx]) + '</button>';
+    }
+    html += '<article class="q-card"><div class="q-meta"><span class="q-num">Questão ' + String(q.id).padStart(2,'0') + '</span><span class="q-badge">' + esc(q.topic) + ' · ' + esc(q.banca) + '</span></div><div class="q-text">' + esc(q.q) + '</div><div class="q-opts">' + optsHtml + '</div><div class="q-exp' + (has ? ' show' : '') + '"><strong>Gabarito (' + LETTERS[q.ans] + '):</strong> ' + esc(q.exp) + '</div></article>';
+  }
+  container.innerHTML = html;
+  updateStats();
+}
+
+function exportAnkiCSV() {
+  const cards = document.querySelectorAll('#flashGrid .flash-card');
+  if (!cards.length) return;
+  const rows = [];
+  cards.forEach(function(c) {
+    const front = (c.querySelector('summary')?.textContent || '').trim().replace(/"/g, '""');
+    const back = (c.querySelector('p')?.textContent || '').trim().replace(/"/g, '""');
+    rows.push('"' + front + '";"' + back + '"');
+  });
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'flashcards_' + SLUG + '_anki.csv';
+  a.click();
+}
+
+document.addEventListener('click', function(e) {
+  const optBtn = e.target.closest('.q-opt');
+  if (optBtn && !optBtn.disabled) {
+    userAnswers[Number(optBtn.getAttribute('data-qid'))] = Number(optBtn.getAttribute('data-idx'));
+    try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(userAnswers)); } catch (err) {}
+    renderQuiz();
+    return;
+  }
+  const filterBtn = e.target.closest('.filter-btn');
+  if (filterBtn) {
+    currentFilter = filterBtn.getAttribute('data-filter');
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    filterBtn.classList.add('active');
+    renderQuiz();
+    return;
+  }
+  if (e.target && e.target.id === 'btnResetQuiz') {
+    userAnswers = {};
+    try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(userAnswers)); } catch (err) {}
+    renderQuiz();
+  }
+});
+
+window.addEventListener('scroll', function() {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+});
+
+['m1', 'm2', 'm3'].forEach(renderTopicQuiz);
+renderQuiz();
+</script>
+</body>
+</html>
