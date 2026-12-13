@@ -265,7 +265,7 @@
     color: #e2e8f0;
     line-height: 1.68;
   }
-  .lei-seca .lei-title {
+  .lei-seca .lei-title, .lei-seca .ls-head {
     font-family: var(--font-mono);
     font-size: 0.77rem;
     font-weight: 700;
@@ -288,6 +288,7 @@
   .callout-blue { border-left: 4px solid var(--accent-blue); background: rgba(96,165,250,0.07); }
   .callout-emerald { border-left: 4px solid var(--accent-emerald); background: rgba(52,211,153,0.07); }
   .callout-rose { border-left: 4px solid var(--accent-rose); background: rgba(251,113,133,0.07); }
+  .callout-gold { border-left: 4px solid var(--accent-gold); background: rgba(229,184,105,0.08); }
   .callout-title {
     display: block;
     font-size: 0.82rem;
@@ -299,6 +300,92 @@
   .callout-blue .callout-title { color: var(--accent-blue); }
   .callout-emerald .callout-title { color: var(--accent-emerald); }
   .callout-rose .callout-title { color: var(--accent-rose); }
+  .callout-gold .callout-title { color: var(--accent-gold); }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .glossary-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--accent-gold);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .glossary-card h4 {
+    color: var(--accent-gold);
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .glossary-card p {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+    line-height: 1.55;
+  }
+  .toc-pills a.pill-exam {
+    color: var(--accent-gold);
+    border-color: rgba(229,184,105,0.45);
+    background: var(--accent-gold-dim);
+  }
+  .toc-pills a.pill-exam:hover {
+    background: rgba(229,184,105,0.22);
+    color: #fff;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border: 1px solid rgba(229,184,105,0.45);
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    transition: all 0.16s ease;
+  }
+  .hero-btn:hover { background: rgba(229,184,105,0.22); color: #fff; }
+  .hero-btn.secondary {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+  .hero-btn.secondary:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .xray-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .xray-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .xray-num {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    line-height: 1.2;
+  }
+  .xray-lbl {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
 
   .table-wrap {
     overflow-x: auto;
@@ -496,11 +583,13 @@
     <div class="topbar-row">
       <a class="back-link" href="../index.html">← Voltar ao Portal de Estudos</a>
       <div class="top-meta">
+        <span class="top-score-pill" id="top-exam-score">Prova Anterior: 0/18 · 0%</span>
         <span class="top-score-pill" id="top-score">Simulado: 0/50 · 0%</span>
         <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
       </div>
     </div>
         <nav class="toc-pills">
+      <a href="#m0">00. Base Geral</a>
       <a href="#m1">01. Evolução Sexual</a>
       <a href="#m2">02. Estupro (213)</a>
       <a href="#m3">03. Liberdade Sexual</a>
@@ -512,7 +601,8 @@
       <a href="#m9">09. Crimes Funcionais</a>
       <a href="#m10">10. Particulares (328–337-A)</a>
       <a href="#m11">11. Leis Extravagantes</a>
-      <a href="#m12">12. 50 Questões</a>
+      <a href="#m12">12. Simulado (50 Q)</a>
+      <a href="#m13" class="pill-exam">🎯 13. Prova Anterior (18 Q)</a>
     </nav>
   </div>
 </div>
@@ -522,19 +612,58 @@
     <div class="badges">
       <span class="badge badge-gold">Direito Penal — 3º Ciclo Completo (4º Semestre)</span>
       <span class="badge badge-blue">3 Pilares: Aulas + Rogério Greco + Concurso</span>
-      <span class="badge badge-emerald">45 Questões Acadêmicas + 5 Concurso</span>
-      <span class="badge badge-violet">STF: ADI 4424 · RE 635.659 · Súmulas 542, 593, 599 e 670/STJ</span>
+      <span class="badge badge-emerald">50 Simulado + 18 Prova do Último Semestre</span>
+      <span class="badge badge-violet">STF: ADI 4424 · RE 635.659 · Súmulas 542, 582, 593, 599 e 670/STJ</span>
     </div>
     <h1>Direito Penal — 3º Ciclo Completo (Dignidade Sexual, Administração Pública e Leis Extravagantes)</h1>
-    <p>Material unificado nos 3 Pilares: Título VI do CP (Arts. 213–234-B + ECA + Leis 15.035/24, 15.280/25 e 15.353/26), Título XI do CP (Arts. 312–337-A — Doutrina de Rogério Greco Vol. 3 + Gran Concursos) e Leis Extravagantes (Maria da Penha, Drogas e Estatuto do Desarmamento — Aula 30/11/2026), com 50 questões interativas comentadas.</p>
+    <p>Material revisado nos 3 Pilares e calibrado diretamente pela <strong>Prova do Último Semestre (18 questões)</strong>: Módulo 00 de Base Geral (Erro de Tipo, Preterdolo e Comunicabilidade), Título VI do CP (Arts. 213–234-B + ECA + Leis 15.035/24, 15.280/25 e 15.353/26), Título XI do CP (Arts. 312–337-A — Doutrina de Rogério Greco Vol. 3 + Gran Concursos), Leis Extravagantes (Maria da Penha, Drogas e Desarmamento), <strong>50 questões de fixação</strong> e <strong>aba interativa exclusiva com as 18 questões da Prova Anterior</strong>.</p>
+    <div class="hero-actions">
+      <a class="hero-btn" href="#m13">🎯 Responder Prova do Último Semestre (18 Questões)</a>
+      <a class="hero-btn secondary" href="#m12">📝 Ir para o Simulado Geral (50 Questões)</a>
+    </div>
   </header>
 
 
 
   <div class="callout callout-blue">
-    <strong class="callout-title">🎯 Estratégia Calibrada para o Perfil desta Prova</strong>
-    Diferentemente de provas 100% de concurso, esta avaliação tem <strong>perfil majoritariamente acadêmico/autoral</strong> (cerca de 18 questões autorais e apenas 1 a 2 questões de concurso em uma prova de 20). Por isso, este material prioriza: <strong>conceitos doutrinários (Rogério Greco), elementos de cada tipo penal, distinções diretas entre crimes, pontos enfatizados em sala (09/11 e 16/11/2026) e lei seca atualizada</strong> — com <strong>45 questões autorais/acadêmicas</strong> e <strong>5 questões sinalizadas no estilo banca de concurso</strong>.
+    <strong class="callout-title">🎯 Estratégia Calibrada pela Prova do Último Semestre (Raio-X Atualizado)</strong>
+    A análise da <strong>Prova de Direito Penal 3 do último semestre (18 questões objetivas A–E)</strong> confirmou exatamente o perfil cobrado: <strong>12 questões de Dignidade Sexual (66,7%)</strong> e <strong>6 questões de Administração Pública (33,3%)</strong> — com alta reincidência de <em>Erro de Tipo sobre a vulnerabilidade (art. 20 → exclui a tipicidade)</em>, <em>distinção entre Estupro (213), Fraude (215), Importunação (215-A) e Vulnerável (217-A)</em>, <em>Comunicabilidade da elementar funcionário público (art. 30)</em> e <em>Peculato × Corrupção × Concussão</em>. O material abaixo fecha 100% dessas lacunas e traz a prova inteira na <strong>aba 13</strong> para você treinar e conferir cada pegadinha!
   </div>
+
+  <!-- MÓDULO 00: BASE GERAL PARA A PROVA -->
+  <section class="section-card" id="m0"><div class="section-header"><span class="section-num">00</span><h2>Antes de Começar: Fundamentos da Parte Geral que Caem na Prova</h2></div>
+    <p>Antes de entrar nos crimes em espécie, a prova anterior mostrou que <strong>conceitos básicos de Parte Geral</strong> decidem várias questões (como erro de tipo, preterdolo, embriaguez do autor e concurso de pessoas). Domine estes 6 alicerces em linguagem clara:</p>
+    <div class="glossary-grid">
+      <div class="glossary-card">
+        <h4>1. Estrutura Tripartida do Crime</h4>
+        <p>Para haver crime, precisam existir três degraus nessa ordem: <strong>(1º) Fato Típico</strong> (conduta dolosa/culposa, resultado, nexo e tipicidade), <strong>(2º) Ilicitude / Antijuridicidade</strong> (contrariedade ao Direito, sem legítima defesa etc.) e <strong>(3º) Culpabilidade</strong> (imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa).</p>
+      </div>
+      <div class="glossary-card">
+        <h4>2. Erro de Tipo (Art. 20) × Erro de Proibição (Art. 21)</h4>
+        <p><strong>Erro de Tipo Essencial (art. 20):</strong> o agente não sabe o que está fazendo no plano fático (desconhece uma elementar — ex.: não sabe que a vítima tem deficiência mental ou está embriagada). <strong>Exclui o dolo</strong>; se não houver modalidade culposa, <strong>exclui a tipicidade</strong> (absolvição por atipicidade, nunca por "ilicitude" ou "culpabilidade"!). Já o <em>Erro de Proibição (art. 21)</em> é achar que o fato é permitido em lei (afeta a <strong>culpabilidade</strong>).</p>
+      </div>
+      <div class="glossary-card">
+        <h4>3. Embriaguez do Agente (Art. 28, II, CP)</h4>
+        <p>A embriaguez <strong>voluntária ou culposa</strong> (beber por conta própria) do acusado <strong>NÃO exclui a imputabilidade penal</strong> (<em>actio libera in causa</em>) — diferente da vítima em coma alcoólico, que se torna vulnerável (art. 217-A, § 1º).</p>
+      </div>
+      <div class="glossary-card">
+        <h4>4. Preterdolo × Concurso de Crimes</h4>
+        <p><strong>Preterdolo</strong> = dolo no crime inicial + <strong>culpa</strong> no resultado mais grave (ex.: estupro seguido de morte acidental → crime único qualificado no art. 213, § 2º, ou art. 217-A, § 4º). Se o agente quiser matar <strong>dolosamente</strong>, há <strong>concurso material</strong> (soma das penas de estupro + homicídio).</p>
+      </div>
+      <div class="glossary-card">
+        <h4>5. Elementar e Comunicabilidade (Art. 30, CP)</h4>
+        <p>Circunstâncias pessoais não se comunicam entre coautores, <strong>salvo quando elementares do crime</strong> (como ser "funcionário público" no peculato) <strong>e desde que conhecidas pelo comparsa</strong>. Quem <em>sabe</em> que o colega é servidor responde por peculato; quem <em>não sabe</em> responde pelo crime comum (furto).</p>
+      </div>
+      <div class="glossary-card">
+        <h4>6. Tipos de Ação Penal nos Crimes Sexuais</h4>
+        <p><strong>Privada:</strong> vítima move queixa (extinta nos Capítulos I e II em 2009). <strong>Pública Condicionada:</strong> MP depende de autorização (representação) da vítima (foi a regra geral da Lei 12.015/2009 para maiores capazes). <strong>Pública Incondicionada:</strong> MP age sozinho (regra atual de todos os crimes dos Capítulos I e II desde a Lei 13.718/2018).</p>
+      </div>
+    </div>
+    <div class="callout callout-gold">
+      <strong class="callout-title">📌 Nota de Estudo — Base de Parte Geral</strong>
+      Os quadros acima traduzem as regras nucleares dos arts. 20, 21, 28, II e 30 do Código Penal aplicáveis às questões da prova (o art. 30 encontra-se transcrito no Módulo 08; os demais conceitos foram sintetizados diretamente das anotações e questões cobradas).
+    </div>
+  </section>
 
   <!-- MÓDULO 1 -->
   <section class="section-card" id="m1"><div class="section-header"><span class="section-num">01</span><h2>Evolução Dogmática e Marcos Legislativos (2009–2026)</h2></div>
@@ -577,10 +706,10 @@
     </div>
 
     <ul class="clean">
-      <li><strong>Etimologia e núcleo:</strong> deriva do latim <em>stuprum</em> (ato impudico). <strong>Constranger</strong> = coagir/obrigar mediante <em>vis absoluta</em> (violência física) ou <em>vis compulsiva</em> (grave ameaça), exigindo <strong>dissenso sincero</strong> da vítima.</li>
+      <li><strong>Etimologia e núcleo:</strong> deriva do latim <em>stuprum</em> (ato impudico). <strong>Constranger</strong> = coagir/obrigar mediante <em>vis absoluta</em> (violência física) ou <em>vis compulsiva</em> (grave ameaça), exigindo <strong>dissenso sincero</strong> da vítima. <strong>Simulação de arma de fogo (jurisprudência do STJ — caiu na prova!):</strong> a simulação do porte de arma de fogo idônea a intimidar a vítima configura <strong>grave ameaça</strong> para fins de estupro (não cabendo desclassificação para importunação sexual ou constrangimento ilegal).</li>
       <li><strong>Continuidade normativo-típica:</strong> a revogação do antigo art. 214 (atentado violento ao pudor) <strong>não gerou <em>abolitio criminis</em></strong>; suas condutas migraram para o art. 213.</li>
-      <li><strong>Crime de ação múltipla (tipo misto alternativo / conteúdo variado):</strong> conjunção carnal (cópula pênis-vagina) + outro ato libidinoso (sexo oral/anal, felação, cunilíngua, introdução de objetos) contra a <strong>mesma vítima no mesmo contexto fático</strong> configuram <strong>crime único</strong> (e não concurso de crimes).</li>
-      <li><strong>Sujeitos (crime comum/bicomum):</strong> qualquer pessoa (homem ou mulher) pode ser autor ou vítima. <strong>Estupro marital:</strong> plenamente admissível — a tese do "débito conjugal" está superada e ainda incide aumento de 1/2 (art. 226, II).</li>
+      <li><strong>Crime de ação múltipla (tipo misto alternativo / conteúdo variado):</strong> conjunção carnal (cópula pênis-vagina) + outro ato libidinoso (sexo oral/anal, felação, cunilíngua, beijo lascivo, introdução de objetos) contra a <strong>mesma vítima no mesmo contexto fático</strong> configuram <strong>crime único</strong> (e não concurso de crimes).</li>
+      <li><strong>Sujeitos (crime comum/bicomum):</strong> qualquer pessoa (homem ou mulher) pode ser autor ou vítima — <strong>inclusive a prostituta</strong> (caiu na prova!), caso pratique ato sexual mediante violência ou grave ameaça sem o seu consentimento. <strong>Estupro marital:</strong> plenamente admissível — a tese do "débito conjugal" está superada e ainda incide aumento de 1/2 (art. 226, II).</li>
       <li><strong>Classificação doutrinária (Rogério Greco):</strong> crime comum, exclusivamente doloso, material, de forma vinculada, instantâneo, de dano, plurissubsistente (admite tentativa). Consuma-se a conjunção carnal com a penetração (ainda que parcial), dispensando ruptura himenal ou ejaculação.</li>
       <li><strong>Crime "intramuros" e palavra da vítima:</strong> praticado às escondidas; a palavra coerente da vítima tem especial relevo probatório (dispensando exame de corpo de delito quando não há vestígios), mas exige cautela diante da <strong>Síndrome da Mulher de Potifar</strong> (falsa acusação por vingança/rejeição).</li>
       <li><strong>Zoofilia (destaque de sala):</strong> sexo com animais <strong>não</strong> é estupro; tipifica crime ambiental do <strong>art. 32 da Lei nº 9.605/1998</strong>.</li>
@@ -588,8 +717,8 @@
     </ul>
 
     <div class="callout callout-rose">
-      <strong class="callout-title">⚠️ Qualificadoras Preterdolosas (§§ 1º e 2º) — Ponto Certo em Prova!</strong>
-      As qualificadoras de <strong>lesão grave (§ 1º)</strong> (lesão leve é absorvida pelo caput) e <strong>resultado morte (§ 2º)</strong> são <strong>preterdolosas</strong> (dolo no estupro + culpa no resultado agravador). Se o agente <strong>mata dolosamente</strong> a vítima durante ou após o estupro, responde por <strong>estupro em concurso material com homicídio qualificado</strong> (e não pelo art. 213, § 2º).
+      <strong class="callout-title">⚠️ Qualificadoras Preterdolosas (§§ 1º e 2º) — Ponto Certo em Prova! (Caiu 2× na Prova!)</strong>
+      As qualificadoras de <strong>lesão grave (§ 1º)</strong> (lesão leve é absorvida pelo caput) e <strong>resultado morte (§ 2º)</strong> são <strong>preterdolosas</strong> (dolo no estupro + culpa no resultado agravador decorrente da violência praticada): o autor responde por <strong>crime único qualificado pelo resultado morte (art. 213, § 2º)</strong>, e <em>não</em> por concurso de crimes com homicídio! Se a vítima falecida for <strong>menor de 14 anos</strong>, o enquadramento vai para o <strong>art. 217-A, § 4º (estupro de vulnerável qualificado pelo resultado morte)</strong>. Já se o agente <strong>matar dolosamente</strong> a vítima durante ou após o estupro (dolo autônomo de matar), responde por <strong>estupro em concurso material com homicídio qualificado</strong>.
     </div>
   </section>
 
@@ -604,8 +733,8 @@
       <strong>Parágrafo único.</strong> Se o crime é cometido com o fim de obter vantagem econômica, aplica-se também multa.
     </div>
     <ul class="clean">
-      <li><strong>Essência:</strong> não há violência nem grave ameaça; há <strong>consentimento viciado por engano</strong> (ex.: falso exame ginecológico, troca de parceiro no escuro). Não é hediondo.</li>
-      <li><strong>Fronteira com o art. 217-A, § 1º:</strong> se o meio usado <strong>anula totalmente</strong> o discernimento ou a capacidade de resistência (coma alcoólico, anestesia, "boa noite, Cinderela"), o crime deixa de ser art. 215 e passa a ser <strong>estupro de vulnerável</strong>.</li>
+      <li><strong>Essência:</strong> não há violência nem grave ameaça; há <strong>consentimento viciado por engano</strong> — a vítima está lúcida, mas é induzida a erro (ex.: <strong>médico oftalmologista</strong> que faz a paciente ficar nua dizendo precisar tocar partes íntimas para exame de visão [caiu na prova!], falso exame ginecológico, troca de parceiro no escuro). Não é hediondo.</li>
+      <li><strong>Fronteira decisiva com o art. 217-A, § 1º (Pegadinha clássica — caiu na prova!):</strong> se o meio usado <strong>anula totalmente</strong> o discernimento ou a capacidade de resistência da vítima — como <strong>ministrar sonífero para manter relação durante o sono</strong>, coma alcoólico, anestesia ou "boa noite, Cinderela" —, o crime <strong>NÃO</strong> é art. 215 (violação mediante fraude), mas sim <strong>estupro de vulnerável (art. 217-A, § 1º, parte final)</strong>!</li>
     </ul>
 
     <h3>3.2. Importunação Sexual (Art. 215-A)</h3>
@@ -680,8 +809,10 @@
 
     <ul class="clean">
       <li><strong>Critérios de aferição (anotação de aula):</strong> <em>biológico</em> (idade menor de 14 anos), <em>psicológico</em> (falta de discernimento) e <em>biopsicológico</em> (§ 1º: enfermidade/deficiência mental <strong>+</strong> ausência do necessário discernimento; logo, PCD com discernimento pode consentir validamente).</li>
+      <li><strong>Prostituição e atos libidinosos sem conjunção carnal (caiu na prova!):</strong> mesmo que a vítima menor de 14 anos se prostitua desde cedo, a presunção de vulnerabilidade continua <strong>absoluta</strong> (§§ 4º-A e 5º; Súmula 593/STJ). Ademais, o art. 217-A abrange <strong>qualquer ato libidinoso</strong> (não exige conjunção carnal): <strong>beijo lascivo</strong> ou <strong>passar a mão nos seios e nádegas</strong> de menor de 14 anos, mesmo sem violência/ameaça, já consuma <strong>estupro de vulnerável</strong> (jamais importunação sexual — Tema 1.121/STJ).</li>
+      <li><strong>Embriaguez do acusado NÃO afasta o crime:</strong> se o réu praticar estupro de vulnerável sob efeito voluntário de bebida alcoólica, responde normalmente pelo delito (art. 28, II, CP).</li>
       <li><strong>"Exceção de Romeu e Julieta" (atividade do 3º ciclo):</strong> tese defensiva (pequena diferença etária + consenso) rejeitada como regra pelo STJ (Súmula 593) e expressamente vedada hoje pelo <strong>§ 4º-A (Lei nº 15.353/2026)</strong> (mesmo após o <em>distinguishing</em> isolado do REsp 1.977.165/MS).</li>
-      <li><strong>Erro de tipo (atividade do 3º ciclo):</strong> se o agente acredita sinceramente, pelas circunstâncias concretas, que a vítima tem 14 anos ou mais, há <strong>erro de tipo essencial (art. 20 do CP)</strong>, que exclui o dolo — fato atípico por inexistir estupro de vulnerável culposo.</li>
+      <li><strong>Erro de Tipo sobre a Vulnerabilidade (Art. 20, CP — Caiu 2× na Prova!):</strong> apesar de a presunção de vulnerabilidade ser absoluta, não existe responsabilidade penal objetiva — exige-se que o agente tenha <strong>consciência (dolo)</strong> da condição de vulnerável (saber que a vítima tem menos de 14 anos, ou que sofre de deficiência mental sem discernimento, ou que está em embriaguez severa incapaz de resistir). Se ficar provado que o réu atuou em <strong>erro de tipo essencial</strong> sobre a vulnerabilidade (ex.: desconhecia a deficiência mental ou o estado de embriaguez completa da pessoa de 19 anos), <strong>exclui-se o dolo</strong> e, como não existe estupro de vulnerável culposo, o juiz deve <strong>absolver o réu por exclusão da TIPICIDADE</strong> (art. 386, III, CPP — <em>não</em> por exclusão da ilicitude/antijuridicidade nem da culpabilidade!).</li>
       <li><strong>Caso de sala (asfixia por amordaçamento — § 4º):</strong> homem amordaça a vítima vulnerável para que não peça socorro, mas acaba asfixiando-a culposamente → <strong>art. 217-A, § 4º</strong> (crime preterdoloso: 20 a 40 anos e multa).</li>
       <li><strong>Contemplação lasciva / estupro virtual:</strong> dispensa contato físico direto (STJ, RHC 70.976/MS e HC 478.310/PA).</li>
       <li><strong>Omissão imprópria do garante (art. 13, § 2º):</strong> mãe ou irmã garantidora que se omite dolosamente responde por art. 217-A + majorante do art. 226, II (STJ, HC 284.620/BA).</li>
@@ -722,7 +853,12 @@
       <strong>Art. 225.</strong> Nos crimes definidos nos Capítulos I e II deste Título, procede-se mediante <strong>ação penal pública incondicionada</strong>.<br><br>
       <strong>Súmula 670/STJ:</strong> "Nos crimes sexuais cometidos contra a vítima em situação de vulnerabilidade temporária, em que ela recupera suas capacidades físicas e mentais e o pleno discernimento para decidir acerca da persecução penal de seu ofensor, a ação penal é pública condicionada à representação se o fato houver sido praticado na vigência da redação conferida ao artigo 225 do Código Penal pela Lei 12.015, de 2009."
     </div>
-    <p><strong>Atenção (Irretroatividade Híbrida):</strong> a mudança de ação condicionada para incondicionada (Lei nº 13.718/2018) tem natureza mista (processual-material, pois repercute na decadência) e <strong>não retroage para prejudicar o réu</strong>. A histórica Súmula 608/STF está superada para fatos novos.</p>
+    <p><strong>Atenção (Irretroatividade Híbrida &amp; Linha do Tempo do Art. 225 — Caiu 2× na Prova!):</strong></p>
+    <ul class="clean">
+      <li><strong>Até 2009 (antes da Lei nº 12.015/2009):</strong> a regra era <strong>ação penal privada</strong> (mediante queixa-crime), com exceções da Súmula 608/STF e vítima miserável.</li>
+      <li><strong>De 2009 a 2018 (Lei nº 12.015/2009):</strong> foi extinta a ação penal privada; a regra passou a ser <strong>pública condicionada à representação</strong>, sendo <strong>pública incondicionada</strong> se a vítima fosse <strong>menor de 18 anos</strong> ou <strong>pessoa vulnerável</strong>. <em>Cuidado com questões adaptadas dessa época (como Q04 e Q15 da Prova Anterior)!</em></li>
+      <li><strong>De 2018 até hoje (Lei nº 13.718/2018):</strong> todos os crimes dos Capítulos I e II do Título VI são de <strong>ação penal pública incondicionada</strong> (sem exceção). Essa mudança tem natureza mista (processual-material) e <strong>não retroage para prejudicar o réu</strong> (Súmula 670/STJ).</li>
+    </ul>
 
     <h3>5.2. Causas Especiais (Art. 226) e Gerais (Art. 234-A) de Aumento</h3>
     <div class="lei-seca">
@@ -734,6 +870,10 @@
       <strong>Art. 234-A.</strong> Nos crimes previstos neste Título a pena é aumentada:<br>
       <strong>III –</strong> de metade a 2/3, se do crime resulta <strong>gravidez</strong> <em>(natureza objetiva: basta o nexo causal)</em>;<br>
       <strong>IV –</strong> de 1/3 a 2/3, se o agente transmite à vítima <strong>doença sexualmente transmissível</strong> de que sabe ou deveria saber ser portador, ou se a vítima é <strong>idosa</strong> ou <strong>pessoa com deficiência</strong>.
+    </div>
+    <div class="callout callout-rose">
+      <strong class="callout-title">⚠️ Pegadinha Histórica que Caiu na Prova — "O Agente Ser Casado" (Art. 226, III Revogado!)</strong>
+      O antigo <strong>inciso III do art. 226</strong>, que aumentava a pena de 1/4 simplesmente pelo fato de <strong>"o agente ser casado"</strong>, foi <strong>REVOGADO pela Lei nº 11.106/2005</strong>! Não confunda com a palavra <strong>"cônjuge" do inciso II</strong>: o inciso II (+1/2) aplica-se quando o agressor é cônjuge <em>da própria vítima</em> (estupro marital), e não pelo simples estado civil de casado com terceira pessoa.
     </div>
 
     <h3>5.3. Segredo de Justiça (Art. 234-B) e Lei Mariana Ferrer (Lei nº 14.245/2021)</h3>
@@ -834,7 +974,16 @@
       <p><strong>Art. 30.</strong> Não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime.</p>
     </div>
 
-    <p><strong>Regra no concurso de pessoas:</strong> o particular (<em>extraneus</em>) <strong>pode ser coautor ou partícipe</strong> de crime funcional (ex.: peculato), desde que tenha <strong>ciência (dolo)</strong> da condição de funcionário público do comparsa (art. 30 do CP; Jurisprudência em Teses STJ Ed. 57, tese 9). Além disso, a agravante genérica do art. 61, II, "g" (violação de dever inerente ao cargo) <strong>não se aplica</strong> aos crimes funcionais, para evitar <em>bis in idem</em> (STJ Ed. 57, tese 4).</p>
+    <p><strong>Regra de Ouro no Concurso de Pessoas (Caiu 2× na Prova — Q05 e Q09!):</strong> o particular (<em>extraneus</em>) <strong>pode ser coautor ou partícipe</strong> de crime funcional (ex.: peculato), desde que a condição de funcionário público do comparsa <strong>ingresse em sua esfera de conhecimento (dolo)</strong> (art. 30 do CP; Jurisprudência em Teses STJ Ed. 57, tese 9). Além disso, a agravante genérica do art. 61, II, "g" (violação de dever inerente ao cargo) <strong>não se aplica</strong> aos crimes funcionais, para evitar <em>bis in idem</em> (STJ Ed. 57, tese 4).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cenário do Particular (<em>Extraneus</em>) em Crime Funcional Impróprio</th><th>Crime do Servidor</th><th>Crime do Particular</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Particular SABE que o comparsa é funcionário público</strong> <em>(Caso Lauro &amp; Sara)</em></td><td><strong>Peculato</strong> (art. 312)</td><td><strong>Peculato</strong> (art. 312 c/c art. 30 — elementar comunicou-se!)</td></tr>
+          <tr><td><strong>Particular DESCONHECE que o comparsa é funcionário público</strong> <em>(Caso Bruno &amp; Eduardo)</em></td><td><strong>Peculato</strong> (art. 312)</td><td><strong>Furto</strong> (art. 155) — veda-se responsabilidade objetiva!</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3>8.2. Conceito Penal de Funcionário Público (Art. 327 do CP)</h3>
     <div class="lei-seca">
@@ -847,7 +996,7 @@
     <ul class="clean">
       <li><strong>Cargo público:</strong> criado por lei, com denominação e remuneração próprias, número certo e pago pelos cofres públicos (regime estatutário).</li>
       <li><strong>Emprego público:</strong> vínculo contratual regido pela <strong>CLT</strong> (empregados de empresas públicas e sociedades de economia mista).</li>
-      <li><strong>Função pública:</strong> conjunto de atribuições exercidas em prol do Estado, mesmo transitoriamente ou sem remuneração — ex.: <strong>jurado, mesário eleitoral e advogado dativo</strong> nomeado pelo juiz (STJ Ed. 57, tese 6).</li>
+      <li><strong>Função pública:</strong> conjunto de atribuições exercidas em prol do Estado, mesmo transitoriamente ou sem remuneração — ex.: <strong>jurado do Tribunal do Júri</strong> (mesmo que em sua vida normal exerça profissão privada como vendedor — <em>se solicitar propina ao advogado do réu para votar pela absolvição, comete corrupção passiva, art. 317!</em>), mesário eleitoral e advogado dativo nomeado pelo juiz (STJ Ed. 57, tese 6).</li>
       <li><strong>Equiparação (§ 1º):</strong> abrange quem atua em <strong>entidades paraestatais</strong> (autarquias, fundações, sociedades de economia mista, empresas públicas, serviços sociais autônomos) e em empresas contratadas/conveniadas para <strong>atividade típica</strong> da Administração (ex.: médico de hospital particular conveniado ao SUS após a Lei nº 9.983/2000 — STJ Ed. 57, tese 5).</li>
       <li><strong>Majorante de 1/3 (§ 2º):</strong> obrigatória para ocupantes de cargo em comissão ou função de direção/assessoramento nos órgãos listados no § 2º.</li>
     </ul>
@@ -880,7 +1029,7 @@
         <tbody>
           <tr><td><strong>Peculato-apropriação</strong> <em>(próprio)</em></td><td>Art. 312, caput, 1ª p.</td><td>Apropriar-se de bem móvel (público ou particular) de que tem <strong>posse lícita em razão do cargo</strong> (dolo).</td><td>Reclusão 2–12a e multa. Consuma-se com a <strong>inversão da posse</strong> (STJ Ed. 57, tese 10).</td></tr>
           <tr><td><strong>Peculato-desvio</strong> <em>(próprio)</em></td><td>Art. 312, caput, 2ª p.</td><td>Desviar bem/valor em <strong>proveito próprio ou alheio</strong> (fora do interesse público).</td><td>Reclusão 2–12a e multa. Não confundir com art. 315 (onde a destinatária continua sendo a Administração).</td></tr>
-          <tr><td><strong>Peculato-furto</strong> <em>(impróprio)</em></td><td>Art. 312, § 1º</td><td><strong>Não tem posse</strong>; subtrai ou concorre valendo-se de <strong>facilidade do cargo</strong>.</td><td>Reclusão 2–12a e multa. Sem facilidade funcional → furto comum (art. 155).</td></tr>
+          <tr><td><strong>Peculato-furto</strong> <em>(impróprio)</em></td><td>Art. 312, § 1º</td><td><strong>Não tem posse</strong>; subtrai ou concorre valendo-se de <strong>facilidade do cargo</strong>.</td><td>Reclusão 2–12a e multa. <strong>Consuma-se com a inversão da posse</strong> (mesmo que preso depois na partilha com devolução integral — cf. Súmula 582/STJ; devolução <em>não</em> extingue punibilidade no peculato doloso!). Sem facilidade funcional → furto comum (art. 155).</td></tr>
           <tr><td><strong>Peculato culposo</strong></td><td>Art. 312, §§ 2º e 3º</td><td>Concorre <strong>culposamente</strong> para crime doloso de outrem (<strong>único crime culposo</strong> contra a Adm. Pública!).</td><td>Detenção 3m–1a (IMPO; não admite tentativa). <strong>Reparação (§ 3º):</strong> antes da sentença irrecorrível → <strong>extingue punibilidade</strong>; depois → <strong>reduz pena de metade</strong>.</td></tr>
           <tr><td><strong>Peculato mediante erro de outrem</strong></td><td>Art. 313</td><td>Apropriar-se de dinheiro/utilidade recebido no exercício do cargo por <strong>erro espontâneo</strong> de terceiro.</td><td>Reclusão 1–4a e multa. Se o servidor <em>provocar</em> o erro → estelionato (art. 171).</td></tr>
           <tr><td><strong>Peculato eletrônico (dados falsos)</strong></td><td>Art. 313-A</td><td>Funcionário <strong>autorizado</strong> insere/facilita dados falsos ou altera/exclui dados corretos visando vantagem indevida ou dano.</td><td>Reclusão 2–12a e multa. Crime <strong>formal</strong> (dispensa efetiva vantagem ou dano).</td></tr>
@@ -915,6 +1064,14 @@
           <tr><td><strong>Prevaricação</strong> (Art. 319)</td><td>Retardar, deixar de praticar ou praticar contra lei</td><td>Satisfazer <strong>interesse ou sentimento pessoal</strong> (amizade, ódio, preguiça)</td><td>Detenção 3m–1a e multa (IMPO). <strong>Sem pedido de outrem</strong> e sem vantagem indevida. Crime funcional próprio (puro).</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="callout callout-gold">
+      <strong class="callout-title">⚡ Guia Relâmpago dos Verbos de Propina (Caiu 3× na Prova — Q01, Q02 e Q10!)</strong>
+      <ul class="clean" style="margin-top:6px;">
+        <li><strong>Funcionário público (ou jurado) <em>SOLICITA</em>, recebe ou aceita promessa:</strong> → <strong>Corrupção Passiva (art. 317)</strong>.</li>
+        <li><strong>Funcionário público <em>EXIGE</em> (impõe/coage):</strong> → <strong>Concussão (art. 316)</strong>.</li>
+        <li><strong>Particular <em>OFERECE ou PROMETE</em> propina ao servidor:</strong> → <strong>Corrupção Ativa (art. 333)</strong>.</li>
+      </ul>
     </div>
 
     <h3>9.3. Demais Crimes Funcionais do Capítulo I (Arts. 314, 315, 318, 319-A a 326)</h3>
@@ -1112,6 +1269,54 @@
     <div id="quiz-container"></div>
   </section>
 
+  <!-- MÓDULO 13: PROVA REAL DO ÚLTIMO SEMESTRE (18 QUESTÕES) -->
+  <section class="section-card" id="m13"><div class="section-header"><span class="section-num">13</span><h2>Prova Real do Último Semestre — 18 Questões Comentadas &amp; Raio-X</h2></div>
+    <p>Todas as <strong>18 questões objetivas da Prova de Direito Penal 3</strong> cobrada no último semestre, com gabarito comentado e atualizado frente à legislação vigente (Leis 13.718/2018, 15.280/2025 e 15.353/2026). Use os filtros abaixo para treinar por disciplina ou revisar seus erros.</p>
+
+    <div class="xray-grid">
+      <div class="xray-card">
+        <div class="xray-num">12 / 18 (66,7%)</div>
+        <div class="xray-lbl"><strong>Dignidade Sexual:</strong> Q03, Q04, Q06, Q07, Q08, Q12, Q13, Q14, Q15, Q16, Q17 e Q18</div>
+      </div>
+      <div class="xray-card">
+        <div class="xray-num">6 / 18 (33,3%)</div>
+        <div class="xray-lbl"><strong>Administração Pública:</strong> Q01, Q02, Q05, Q09, Q10 e Q11</div>
+      </div>
+      <div class="xray-card">
+        <div class="xray-num">0 / 18 (0%)</div>
+        <div class="xray-lbl"><strong>Leis Extravagantes:</strong> não caíram naquela edição (foram dadas em 30/11/2026 para este ciclo)</div>
+      </div>
+    </div>
+
+    <div class="callout callout-emerald">
+      <strong class="callout-title">📊 O Que Mais se Repetiu na Prova Anterior (Ranking de Incidência)</strong>
+      <ul class="clean" style="margin-top:6px;">
+        <li><strong>1º — Estupro de Vulnerável &amp; Erro de Tipo (5 questões):</strong> Q07 (morte do menor de 14), Q12 (prostituição infantil + beijo + embriaguez), Q14 e Q18 (<strong>2 questões quase idênticas</strong> sobre erro quanto à vulnerabilidade → <em>exclusão da tipicidade</em>!) e Q16 (toque em seios/nádegas de vítima de 12 anos).</li>
+        <li><strong>2º — Crimes Funcionais, Verbos e Comunicabilidade (6 questões):</strong> Q01 e Q10 (solicitar propina = corrupção passiva), Q02 (particular que promete = corrupção ativa), Q05 e Q09 (particular <em>com</em> ciência vs. <em>sem</em> ciência no peculato — art. 30) e Q11 (desclassificação nos crimes funcionais impróprios).</li>
+        <li><strong>3º — Fronteiras da Liberdade Sexual e Ação Penal (7 questões):</strong> Q03 (estupro preterdoloso com morte), Q04 e Q15 (ação penal e sonífero = art. 217-A, § 1º), Q06 (prostituta vítima de estupro), Q08 (antigo art. 226, III revogado), Q13 (simulação de arma = grave ameaça) e Q17 (médico oftalmologista = fraude, art. 215).</li>
+      </ul>
+    </div>
+
+    <div class="quiz-header" style="margin-top:18px;">
+      <div class="quiz-stats">
+        <span class="stat-box">Respondidas: <span id="ex-ans">0</span>/18</span>
+        <span class="stat-box" style="color:var(--accent-emerald)">Acertos: <span id="ex-ok">0</span></span>
+        <span class="stat-box" style="color:var(--accent-rose)">Erros: <span id="ex-err">0</span></span>
+        <span class="stat-box">Aproveitamento: <span id="ex-pct">0%</span></span>
+      </div>
+      <button class="q-filter" onclick="resetExam()">🔄 Reiniciar Prova</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="ex-prog-fill"></div></div>
+
+    <div class="quiz-filters" id="exam-filters">
+      <button class="q-filter active" data-ef="all" onclick="setExamFilter('all', this)">Todas (18)</button>
+      <button class="q-filter" data-ef="sexual" onclick="setExamFilter('sexual', this)">Dignidade Sexual (12)</button>
+      <button class="q-filter" data-ef="adm" onclick="setExamFilter('adm', this)">Adm. Pública (6)</button>
+      <button class="q-filter" data-ef="wrong" onclick="setExamFilter('wrong', this)">Somente Erradas</button>
+    </div>
+
+    <div id="exam-container"></div>
+  </section>
 
 </main>
 
@@ -1129,7 +1334,7 @@ window.addEventListener('scroll', () => {
 
 function setFilter(f, btn) {
   currentFilter = f;
-  document.querySelectorAll('.quiz-filters .q-filter').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#m12 .quiz-filters .q-filter').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   renderQuiz();
 }
@@ -1216,7 +1421,124 @@ function resetQuiz() {
   renderQuiz();
 }
 
+const LAST_EXAM_QUESTIONS = [
+  {"n":1,"area":"adm","tema":"Q01 · Jurado / Corrupção Passiva","enunciado":"Durante um julgamento perante o tribunal do júri, um jurado, que em sua vida normal exerce a função de vendedor, solicitou R$ 10.000,00 (dez mil reais) ao advogado do réu, para votar pela absolvição deste. O jurado praticou:","alternativas":["Corrupção ativa","Corrupção passiva","Concussão","Prevaricação","Fato atípico"],"gabarito":1,"comentario":"Corrupção passiva (art. 317 c/c art. 327 do CP). O jurado exerce função pública transitória e sem remuneração, equiparando-se a funcionário público para efeitos penais (art. 327, caput). Como o verbo nuclear praticado é 'solicitar' vantagem indevida em razão da função, configura-se corrupção passiva (se fosse 'exigir', seria concussão)."},
+  {"n":2,"area":"adm","tema":"Q02 · Particular / Corrupção Ativa","enunciado":"João promete a quantia de R$ 5.000,00 (cinco mil reais) para um promotor de justiça não dar andamento a um inquérito. Considerando que João é particular (não é funcionário público), ele praticou:","alternativas":["Excesso de exação","Corrupção passiva","Corrupção ativa","Concussão","Prevaricação"],"gabarito":2,"comentario":"Corrupção ativa (art. 333 do CP). Trata-se de crime praticado por particular contra a Administração Pública, consistente em 'oferecer ou prometer' vantagem indevida a funcionário público para determiná-lo a praticar, omitir ou retardar ato de ofício. Crime formal que independe de o servidor aceitar."},
+  {"n":3,"area":"sexual","tema":"Q03 · Estupro Preterdoloso com Morte","enunciado":"(Delegado de Polícia/SP) Autor de estupro, em que a vítima vem a falecer, em decorrência da violência praticada, responde por:","alternativas":["Estupro qualificado pelo resultado.","Estupro, em concurso formal com homicídio.","Estupro, em concurso material com homicídio.","Homicídio, absorvendo este o crime de estupro.","Homicídio qualificado pelo motivo torpe."],"gabarito":0,"comentario":"Estupro qualificado pelo resultado morte (art. 213, § 2º, do CP — reclusão de 12 a 30 anos). Trata-se de crime preterdoloso (dolo no estupro + culpa no resultado morte decorrente da violência praticada). Só haveria concurso material com homicídio se o agente agisse com dolo autônomo de matar."},
+  {"n":4,"area":"sexual","tema":"Q04 · Dignidade Sexual / Estupro de Vulnerável","enunciado":"Acerca dos crimes contra a dignidade sexual, com a nova redação dada pela Lei n. 12.015, de 7 de agosto de 2009, assinale a alternativa incorreta:","alternativas":["Nos crimes contra a dignidade sexual, tanto o homem quanto a mulher podem ser vítimas do crime de estupro.","A ação penal será pública incondicionada, em todas as modalidades de crimes contra a dignidade sexual.","Configura crime de estupro constranger alguém, mediante violência ou grave ameaça, a ter conjunção carnal ou a praticar ou permitir que com ele se pratique outro ato libidinoso.","O crime de assédio sexual caracteriza-se quando o agente, prevalecendo-se de sua condição de superior hierárquico ou ascendência inerentes ao exercício de emprego, cargo ou função, constrange alguém com o intuito de obter vantagem ou favorecimento sexual.","Se a vítima for alguém do sexo masculino e a autora, mulher, mantiver com ele relação sexual, pratica o crime de estupro na sua forma simples, mesmo que a vítima possua menos de 14 anos e a autora seja maior de dezoito."],"gabarito":4,"comentario":"INCORRETA a letra E: se a vítima possui menos de 14 anos, o crime não é estupro simples (art. 213), mas sim estupro de vulnerável (art. 217-A, caput — pena atual de 10 a 18 anos e multa). Observação histórica sobre a letra B: na redação original da Lei nº 12.015/2009, a ação penal era pública condicionada à representação como regra (sendo incondicionada apenas para menores de 18 anos ou vulneráveis), motivo pelo qual em provas anteriores a 2018 a alternativa B também era incorreta; hoje, com a Lei nº 13.718/2018, todos os crimes dos Capítulos I e II do Título VI são de ação penal pública incondicionada (art. 225)."},
+  {"n":5,"area":"adm","tema":"Q05 · Comunicabilidade no Peculato (Art. 30)","enunciado":"Lauro é funcionário público da prefeitura da Esbórnia, no Estado X. Em determinado dia, Lauro, aproveitando-se do fato de que a repartição em que trabalha estava vazia devido ao feriado municipal, subtrai o computador de que tem a posse em razão do cargo. Considere que Sara tinha ciência da condição de funcionário público de Lauro, maior e capaz, para a prática do delito. Considerando que Sara tinha ciência da condição de funcionário público de Lauro, podemos concluir que:","alternativas":["Lauro responderá por crime funcional próprio e Sara está isenta de pena.","Lauro responderá por crime funcional próprio e Sara responde por peculato.","Ambos não responderão por crime.","Lauro responderá por peculato-furto e Sara por furto qualificado.","Ambos responderão por peculato."],"gabarito":4,"comentario":"Ambos responderão por peculato (art. 312, caput, 1ª parte, c/c art. 30 do CP). Lauro tinha a posse do computador em razão do cargo (peculato-apropriação, crime funcional impróprio). Como a condição de funcionário público é elementar do crime e Sara dela tinha ciência, a elementar comunica-se pelo art. 30 do CP."},
+  {"n":6,"area":"sexual","tema":"Q06 · Estupro / Sujeito Passivo","enunciado":"Sobre o crime de estupro (art. 213, CP) podemos afirmar, corretamente:","alternativas":["É de ação penal privada.","É impossível haver a espécie criminosa tendo como autora uma mulher.","É possível ter como vítima uma prostituta.","É espécie de crime contra os costumes.","É de ação penal pública condicionada à representação da vítima."],"gabarito":2,"comentario":"O estupro é crime comum/bicomum (qualquer homem ou mulher pode ser sujeito ativo ou passivo) e tutela a liberdade e a dignidade sexual — logo, é plenamente possível ter como vítima uma prostituta caso haja dissenso sincero mediante violência ou grave ameaça. Ação penal hoje é pública incondicionada (art. 225, CP, Lei nº 13.718/2018)."},
+  {"n":7,"area":"sexual","tema":"Q07 · Estupro de Vulnerável com Morte","enunciado":"Autor de estupro, em que a vítima, menor de 14 anos, vem a falecer, em decorrência da violência praticada, responde por:","alternativas":["Estupro qualificado pelo resultado pelo resultado morte.","Estupro, em concurso formal com homicídio.","Estupro, em concurso material com homicídio.","Homicídio, absorvendo este o crime de estupro.","Estupro de vulnerável qualificado pelo resultado morte."],"gabarito":4,"comentario":"Estupro de vulnerável qualificado pelo resultado morte (art. 217-A, § 4º, do CP — pena atualizada pela Lei nº 15.280/2025 para reclusão de 20 a 40 anos e multa). Como a vítima era menor de 14 anos, aplica-se a qualificadora preterdolosa do art. 217-A, § 4º, e não o art. 213, § 2º."},
+  {"n":8,"area":"sexual","tema":"Q08 · Causas de Aumento (Art. 226, III Revogado)","enunciado":"(Magistratura/PE) Nos crimes contra a liberdade sexual, NÃO constitui causa de aumento da pena a circunstância de:","alternativas":["Resultar gravidez.","O agente ser casado.","O agente ser empregador da vítima.","O crime ser cometido com concurso de duas ou mais pessoas.","O agente transmitir doença sexualmente transmissível de que sabe ser portador."],"gabarito":1,"comentario":"O antigo inciso III do art. 226 do CP ('se o agente é casado') foi expressamente revogado pela Lei nº 11.106/2005! Não confunda com 'cônjuge' no inciso II (+1/2), que incide quando o agressor é cônjuge DA PRÓPRIA VÍTIMA. As demais hipóteses aumentam a pena: gravidez (art. 234-A, III), empregador (art. 226, II), concurso de 2 ou mais pessoas (art. 226, I ou IV, 'a') e transmissão de DST (art. 234-A, IV)."},
+  {"n":9,"area":"adm","tema":"Q09 · Peculato sem Ciência do Comparsa (Art. 30)","enunciado":"(MP/SP) Bruno, previamente ajustado com Eduardo, subtrai dinheiro de órgão público, valendo-se da facilidade que lhe proporciona o cargo que nele exerce, circunstância, entretanto, desconhecida de Eduardo. Mais tarde, em local seguro, dividem o produto do crime, quando são surpreendidos pela Polícia e presos em flagrante, sendo apreendido todo o dinheiro subtraído, enfim devolvido à vítima. Entende-se que:","alternativas":["Bruno e Eduardo cometeram peculato consumado.","Bruno cometeu peculato e Eduardo cometeu furto, consumados.","Bruno e Eduardo cometeram furto tentado.","Bruno e Eduardo cometeram furto consumado.","Bruno cometeu apropriação indébita e Eduardo cometeu furto."],"gabarito":1,"comentario":"Bruno praticou peculato-furto consumado (art. 312, § 1º, do CP); já Eduardo, por DESCONHECER a condição de funcionário público de Bruno, não pode responder pela elementar funcional (art. 30 do CP veda responsabilidade penal objetiva), respondendo por furto consumado (art. 155 do CP). Ambos estão consumados pela inversão da posse (foram presos apenas mais tarde em local seguro — Súmula 582/STJ), e a devolução ulterior não extingue a punibilidade no peculato doloso."},
+  {"n":10,"area":"adm","tema":"Q10 · Solicitar Vantagem / Corrupção Passiva","enunciado":"O Promotor de justiça que solicita R$ 4.000,00 (quatro mil reais) em razão de sua função pública, comete o crime de:","alternativas":["Excesso de exação","Corrupção passiva","Corrupção ativa","Concussão","Prevaricação"],"gabarito":1,"comentario":"Corrupção passiva (art. 317, caput, do CP — reclusão de 2 a 12 anos e multa). O núcleo do tipo praticado pelo agente público é 'solicitar' vantagem indevida em razão da função pública (crime formal, consumado com a solicitação)."},
+  {"n":11,"area":"adm","tema":"Q11 · Crimes Funcionais Impróprios","enunciado":"Os crimes funcionais:","alternativas":["Não exigem de nenhum dos autores a elementar 'funcionário público'.","Não se aplicam a particular.","Quando impróprios, ausente a condição de funcionário público, a conduta é atípica.","Quando impróprios, ausente condição de funcionário público, opera-se a desclassificação para outro delito.","Não admitem o concurso de pessoas."],"gabarito":3,"comentario":"Nos crimes funcionais impróprios (impuros), ausente a condição de funcionário público ocorre atipicidade relativa, operando-se a desclassificação para delito comum (ex.: peculato-furto → furto; peculato-apropriação → apropriação indébita). Só nos funcionais próprios (ex.: prevaricação) há atipicidade absoluta. Ademais, admitem concurso com particular que conheça a elementar (art. 30, CP)."},
+  {"n":12,"area":"sexual","tema":"Q12 · Vulnerabilidade Absoluta & Embriaguez","enunciado":"Jacirene nasceu no dia 01/04/2004. Desde os oito anos de idade, passou a se prostituir. No dia 02/04/2014, Pedro Moreira foi encontrado pela polícia tendo atos libidinosos diversos da conjunção carnal com Jacirene. Processado, afirmou que pelo fato de a vítima ser prostituta, afastaria a presunção de vulnerabilidade de Jacirene. Com base nas afirmações do acusado, podemos afirmar, corretamente:","alternativas":["A prostituição da vítima afasta a vulnerabilidade, de acordo com ampla jurisprudência dos tribunais superiores.","Caso o acusado esteja sob efeito de bebida alcoólica, este fato, por si só, afasta a imputação de crime.","Caso o ato libidinoso não seja a conjunção carnal, não se trata de estupro de vulnerável.","Caso o acusado houvesse apenas beijado Jacirene, não há que se falar em estupro, vez que necessita de ato sexual para se configurar estupro.","A vulnerabilidade de Jacirene é absoluta, não comportando provas em contrário, desde que se comprove que a idade da vítima era conhecida de Pedro Moreira."],"gabarito":4,"comentario":"Nos termos da Súmula 593/STJ e do art. 217-A, §§ 4º-A e 5º, do CP (Lei nº 15.353/2026), a vulnerabilidade do menor de 14 anos (10 anos à época do fato) é absoluta, não sendo afastada pela prostituição; contudo, exige-se dolo — conhecimento da idade pelo agente (se houvesse erro sobre a idade, incidiria o art. 20 do CP). Erros das demais: (a) prostituição não afasta vulnerabilidade; (b) embriaguez voluntária do agente não exclui o crime (art. 28, II, CP); (c) e (d) qualquer ato libidinoso (inclusive beijo lascivo) configura o art. 217-A."},
+  {"n":13,"area":"sexual","tema":"Q13 · Simulação de Arma de Fogo & Sexo Oral (STJ)","enunciado":"Marta, com 18 anos de idade, conheceu Jacinto em uma festa. Após algum tempo de conversa, Jacinto, simulando portar uma arma de fogo, constrangeu Marta fisicamente a fazer sexo oral, sem o consentimento dela. Acerca dessa situação hipotética, julgue os itens abaixo, considerando a legislação penal brasileira e o entendimento jurisprudencial do STJ.\nI- O ato praticado por Jacinto configura apenas constrangimento ilegal (art. 146), uma vez que não houve conjunção carnal.\nII- Jacinto praticou o crime de importunação sexual (art. 215-A).\nIII- A simulação do porte de arma de fogo pode configurar grave ameaça para fins de estupro.\nAssinale a opção correta:","alternativas":["Apenas o item I está correto","Apenas o item II está correto","Apenas o item III está correto","Apenas os itens I e III estão corretos","Apenas os itens II e III estão corretos"],"gabarito":2,"comentario":"Item I errado: sexo oral forçado constitui outro ato libidinoso abrangido pelo art. 213 do CP (estupro). Item II errado: houve constrangimento físico e grave ameaça (na importunação sexual do art. 215-A não há violência nem grave ameaça). Item III CORRETO: segundo jurisprudência do STJ, a simulação de porte de arma de fogo idônea a intimidar configura grave ameaça para fins de estupro."},
+  {"n":14,"area":"sexual","tema":"Q14 · Erro de Tipo sobre Embriaguez (Art. 20)","enunciado":"“A” foi processado como incurso no artigo 217-A, § 1º, do Código Penal (estupro de vulnerável), por ter tido conjunção carnal com pessoa de 19 anos, embriagada. Findada a instrução, resultou provado que o réu atuou em erro sobre a vulnerabilidade da ofendida, cuja circunstância desconhecia. Considerada a hipótese, o Juiz deve:","alternativas":["Absolver o réu, com fundamento em causa de exclusão da antijuridicidade.","Absolver o réu, com fundamento em causa de exclusão da tipicidade.","Absolver o réu, com fundamento em causa de exclusão da culpabilidade.","Condenar o réu pelo crime de estupro, na forma simples.","Absolver o réu, com fundamento em causa de exclusão da ilicitude."],"gabarito":1,"comentario":"O desconhecimento sobre a vulnerabilidade da vítima constitui erro de tipo essencial (art. 20, caput, do CP), que exclui o dolo. Como não existe forma culposa de estupro de vulnerável, desaparece a própria tipicidade da conduta, devendo o juiz absolver por causa de exclusão da tipicidade (art. 386, III, do CPP) — não de antijuridicidade/ilicitude nem de culpabilidade."},
+  {"n":15,"area":"sexual","tema":"Q15 · Sonífero × Violação Mediante Fraude","enunciado":"(Delegado de Polícia/DF) Acerca dos crimes contra a dignidade sexual, com a nova redação dada pela Lei n. 12.015, de 7 de agosto de 2009, assinale a alternativa incorreta:","alternativas":["Nos crimes contra a dignidade sexual, não mais haverá ação penal privada.","A ação será pública incondicionada se a vítima for menor de dezoito anos de idade, se estiver em situação de vulnerabilidade ou se ocorrer o resultado morte ou lesão corporal grave ou gravíssima.","Configura crime de estupro constranger alguém, mediante violência ou grave ameaça, a ter conjunção carnal ou a praticar ou permitir que com ele se pratique outro ato libidinoso.","O crime de assédio sexual caracteriza-se quando o agente, prevalecendo-se de sua condição de superior hierárquico ou ascendência inerentes ao exercício de emprego, cargo ou função, constrange alguém com o intuito de obter vantagem ou favorecimento sexual.","Se alguém der sonífero à vítima para, aproveitando-se do seu sono, manter com ela relação sexual, ele pratica o crime de violação sexual mediante fraude (art. 215, C.P.)."],"gabarito":4,"comentario":"INCORRETA a letra E: quem ministra sonífero à vítima anula totalmente sua capacidade de resistência, praticando ESTUPRO DE VULNERÁVEL (art. 217-A, § 1º, parte final, do CP), e NÃO violação sexual mediante fraude (art. 215, onde a vítima está consciente, mas é enganada). Nota histórica sobre a letra B: na Lei 12.015/2009, o art. 225, parágrafo único, citava expressamente menores de 18 anos e vulneráveis; hoje, com a Lei nº 13.718/2018, todos os crimes dos Capítulos I e II do Título VI são de ação penal pública incondicionada."},
+  {"n":16,"area":"sexual","tema":"Q16 · Toque em Menor de 14 Anos (Tema 1.121/STJ)","enunciado":"(OAB) No dia 31/12/2020, na casa da genitora da vítima, Fausto, com 39 anos, conversava com Ana Vitória, de 12 anos de idade, sem violência ou grave ameaça à pessoa, quando passou as mãos nos seios e nádegas da adolescente, conduta flagrada pela mãe da menor, que imediatamente acionou a polícia, sendo Fausto preso em flagrante. Com base no enunciado acima, podemos afirmar que Fausto praticou:","alternativas":["Importunação sexual.","Estupro de vulnerável.","Ato obsceno.","Assédio sexual.","Estupro simples."],"gabarito":1,"comentario":"Estupro de vulnerável (art. 217-A, caput, do CP). Conforme a Súmula 593/STJ, o Tema Repetitivo 1.121/STJ e o atual § 4º-A do art. 217-A, a prática de qualquer ato libidinoso (como tocar seios e nádegas, mesmo sem violência ou grave ameaça) com menor de 14 anos configura estupro de vulnerável, sendo impossível desclassificar para importunação sexual (art. 215-A)."},
+  {"n":17,"area":"sexual","tema":"Q17 · Médico Oftalmologista / Fraude (Art. 215)","enunciado":"Um médico oftalmologista pede à humilde paciente para se despir, alegando a necessidade de tocar em suas partes íntimas para analisar eventual problema capaz de interferir em sua visão. Acreditando na orientação do médico, a paciente fica nua, situação em que o médico começa a passar a mão nas partes íntimas do corpo da mulher. Diante do caso, o médico praticou o crime de:","alternativas":["Importunação sexual","Violação sexual mediante fraude","Estupro qualificado","Estupro simples","Estupro de vulnerável"],"gabarito":1,"comentario":"Violação sexual mediante fraude (art. 215 do CP — reclusão de 2 a 6 anos). A vítima estava consciente e teve sua livre manifestação de vontade viciada pelo engano/ardil profissional ('estelionato sexual'). Não houve violência física nem anulação completa da capacidade de resistência."},
+  {"n":18,"area":"sexual","tema":"Q18 · Erro Inevitável sobre Deficiência Mental","enunciado":"“A” foi processado como incurso no artigo 217-A, § 1º, do Código Penal (estupro de vulnerável), por ter tido conjunção carnal com pessoa de 19 anos, portadora de deficiência mental. Findada a instrução, resultou provado que o réu atuou em erro inevitável sobre a vulnerabilidade da ofendida, decorrente da deficiência mental, cuja circunstância desconhecia. Considerada a hipótese, o Juiz deve:","alternativas":["Absolver o réu, com fundamento em causa de exclusão da antijuridicidade.","Absolver o réu, com fundamento em causa de exclusão da tipicidade.","Absolver o réu, com fundamento em causa de exclusão da culpabilidade.","Condenar o réu pelo crime de estupro, na forma simples.","Condenar o réu pelo crime de estupro de vulnerável."],"gabarito":1,"comentario":"Erro de tipo essencial (art. 20, caput, do CP) sobre a elementar normativa da vulnerabilidade decorrente de deficiência mental sem discernimento (art. 217-A, § 1º): exclui o dolo e, por inexistir modalidade culposa, exclui a própria TIPICIDADE da conduta — impondo absolvição por exclusão da tipicidade (art. 386, III, CPP)."}
+];
+
+const EXAM_KEY = 'penal_ciclo03_prova_anterior';
+let examState = {};
+try { examState = JSON.parse(localStorage.getItem(EXAM_KEY) || '{}') || {}; } catch (e) { examState = {}; }
+let currentExamFilter = 'all';
+
+function setExamFilter(f, btn) {
+  currentExamFilter = f;
+  document.querySelectorAll('#exam-filters .q-filter').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderExam();
+}
+
+function renderExam() {
+  const box = document.getElementById('exam-container');
+  if (!box) return;
+  box.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const list = LAST_EXAM_QUESTIONS.filter(q => {
+    if (currentExamFilter === 'sexual') return q.area === 'sexual';
+    if (currentExamFilter === 'adm') return q.area === 'adm';
+    if (currentExamFilter === 'wrong') return examState[q.n] !== undefined && examState[q.n] !== q.gabarito;
+    return true;
+  });
+
+  if (!list.length) {
+    box.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Nenhuma questão neste filtro no momento.</p>';
+    updateExamStats();
+    return;
+  }
+
+  list.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const chosen = examState[q.n];
+    const badge = q.area === 'sexual'
+      ? '<span class="pill conc">Dignidade Sexual</span>'
+      : '<span class="pill acad">Adm. Pública</span>';
+
+    let optsHtml = '';
+    q.alternativas.forEach((alt, idx) => {
+      let cls = 'opt-btn';
+      let dis = '';
+      if (chosen !== undefined) {
+        dis = 'disabled';
+        if (idx === q.gabarito) cls += ' correct';
+        else if (idx === chosen) cls += ' wrong';
+      }
+      optsHtml += '<button class="' + cls + '" ' + dis + ' onclick="answerExam(' + q.n + ', ' + idx + ')"><strong>' + letters[idx] + ')</strong> ' + alt + '</button>';
+    });
+
+    const fbCls = chosen !== undefined ? 'q-feedback show' : 'q-feedback';
+    const fbHead = chosen === q.gabarito
+      ? '<strong style="color:var(--accent-emerald)">✔ Correta!</strong> '
+      : (chosen !== undefined ? '<strong style="color:var(--accent-rose)">✘ Incorreta (Gabarito: ' + letters[q.gabarito] + ').</strong> ' : '');
+
+    card.innerHTML =
+      '<div class="q-meta"><span>Prova Anterior · ' + q.tema + '</span>' + badge + '</div>' +
+      '<div class="q-text">' + q.enunciado.replace(/\n/g, '<br>') + '</div>' +
+      '<div class="opts">' + optsHtml + '</div>' +
+      '<div class="' + fbCls + '">' + fbHead + q.comentario + '</div>';
+    box.appendChild(card);
+  });
+  updateExamStats();
+}
+
+function answerExam(n, idx) {
+  if (examState[n] !== undefined) return;
+  examState[n] = idx;
+  try { localStorage.setItem(EXAM_KEY, JSON.stringify(examState)); } catch (e) {}
+  renderExam();
+}
+
+function updateExamStats() {
+  const keys = Object.keys(examState);
+  const ans = keys.length;
+  let ok = 0, err = 0;
+  keys.forEach(k => {
+    const q = LAST_EXAM_QUESTIONS.find(x => x.n === Number(k));
+    if (q && examState[k] === q.gabarito) ok++; else if (q) err++;
+  });
+  const pct = ans ? Math.round((ok / ans) * 100) + '%' : '0%';
+  document.getElementById('ex-ans').textContent = ans;
+  document.getElementById('ex-ok').textContent = ok;
+  document.getElementById('ex-err').textContent = err;
+  document.getElementById('ex-pct').textContent = pct;
+  document.getElementById('ex-prog-fill').style.width = ((ans / LAST_EXAM_QUESTIONS.length) * 100) + '%';
+  document.getElementById('top-exam-score').textContent = 'Prova Anterior: ' + ans + '/18 · ' + pct;
+}
+
+function resetExam() {
+  examState = {};
+  try { localStorage.removeItem(EXAM_KEY); } catch (e) {}
+  renderExam();
+}
+
 renderQuiz();
+renderExam();
 </script>
 </body>
 </html>
